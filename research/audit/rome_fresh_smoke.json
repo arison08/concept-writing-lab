@@ -1,0 +1,2626 @@
+{
+ "mode": "smoke_tuning_images_only",
+ "image_ids": [
+  5037,
+  16228,
+  47740
+ ],
+ "checks_passed": true,
+ "checks": {
+  "census": {
+   "anchor_geometry_max_abs_px": 3.0517578125e-05,
+   "readout_cls_max_abs": 6.67572021484375e-06,
+   "readout_reg_max_abs": 1.33514404296875e-05,
+   "postprocess_box_max_abs_px": 0.0,
+   "postprocess_score_max_abs": 0.0,
+   "final_score_vs_anchor_softmax_max_abs": 0.0,
+   "iou_320_vs_orig_frame_max_abs": 1.5497207641601562e-06,
+   "postprocess_same_count_all": true,
+   "postprocess_labels_equal_all": true,
+   "decoded_clipped_in_frame_all": true,
+   "one_to_one_all": true,
+   "objects_with_tied_best_anchor": 0
+  },
+  "boost": {
+   "baseline_matches_model_output": true,
+   "anchor_still_argmax": true,
+   "baseline_target_unmatched": true,
+   "baseline_stage_matches_census": true,
+   "boost_changes_one_logit_only": true,
+   "delta0_identical_to_baseline": true,
+   "decoded_iou_abs_diff": 0.0,
+   "person_logit_abs_diff": 0.0,
+   "p_correct_abs_diff": 0.0
+  },
+  "census_vs_saved_tuning": {
+   "objects_rebuilt": 24,
+   "objects_saved": 24,
+   "group_mismatch": 0,
+   "anchor_mismatch": 0,
+   "tier_mismatch": 0,
+   "trace_mismatch": 0,
+   "p_correct_max_abs": 0.0,
+   "decoded_iou_max_abs": 0.0
+  },
+  "boost_vs_saved_tuning_oracle": {
+   "targets_rebuilt": 3,
+   "targets_saved": 3,
+   "recovered_mismatch": 0,
+   "lost_count_mismatch": 0,
+   "p_after_max_abs": 0.0
+  }
+ },
+ "summary": {
+  "n_images_scored": 3,
+  "small_objects": 24,
+  "census_groups_all_small": {
+   "1_no_usable_box": 9,
+   "3_usable_weak_rescued": 1,
+   "4_usable_strong_miss": 4,
+   "5_usable_strong_hit": 10
+  },
+  "person_L0_tall_1to3_groups": {
+   "1_no_usable_box": 3,
+   "4_usable_strong_miss": 3
+  },
+  "targets_by_census_group": {
+   "4_usable_strong_miss": 3
+  },
+  "by_mechanism": {
+   "score_ranking": {
+    "objects": 1,
+    "images": 1,
+    "recovered": 1,
+    "recovered_images": 1,
+    "recovered_fraction": 1.0,
+    "recovered_fraction_image_bootstrap_95": [
+     1.0,
+     1.0
+    ],
+    "recovered_by_other_anchor": 0,
+    "objects_with_lost_match": 0,
+    "lost_matches": 0,
+    "lost_person_matches": 0,
+    "gained_other_matches": 0,
+    "traces": {
+     "dropped_by_per_class_topk": 1
+    },
+    "not_recovered_target_stage_after": {}
+   },
+   "nms": {
+    "objects": 2,
+    "images": 2,
+    "recovered": 2,
+    "recovered_images": 2,
+    "recovered_fraction": 1.0,
+    "recovered_fraction_image_bootstrap_95": [
+     1.0,
+     1.0
+    ],
+    "recovered_by_other_anchor": 0,
+    "objects_with_lost_match": 0,
+    "lost_matches": 0,
+    "lost_person_matches": 0,
+    "gained_other_matches": 0,
+    "traces": {
+     "nms_suppressed/suppressor_unmatched": 2
+    },
+    "not_recovered_target_stage_after": {}
+   },
+   "all": {
+    "objects": 3,
+    "images": 3,
+    "recovered": 3,
+    "recovered_images": 3,
+    "recovered_fraction": 1.0,
+    "recovered_fraction_image_bootstrap_95": [
+     1.0,
+     1.0
+    ],
+    "recovered_by_other_anchor": 0,
+    "objects_with_lost_match": 0,
+    "lost_matches": 0,
+    "lost_person_matches": 0,
+    "gained_other_matches": 0,
+    "traces": {
+     "nms_suppressed/suppressor_unmatched": 2,
+     "dropped_by_per_class_topk": 1
+    },
+    "not_recovered_target_stage_after": {}
+   }
+  },
+  "max_targets_one_image": 1,
+  "top_image_share": 0.3333333333333333,
+  "lost_match_causes": {},
+  "criteria": {
+   "min_target_objects": 12,
+   "min_target_images": 10,
+   "max_top_image_share": 0.25,
+   "min_recovered_fraction_at_boost": 0.6666666666666666,
+   "max_lost_matches_per_recovered": 0.1
+  },
+  "criteria_met": {
+   "min_target_objects": false,
+   "min_target_images": false,
+   "max_top_image_share": false,
+   "min_recovered_fraction_at_boost": true,
+   "max_lost_matches_per_recovered": true
+  },
+  "verdict": "not_confirmed",
+  "rows": [
+   {
+    "image_id": 5037,
+    "ann_id": 1276505,
+    "mechanism": "nms",
+    "trace": "nms_suppressed/suppressor_unmatched",
+    "census_group": "4_usable_strong_miss",
+    "tier": "strong",
+    "recovered": true,
+    "same_anchor": true,
+    "p_before": 0.042111605405807495,
+    "p_after": 0.16459786891937256,
+    "cap_last_score_after": 0.02016034908592701,
+    "target_after": {
+     "stage": "in_final_output",
+     "detail": "matched_target",
+     "nms_rank": 4,
+     "score": 0.16459786891937256
+    },
+    "lost": [],
+    "gained_other": [],
+    "decoded_iou": 0.5356350541114807,
+    "area": 194.84775000000002
+   },
+   {
+    "image_id": 16228,
+    "ann_id": 1703142,
+    "mechanism": "nms",
+    "trace": "nms_suppressed/suppressor_unmatched",
+    "census_group": "4_usable_strong_miss",
+    "tier": "strong",
+    "recovered": true,
+    "same_anchor": true,
+    "p_before": 0.1320987194776535,
+    "p_after": 0.40551725029945374,
+    "cap_last_score_after": 0.04978105425834656,
+    "target_after": {
+     "stage": "in_final_output",
+     "detail": "matched_target",
+     "nms_rank": 1,
+     "score": 0.40551725029945374
+    },
+    "lost": [],
+    "gained_other": [],
+    "decoded_iou": 0.5675203800201416,
+    "area": 418.1907999999998
+   },
+   {
+    "image_id": 47740,
+    "ann_id": 1269043,
+    "mechanism": "score_ranking",
+    "trace": "dropped_by_per_class_topk",
+    "census_group": "4_usable_strong_miss",
+    "tier": "strong",
+    "recovered": true,
+    "same_anchor": true,
+    "p_before": 0.016572389751672745,
+    "p_after": 0.07022057473659515,
+    "cap_last_score_after": 0.01817316934466362,
+    "target_after": {
+     "stage": "in_final_output",
+     "detail": "matched_target",
+     "nms_rank": 39,
+     "score": 0.07022057473659515
+    },
+    "lost": [],
+    "gained_other": [],
+    "decoded_iou": 0.7794660925865173,
+    "area": 627.7670000000004
+   }
+  ]
+ },
+ "objects": [
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 244087,
+   "category_id": 3,
+   "category": "car",
+   "area": 416.73145000000034,
+   "bbox_xywh_orig": [
+    572.48,
+    248.07,
+    27.62,
+    19.31
+   ],
+   "box_xyxy_320": [
+    286.24,
+    186.782,
+    300.05,
+    201.321
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1305,
+    "level": 0,
+    "cell_yx": [
+     10,
+     17
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 276,
+    "default_box_xyxy_320": [
+     257.373,
+     122.745,
+     302.627,
+     213.255
+    ],
+    "decoded_box_xyxy_320": [
+     288.319,
+     185.07,
+     297.697,
+     204.437
+    ],
+    "decoded_iou": 0.554118275642395,
+    "decoded_iou_unclipped": 0.554118275642395,
+    "prior_iou": 0.04902046173810959,
+    "second_best_decoded_iou": 0.5008265972137451,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.605622291564941,
+    "background": 11.960061073303223,
+    "best_competitor": 8.52310848236084,
+    "best_competitor_id": 1,
+    "best_competitor_name": "person",
+    "margin_vs_competitor": 0.08251380920410156,
+    "margin_vs_background": -3.3544387817382812,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.03215792030096054,
+    "p_background": 0.9206662178039551,
+    "p_competitor": 0.029610970988869667
+   },
+   "final_match": {
+    "det_index": 228,
+    "score": 0.03215792030096054,
+    "label": 3,
+    "iou": 0.5541178584098816,
+    "anchor_index": 1305,
+    "level": 0,
+    "anchor_type": "tall_1to2",
+    "same_anchor_as_selected": true
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 228,
+    "final_det_index": 228,
+    "detail": "matched_this_object",
+    "candidate_score": 0.03215792030096054
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1238878,
+   "category_id": 1,
+   "category": "person",
+   "area": 189.0575,
+   "bbox_xywh_orig": [
+    28.98,
+    226.23,
+    15.18,
+    20.7
+   ],
+   "box_xyxy_320": [
+    14.49,
+    170.338,
+    22.08,
+    185.924
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1204,
+    "level": 0,
+    "cell_yx": [
+     10,
+     0
+    ],
+    "type": 4,
+    "type_name": "wide_3to1",
+    "cls_weight_row": 365,
+    "default_box_xyxy_320": [
+     -47.426,
+     149.525,
+     63.426,
+     186.475
+    ],
+    "decoded_box_xyxy_320": [
+     14.402,
+     166.145,
+     22.315,
+     182.833
+    ],
+    "decoded_iou": 0.609824538230896,
+    "decoded_iou_unclipped": 0.609824538230896,
+    "prior_iou": 0.028881080448627472,
+    "second_best_decoded_iou": 0.33566734194755554,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.691704750061035,
+    "background": 10.877555847167969,
+    "best_competitor": 5.351503849029541,
+    "best_competitor_id": 3,
+    "best_competitor_name": "car",
+    "margin_vs_competitor": 3.340200901031494,
+    "margin_vs_background": -2.1858510971069336,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.0992981567978859,
+    "p_background": 0.8835766911506653,
+    "p_competitor": 0.0035181178245693445
+   },
+   "final_match": {
+    "det_index": 7,
+    "score": 0.0992981567978859,
+    "label": 1,
+    "iou": 0.6098244190216064,
+    "anchor_index": 1204,
+    "level": 0,
+    "anchor_type": "wide_3to1",
+    "same_anchor_as_selected": true
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 7,
+    "final_det_index": 7,
+    "detail": "matched_this_object",
+    "candidate_score": 0.0992981567978859
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1263410,
+   "category_id": 1,
+   "category": "person",
+   "area": 215.6471500000001,
+   "bbox_xywh_orig": [
+    18.74,
+    221.13,
+    11.65,
+    26.65
+   ],
+   "box_xyxy_320": [
+    9.37,
+    166.498,
+    15.195,
+    186.564
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1322,
+    "level": 0,
+    "cell_yx": [
+     11,
+     0
+    ],
+    "type": 2,
+    "type_name": "wide_2to1",
+    "cls_weight_row": 183,
+    "default_box_xyxy_320": [
+     -37.255,
+     161.373,
+     53.255,
+     206.627
+    ],
+    "decoded_box_xyxy_320": [
+     7.544,
+     168.66,
+     16.417,
+     185.814
+    ],
+    "decoded_iou": 0.590671956539154,
+    "decoded_iou_unclipped": 0.590671956539154,
+    "prior_iou": 0.02853606827557087,
+    "second_best_decoded_iou": 0.5853109955787659,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.160207748413086,
+    "background": 10.857904434204102,
+    "best_competitor": 7.029481887817383,
+    "best_competitor_id": 15,
+    "best_competitor_name": "bench",
+    "margin_vs_competitor": 1.1307258605957031,
+    "margin_vs_background": -2.6976966857910156,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.060678645968437195,
+    "p_background": 0.9008048176765442,
+    "p_competitor": 0.019587000831961632
+   },
+   "final_match": {
+    "det_index": 2,
+    "score": 0.19162830710411072,
+    "label": 1,
+    "iou": 0.5853112936019897,
+    "anchor_index": 1202,
+    "level": 0,
+    "anchor_type": "wide_2to1",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1085,
+     "score": 0.0952952429652214,
+     "iou_with_candidate": 0.6633413434028625,
+     "iou_with_object_320": 0.5696931481361389,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.060678645968437195
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1276505,
+   "category_id": 1,
+   "category": "person",
+   "area": 194.84775000000002,
+   "bbox_xywh_orig": [
+    9.68,
+    222.71,
+    11.92,
+    23.36
+   ],
+   "box_xyxy_320": [
+    4.84,
+    167.688,
+    10.8,
+    185.276
+   ],
+   "group": "4_usable_strong_miss",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1445,
+    "level": 0,
+    "cell_yx": [
+     12,
+     0
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     -10.475,
+     144.574,
+     26.475,
+     255.426
+    ],
+    "decoded_box_xyxy_320": [
+     4.285,
+     165.418,
+     13.373,
+     186.955
+    ],
+    "decoded_iou": 0.5356350541114807,
+    "decoded_iou_unclipped": 0.5356350541114807,
+    "prior_iou": 0.025592956691980362,
+    "second_best_decoded_iou": 0.41277948021888733,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.717044830322266,
+    "background": 11.827958106994629,
+    "best_competitor": 6.344176292419434,
+    "best_competitor_id": 15,
+    "best_competitor_name": "bench",
+    "margin_vs_competitor": 2.372868537902832,
+    "margin_vs_background": -3.1109132766723633,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.042111605405807495,
+    "p_background": 0.9450489282608032,
+    "p_competitor": 0.003925347700715065
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1085,
+     "score": 0.0952952429652214,
+     "iou_with_candidate": 0.6169949173927307,
+     "iou_with_object_320": 0.41277948021888733,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.042111605405807495
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1278413,
+   "category_id": 1,
+   "category": "person",
+   "area": 212.62409999999886,
+   "bbox_xywh_orig": [
+    595.57,
+    242.81,
+    18.39,
+    28.56
+   ],
+   "box_xyxy_320": [
+    297.785,
+    182.822,
+    306.98,
+    204.326
+   ],
+   "group": "3_usable_weak_rescued",
+   "subgroup": "3_other_anchor",
+   "tier": "outranked",
+   "weak": true,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1551,
+    "level": 0,
+    "cell_yx": [
+     12,
+     18
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 274,
+    "default_box_xyxy_320": [
+     273.373,
+     154.745,
+     318.627,
+     245.255
+    ],
+    "decoded_box_xyxy_320": [
+     297.881,
+     182.98,
+     310.866,
+     203.968
+    ],
+    "decoded_iou": 0.6837792992591858,
+    "decoded_iou_unclipped": 0.6837792992591858,
+    "prior_iou": 0.04827379435300827,
+    "second_best_decoded_iou": 0.5669379830360413,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.80452823638916,
+    "background": 13.364096641540527,
+    "best_competitor": 10.278238296508789,
+    "best_competitor_id": 3,
+    "best_competitor_name": "car",
+    "margin_vs_competitor": -1.473710060119629,
+    "margin_vs_background": -4.559568405151367,
+    "rank_among_80_foreground": 2,
+    "rank_among_91_columns": 3,
+    "p_correct": 0.009830805473029613,
+    "p_background": 0.9392571449279785,
+    "p_competitor": 0.042915407568216324
+   },
+   "final_match": {
+    "det_index": 10,
+    "score": 0.07548599690198898,
+    "label": 1,
+    "iou": 0.527917742729187,
+    "anchor_index": 1436,
+    "level": 0,
+    "anchor_type": "wide_2to1",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "dropped_by_per_class_topk",
+    "class_candidates_above_threshold": 2778
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1299547,
+   "category_id": 1,
+   "category": "person",
+   "area": 247.8537,
+   "bbox_xywh_orig": [
+    48.31,
+    223.43,
+    12.86,
+    24.35
+   ],
+   "box_xyxy_320": [
+    24.155,
+    168.23,
+    30.585,
+    186.564
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 971,
+    "level": 0,
+    "cell_yx": [
+     8,
+     1
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     5.525,
+     80.574,
+     42.475,
+     191.426
+    ],
+    "decoded_box_xyxy_320": [
+     23.096,
+     160.422,
+     32.807,
+     181.269
+    ],
+    "decoded_iou": 0.3545098900794983,
+    "decoded_iou_unclipped": 0.3545098900794983,
+    "prior_iou": 0.02878134325146675,
+    "second_best_decoded_iou": 0.19957298040390015,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.513771057128906,
+    "background": 11.216991424560547,
+    "best_competitor": 5.858520030975342,
+    "best_competitor_id": 15,
+    "best_competitor_name": "bench",
+    "margin_vs_competitor": 2.6552510261535645,
+    "margin_vs_background": -2.7032203674316406,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.06195429340004921,
+    "p_background": 0.9248367547988892,
+    "p_competitor": 0.0043542212806642056
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 19,
+    "final_det_index": 19,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.06195429340004921
+   }
+  },
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 2042331,
+   "category_id": 3,
+   "category": "car",
+   "area": 70.04779999999948,
+   "bbox_xywh_orig": [
+    592.82,
+    248.46,
+    10.86,
+    13.23
+   ],
+   "box_xyxy_320": [
+    296.41,
+    187.076,
+    301.84,
+    197.037
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1438,
+    "level": 0,
+    "cell_yx": [
+     11,
+     19
+    ],
+    "type": 4,
+    "type_name": "wide_3to1",
+    "cls_weight_row": 367,
+    "default_box_xyxy_320": [
+     256.574,
+     165.525,
+     367.426,
+     202.475
+    ],
+    "decoded_box_xyxy_320": [
+     294.148,
+     187.122,
+     302.297,
+     198.631
+    ],
+    "decoded_iou": 0.5726006031036377,
+    "decoded_iou_unclipped": 0.5726006031036377,
+    "prior_iou": 0.01320566050708294,
+    "second_best_decoded_iou": 0.32279112935066223,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 9.594725608825684,
+    "background": 12.092101097106934,
+    "best_competitor": 8.166049003601074,
+    "best_competitor_id": 1,
+    "best_competitor_name": "person",
+    "margin_vs_competitor": 1.4286766052246094,
+    "margin_vs_background": -2.49737548828125,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.07369619607925415,
+    "p_background": 0.895450234413147,
+    "p_competitor": 0.017659511417150497
+   },
+   "final_match": {
+    "det_index": 11,
+    "score": 0.07369619607925415,
+    "label": 3,
+    "iou": 0.5726000666618347,
+    "anchor_index": 1438,
+    "level": 0,
+    "anchor_type": "wide_3to1",
+    "same_anchor_as_selected": true
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 11,
+    "final_det_index": 11,
+    "detail": "matched_this_object",
+    "candidate_score": 0.07369619607925415
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1218312,
+   "category_id": 1,
+   "category": "person",
+   "area": 919.7349499999996,
+   "bbox_xywh_orig": [
+    314.31,
+    178.53,
+    36.72,
+    54.9
+   ],
+   "box_xyxy_320": [
+    157.155,
+    129.84,
+    175.515,
+    169.767
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1134,
+    "level": 0,
+    "cell_yx": [
+     9,
+     9
+    ],
+    "type": 0,
+    "type_name": "square_s",
+    "cls_weight_row": 1,
+    "default_box_xyxy_320": [
+     120.0,
+     120.0,
+     184.0,
+     184.0
+    ],
+    "decoded_box_xyxy_320": [
+     151.89,
+     132.494,
+     170.42,
+     171.939
+    ],
+    "decoded_iou": 0.5099903345108032,
+    "decoded_iou_unclipped": 0.5099903345108032,
+    "prior_iou": 0.17897090315818787,
+    "second_best_decoded_iou": 0.4123877286911011,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.20258617401123,
+    "background": 10.583609580993652,
+    "best_competitor": 5.311853885650635,
+    "best_competitor_id": 28,
+    "best_competitor_name": "umbrella",
+    "margin_vs_competitor": 2.8907322883605957,
+    "margin_vs_background": -2.381023406982422,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.08292623609304428,
+    "p_background": 0.8969274163246155,
+    "p_competitor": 0.004605352878570557
+   },
+   "final_match": {
+    "det_index": 165,
+    "score": 0.08292623609304428,
+    "label": 1,
+    "iou": 0.5099902153015137,
+    "anchor_index": 1134,
+    "level": 0,
+    "anchor_type": "square_s",
+    "same_anchor_as_selected": true
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 165,
+    "final_det_index": 165,
+    "detail": "matched_this_object",
+    "candidate_score": 0.08292623609304428
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1242637,
+   "category_id": 1,
+   "category": "person",
+   "area": 986.9378500000001,
+   "bbox_xywh_orig": [
+    76.84,
+    196.72,
+    32.2,
+    66.34
+   ],
+   "box_xyxy_320": [
+    38.42,
+    143.069,
+    54.52,
+    191.316
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1335,
+    "level": 0,
+    "cell_yx": [
+     11,
+     2
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 274,
+    "default_box_xyxy_320": [
+     17.373,
+     138.745,
+     62.627,
+     229.255
+    ],
+    "decoded_box_xyxy_320": [
+     34.614,
+     142.99,
+     53.663,
+     189.707
+    ],
+    "decoded_iou": 0.7437810301780701,
+    "decoded_iou_unclipped": 0.7437810301780701,
+    "prior_iou": 0.1896437555551529,
+    "second_best_decoded_iou": 0.582813024520874,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 2
+   },
+   "logits": {
+    "correct": 9.194812774658203,
+    "background": 11.583072662353516,
+    "best_competitor": 7.700891017913818,
+    "best_competitor_id": 19,
+    "best_competitor_name": "horse",
+    "margin_vs_competitor": 1.4939217567443848,
+    "margin_vs_background": -2.3882598876953125,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.08110716193914413,
+    "p_background": 0.8836236000061035,
+    "p_competitor": 0.018207790330052376
+   },
+   "final_match": {
+    "det_index": 93,
+    "score": 0.10026617348194122,
+    "label": 1,
+    "iou": 0.5523172616958618,
+    "anchor_index": 1095,
+    "level": 0,
+    "anchor_type": "tall_1to2",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_matched_other_object",
+    "suppressor": {
+     "anchor_index": 1095,
+     "score": 0.10026617348194122,
+     "iou_with_candidate": 0.6327645778656006,
+     "iou_with_object_320": 0.5523171424865723,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": {
+      "ann_id": 1242637,
+      "area": 986.9378500000001,
+      "small": true
+     }
+    },
+    "candidate_score": 0.08110716193914413
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1291466,
+   "category_id": 1,
+   "category": "person",
+   "area": 383.46764999999976,
+   "bbox_xywh_orig": [
+    117.42,
+    195.69,
+    12.8,
+    59.31
+   ],
+   "box_xyxy_320": [
+    58.71,
+    142.32,
+    65.11,
+    185.455
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 981,
+    "level": 0,
+    "cell_yx": [
+     8,
+     3
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 274,
+    "default_box_xyxy_320": [
+     33.373,
+     90.745,
+     78.627,
+     181.255
+    ],
+    "decoded_box_xyxy_320": [
+     55.983,
+     142.889,
+     65.017,
+     169.662
+    ],
+    "decoded_iou": 0.4837142527103424,
+    "decoded_iou_unclipped": 0.4837142527103424,
+    "prior_iou": 0.0604390986263752,
+    "second_best_decoded_iou": 0.46846556663513184,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 10.171045303344727,
+    "background": 12.088624954223633,
+    "best_competitor": 6.579611301422119,
+    "best_competitor_id": 31,
+    "best_competitor_name": "handbag",
+    "margin_vs_competitor": 3.5914340019226074,
+    "margin_vs_background": -1.9175796508789062,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.1266619861125946,
+    "p_background": 0.8618676662445068,
+    "p_competitor": 0.00349065032787621
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 32,
+    "final_det_index": 32,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.1266619861125946
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1294336,
+   "category_id": 1,
+   "category": "person",
+   "area": 567.2201499999994,
+   "bbox_xywh_orig": [
+    121.3,
+    188.98,
+    23.21,
+    68.41
+   ],
+   "box_xyxy_320": [
+    60.65,
+    137.44,
+    72.255,
+    187.193
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1098,
+    "level": 0,
+    "cell_yx": [
+     9,
+     3
+    ],
+    "type": 0,
+    "type_name": "square_s",
+    "cls_weight_row": 1,
+    "default_box_xyxy_320": [
+     24.0,
+     120.0,
+     88.0,
+     184.0
+    ],
+    "decoded_box_xyxy_320": [
+     42.813,
+     135.095,
+     71.841,
+     184.139
+    ],
+    "decoded_iou": 0.353493869304657,
+    "decoded_iou_unclipped": 0.353493869304657,
+    "prior_iou": 0.13073354959487915,
+    "second_best_decoded_iou": 0.34883853793144226,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 9.577119827270508,
+    "background": 11.8894624710083,
+    "best_competitor": 6.127789497375488,
+    "best_competitor_id": 19,
+    "best_competitor_name": "horse",
+    "margin_vs_competitor": 3.4493303298950195,
+    "margin_vs_background": -2.312342643737793,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.08887150138616562,
+    "p_background": 0.8974291682243347,
+    "p_competitor": 0.0028231723699718714
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 137,
+    "final_det_index": 137,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.08887150138616562
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1311594,
+   "category_id": 1,
+   "category": "person",
+   "area": 607.4024000000001,
+   "bbox_xywh_orig": [
+    38.26,
+    200.9,
+    15.32,
+    61.79
+   ],
+   "box_xyxy_320": [
+    19.13,
+    146.109,
+    26.79,
+    191.047
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1200,
+    "level": 0,
+    "cell_yx": [
+     10,
+     0
+    ],
+    "type": 0,
+    "type_name": "square_s",
+    "cls_weight_row": 1,
+    "default_box_xyxy_320": [
+     -24.0,
+     136.0,
+     40.0,
+     200.0
+    ],
+    "decoded_box_xyxy_320": [
+     11.584,
+     146.71,
+     27.389,
+     191.598
+    ],
+    "decoded_iou": 0.47564423084259033,
+    "decoded_iou_unclipped": 0.47564423084259033,
+    "prior_iou": 0.08403973281383514,
+    "second_best_decoded_iou": 0.31447580456733704,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.283068656921387,
+    "background": 10.60274887084961,
+    "best_competitor": 5.027801036834717,
+    "best_competitor_id": 2,
+    "best_competitor_name": "bicycle",
+    "margin_vs_competitor": 3.25526762008667,
+    "margin_vs_background": -2.3196802139282227,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.08714670687913895,
+    "p_background": 0.8864929676055908,
+    "p_competitor": 0.003361291717737913
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 144,
+    "final_det_index": 144,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.08714670687913895
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1321605,
+   "category_id": 1,
+   "category": "person",
+   "area": 151.30675000000025,
+   "bbox_xywh_orig": [
+    156.17,
+    197.98,
+    10.59,
+    21.79
+   ],
+   "box_xyxy_320": [
+    78.085,
+    143.985,
+    83.38,
+    159.833
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1102,
+    "level": 0,
+    "cell_yx": [
+     9,
+     3
+    ],
+    "type": 4,
+    "type_name": "wide_3to1",
+    "cls_weight_row": 365,
+    "default_box_xyxy_320": [
+     0.574,
+     133.525,
+     111.426,
+     170.475
+    ],
+    "decoded_box_xyxy_320": [
+     77.654,
+     143.968,
+     86.547,
+     160.052
+    ],
+    "decoded_iou": 0.5866791009902954,
+    "decoded_iou_unclipped": 0.5866791009902954,
+    "prior_iou": 0.020486168563365936,
+    "second_best_decoded_iou": 0.5369898676872253,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.602733612060547,
+    "background": 10.680174827575684,
+    "best_competitor": 6.437602996826172,
+    "best_competitor_id": 31,
+    "best_competitor_name": "handbag",
+    "margin_vs_competitor": 2.165130615234375,
+    "margin_vs_background": -2.0774412155151367,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.10646136850118637,
+    "p_background": 0.8499889373779297,
+    "p_competitor": 0.012214838527143002
+   },
+   "final_match": {
+    "det_index": 15,
+    "score": 0.1465582549571991,
+    "label": 1,
+    "iou": 0.5369901657104492,
+    "anchor_index": 869,
+    "level": 0,
+    "anchor_type": "tall_1to3",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1108,
+     "score": 0.12148924916982651,
+     "iou_with_candidate": 0.5831860899925232,
+     "iou_with_object_320": 0.31291958689689636,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.10646136850118637
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1425987,
+   "category_id": 28,
+   "category": "umbrella",
+   "area": 364.80684999999886,
+   "bbox_xywh_orig": [
+    591.69,
+    161.33,
+    41.7,
+    13.56
+   ],
+   "box_xyxy_320": [
+    295.845,
+    117.331,
+    316.695,
+    127.193
+   ],
+   "group": "4_usable_strong_miss",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 719,
+    "level": 0,
+    "cell_yx": [
+     5,
+     19
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 483,
+    "default_box_xyxy_320": [
+     293.525,
+     32.574,
+     330.475,
+     143.426
+    ],
+    "decoded_box_xyxy_320": [
+     297.285,
+     117.277,
+     314.027,
+     134.406
+    ],
+    "decoded_iou": 0.5044814348220825,
+    "decoded_iou_unclipped": 0.5044814348220825,
+    "prior_iou": 0.05019994080066681,
+    "second_best_decoded_iou": 0.4479629695415497,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 5.457414150238037,
+    "background": 8.841169357299805,
+    "best_competitor": 5.4566650390625,
+    "best_competitor_id": 1,
+    "best_competitor_name": "person",
+    "margin_vs_competitor": 0.0007491111755371094,
+    "margin_vs_background": -3.3837552070617676,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.029789332300424576,
+    "p_background": 0.8782273530960083,
+    "p_competitor": 0.029767023399472237
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "dropped_by_detection_cap",
+    "nms_rank": 496,
+    "cap_last_score": 0.05028335750102997,
+    "candidate_score": 0.029789332300424576
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1441803,
+   "category_id": 32,
+   "category": "tie",
+   "area": 80.16185000000007,
+   "bbox_xywh_orig": [
+    223.08,
+    214.46,
+    5.68,
+    29.42
+   ],
+   "box_xyxy_320": [
+    111.54,
+    155.971,
+    114.38,
+    177.367
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "outranked",
+   "weak": true,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1234,
+    "level": 0,
+    "cell_yx": [
+     10,
+     5
+    ],
+    "type": 4,
+    "type_name": "wide_3to1",
+    "cls_weight_row": 396,
+    "default_box_xyxy_320": [
+     32.574,
+     149.525,
+     143.426,
+     186.475
+    ],
+    "decoded_box_xyxy_320": [
+     105.36,
+     155.231,
+     116.084,
+     174.044
+    ],
+    "decoded_iou": 0.24303282797336578,
+    "decoded_iou_unclipped": 0.24303282797336578,
+    "prior_iou": 0.014835347421467304,
+    "second_best_decoded_iou": 0.20448213815689087,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 4.15473747253418,
+    "background": 9.779739379882812,
+    "best_competitor": 6.75864315032959,
+    "best_competitor_id": 1,
+    "best_competitor_name": "person",
+    "margin_vs_competitor": -2.60390567779541,
+    "margin_vs_background": -5.625001907348633,
+    "rank_among_80_foreground": 7,
+    "rank_among_91_columns": 8,
+    "p_correct": 0.0031790537759661674,
+    "p_background": 0.8814651966094971,
+    "p_competitor": 0.042969442903995514
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "dropped_by_detection_cap",
+    "nms_rank": 3875,
+    "cap_last_score": 0.05028335750102997,
+    "candidate_score": 0.0031790537759661674
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1676785,
+   "category_id": 1,
+   "category": "person",
+   "area": 454.97255,
+   "bbox_xywh_orig": [
+    66.67,
+    205.61,
+    13.91,
+    54.8
+   ],
+   "box_xyxy_320": [
+    33.335,
+    149.535,
+    40.29,
+    189.389
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1097,
+    "level": 0,
+    "cell_yx": [
+     9,
+     2
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     21.525,
+     96.574,
+     58.475,
+     207.426
+    ],
+    "decoded_box_xyxy_320": [
+     34.461,
+     146.948,
+     46.179,
+     190.6
+    ],
+    "decoded_iou": 0.41757774353027344,
+    "decoded_iou_unclipped": 0.41757774353027344,
+    "prior_iou": 0.0676729753613472,
+    "second_best_decoded_iou": 0.4055230915546417,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 10.842866897583008,
+    "background": 12.70989990234375,
+    "best_competitor": 7.530160427093506,
+    "best_competitor_id": 2,
+    "best_competitor_name": "bicycle",
+    "margin_vs_competitor": 3.312706470489502,
+    "margin_vs_background": -1.8670330047607422,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.13248437643051147,
+    "p_background": 0.8570513129234314,
+    "p_competitor": 0.004824747331440449
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 977,
+     "score": 0.15136444568634033,
+     "iou_with_candidate": 0.6851004958152771,
+     "iou_with_object_320": 0.2980007529258728,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.13248437643051147
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1703142,
+   "category_id": 1,
+   "category": "person",
+   "area": 418.1907999999998,
+   "bbox_xywh_orig": [
+    8.26,
+    222.44,
+    22.45,
+    40.84
+   ],
+   "box_xyxy_320": [
+    4.13,
+    161.775,
+    15.355,
+    191.476
+   ],
+   "group": "4_usable_strong_miss",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1325,
+    "level": 0,
+    "cell_yx": [
+     11,
+     0
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     -10.475,
+     128.574,
+     26.475,
+     239.426
+    ],
+    "decoded_box_xyxy_320": [
+     5.74,
+     146.013,
+     14.971,
+     191.934
+    ],
+    "decoded_iou": 0.5675203800201416,
+    "decoded_iou_unclipped": 0.5675203800201416,
+    "prior_iou": 0.0813971757888794,
+    "second_best_decoded_iou": 0.5583738684654236,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.967967987060547,
+    "background": 10.833215713500977,
+    "best_competitor": 4.893254280090332,
+    "best_competitor_id": 31,
+    "best_competitor_name": "handbag",
+    "margin_vs_competitor": 4.074713706970215,
+    "margin_vs_background": -1.8652477264404297,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.1320987194776535,
+    "p_background": 0.853032112121582,
+    "p_competitor": 0.0022452923003584146
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1085,
+     "score": 0.2943161129951477,
+     "iou_with_candidate": 0.7139230370521545,
+     "iou_with_object_320": 0.45625007152557373,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.1320987194776535
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1704592,
+   "category_id": 1,
+   "category": "person",
+   "area": 254.53865000000008,
+   "bbox_xywh_orig": [
+    264.48,
+    195.67,
+    18.61,
+    23.79
+   ],
+   "box_xyxy_320": [
+    132.24,
+    142.305,
+    141.545,
+    159.607
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1126,
+    "level": 0,
+    "cell_yx": [
+     9,
+     7
+    ],
+    "type": 4,
+    "type_name": "wide_3to1",
+    "cls_weight_row": 365,
+    "default_box_xyxy_320": [
+     64.574,
+     133.525,
+     175.426,
+     170.475
+    ],
+    "decoded_box_xyxy_320": [
+     134.428,
+     141.191,
+     141.941,
+     158.848
+    ],
+    "decoded_iou": 0.6692308187484741,
+    "decoded_iou_unclipped": 0.6692308187484741,
+    "prior_iou": 0.03930506110191345,
+    "second_best_decoded_iou": 0.5585386157035828,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.432565689086914,
+    "background": 10.512864112854004,
+    "best_competitor": 6.517360210418701,
+    "best_competitor_id": 28,
+    "best_competitor_name": "umbrella",
+    "margin_vs_competitor": 1.915205478668213,
+    "margin_vs_background": -2.08029842376709,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.10607535392045975,
+    "p_background": 0.8493303060531616,
+    "p_competitor": 0.015626126900315285
+   },
+   "final_match": {
+    "det_index": 102,
+    "score": 0.09812474250793457,
+    "label": 1,
+    "iou": 0.5585382580757141,
+    "anchor_index": 1114,
+    "level": 0,
+    "anchor_type": "wide_3to1",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1013,
+     "score": 0.11878957599401474,
+     "iou_with_candidate": 0.5573554635047913,
+     "iou_with_object_320": 0.44580841064453125,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.10607535392045975
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1705724,
+   "category_id": 1,
+   "category": "person",
+   "area": 254.42455000000007,
+   "bbox_xywh_orig": [
+    528.67,
+    170.45,
+    19.3,
+    29.82
+   ],
+   "box_xyxy_320": [
+    264.335,
+    123.964,
+    273.985,
+    145.651
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1059,
+    "level": 0,
+    "cell_yx": [
+     8,
+     16
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 274,
+    "default_box_xyxy_320": [
+     241.373,
+     90.745,
+     286.627,
+     181.255
+    ],
+    "decoded_box_xyxy_320": [
+     264.466,
+     119.234,
+     277.304,
+     149.348
+    ],
+    "decoded_iou": 0.5301239490509033,
+    "decoded_iou_unclipped": 0.5301239490509033,
+    "prior_iou": 0.05109424889087677,
+    "second_best_decoded_iou": 0.33005189895629883,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 8.77772045135498,
+    "background": 11.016435623168945,
+    "best_competitor": 7.225997447967529,
+    "best_competitor_id": 19,
+    "best_competitor_name": "horse",
+    "margin_vs_competitor": 1.5517230033874512,
+    "margin_vs_background": -2.238715171813965,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.09298210591077805,
+    "p_background": 0.8722902536392212,
+    "p_competitor": 0.019701289013028145
+   },
+   "final_match": {
+    "det_index": 118,
+    "score": 0.09298210591077805,
+    "label": 1,
+    "iou": 0.5301241278648376,
+    "anchor_index": 1059,
+    "level": 0,
+    "anchor_type": "tall_1to2",
+    "same_anchor_as_selected": true
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 118,
+    "final_det_index": 118,
+    "detail": "matched_this_object",
+    "candidate_score": 0.09298210591077805
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1739202,
+   "category_id": 1,
+   "category": "person",
+   "area": 325.05034999999987,
+   "bbox_xywh_orig": [
+    85.02,
+    202.72,
+    20.54,
+    54.46
+   ],
+   "box_xyxy_320": [
+    42.51,
+    147.433,
+    52.78,
+    187.04
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1335,
+    "level": 0,
+    "cell_yx": [
+     11,
+     2
+    ],
+    "type": 3,
+    "type_name": "tall_1to2",
+    "cls_weight_row": 274,
+    "default_box_xyxy_320": [
+     17.373,
+     138.745,
+     62.627,
+     229.255
+    ],
+    "decoded_box_xyxy_320": [
+     34.614,
+     142.99,
+     53.663,
+     189.707
+    ],
+    "decoded_iou": 0.4570806920528412,
+    "decoded_iou_unclipped": 0.4570806920528412,
+    "prior_iou": 0.09930819272994995,
+    "second_best_decoded_iou": 0.40188294649124146,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 2
+   },
+   "logits": {
+    "correct": 9.194812774658203,
+    "background": 11.583072662353516,
+    "best_competitor": 7.700891017913818,
+    "best_competitor_id": 19,
+    "best_competitor_name": "horse",
+    "margin_vs_competitor": 1.4939217567443848,
+    "margin_vs_background": -2.3882598876953125,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.08110716193914413,
+    "p_background": 0.8836236000061035,
+    "p_competitor": 0.018207790330052376
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_matched_other_object",
+    "suppressor": {
+     "anchor_index": 1095,
+     "score": 0.10026617348194122,
+     "iou_with_candidate": 0.6327645778656006,
+     "iou_with_object_320": 0.2892244756221771,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": {
+      "ann_id": 1242637,
+      "area": 986.9378500000001,
+      "small": true
+     }
+    },
+    "candidate_score": 0.08110716193914413
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1830129,
+   "category_id": 28,
+   "category": "umbrella",
+   "area": 107.22555000000007,
+   "bbox_xywh_orig": [
+    618.15,
+    153.29,
+    15.24,
+    12.22
+   ],
+   "box_xyxy_320": [
+    309.075,
+    111.484,
+    316.695,
+    120.371
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 599,
+    "level": 0,
+    "cell_yx": [
+     4,
+     19
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 483,
+    "default_box_xyxy_320": [
+     293.525,
+     16.574,
+     330.475,
+     127.426
+    ],
+    "decoded_box_xyxy_320": [
+     303.417,
+     106.599,
+     313.161,
+     119.874
+    ],
+    "decoded_iou": 0.21060864627361298,
+    "decoded_iou_unclipped": 0.21060864627361298,
+    "prior_iou": 0.01653345115482807,
+    "second_best_decoded_iou": 0.1699560284614563,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 4.5102410316467285,
+    "background": 8.285628318786621,
+    "best_competitor": 4.2659125328063965,
+    "best_competitor_id": 1,
+    "best_competitor_name": "person",
+    "margin_vs_competitor": 0.24432849884033203,
+    "margin_vs_background": -3.7753872871398926,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.020629758015275,
+    "p_background": 0.8997544646263123,
+    "p_competitor": 0.0161578506231308
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "dropped_by_per_class_topk",
+    "class_candidates_above_threshold": 2154
+   }
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 2018451,
+   "category_id": 1,
+   "category": "person",
+   "area": 330.39009999999996,
+   "bbox_xywh_orig": [
+    6.51,
+    194.68,
+    12.24,
+    58.92
+   ],
+   "box_xyxy_320": [
+    3.255,
+    141.585,
+    9.375,
+    184.436
+   ],
+   "group": "1_no_usable_box",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": false,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 1445,
+    "level": 0,
+    "cell_yx": [
+     12,
+     0
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     -10.475,
+     144.574,
+     26.475,
+     255.426
+    ],
+    "decoded_box_xyxy_320": [
+     5.299,
+     151.563,
+     12.85,
+     186.133
+    ],
+    "decoded_iou": 0.34420377016067505,
+    "decoded_iou_unclipped": 0.34420377016067505,
+    "prior_iou": 0.05929463356733322,
+    "second_best_decoded_iou": 0.25559884309768677,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 7.655099868774414,
+    "background": 9.71196174621582,
+    "best_competitor": 4.321323871612549,
+    "best_competitor_id": 31,
+    "best_competitor_name": "handbag",
+    "margin_vs_competitor": 3.3337759971618652,
+    "margin_vs_background": -2.0568618774414062,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.11029396206140518,
+    "p_background": 0.8626517057418823,
+    "p_competitor": 0.003932884428650141
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 64,
+    "final_det_index": 64,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.11029396206140518
+   }
+  },
+  {
+   "image_id": 47740,
+   "split": "fit",
+   "ann_id": 1269043,
+   "category_id": 1,
+   "category": "person",
+   "area": 627.7670000000004,
+   "bbox_xywh_orig": [
+    185.0,
+    328.97,
+    30.44,
+    29.69
+   ],
+   "box_xyxy_320": [
+    92.5,
+    293.232,
+    107.72,
+    319.697
+   ],
+   "group": "4_usable_strong_miss",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": false,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 2321,
+    "level": 0,
+    "cell_yx": [
+     19,
+     6
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     85.525,
+     256.574,
+     122.475,
+     367.426
+    ],
+    "decoded_box_xyxy_320": [
+     91.38,
+     290.701,
+     109.0,
+     319.356
+    ],
+    "decoded_iou": 0.7794660925865173,
+    "decoded_iou_unclipped": 0.7794660925865173,
+    "prior_iou": 0.09833785146474838,
+    "second_best_decoded_iou": 0.6634170413017273,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 5.2898478507995605,
+    "background": 9.319969177246094,
+    "best_competitor": 4.903382778167725,
+    "best_competitor_id": 44,
+    "best_competitor_name": "bottle",
+    "margin_vs_competitor": 0.38646507263183594,
+    "margin_vs_background": -4.030121326446533,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.016572389751672745,
+    "p_background": 0.932490885257721,
+    "p_competitor": 0.011260184459388256
+   },
+   "final_match": null,
+   "trace": {
+    "stage": "dropped_by_per_class_topk",
+    "class_candidates_above_threshold": 3160
+   }
+  },
+  {
+   "image_id": 47740,
+   "split": "fit",
+   "ann_id": 1707009,
+   "category_id": 1,
+   "category": "person",
+   "area": 796.3951500000012,
+   "bbox_xywh_orig": [
+    486.69,
+    329.42,
+    35.13,
+    28.74
+   ],
+   "box_xyxy_320": [
+    243.345,
+    293.633,
+    260.91,
+    319.251
+   ],
+   "group": "5_usable_strong_hit",
+   "subgroup": null,
+   "tier": "strong",
+   "weak": false,
+   "usable": true,
+   "final_hit": true,
+   "lost_one_to_one_assignment": false,
+   "anchor": {
+    "index": 2366,
+    "level": 0,
+    "cell_yx": [
+     19,
+     14
+    ],
+    "type": 2,
+    "type_name": "wide_2to1",
+    "cls_weight_row": 183,
+    "default_box_xyxy_320": [
+     186.745,
+     289.373,
+     277.255,
+     334.627
+    ],
+    "decoded_box_xyxy_320": [
+     242.296,
+     294.588,
+     259.137,
+     319.657
+    ],
+    "decoded_iou": 0.8068798184394836,
+    "decoded_iou_unclipped": 0.8068798184394836,
+    "prior_iou": 0.1098577231168747,
+    "second_best_decoded_iou": 0.7214142084121704,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "logits": {
+    "correct": 6.490185260772705,
+    "background": 9.143198013305664,
+    "best_competitor": 4.514713764190674,
+    "best_competitor_id": 44,
+    "best_competitor_name": "bottle",
+    "margin_vs_competitor": 1.9754714965820312,
+    "margin_vs_background": -2.653012752532959,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.06369686871767044,
+    "p_background": 0.9042882323265076,
+    "p_competitor": 0.008834494277834892
+   },
+   "final_match": {
+    "det_index": 26,
+    "score": 0.07443097978830338,
+    "label": 1,
+    "iou": 0.654805064201355,
+    "anchor_index": 2373,
+    "level": 0,
+    "anchor_type": "tall_1to2",
+    "same_anchor_as_selected": false
+   },
+   "trace": {
+    "stage": "in_final_output",
+    "nms_rank": 50,
+    "final_det_index": 50,
+    "detail": "unresolved_survived_unmatched",
+    "candidate_score": 0.06369686871767044
+   }
+  }
+ ],
+ "boost_results": [
+  {
+   "image_id": 5037,
+   "split": "fit",
+   "ann_id": 1276505,
+   "area": 194.84775000000002,
+   "census_group": "4_usable_strong_miss",
+   "census_tier": "strong",
+   "census_trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1085,
+     "score": 0.0952952429652214,
+     "iou_with_candidate": 0.6169949173927307,
+     "iou_with_object_320": 0.41277948021888733,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.042111605405807495
+   },
+   "mechanism": "nms",
+   "anchor": {
+    "index": 1445,
+    "level": 0,
+    "cell_yx": [
+     12,
+     0
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     -10.475,
+     144.574,
+     26.475,
+     255.426
+    ],
+    "decoded_box_xyxy_320": [
+     4.285,
+     165.418,
+     13.373,
+     186.955
+    ],
+    "decoded_iou": 0.5356350541114807,
+    "decoded_iou_unclipped": 0.5356350541114807,
+    "prior_iou": 0.025592956691980362,
+    "second_best_decoded_iou": 0.41277948021888733,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "baseline_logits": {
+    "correct": 8.717044830322266,
+    "background": 11.827958106994629,
+    "best_competitor": 6.344176292419434,
+    "best_competitor_id": 15,
+    "best_competitor_name": "bench",
+    "margin_vs_competitor": 2.372868537902832,
+    "margin_vs_background": -3.1109132766723633,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.042111605405807495,
+    "p_background": 0.9450489282608032,
+    "p_competitor": 0.003925347700715065
+   },
+   "background_minus_person_logit": 3.1109132766723633,
+   "min_recovering_boost": 1.5,
+   "min_clean_boost": 1.5,
+   "non_monotonic": false,
+   "lost_at_min_boost": 0,
+   "p_person_at_min_boost": 0.16459786891937256,
+   "recovered_by_same_anchor_at_min": true,
+   "checks": {
+    "anchor_still_argmax": true,
+    "decoded_iou_abs_diff": 0.0,
+    "person_logit_abs_diff": 0.0,
+    "baseline_matches_model_output": true,
+    "p_correct_abs_diff": 0.0,
+    "baseline_target_unmatched": true,
+    "baseline_stage_matches_census": true,
+    "boost_changes_one_logit_only": true,
+    "delta0_identical_to_baseline": true
+   },
+   "boosts": [
+    {
+     "delta": 0.0,
+     "recovered": false,
+     "match": null,
+     "target_candidate": {
+      "stage": "nms_suppressed",
+      "score": 0.042111605405807495
+     },
+     "p_person_at_anchor": 0.042111605405807495,
+     "cap_last_score": 0.02015264704823494,
+     "person_topk_last_score": 0.037725795060396194,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 0,
+     "final_dets_added": 0
+    },
+    {
+     "delta": 1.5,
+     "recovered": true,
+     "match": {
+      "anchor": 1445,
+      "same_anchor": true,
+      "score": 0.16459786891937256,
+      "label": 1
+     },
+     "target_candidate": {
+      "stage": "in_final_output",
+      "detail": "matched_target",
+      "nms_rank": 4,
+      "score": 0.16459786891937256
+     },
+     "p_person_at_anchor": 0.16459786891937256,
+     "cap_last_score": 0.02016034908592701,
+     "person_topk_last_score": 0.037725795060396194,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 2,
+     "final_dets_added": 2
+    }
+   ]
+  },
+  {
+   "image_id": 16228,
+   "split": "fit",
+   "ann_id": 1703142,
+   "area": 418.1907999999998,
+   "census_group": "4_usable_strong_miss",
+   "census_tier": "strong",
+   "census_trace": {
+    "stage": "nms_suppressed",
+    "detail": "suppressor_unmatched",
+    "suppressor": {
+     "anchor_index": 1085,
+     "score": 0.2943161129951477,
+     "iou_with_candidate": 0.7139230370521545,
+     "iou_with_object_320": 0.45625007152557373,
+     "score_tie": false,
+     "in_final_output": true,
+     "matched_object": null
+    },
+    "candidate_score": 0.1320987194776535
+   },
+   "mechanism": "nms",
+   "anchor": {
+    "index": 1325,
+    "level": 0,
+    "cell_yx": [
+     11,
+     0
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     -10.475,
+     128.574,
+     26.475,
+     239.426
+    ],
+    "decoded_box_xyxy_320": [
+     5.74,
+     146.013,
+     14.971,
+     191.934
+    ],
+    "decoded_iou": 0.5675203800201416,
+    "decoded_iou_unclipped": 0.5675203800201416,
+    "prior_iou": 0.0813971757888794,
+    "second_best_decoded_iou": 0.5583738684654236,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "baseline_logits": {
+    "correct": 8.967967987060547,
+    "background": 10.833215713500977,
+    "best_competitor": 4.893254280090332,
+    "best_competitor_id": 31,
+    "best_competitor_name": "handbag",
+    "margin_vs_competitor": 4.074713706970215,
+    "margin_vs_background": -1.8652477264404297,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.1320987194776535,
+    "p_background": 0.853032112121582,
+    "p_competitor": 0.0022452923003584146
+   },
+   "background_minus_person_logit": 1.8652477264404297,
+   "min_recovering_boost": 1.5,
+   "min_clean_boost": 1.5,
+   "non_monotonic": false,
+   "lost_at_min_boost": 0,
+   "p_person_at_min_boost": 0.40551725029945374,
+   "recovered_by_same_anchor_at_min": true,
+   "checks": {
+    "anchor_still_argmax": true,
+    "decoded_iou_abs_diff": 0.0,
+    "person_logit_abs_diff": 0.0,
+    "baseline_matches_model_output": true,
+    "p_correct_abs_diff": 0.0,
+    "baseline_target_unmatched": true,
+    "baseline_stage_matches_census": true,
+    "boost_changes_one_logit_only": true,
+    "delta0_identical_to_baseline": true
+   },
+   "boosts": [
+    {
+     "delta": 0.0,
+     "recovered": false,
+     "match": null,
+     "target_candidate": {
+      "stage": "nms_suppressed",
+      "score": 0.1320987194776535
+     },
+     "p_person_at_anchor": 0.1320987194776535,
+     "cap_last_score": 0.05028335750102997,
+     "person_topk_last_score": 0.06461670249700546,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 0,
+     "final_dets_added": 0
+    },
+    {
+     "delta": 1.5,
+     "recovered": true,
+     "match": {
+      "anchor": 1325,
+      "same_anchor": true,
+      "score": 0.40551725029945374,
+      "label": 1
+     },
+     "target_candidate": {
+      "stage": "in_final_output",
+      "detail": "matched_target",
+      "nms_rank": 1,
+      "score": 0.40551725029945374
+     },
+     "p_person_at_anchor": 0.40551725029945374,
+     "cap_last_score": 0.04978105425834656,
+     "person_topk_last_score": 0.06461670249700546,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 2,
+     "final_dets_added": 2
+    }
+   ]
+  },
+  {
+   "image_id": 47740,
+   "split": "fit",
+   "ann_id": 1269043,
+   "area": 627.7670000000004,
+   "census_group": "4_usable_strong_miss",
+   "census_tier": "strong",
+   "census_trace": {
+    "stage": "dropped_by_per_class_topk",
+    "class_candidates_above_threshold": 3160
+   },
+   "mechanism": "score_ranking",
+   "anchor": {
+    "index": 2321,
+    "level": 0,
+    "cell_yx": [
+     19,
+     6
+    ],
+    "type": 5,
+    "type_name": "tall_1to3",
+    "cls_weight_row": 456,
+    "default_box_xyxy_320": [
+     85.525,
+     256.574,
+     122.475,
+     367.426
+    ],
+    "decoded_box_xyxy_320": [
+     91.38,
+     290.701,
+     109.0,
+     319.356
+    ],
+    "decoded_iou": 0.7794660925865173,
+    "decoded_iou_unclipped": 0.7794660925865173,
+    "prior_iou": 0.09833785146474838,
+    "second_best_decoded_iou": 0.6634170413017273,
+    "n_tied_best": 1,
+    "selected_by_n_objects_in_image": 1
+   },
+   "baseline_logits": {
+    "correct": 5.2898478507995605,
+    "background": 9.319969177246094,
+    "best_competitor": 4.903382778167725,
+    "best_competitor_id": 44,
+    "best_competitor_name": "bottle",
+    "margin_vs_competitor": 0.38646507263183594,
+    "margin_vs_background": -4.030121326446533,
+    "rank_among_80_foreground": 1,
+    "rank_among_91_columns": 2,
+    "p_correct": 0.016572389751672745,
+    "p_background": 0.932490885257721,
+    "p_competitor": 0.011260184459388256
+   },
+   "background_minus_person_logit": 4.030121326446533,
+   "min_recovering_boost": 1.5,
+   "min_clean_boost": 1.5,
+   "non_monotonic": false,
+   "lost_at_min_boost": 0,
+   "p_person_at_min_boost": 0.07022057473659515,
+   "recovered_by_same_anchor_at_min": true,
+   "checks": {
+    "anchor_still_argmax": true,
+    "decoded_iou_abs_diff": 0.0,
+    "person_logit_abs_diff": 0.0,
+    "baseline_matches_model_output": true,
+    "p_correct_abs_diff": 0.0,
+    "baseline_target_unmatched": true,
+    "baseline_stage_matches_census": true,
+    "boost_changes_one_logit_only": true,
+    "delta0_identical_to_baseline": true
+   },
+   "boosts": [
+    {
+     "delta": 0.0,
+     "recovered": false,
+     "match": null,
+     "target_candidate": {
+      "stage": "dropped_by_per_class_topk"
+     },
+     "p_person_at_anchor": 0.016572389751672745,
+     "cap_last_score": 0.018095197156071663,
+     "person_topk_last_score": 0.05916053429245949,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 0,
+     "final_dets_added": 0
+    },
+    {
+     "delta": 1.5,
+     "recovered": true,
+     "match": {
+      "anchor": 2321,
+      "same_anchor": true,
+      "score": 0.07022057473659515,
+      "label": 1
+     },
+     "target_candidate": {
+      "stage": "in_final_output",
+      "detail": "matched_target",
+      "nms_rank": 39,
+      "score": 0.07022057473659515
+     },
+     "p_person_at_anchor": 0.07022057473659515,
+     "cap_last_score": 0.01817316934466362,
+     "person_topk_last_score": 0.05923609435558319,
+     "lost_objects": [],
+     "n_lost": 0,
+     "n_lost_person": 0,
+     "gained_other_objects": [],
+     "final_dets_dropped": 1,
+     "final_dets_added": 1
+    }
+   ]
+  }
+ ]
+}

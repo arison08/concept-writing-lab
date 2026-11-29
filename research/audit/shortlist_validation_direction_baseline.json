@@ -1,0 +1,53 @@
+{
+  "scope": "Post hoc comparison. Constants fit on discovery only. Each image has equal weight; paired image bootstrap seed 229, 5000 replicates.",
+  "results": {
+    "into_inactive:dw": {
+      "discovery_weighted_median": -0.7941095835316722,
+      "direction_only_mae": 1.2016285188895544,
+      "direction_only_sign": 0.7306032578798197,
+      "shortlist_mae": 0.9722682087731987,
+      "shortlist_sign": 0.8217158767225982,
+      "paired_mae_difference": -0.22936031011635521,
+      "paired_ci95": [
+        -0.27374291013856406,
+        -0.1839932052585463
+      ]
+    },
+    "into_inactive:dh": {
+      "discovery_weighted_median": -0.8399427971275707,
+      "direction_only_mae": 1.5299024953927856,
+      "direction_only_sign": 0.7339738615523825,
+      "shortlist_mae": 1.1165626367301262,
+      "shortlist_sign": 0.854362365262161,
+      "paired_mae_difference": -0.41333985866265943,
+      "paired_ci95": [
+        -0.4670714026272701,
+        -0.36117565622668146
+      ]
+    },
+    "into_active:dw": {
+      "discovery_weighted_median": 1.0624464949115706,
+      "direction_only_mae": 0.9882014122976116,
+      "direction_only_sign": 0.8347564032711274,
+      "shortlist_mae": 1.0813170239513952,
+      "shortlist_sign": 0.8134832013601658,
+      "paired_mae_difference": 0.0931156116537835,
+      "paired_ci95": [
+        0.03478575579325162,
+        0.1528917702253572
+      ]
+    },
+    "into_active:dh": {
+      "discovery_weighted_median": 1.3365897022608546,
+      "direction_only_mae": 1.2713570674552872,
+      "direction_only_sign": 0.8379434384888629,
+      "shortlist_mae": 1.1609811590232986,
+      "shortlist_sign": 0.9169832855646022,
+      "paired_mae_difference": -0.11037590843198859,
+      "paired_ci95": [
+        -0.1693353520959865,
+        -0.050771074171167246
+      ]
+    }
+  }
+}

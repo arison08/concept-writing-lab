@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "script": "research/toy_regression_head.py",
+  "tag": "v1",
+  "torch": "2.5.1+cu121",
+  "dtype": "float64",
+  "grid": 5,
+  "recipient_cell": [
+   2,
+   2
+  ],
+  "depthwise_kernel": "centre 0.5, eight neighbours 0.0625",
+  "bn_eps": 0.001,
+  "bn_folded_scale": [
+   1.0,
+   1.0
+  ],
+  "bn_folded_bias": [
+   -0.5,
+   -0.5
+  ],
+  "readout_weights": [
+   1.0,
+   -3.0
+  ],
+  "readout_bias": 0.25,
+  "baseline_width": 0.25,
+  "tolerance": 1e-12,
+  "inplace_pitfall_reproduced": true,
+  "contribution_formula": "(post_case_c - post_base_c) * W_out[width, c]; same as upstream_swap_contributors.py and shortlist_fresh_test.py"
+ },
+ "checks_passed": true,
+ "cases": [
+  {
+   "case": "positive_off",
+   "window": {
+    "ch0": 0.25,
+    "ch1": 0.0
+   },
+   "expected_change": 0.0,
+   "pre_base": [
+    -0.5,
+    -0.5
+   ],
+   "pre": [
+    -0.25,
+    -0.5
+   ],
+   "pre_change": [
+    0.25,
+    0.0
+   ],
+   "post_base": [
+    0.0,
+    0.0
+   ],
+   "post": [
+    0.0,
+    0.0
+   ],
+   "post_change": [
+    0.0,
+    0.0
+   ],
+   "readout_weights": [
+    1.0,
+    -3.0
+   ],
+   "contributions": [
+    0.0,
+    -0.0
+   ],
+   "contribution_sum": 0.0,
+   "actual_change": 0.0,
+   "explicit_change": 0.0,
+   "reconstruction_error": 0.0,
+   "explicit_vs_real_output_max_abs": 0.0,
+   "explicit_vs_hooked_pre_max_abs": 0.0,
+   "uncloned_hook_value": [
+    0.0,
+    0.0
+   ],
+   "uncloned_hook_equals_post": true,
+   "abs_error_vs_expected": 0.0,
+   "passed": true
+  },
+  {
+   "case": "positive_on_alone",
+   "window": {
+    "ch0": 1.5,
+    "ch1": 0.0
+   },
+   "expected_change": 1.0,
+   "pre_base": [
+    -0.5,
+    -0.5
+   ],
+   "pre": [
+    1.0,
+    -0.5
+   ],
+   "pre_change": [
+    1.5,
+    0.0
+   ],
+   "post_base": [
+    0.0,
+    0.0
+   ],
+   "post": [
+    1.0,
+    0.0
+   ],
+   "post_change": [
+    1.0,
+    0.0
+   ],
+   "readout_weights": [
+    1.0,
+    -3.0
+   ],
+   "contributions": [
+    1.0,
+    -0.0
+   ],
+   "contribution_sum": 1.0,
+   "actual_change": 1.0,
+   "explicit_change": 1.0,
+   "reconstruction_error": 0.0,
+   "explicit_vs_real_output_max_abs": 0.0,
+   "explicit_vs_hooked_pre_max_abs": 0.0,
+   "uncloned_hook_value": [
+    1.0,
+    0.0
+   ],
+   "uncloned_hook_equals_post": true,
+   "abs_error_vs_expected": 0.0,
+   "passed": true
+  },
+  {
+   "case": "both_on",
+   "window": {
+    "ch0": 1.5,
+    "ch1": 1.5
+   },
+   "expected_change": -2.0,
+   "pre_base": [
+    -0.5,
+    -0.5
+   ],
+   "pre": [
+    1.0,
+    1.0
+   ],
+   "pre_change": [
+    1.5,
+    1.5
+   ],
+   "post_base": [
+    0.0,
+    0.0
+   ],
+   "post": [
+    1.0,
+    1.0
+   ],
+   "post_change": [
+    1.0,
+    1.0
+   ],
+   "readout_weights": [
+    1.0,
+    -3.0
+   ],
+   "contributions": [
+    1.0,
+    -3.0
+   ],
+   "contribution_sum": -2.0,
+   "actual_change": -2.0,
+   "explicit_change": -2.0,
+   "reconstruction_error": 0.0,
+   "explicit_vs_real_output_max_abs": 0.0,
+   "explicit_vs_hooked_pre_max_abs": 0.0,
+   "uncloned_hook_value": [
+    1.0,
+    1.0
+   ],
+   "uncloned_hook_equals_post": true,
+   "abs_error_vs_expected": 0.0,
+   "passed": true
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+[pass1 50/500] 4s
+[pass1 100/500] 8s
+[pass1 150/500] 12s
+[pass1 200/500] 16s
+[pass1 250/500] 20s
+[pass1 300/500] 23s
+[pass1 350/500] 27s
+[pass1 400/500] 31s
+[pass1 450/500] 35s
+[pass1 500/500] 39s
+[pass2 50/500] 59s
+[pass2 100/500] 66s
+[pass2 150/500] 77s
+[pass2 200/500] 85s
+[pass2 250/500] 97s
+[pass2 300/500] 105s
+[pass2 350/500] 114s
+[pass2 400/500] 125s
+[pass2 450/500] 134s
+[pass2 500/500] 146s
+{
+ "tuning_sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c",
+ "baseline_equals_model_all": true,
+ "census_hit_mismatches": 0,
+ "target_anchors_recoverable_all": true,
+ "pass2_baseline_reproduces_all": true,
+ "boost_entries_changed_ok_all": true,
+ "oracle_single_target_matches_saved": "18/18",
+ "logistic_converged_all": true,
+ "folds_disjoint_and_cover": [
+  [
+   0,
+   100
+  ],
+  [
+   1,
+   100
+  ],
+  [
+   2,
+   100
+  ],
+  [
+   3,
+   100
+  ],
+  [
+   4,
+   100
+  ]
+ ]
+}
+{
+ "images": 500,
+ "candidates": 200000,
+ "recoverable_anchors": 44,
+ "recoverable_objects": 30,
+ "images_with_recoverable": 26,
+ "census_targets": 24,
+ "missed_small_persons": 309,
+ "baseline_person_fp_all": 34041,
+ "baseline_person_fp_ge_0.1": 3199,
+ "recoverable_by_stage": {
+  "topk_dropped": 21,
+  "cap_dropped": 6,
+  "in_final": 1,
+  "nms_suppressed": 15,
+  "below_threshold": 1
+ },
+ "all_candidates_by_stage": {
+  "topk_dropped": 121680,
+  "in_final": 13030,
+  "nms_suppressed": 10478,
+  "below_threshold": 44290,
+  "cap_dropped": 10522
+ }
+}
+budget    0: person_score 0  score_margin 0  overlap 0  full 0  random 0
+budget   10: person_score 1  score_margin 0  overlap 0  full 0  random 0
+budget   25: person_score 1  score_margin 1  overlap 0  full 1  random 0
+budget   50: person_score 1  score_margin 1  overlap 1  full 1  random 0
+budget  100: person_score 1  score_margin 2  overlap 3  full 2  random 0
+budget  200: person_score 1  score_margin 2  overlap 6  full 4  random 0
+wrote /home/aryan/Repos/wsp-replication/research/audit/rome_anchor_selector_tune_v1.json, _summary.md, .svg; checks PASSED

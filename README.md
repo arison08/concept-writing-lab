@@ -2,7 +2,7 @@
 
 Private research workspace for replicating tool-free weight writing in MinAtar and understanding how a pretrained SSDLite detector computes a box.
 
-**Start with [Research status](notes/STATUS.md)** for the current claims, evidence, and next experiment. Read [Reproducibility](notes/REPRODUCIBILITY.md) for environments, data, commands, and exact image splits. The [study guide](notes/Understanding-Our-Detector-Study-Guide.pdf) teaches detector mechanics, channel 229, intervention design, and scientific interpretation. Its worked examples predate some later pilots, which are recorded in the status page.
+**Start with [Research status](notes/STATUS.md)** for the current claims, evidence, and next experiment. Read [Reproducibility](notes/REPRODUCIBILITY.md) for environments, data, commands, and exact image splits. The [study guide](notes/Understanding-Our-Detector-Study-Guide-Updated.pdf) teaches detector mechanics, channel 229, intervention design, and scientific interpretation. The [notes index](notes/INDEX.md#individual-concept-pdfs) links the individual topic PDFs.
 
 | Directory | Contents |
 |---|---|
@@ -15,6 +15,6 @@ Private research workspace for replicating tool-free weight writing in MinAtar a
 | [notes](notes/INDEX.md) | Research handoff, methodology, reports, and learning materials |
 | [skills](skills/) | Versioned continuation workflows for detector and Breakout work |
 
-The latest detector result is an exact local readout path. Channel 229 is filtered over a 3×3 neighborhood, passed through ReLU6, and read most strongly by the first regression head’s tall type-5 anchor. The visual cue driving the channel remains open. The next planned experiment traces the backbone inputs to channel 229.
+The detector work now has a tested local mechanism. Under fixed-anchor swaps, adding the effects of inputs 53 and 72 before ReLU6 predicts channel 229's contribution to the tall type-5 anchor's width. Other channels can outweigh that contribution and reverse the full head's response. The [research handbook](notes/handbook/00-start-here.pdf) walks through the mechanism, the evidence, and the open questions.
 
 The project uses local data and pretrained checkpoints. The repository includes numerical evidence and compact MinAtar policy tensors. COCO images and derived crop grids, MOT17 data, environment directories, and trained detector or SAE checkpoints stay local. See [provenance](notes/REPRODUCIBILITY.md#provenance).

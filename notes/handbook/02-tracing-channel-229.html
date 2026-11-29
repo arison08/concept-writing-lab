@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. How we traced channel 229</title>
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+
+<p class="nav"><a href="00-start-here.html">Start here</a> · <a href="01-how-ssdlite-makes-a-detection.html">1. Detection</a> · <b>2. Channel 229</b> · <a href="03-testing-the-explanation.html">3. Testing</a> · <a href="04-why-oracle-recovery-did-not-become-a-repair.html">4. Oracle to repair</a></p>
+
+<h1>2. How we traced channel 229</h1>
+<p class="sub">From a 3 × 3 kernel to a sign reversal in the tall anchor's width. Written 2026-11-30 from the saved discovery results and the local checkpoint.</p>
+
+<p>Channel 229 is one of the 672 channels in the level-0 box-regression head. Earlier ablations found it among the four channels whose removal most reduced box IoU at fixed anchors (255, 229, 43, 173) <a href="../../research/audit/anchor_language.json">[records]</a>. This chapter explains what 229 computes and what happened when we changed its upstream inputs. The upstream intervention changed many channels, and the box moved opposite to 229's own push.</p>
+
+<h2>2.1 The spatial kernel</h2>
+<p>The regression head's first operation on channel 229 is a depthwise 3 × 3 convolution over the features.0 values of that channel at the cell and its eight neighbours <span class="derived">[CHECKPOINT]</span>:</p>
+<pre>
+            col −1    col 0    col +1
+row −1      0.087     0.381     0.027
+row  0      0.015     0.247    −0.020
+row +1      0.091     0.585     0.040        sum = 1.4535
+</pre>
+<p>The kernel sums to +1.4535, while the median kernel sum over all 672 channels is −0.0024 <a href="../../research/audit/channel229_saturation_smoke2_summary.md">[saturation summary]</a>. The centre column carries 1.213 of that sum, so the filter is mostly a weighted vertical average through the cell. It responds to the local level of channel 229 in features.0 more than to edges.</p>
+
+<h2>2.2 BatchNorm, the gate, and ReLU6</h2>
+<p>BatchNorm in evaluation mode is an affine map. Folding it gives a scale of 17.538 and a shift of +1.2323 for channel 229 <span class="derived">[CHECKPOINT]</span>. We call the result the <b>gate</b> or pre-activation:</p>
+<pre>
+gate = 17.538 × (kernel · 3×3 window) + 1.2323
+post = ReLU6(gate) = min(max(gate, 0), 6)
+</pre>
+<p>The gate is <b>on</b> (active) when it is positive, that is, when the filtered window exceeds −0.0703. Inside (0, 6) the post value equals the gate, so a gate change passes through one-for-one. Below zero, post is exactly 0, and any gate change that stays below zero contributes exactly nothing. The corrected smoke run saw this directly. Eight of 12 baseline cells were off, and a uniform +1σ shift turned on only 3 of those 8 <span class="smoke">[SMOKE]</span> <a href="../../research/audit/channel229_saturation_smoke2_summary.md">[summary]</a>. The scripts clone the gate before ReLU6 runs in place. Otherwise the saved “pre” value would already be clipped.</p>
+
+<h2>2.3 The anchor-specific readout</h2>
+<p>A 1 × 1 convolution reads the 672 post values into 24 outputs at the cell. The change in one offset is exactly</p>
+<pre>
+Δoffset_j = Σ_c W[j, c] · Δpost_c        (the bias cancels in the difference)
+</pre>
+<p>Channel 229's weights for the six anchor types at the same cell are <span class="derived">[CHECKPOINT]</span>:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>type</th><th class="n">dx</th><th class="n">dy</th><th class="n">dw</th><th class="n">dh</th></tr>
+<tr><td>0 square_s</td><td class="n">+0.011</td><td class="n">−0.008</td><td class="n">−0.004</td><td class="n">+0.037</td></tr>
+<tr><td>1 square_l</td><td class="n">+0.003</td><td class="n">+0.001</td><td class="n">+0.014</td><td class="n">−0.008</td></tr>
+<tr><td>2 wide_2to1</td><td class="n">+0.006</td><td class="n">+0.001</td><td class="n">−0.002</td><td class="n">−0.004</td></tr>
+<tr><td>3 tall_1to2</td><td class="n">−0.027</td><td class="n">−0.003</td><td class="n">−0.060</td><td class="n">+0.030</td></tr>
+<tr><td>4 wide_3to1</td><td class="n">+0.010</td><td class="n">−0.000</td><td class="n">+0.006</td><td class="n">−0.011</td></tr>
+<tr><td><b>5 tall_1to3</b></td><td class="n"><b>−0.1089</b></td><td class="n"><b>−0.0788</b></td><td class="n"><b>+1.1646</b></td><td class="n"><b>+0.8630</b></td></tr>
+</table>
+<p>Channel 229 is effectively a width-and-height control for the 36.95 × 110.85 px tall anchor. One unit of post activation adds 1.165 to dw. That multiplies the width by exp(1.165/5) = 1.26 and the height by exp(0.863/5) = 1.19. Its weights for the other five types are at least 19 times smaller. The smoke check reproduced measured offset changes from post change × weight to about 7.5 × 10⁻⁷ <span class="smoke">[SMOKE]</span> (<a href="../STATUS.md">status</a>). The readout fixes how much each anchor type would respond to a change in 229. How often 229 is on in real images, and what visual cue turns it on, are separate empirical questions.</p>
+
+<h2>2.4 Upstream: where the gate comes from</h2>
+<p>features.0 ends with a 1 × 1 projection from <b>112 upstream inputs</b> to 672 channels, without bias, followed by BatchNorm and Hardswish. “Inputs 53 and 72” are two of those 112. “Channel 229” is one of the 672 outputs, so the two numbers refer to different layers. The backbone's Hardswish and the head's ReLU6 are different nonlinearities.</p>
+<p>The <b>backbone contributor pilot</b> <span class="disc">[DISCOVERY]</span> decomposed the centre-cell change in channel 229's projected value between matched active and inactive cells. The reconstruction error was 3.95 × 10⁻⁶. Input 53 was among the five largest contributors in 45 of 46 images and input 72 in 31, each with a consistent sign in every image. Hardswish flipped no pair's sign. Two limits shape the next step. The centre-cell change correlated only r = 0.376 with the 3 × 3 patch-mean change, so neighbours matter. And the pairs were selected by gate state, so the decomposition is observational. <a href="../../research/audit/backbone_contributors_pilot_summary.md">[pilot summary]</a></p>
+
+<h3>How the pairs were built</h3>
+<p>The pairs come from the boundary pilot on COCO val2017 [2900:3000]. Cells count as “far background” when they are at least 24 px outside every annotated object and contain no mask. Within each image, active cells (gate &gt; 0) were matched to inactive cells, with tolerances of 8 px in object distance, 16 px in border distance, and 4 grid cells in position. The images were split by seed 0 into 46 discovery and 46 validation images. Discovery yields 1,762 pairs. Pairing uses ground-truth masks. The swap and the readout do not. <a href="../../research/audit/shortlist_fresh_manifest_v1.json">[pairing rule in the fresh manifest]</a></p>
+
+<h2>2.5 The upstream 53 + 72 swap</h2>
+<p>For each pair, the 3 × 3 windows of inputs 53 and 72 at the recipient cell were replaced by the donor's windows, and everything downstream was recomputed. That includes the projection to all 672 channels, Hardswish, the head block, and the readout. Each pair is run in both directions. <b>into_inactive</b> puts an active donor's window into an inactive recipient. <b>into_active</b> puts an inactive donor's window into an active recipient. Measurements are taken at the recipient's type-5 anchor, before thresholding and NMS.</p>
+<p>In the discovery pilot <span class="disc">[DISCOVERY]</span>, the joint swap moved the gate toward the donor. The mean change was +0.255 [+0.207, +0.302] into inactive recipients and −0.374 [−0.418, −0.333] into active recipients. The gate crossed zero in 23% and 37% of pairs. Controls 40 and 74 were matched on window-difference magnitude, but their projection weights onto 229 are smaller: 0.033 vs 0.059 and 0.032 vs 0.052. The script flags this. <a href="../../research/audit/upstream_swap_pilot_summary.md">[swap pilot]</a></p>
+
+<h2>2.6 Worked example: the type-5 width reversal</h2>
+<p>The pilot splits each type-5 offset change into the part through channel 229 and the remainder through the other 671 channels. The full sum matched the real head within 5.7 × 10⁻⁶. These are image means with 95% image-cluster bootstrap intervals <span class="disc">[DISCOVERY]</span>:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>direction (53+72)</th><th class="n">through 229, dw</th><th class="n">remainder, dw</th><th class="n">total dw</th><th class="n">reversal</th></tr>
+<tr><td>into_active</td><td class="n">−0.301 [−0.340, −0.265]</td><td class="n">+1.513 [+1.364, +1.670]</td><td class="n">+1.212 [+1.089, +1.342]</td><td class="n">0.97</td></tr>
+<tr><td>into_inactive</td><td class="n">+0.081 [+0.064, +0.098]</td><td class="n">−0.934 [−1.109, −0.751]</td><td class="n">−0.852 [−1.023, −0.679]</td><td class="n">1.00</td></tr>
+</table>
+<p>Read the first row. Inserting the inactive donor's inputs lowers 229's gate. Through 229 alone, that narrows the tall anchor by 0.301 encoded units. The other channels widen it by 1.513, so the box gets <b>wider</b> by 1.212. A width change of 1.212 multiplies the width by exp(1.212/5) = 1.27. From the default 36.95 px, that is about 47 px.</p>
+<p>The “reversal” column is the per-image mean share of pairs in which the remainder has the opposite sign to 229's part. Pooled pair counts from the saved rows are a different statistic <span class="derived">[RECOUNT]</span>. For width into_active, the remainder opposes 229 in 1,697 of 1,762 pairs, and the total ends with the opposite sign to 229 in 1,665. For into_inactive, 229's part is nonzero in only 407 of 1,762 pairs, the ones where the gate crossed zero (0.231 × 1,762 = 407). The total opposes it in 403 of those 407. The corresponding height counts in <a href="../STATUS.md">STATUS</a> are 1,653 of 1,762 and 403 of 407.</p>
+
+<h2>2.7 The opposing regression channels</h2>
+<p>The contributor pilot ranked all 671 other channels by their signed share of the remainder <span class="disc">[DISCOVERY]</span>. The 672-channel sum matched within 8.21 × 10⁻⁶. Channels 173 and 43 were in the top five opposing contributors for both offsets and both directions. For width into_active, 173 contributed +0.392, 621 +0.214, 43 +0.183, 255 +0.159, and 554 +0.122. Across directions, the other channels' image-averaged contributions correlated at −0.969 (dw) and −0.967 (dh). The same channels push the offsets one way when the gate falls and the other way when it rises. <a href="../../research/audit/upstream_swap_contributors_pilot_summary.md">[contributor pilot]</a></p>
+<p>The readout explains why they oppose 229. Their type-5 weights have the opposite sign <span class="derived">[CHECKPOINT]</span>:</p>
+<pre>
+            dw        dh
+ch 229   +1.1646   +0.8630
+ch 173   −1.1167   −1.2390
+ch  43   −0.6657   −1.1816
+</pre>
+<p>Dividing the saved contribution by the fixed weight recovers the activation change. For 173 into_active, +0.392 / −1.117 gives a mean post change of −0.351. For 229, −0.301 / 1.165 gives −0.258. <b>Both activations fell.</b> The opposition comes from the readout weights, not from the activations moving in opposite directions. A recount of the saved fresh-test rows supports this across pairs <span class="derived">[RECOUNT]</span>. Among active-recipient pairs where both channels were nonzero, 173's post change had the same sign as 229's in 7,457 of 7,669 pairs and 43's in 6,612 of 7,099.</p>
+<p>The top five opposing channels account for 70.8–71.4% of the signed remainder. The saved contributor summary prints 0.76–0.88 for the same quantity because it divided by the total instead of the remainder. <a href="../STATUS.md">STATUS</a> records the correction, and the numbers check: 0.884 × 1.212 / 1.513 = 0.708.</p>
+
+<div class="calc">
+<h3 class="calc">Calculation by hand: one discovery pair</h3>
+<p>Discovery image 2431, recipient cell (0, 10), donor (1, 10), into_active, joint 53+72 swap. The saved row gives gate change −0.4235, gate not crossed, full dw change +1.1727, and 229's dw part −0.4932 <a href="../../research/audit/upstream_swap_pilot.json">[upstream_swap_pilot.json]</a>.</p>
+<pre>
+1. The gate stayed positive, so post changes one-for-one:   Δpost_229 = −0.4235
+2. Contribution through 229:     −0.4235 × 1.1646 = −0.4932   (saved: −0.4932)
+   Height, same pair:            −0.4235 × 0.8630 = −0.3655   (saved: −0.3655)
+3. Remainder from 671 channels:  +1.1727 − (−0.4932) = +1.6659
+4. As width factors (independent of the starting width):
+   229 alone:  exp(−0.4932 / 5) = exp(−0.0986) = 0.906   → 9.4% narrower
+   full head:  exp(+1.1727 / 5) = exp(+0.2345) = 1.264   → 26.4% wider
+</pre>
+<p>Step 2 matching the saved value confirms that this pair stayed in ReLU6's linear range. If the gate had crossed zero, the post change would be smaller than the gate change and the ratio would fall below 1.1646.</p>
+</div>
+
+<div class="qa">
+<h3 class="qa">Questions</h3>
+<p><b>Q1.</b> Into inactive recipients, the joint swap raised 229's gate by +0.255 on average. Yet 229's contribution was exactly zero in 1,355 of 1,762 pairs. Why, and what checks this number?</p>
+<p class="a"><b>A.</b> Every recipient started with gate ≤ 0, so post = 0. A rise that leaves the gate at or below zero keeps post at exactly 0 under ReLU6, and the contribution is 0 × 1.1646. Only pairs whose gate crossed zero contribute. The saved crossing fraction 0.23099 × 1,762 = 407 nonzero pairs, and 1,762 − 407 = 1,355.</p>
+<p><b>Q2.</b> Into active recipients, 43's mean width contribution is +0.183 and its type-5 dw weight is −0.6657. Did 43's activation rise or fall? Does 43 work against 229 because its activation moves the other way?</p>
+<p class="a"><b>A.</b> Δpost = +0.183 / −0.6657 = −0.275, so it fell, as 229's did (−0.258). The readout weight is fixed, so dividing the mean contribution by it gives the mean activation change exactly. 43 opposes 229 through its negative readout weight, not through an opposite activation change.</p>
+</div>
+
+<div class="links">
+<h3 class="links">Scripts and saved results</h3>
+<ul>
+<li><a href="../../research/channel229_saturation.py">channel229_saturation.py</a> → <a href="../../research/audit/channel229_saturation_smoke2_summary.md">channel229_saturation_smoke2_summary.md</a> <span class="smoke">[SMOKE]</span></li>
+<li><a href="../../research/boundary_preference.py">boundary_preference.py</a>, <a href="../../research/far_background_cues.py">far_background_cues.py</a> (pairing) → <a href="../../research/audit/boundary_preference_pilot_summary.md">boundary_preference_pilot_summary.md</a></li>
+<li><a href="../../research/backbone_contributors.py">backbone_contributors.py</a> → <a href="../../research/audit/backbone_contributors_pilot_summary.md">backbone_contributors_pilot_summary.md</a> <span class="disc">[DISCOVERY]</span></li>
+<li><a href="../../research/upstream_swap.py">upstream_swap.py</a> → <a href="../../research/audit/upstream_swap_smoke_summary.md">smoke</a> <span class="smoke">[SMOKE]</span> (21 pairs, 1 image) · <a href="../../research/audit/upstream_swap_pilot_summary.md">pilot summary</a> · <a href="../../research/audit/upstream_swap_pilot.json">pilot rows</a> <span class="disc">[DISCOVERY]</span></li>
+<li><a href="../../research/upstream_swap_contributors.py">upstream_swap_contributors.py</a> → <a href="../../research/audit/upstream_swap_contributors_smoke_summary.md">smoke</a> · <a href="../../research/audit/upstream_swap_contributors_pilot_summary.md">pilot summary</a> <span class="disc">[DISCOVERY]</span></li>
+<li><a href="../../research/patch_decomposition.py">patch_decomposition.py</a> → <a href="../../research/audit/patch_decomposition_pilot_summary.md">patch_decomposition_pilot_summary.md</a></li>
+<li>Background: <a href="../concepts/03-channel-229-convolution-batchnorm-and-relu6.pdf">concept 03</a>, <a href="../concepts/09-upstream-tracing-and-patch-decomposition.pdf">concept 09</a>, <a href="../concepts/10-competing-paths-and-channel-shortlists.pdf">concept 10</a>, <a href="../research_track.md">research_track.md §6</a></li>
+</ul>
+</div>
+
+<div class="gap">
+<h3 class="gap">Gaps</h3>
+<ul>
+<li><b>Visual cue unknown.</b> A frozen low-foreground rule reached 56.7% balanced accuracy. Activation showed no peak at boundaries. Contrast, edge strength, brightness, and saturation each fell below the balance threshold. What turns 229 on in a real image is still open.</li>
+<li><b>One intervention, one anchor.</b> Everything here is the joint 53+72 window swap read at type 5. Single-input swaps appear in the pilot table, but the decomposition and shortlist use only the joint swap.</li>
+<li><b>Controls are imperfect.</b> Inputs 40 and 74 have smaller projection weights than 53 and 72, so target-minus-control differences mix specificity with weight magnitude.</li>
+<li><b>Upstream ranking is observational.</b> Pairs were selected by gate state, and centre-cell contributions only partly reflect the 3 × 3 patch (r = 0.376).</li>
+<li><b>Saved summary denominator.</b> <code>upstream_swap_contributors_pilot_summary.md</code> still prints top-k shares against the total. Use the corrected 70.8–71.4% from STATUS.</li>
+<li>The co-movement recount and every [CHECKPOINT] number were computed on 2026-11-30 for this handbook. They are not stored in a run file.</li>
+<li>The hand-built synthetic head (<code>research/toy_regression_head.py</code>) is being developed in a separate session and is not covered here.</li>
+</ul>
+</div>
+
+</body>
+</html>

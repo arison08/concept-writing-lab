@@ -1,0 +1,78 @@
+{
+ "question": "Among nonzero raw shortlist predictions (|S| >= 0.05) for into_active:dw, at 20% flagged, does normalized cancellation |S|/sum|c| catch a larger fraction of opposite-sign reversals than |S|?",
+ "written_before_scoring": true,
+ "evaluation_rows": {
+  "path": "research/audit/shortlist_fresh_v1.json",
+  "sha256": "a7b59395b43b9e801d002af4bef51b7050f4dd5a4e36f8c36cad99b968e14fd4",
+  "condition": "into_active:dw",
+  "rows": 7669,
+  "images": 193,
+  "fields_present": [
+   "image_id",
+   "direction",
+   "offset",
+   "measured",
+   "pred_raw_shortlist",
+   "contrib_229",
+   "contrib_173",
+   "contrib_43"
+  ],
+  "slice": [
+   3000,
+   3200
+  ],
+  "slice_check": {
+   "inside_eval_slice": true,
+   "disjoint_from_rome_edit_evaluation_4000_5000": true
+  },
+  "read_for_manifest": "image IDs, row count and field names only"
+ },
+ "prior_exposure": {
+  "statement": "shortlist_fresh_v1 (registered by research/audit/shortlist_fresh_manifest_v1.json) scored image-weighted MAE for raw, corrected and direction-only predictions and image-weighted sign agreement under the 0.05 rule (into_active:dw raw 0.80). No sign-error type breakdown, reversal count, contribution ratio or per-pair flag has been computed on these rows. The cancellation endpoint was chosen on discovery only.",
+  "eval_summary": "research/audit/shortlist_fresh_v1_summary.md",
+  "eval_summary_sha256": "f386bee45371e1209eef4fb6bc8650fa27d63111af6b0eaff211e4d3260cbd2a",
+  "repository_files_naming_the_rows": [
+   "research/audit/shortlist_fresh_v1_log.txt",
+   "notes/REPRODUCIBILITY.md",
+   "notes/STATUS.md",
+   "notes/research_track.md"
+  ]
+ },
+ "discovery": {
+  "discovery_rows": "research/audit/cancellation_discovery_rows_v1.json",
+  "discovery_rows_sha256": "208bd0e240b6226f1a24b267252cbf5e70fc04f7fd16a0689bcfd740775558ba",
+  "discovery_result": "research/audit/cancellation_sign_errors_v1.json",
+  "discovery_result_sha256": "29e1a5087b5107e0cfaa3e67c5bbd19e129e5fcda0e701b93c84e75a70d1e0c2",
+  "reversals": 67,
+  "caught_abs": 32.0,
+  "caught_cancellation": 43.0,
+  "endpoint_D": 0.16417910447761191,
+  "max_count_difference_vs_saved": 0.0,
+  "gate": {
+   "sum_identity_max_abs": 0.0,
+   "population_min_abs_contribution_sum": 0.05874477466568351,
+   "passed": true
+  },
+  "passed": true
+ },
+ "rule": {
+  "zero_rule": "cat(x) = 0 if |x| < 0.05 else sign(x)",
+  "population": "cat(S) != 0",
+  "reversal": "cat(S) != 0, cat(M) != 0, cat(S) = -cat(M)",
+  "abs_flag": "u = -|S|",
+  "cancellation_flag": "u = -|S| / (|c229| + |c173| + |c43|)",
+  "flag_rate": 0.2,
+  "ties": "fractional sharing of remaining slots at the cutoff; exact float equality",
+  "endpoint": "caught fraction of reversals, cancellation minus abs",
+  "interval": "paired image bootstrap, 5000 replicates, numpy seed 20261205, 95% percentile; population, ranking, cutoff and ties recomputed per replicate",
+  "decision": "better if lower bound > 0; worse if upper bound < 0; else no detectable difference",
+  "minimum_support": ">= 30 reversals in >= 10 images, else descriptive",
+  "gate": "|S - sum c| <= 0.0001 on all rows and slice/seal checks, else stop before scoring",
+  "secondary": "all population sign errors; moved_pred_zero; error rate among flagged; q = 0.10 and 0.30; two-group ratio; all-pairs readout; reversal concentration by image"
+ },
+ "scripts": {
+  "research/cancellation_frozen_test.py": "49e3719d500cd143d13140701504e636b1754f48a9da774da8c5d52fc4f6d59d",
+  "research/cancellation_sign_errors.py": "29295399c67cdff0e8fe7b0f9bf1cda325fdda5d571c775b863d21f6eb76ab32"
+ },
+ "sealed": "records only; no image or model loaded; [4000:5000] untouched"
+}

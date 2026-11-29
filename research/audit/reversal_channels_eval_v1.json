@@ -1,0 +1,169 @@
+{
+ "manifest": "research/audit/reversal_channels_manifest_v1.json",
+ "manifest_sha256": "53930a03c5ef6c9376409c365c10a693664284848b19a2f8d29ba0b6bd4c787d",
+ "gate": {
+  "sum_vs_measured_max_abs": 6.0041719434078544e-06,
+  "explicit_vs_real_max_abs": 7.62939453125e-06,
+  "S_vs_saved_max_abs": 0.0,
+  "shortlist_channels_vs_saved_max_abs": 0.0,
+  "M_vs_saved_max_abs": 0.0,
+  "unmatched_pairs": 0,
+  "pairs": 7669,
+  "saved_pairs": 7669,
+  "passed": true
+ },
+ "frozen_list": [
+  621,
+  255,
+  554,
+  596,
+  135
+ ],
+ "frozen_control": [
+  653,
+  484,
+  65,
+  331,
+  402
+ ],
+ "readouts": {
+  "reversal_pairs": 302,
+  "reversal_images": 99,
+  "sign_recovery_descriptive": {
+   "list": {
+    "all": {
+     "pairs": 302,
+     "recovered": 273,
+     "fraction": 0.9039735099337748,
+     "images": 99,
+     "images_with_a_recovery": 88
+    },
+    "S-M+": {
+     "pairs": 199,
+     "recovered": 188,
+     "fraction": 0.9447236180904522,
+     "images": 77,
+     "images_with_a_recovery": 70
+    },
+    "S+M-": {
+     "pairs": 103,
+     "recovered": 85,
+     "fraction": 0.8252427184466019,
+     "images": 61,
+     "images_with_a_recovery": 49
+    }
+   },
+   "control": {
+    "all": {
+     "pairs": 302,
+     "recovered": 70,
+     "fraction": 0.23178807947019867,
+     "images": 99,
+     "images_with_a_recovery": 45
+    },
+    "S-M+": {
+     "pairs": 199,
+     "recovered": 35,
+     "fraction": 0.17587939698492464,
+     "images": 77,
+     "images_with_a_recovery": 24
+    },
+    "S+M-": {
+     "pairs": 103,
+     "recovered": 35,
+     "fraction": 0.33980582524271846,
+     "images": 61,
+     "images_with_a_recovery": 26
+    }
+   }
+  },
+  "E_L": 0.7992880834052168,
+  "E_L_ci95": [
+   0.7309834138563793,
+   0.8674060351329087
+  ],
+  "E_C": -0.03681863696833119,
+  "E_C_ci95": [
+   -0.11410032025698827,
+   0.03864684700903527
+  ],
+  "E_L_minus_E_C": 0.836106720373548,
+  "E_L_minus_E_C_ci95": [
+   0.7046540687599482,
+   0.9689304925035391
+  ],
+  "oracle_O": 1.4347753448951859,
+  "oracle_O_ci95": [
+   1.3430231666752244,
+   1.5275778545663101
+  ],
+  "E_L_over_O": 0.5570823935949408,
+  "images_with_positive_list_share": 0.9797979797979798,
+  "by_reversal_type": {
+   "S-M+": {
+    "pairs": 199,
+    "images": 77,
+    "E_L": 0.9089804099177228
+   },
+   "S+M-": {
+    "pairs": 103,
+    "images": 61,
+    "E_L": 0.6582240759484153
+   }
+  },
+  "list_contribution_aligned_to_R_sign": {
+   "reversal": 0.7349432256565299,
+   "non_reversal_nonzero_S": 0.8941951809159309
+  }
+ },
+ "verdict_recurrence": "substantial",
+ "verdict_specificity": "reversal-specific",
+ "sign_recovery_discovery_in_sample": {
+  "list": {
+   "all": {
+    "pairs": 67,
+    "recovered": 61,
+    "fraction": 0.9104477611940298,
+    "images": 24,
+    "images_with_a_recovery": 24
+   },
+   "S-M+": {
+    "pairs": 46,
+    "recovered": 44,
+    "fraction": 0.9565217391304348,
+    "images": 21,
+    "images_with_a_recovery": 21
+   },
+   "S+M-": {
+    "pairs": 21,
+    "recovered": 17,
+    "fraction": 0.8095238095238095,
+    "images": 12,
+    "images_with_a_recovery": 10
+   }
+  },
+  "control": {
+   "all": {
+    "pairs": 67,
+    "recovered": 16,
+    "fraction": 0.23880597014925373,
+    "images": 24,
+    "images_with_a_recovery": 11
+   },
+   "S-M+": {
+    "pairs": 46,
+    "recovered": 7,
+    "fraction": 0.15217391304347827,
+    "images": 21,
+    "images_with_a_recovery": 5
+   },
+   "S+M-": {
+    "pairs": 21,
+    "recovered": 9,
+    "fraction": 0.42857142857142855,
+    "images": 12,
+    "images_with_a_recovery": 7
+   }
+  }
+ }
+}

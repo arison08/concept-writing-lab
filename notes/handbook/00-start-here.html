@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSDLite research handbook: start here</title>
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+
+<p class="nav"><b>Start here</b> · <a href="01-how-ssdlite-makes-a-detection.html">1. Detection</a> · <a href="02-tracing-channel-229.html">2. Channel 229</a> · <a href="03-testing-the-explanation.html">3. Testing</a> · <a href="04-why-oracle-recovery-did-not-become-a-repair.html">4. Oracle to repair</a></p>
+
+<h1>SSDLite research handbook</h1>
+<p class="sub">A study and resume guide to the detector work in wsp-replication. State as of 2026-11-30. <a href="../STATUS.md">notes/STATUS.md</a> remains the authoritative handoff, and this handbook explains it.</p>
+
+<h2>Where the project stands</h2>
+<p>The objective is to explain one detector computation well enough to predict what happens when its inputs are changed. The model is SSDLite320 MobileNetV3 with COCO weights. Two threads are complete.</p>
+<p><b>Box regression (channel 229).</b> Channel 229 in the level-0 regression head widens and heightens the tall 1:3 anchor when its gated activation rises. A swap of upstream inputs 53 and 72 lowers 229, yet the box widens, because channels 173 and 43 move the same way with opposite readout weights. The sum of those three channels plus one discovery-fitted constant beat a direction-only baseline on a registered fresh slice. Active-recipient width MAE was 0.790 vs 1.001, a difference of −0.210 [−0.224, −0.198]. That supports a calibrated prediction for one intervention and one anchor type. It does not identify a full pathway. A follow-up froze a discovery-chosen flag, normalized cancellation |S| / Σ|c|. Re-scored on the same rows, it caught 54.6% of sign reversals versus 44.0% for plain magnitude (+10.6 points [+4.2, +17.1]).</p>
+<p><b>Classification repair (ROME-style).</b> Boosting one ground-truth-chosen anchor's person logit by +1.5 recovered 28 of 29 small-person misses on a fresh slice. No deployable targeting method, whether a shared row edit, shrinkage, or a learned anchor selector, produced a net small-person recall gain at a matched false-positive budget on tuning. The final edit-evaluation slice [4000:5000] stays sealed.</p>
+
+<h2>Chapters</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>#</th><th>chapter</th><th>editable source</th><th>PDF</th></tr>
+<tr><td>1</td><td>How SSDLite makes a detection</td><td><a href="01-how-ssdlite-makes-a-detection.html">HTML</a></td><td><a href="01-how-ssdlite-makes-a-detection.pdf">PDF</a></td></tr>
+<tr><td>2</td><td>How we traced channel 229</td><td><a href="02-tracing-channel-229.html">HTML</a></td><td><a href="02-tracing-channel-229.pdf">PDF</a></td></tr>
+<tr><td>3</td><td>How we tested the explanation</td><td><a href="03-testing-the-explanation.html">HTML</a></td><td><a href="03-testing-the-explanation.pdf">PDF</a></td></tr>
+<tr><td>4</td><td>Why oracle recovery didn't become a practical repair</td><td><a href="04-why-oracle-recovery-did-not-become-a-repair.html">HTML</a></td><td><a href="04-why-oracle-recovery-did-not-become-a-repair.pdf">PDF</a></td></tr>
+</table>
+<p>Each chapter ends with a calculation to do by hand, two questions with answers, links to the scripts and saved results, and a list of gaps. To rebuild the PDFs after editing, run <code>bash notes/handbook/build.sh</code>, which uses LibreOffice. Shared styling lives in <code>handbook.css</code>.</p>
+
+<h3>Evidence labels</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>label</th><th>meaning</th></tr>
+<tr><td><span class="smoke">[SMOKE]</span></td><td>A few images or pairs, run to check code and reconstruction. Not evidence about effect size.</td></tr>
+<tr><td><span class="disc">[DISCOVERY]</span> / <span class="tune">[TUNING]</span></td><td>Data used to choose hypotheses, channels, cells, or constants. Read as description, not generalization.</td></tr>
+<tr><td><span class="valid">[VALIDATION]</span></td><td>Held-out pairs from images already used in earlier analyses (the 46-image far-background validation half).</td></tr>
+<tr><td><span class="posthoc">[POST HOC]</span></td><td>A comparison or choice made after seeing the relevant results.</td></tr>
+<tr><td><span class="valid">[FROZEN RE-SCORE]</span></td><td>An endpoint frozen on discovery and scored once on saved records from an already-used slice. No new images. Stronger than post hoc, weaker than fresh.</td></tr>
+<tr><td><span class="fresh">[FRESH]</span></td><td>A registered slice scored once, with the manifest written before any image was read.</td></tr>
+<tr><td><span class="derived">[CHECKPOINT]</span> / <span class="derived">[RECOUNT]</span></td><td>Computed for this handbook from the checkpoint weights or by recounting saved rows. Reads no new images, and not stored in a run file.</td></tr>
+<tr><td><span class="sealed">[SEALED]</span></td><td>Reserved images that must not be read.</td></tr>
+</table>
+
+<div class="next">
+<h3 class="next">Current next experiment</h3>
+<p class="key"><b>Status:</b> open. STATUS (re-read 2026-11-30, after the cancellation test landed) no longer names a specific next experiment. Its last open item is: <i>“The omitted-channel mechanisms behind the reversals remain open. Keep [4000:5000] reserved for fitted-edit evaluation.”</i> No script, manifest, or command exists for the next step.</p>
+<p>The obvious continuation of that open item, and the one STATUS pointed to before the cancellation work:</p>
+<ol>
+<li><b>Omitted-channel inspection on discovery (do first).</b> Use only the 46 discovery images. Take the reversal and large-residual pairs (<a href="../../research/audit/cancellation_discovery_rows_v1.json">cancellation_discovery_rows_v1.json</a>, <a href="../../research/audit/shortlist_validation_residual_fit_v1.json">residual_fit_v1.json</a>) and decompose measured − (229 + 173 + 43) over the other 669 channels. Check whether a few channels (621, 255, and 554 lead the discovery ranking) or a gate-crossing pattern explain them. This reads no new images and spends no reserve. It can produce a hypothesis but cannot confirm one.</li>
+<li><b>Transfer test (later, needs a frozen protocol).</b> Change one element, either the intervention (for example a single-input swap, or a different input pair) or the anchor type. Freeze the shortlist, constants, and endpoint on discovery first. Then score once on images no saved manifest contains. <b>COCO val2017 has no unused images left</b> (see the ledger), so the fresh source must be chosen and its IDs scanned before registration.</li>
+</ol>
+<p>A separate session is building the hand-built synthetic regression head (<code>research/toy_regression_head.py</code>) and also produced the cancellation results. This handbook does not cover the synthetic head or depend on it. Check STATUS for that session's latest choice before starting.</p>
+<p>The classification track is paused. Reopening it needs a targeting method that beats person score in net small-person recall at the 50-FP budget on tuning. Before that, the selector records should split lost matches by object size. [4000:5000] stays sealed until then.</p>
+</div>
+
+<h2>Files to read first</h2>
+<ol>
+<li><a href="../STATUS.md">notes/STATUS.md</a>: current checkpoint and every completed result with links</li>
+<li><a href="../REPRODUCIBILITY.md">notes/REPRODUCIBILITY.md</a>: environment, split table, fresh-test commands</li>
+<li><a href="../../skills/wsp-detector-research/SKILL.md">skills/wsp-detector-research/SKILL.md</a> and <a href="../../AGENTS.md">AGENTS.md</a>: working rules (Aryan launches runs; new tags; discovery vs held-out)</li>
+<li><a href="../../research/audit/shortlist_fresh_v1_summary.md">shortlist_fresh_v1_summary.md</a> with <a href="../../research/audit/shortlist_fresh_manifest_v1.json">its manifest</a>: the strongest box-regression result</li>
+<li><a href="../../research/audit/cancellation_frozen_v1_summary.md">cancellation_frozen_v1_summary.md</a>: the newest result, and how a frozen re-score of used records is documented</li>
+<li><a href="../../research/audit/upstream_swap_contributors_pilot_summary.md">upstream_swap_contributors_pilot_summary.md</a>: where 173 and 43 came from, and the starting point for the residual inspection</li>
+<li><a href="../../research/shortlist_fresh_test.py">research/shortlist_fresh_test.py</a>: the code path to reuse for any new frozen test</li>
+<li><a href="../../research/audit/rome_anchor_selector_tune_v1_summary.md">rome_anchor_selector_tune_v1_summary.md</a> and <a href="../../research/audit/rome_fresh_manifest_v1.json">rome_fresh_manifest_v1.json</a>: where the classification track stopped and how [4000:5000] is recorded</li>
+<li><a href="../research_track.md">notes/research_track.md</a> §6 and §11 (circuit), §7–10 (edit design)</li>
+</ol>
+
+<h2>Split ledger</h2>
+<p>COCO val2017 has 5,000 images (5,000 files counted in <code>~/data/coco/val2017</code>). Sort the IDs, shuffle with <code>random.Random(0)</code>, and slice with zero-based indices. From <a href="../REPRODUCIBILITY.md">REPRODUCIBILITY.md</a> and the saved manifests:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>slice</th><th>use</th><th>state</th></tr>
+<tr><td>[0:500]</td><td>Detector tuning, channel ranking. ROME work split by image into 250 fit / 250 check (seed 20261130, <a href="../../research/audit/rome_feasibility_split.json">split file</a>). The anchor selector used 5 image folds.</td><td>used, tuning only</td></tr>
+<tr><td>[500:1500]</td><td>Original held-out detector test</td><td>used</td></tr>
+<tr><td>[1500:2500]</td><td>Independent detector audit reserve</td><td>used</td></tr>
+<tr><td>[2500:2600]</td><td>Fixed-anchor group ablation</td><td>used</td></tr>
+<tr><td>[2600:2700]</td><td>Occlusion and patching pilot</td><td>used</td></tr>
+<tr><td>[2700:2800]</td><td>Height-donor pilot</td><td>used</td></tr>
+<tr><td>[2800:2850] / [2850:2900]</td><td>Foreground cue discovery / validation</td><td>used</td></tr>
+<tr><td>[2900:3000]</td><td>Boundary pilot. Far-background images split by seed 0 into 46 discovery (1,762 pairs) and 46 validation (1,883 pairs)</td><td>used. Validation scored for the frozen shortlist.</td></tr>
+<tr><td>[3000:3200]</td><td>Fresh test of the corrected shortlist (<code>shortlist_fresh_v1</code>). Its saved rows were later re-scored once for the frozen cancellation endpoint (<code>cancellation_frozen_v1</code>, records only).</td><td>used <span class="fresh">[FRESH]</span>, then <span class="valid">[FROZEN RE-SCORE]</span></td></tr>
+<tr><td>[3200:4000]</td><td>Fresh ROME target confirmation (<code>rome_fresh_v1</code>)</td><td>used <span class="fresh">[FRESH]</span></td></tr>
+<tr><td>[4000:5000]</td><td>One evaluation of a later fitted rank-one edit. Bounds and SHA-256 recorded in <a href="../../research/audit/rome_fresh_manifest_v1.json">rome_fresh_manifest_v1.json</a>. IDs deliberately not listed.</td><td><span class="sealed">[SEALED]</span> do not read for fitting, tuning, or target selection</td></tr>
+<tr><td>train2017 subset</td><td>A separate 5,000-image subset used for dissection</td><td>used</td></tr>
+</table>
+
+<div class="gap">
+<h3 class="gap">Gaps across the handbook</h3>
+<ul>
+<li><b>No unused val2017 images remain</b> outside the sealed slice. A new fresh test needs another source, such as train2017 images outside the dissection subset, checked against every saved manifest.</li>
+<li><b>The next experiment is unspecified.</b> STATUS leaves the omitted-channel mechanism open but names no experiment, script, endpoint, or manifest.</li>
+<li><b>The visual cue behind channel 229 and inputs 53 and 72 is unknown.</b> Foreground, boundary, and low-level cue tests were negative or weak.</li>
+<li><b>The fitted constant has no identified pathway.</b> The fresh test validates a calibrated prediction, not the omitted 669-channel contribution.</li>
+<li><b>Net small-person recall for the anchor selectors is unresolved.</b> Lost matches were not saved by object size.</li>
+<li><b>Saved-summary quirk.</b> <code>upstream_swap_contributors_pilot_summary.md</code> prints top-k shares with the old denominator. STATUS has the corrected 70.8–71.4%.</li>
+<li>Numbers labelled [CHECKPOINT] or [RECOUNT] were computed while writing this handbook and live only here.</li>
+<li>Other tracks (Breakout replication, dissection, SAE/atlas, MOT17 tracking) are summarized in STATUS and are not covered here.</li>
+<li>This handbook is not yet linked from <a href="../INDEX.md">notes/INDEX.md</a>. Edits in this session were limited to new files.</li>
+</ul>
+</div>
+
+</body>
+</html>

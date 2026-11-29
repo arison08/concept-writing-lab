@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cover for "How a Detector Decides". Editable source; build_epub.py renders it to
+     how-a-detector-decides-cover.png (1600 x 2560) with rsvg-convert.
+     Motif: a 20 x 20-style feature-map grid, one tall 1:3 anchor box, and two paths that
+     converge on it. Amber = the channel-229 path; teal = the opposing 173 / 43 paths.
+     The dashed outlines show the two pushes on the box width; the white box is the net. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2560" viewBox="0 0 1600 2560">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="68%" r="75%">
+      <stop offset="0" stop-color="#132a57"/>
+      <stop offset="0.55" stop-color="#0c1b3c"/>
+      <stop offset="1" stop-color="#070f24"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse" x="32" y="16">
+      <path d="M64 0H0V64" fill="none" stroke="#2a4b8c" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="2.2" fill="#3d64ad" fill-opacity="0.55"/>
+    </pattern>
+    <linearGradient id="gridfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.16" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.9" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.15"/>
+    </linearGradient>
+    <mask id="gridmask"><rect x="0" y="1190" width="1600" height="1370" fill="url(#gridfade)"/></mask>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <marker id="arrA" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L11 6L1 11z" fill="#f5a142"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L11 6L1 11z" fill="#2fd0b0"/>
+    </marker>
+  </defs>
+
+  <!-- Background and feature-map grid -->
+  <rect width="1600" height="2560" fill="url(#bg)"/>
+  <rect x="0" y="1190" width="1600" height="1370" fill="url(#grid)" mask="url(#gridmask)"/>
+
+  <!-- Highlighted grid cell under the anchor centre -->
+  <rect x="768" y="1808" width="64" height="64" fill="#3d64ad" fill-opacity="0.28"/>
+
+  <!-- Path glows -->
+  <path d="M160 2420 V2010 Q160 1970 200 1970 H440 Q480 1970 480 1930 V1880 Q480 1840 520 1840 H690"
+        fill="none" stroke="#f5a142" stroke-width="22" stroke-opacity="0.35" filter="url(#softglow)"/>
+  <path d="M1440 1250 V1600 Q1440 1640 1400 1640 H1160 Q1120 1640 1120 1680 V1800 Q1120 1840 1080 1840 H910"
+        fill="none" stroke="#2fd0b0" stroke-width="22" stroke-opacity="0.35" filter="url(#softglow)"/>
+
+  <!-- Amber path: channel 229 -->
+  <path d="M160 2420 V2010 Q160 1970 200 1970 H440 Q480 1970 480 1930 V1880 Q480 1840 520 1840 H690"
+        fill="none" stroke="#f5a142" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <circle cx="160" cy="2420" r="15" fill="#0c1b3c" stroke="#f5a142" stroke-width="7"/>
+  <circle cx="480" cy="1970" r="6" fill="#f5a142"/>
+
+  <!-- Teal path: opposing channels -->
+  <path d="M1440 1250 V1600 Q1440 1640 1400 1640 H1160 Q1120 1640 1120 1680 V1800 Q1120 1840 1080 1840 H910"
+        fill="none" stroke="#2fd0b0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrT)"/>
+  <path d="M1312 1250 V1600 Q1312 1640 1272 1640" fill="none" stroke="#2fd0b0" stroke-width="5"
+        stroke-opacity="0.7" stroke-linecap="round"/>
+  <circle cx="1440" cy="1250" r="15" fill="#0c1b3c" stroke="#2fd0b0" stroke-width="7"/>
+  <circle cx="1312" cy="1250" r="11" fill="#0c1b3c" stroke="#2fd0b0" stroke-width="5" stroke-opacity="0.8"/>
+  <circle cx="1120" cy="1640" r="6" fill="#2fd0b0"/>
+
+  <!-- Opposing pushes on the box width: amber narrows it, teal widens it -->
+  <rect x="738" y="1500" width="124" height="680" rx="4" fill="none" stroke="#f5a142" stroke-width="4"
+        stroke-dasharray="18 12" stroke-opacity="0.9"/>
+  <rect x="640" y="1500" width="320" height="680" rx="4" fill="none" stroke="#2fd0b0" stroke-width="4"
+        stroke-dasharray="18 12" stroke-opacity="0.9"/>
+
+  <!-- The tall 1:3 anchor box (net result) -->
+  <rect x="686" y="1500" width="228" height="680" rx="6" fill="#e9f0ff" fill-opacity="0.06"
+        stroke="#f2f6ff" stroke-width="9" filter="url(#glow)"/>
+  <circle cx="800" cy="1840" r="9" fill="#f2f6ff"/>
+  <path d="M800 1500 V1470 M800 2180 V2210" stroke="#f2f6ff" stroke-width="4" stroke-opacity="0.6"/>
+
+  <!-- Small channel labels -->
+  <text x="196" y="2432" font-family="Fira Sans, DejaVu Sans, sans-serif" font-size="38" font-weight="600"
+        fill="#f5a142" letter-spacing="2">229</text>
+  <text x="1404" y="1212" text-anchor="end" font-family="Fira Sans, DejaVu Sans, sans-serif" font-size="38"
+        font-weight="600" fill="#2fd0b0" letter-spacing="2">173 · 43</text>
+
+  <!-- Title block -->
+  <g font-family="Fira Sans, DejaVu Sans, sans-serif">
+    <text x="128" y="372" font-size="212" font-weight="800" fill="#f4f7ff" letter-spacing="-3">How a</text>
+    <text x="128" y="590" font-size="212" font-weight="800" fill="#f4f7ff" letter-spacing="-3">Detector</text>
+    <text x="128" y="808" font-size="212" font-weight="800" fill="#f4f7ff" letter-spacing="-3">Decides</text>
+    <rect x="132" y="878" width="150" height="10" rx="5" fill="#f5a142"/>
+    <rect x="296" y="878" width="70" height="10" rx="5" fill="#2fd0b0"/>
+    <text x="130" y="978" font-size="62" font-weight="400" fill="#c8d5f2">A Practical Guide to Tracing,</text>
+    <text x="130" y="1056" font-size="62" font-weight="400" fill="#c8d5f2">Testing, and Editing SSDLite</text>
+    <text x="132" y="1160" font-size="50" font-weight="600" fill="#93a9d8" letter-spacing="9">ARYAN SINHA</text>
+  </g>
+</svg>

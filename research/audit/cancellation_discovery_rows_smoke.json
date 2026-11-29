@@ -1,0 +1,203 @@
+{
+ "purpose": "Discovery rows with separate shortlist contributions for the cancellation analysis",
+ "limit": 1,
+ "source_fit": "research/audit/shortlist_validation_residual_fit_v1.json",
+ "source_fit_sha256": "f8e6f5805ba875edb66a74df50ec186b79152bc2e4b4d2a2557235f1af967757",
+ "code_path": "research/shortlist_fresh_test.py: Circuit, cell_records, far_background, score_images",
+ "discovery_images": [
+  2431
+ ],
+ "counts": {
+  "unmatched_active": 1,
+  "active_far_cells": 3,
+  "inactive_far_cells": 2
+ },
+ "checks_max": {
+  "full_672_sum_vs_measured_head": 1.3715988469442664e-06,
+  "explicit_vs_real_head_change": 1.430511474609375e-06,
+  "baseline_head_explicit_vs_real": 3.814697265625e-06,
+  "features0_explicit_vs_real": 4.0531158447265625e-06,
+  "features0_last_layer_vs_full_block": 0.0,
+  "identity_swap": 0.0,
+  "gate_vs_record_pre": 2.0265579223632812e-06
+ },
+ "row_match_vs_saved_fit": {
+  "images_row_count_mismatch": 0,
+  "direction_offset_mismatch": 0,
+  "raw_sum_max_abs": 0.0,
+  "c229_max_abs": 0.0,
+  "measured_max_abs": 1.430511474609375e-06,
+  "three_channel_sum_vs_raw_max_abs": 0.0
+ },
+ "checks_passed": true,
+ "rows": [
+  {
+   "image_id": 2431,
+   "direction": "into_inactive",
+   "offset": "dw",
+   "recipient": [
+    1,
+    10
+   ],
+   "donor": [
+    0,
+    10
+   ],
+   "measured": -1.2196919918060303,
+   "pred_raw_shortlist": -0.8862922489643097,
+   "contrib_229": 0.0,
+   "contrib_173": -0.5827521681785583,
+   "contrib_43": -0.30354008078575134,
+   "gate_base": -0.8616864681243896,
+   "gate_swap": -0.3531383275985718,
+   "remainder_outside_shortlist": -0.3333984157726444
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_inactive",
+   "offset": "dh",
+   "recipient": [
+    1,
+    10
+   ],
+   "donor": [
+    0,
+    10
+   ],
+   "measured": -1.9850969314575195,
+   "pred_raw_shortlist": -1.1853135228157043,
+   "contrib_229": 0.0,
+   "contrib_173": -0.6465684175491333,
+   "contrib_43": -0.538745105266571,
+   "gate_base": -0.8616864681243896,
+   "gate_swap": -0.3531383275985718,
+   "remainder_outside_shortlist": -0.7997824137549914
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_active",
+   "offset": "dw",
+   "recipient": [
+    0,
+    10
+   ],
+   "donor": [
+    1,
+    10
+   ],
+   "measured": 1.172672986984253,
+   "pred_raw_shortlist": 0.2551499307155609,
+   "contrib_229": -0.4932478368282318,
+   "contrib_173": 0.47987136244773865,
+   "contrib_43": 0.2685264050960541,
+   "gate_base": 0.8054722547531128,
+   "gate_swap": 0.38193875551223755,
+   "remainder_outside_shortlist": 0.9175221729251533
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_active",
+   "offset": "dh",
+   "recipient": [
+    0,
+    10
+   ],
+   "donor": [
+    1,
+    10
+   ],
+   "measured": 1.5583629608154297,
+   "pred_raw_shortlist": 0.6434963941574097,
+   "contrib_229": -0.36552515625953674,
+   "contrib_173": 0.5324212908744812,
+   "contrib_43": 0.4766002595424652,
+   "gate_base": 0.8054722547531128,
+   "gate_swap": 0.38193875551223755,
+   "remainder_outside_shortlist": 0.9148674794171487
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_inactive",
+   "offset": "dw",
+   "recipient": [
+    1,
+    11
+   ],
+   "donor": [
+    0,
+    11
+   ],
+   "measured": -1.2077937126159668,
+   "pred_raw_shortlist": -0.4412635862827301,
+   "contrib_229": 0.4045867919921875,
+   "contrib_173": -0.4662633240222931,
+   "contrib_43": -0.3795870542526245,
+   "gate_base": -0.12859797477722168,
+   "gate_swap": 0.3474035859107971,
+   "remainder_outside_shortlist": -0.766530569760953
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_inactive",
+   "offset": "dh",
+   "recipient": [
+    1,
+    11
+   ],
+   "donor": [
+    0,
+    11
+   ],
+   "measured": -2.017889976501465,
+   "pred_raw_shortlist": -0.8912196159362793,
+   "contrib_229": 0.29982221126556396,
+   "contrib_173": -0.5173230171203613,
+   "contrib_43": -0.6737188100814819,
+   "gate_base": -0.12859797477722168,
+   "gate_swap": 0.3474035859107971,
+   "remainder_outside_shortlist": -1.1266689889663386
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_active",
+   "offset": "dw",
+   "recipient": [
+    0,
+    11
+   ],
+   "donor": [
+    1,
+    11
+   ],
+   "measured": 1.0624468326568604,
+   "pred_raw_shortlist": 0.16797038912773132,
+   "contrib_229": -0.5103530287742615,
+   "contrib_173": 0.38927099108695984,
+   "contrib_43": 0.28905242681503296,
+   "gate_base": 1.4140286445617676,
+   "gate_swap": 0.9758075475692749,
+   "remainder_outside_shortlist": 0.8944761328443165
+  },
+  {
+   "image_id": 2431,
+   "direction": "into_active",
+   "offset": "dh",
+   "recipient": [
+    0,
+    11
+   ],
+   "donor": [
+    1,
+    11
+   ],
+   "measured": 1.4109182357788086,
+   "pred_raw_shortlist": 0.5667296946048737,
+   "contrib_229": -0.37820109724998474,
+   "contrib_173": 0.43189942836761475,
+   "contrib_43": 0.5130313634872437,
+   "gate_base": 1.4140286445617676,
+   "gate_swap": 0.9758075475692749,
+   "remainder_outside_shortlist": 0.8441878917392243
+  }
+ ]
+}

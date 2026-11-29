@@ -1,0 +1,68 @@
+[fit 50/250]
+[fit 100/250]
+[fit 150/250]
+[fit 200/250]
+[fit 250/250]
+LOIO done 7s
+[check 10/250] 22s
+[check 20/250] 36s
+[check 30/250] 50s
+[check 40/250] 65s
+[check 50/250] 81s
+[check 60/250] 96s
+[check 70/250] 111s
+[check 80/250] 126s
+[check 90/250] 193s
+[check 100/250] 212s
+[check 110/250] 368s
+[check 120/250] 386s
+[check 130/250] 402s
+[check 140/250] 416s
+[check 150/250] 430s
+[check 160/250] 445s
+[check 170/250] 464s
+[check 180/250] 480s
+[check 190/250] 500s
+[check 200/250] 515s
+[check 210/250] 530s
+[check 220/250] 547s
+[check 230/250] 564s
+[check 240/250] 581s
+[check 250/250] 597s
+{
+ "tuning_sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c",
+ "fold_moment_vs_scratch_max_abs": 7.549516567451064e-15,
+ "full_moment_vs_scratch_max_abs": 7.549516567451064e-15,
+ "fit_key_readout_max_abs": 2.86102294921875e-06,
+ "l0_type5_readout_max_abs": 3.814697265625e-06,
+ "alpha1_equals_identity_max_abs": 3.469446951953614e-18,
+ "nominal_fit_mean_increase_per_unit": {
+  "0.0": 1.0,
+  "0.5": 1.0,
+  "0.8": 0.9999999999999999,
+  "0.9": 1.0,
+  "0.95": 1.0,
+  "0.98": 0.9999999999999998,
+  "0.99": 0.9999999999999998,
+  "0.995": 1.0,
+  "0.999": 0.9999999999999998,
+  "1.0": 0.9999999999999999
+ },
+ "alpha0_vs_tune_v1_preservation_max_abs": 3.4763858458575214e-14,
+ "alpha1_vs_tune_v1_identity_max_abs": 3.469446951953614e-18,
+ "edit_only_row_entries_changed_all": true,
+ "edit_regression_unchanged_all": true,
+ "edit_analytic_delta_max_abs": 7.62939453125e-06,
+ "traced_postprocess_equals_model_all": true
+}
+alpha 0      held-out boost/unit 0.165  hard-bg drift/unit 0.121  ratio 1.357
+alpha 0.5    held-out boost/unit 0.387  hard-bg drift/unit 0.286  ratio 1.352
+alpha 0.8    held-out boost/unit 0.531  hard-bg drift/unit 0.427  ratio 1.244
+alpha 0.9    held-out boost/unit 0.620  hard-bg drift/unit 0.530  ratio 1.171
+alpha 0.95   held-out boost/unit 0.700  hard-bg drift/unit 0.628  ratio 1.115
+alpha 0.98   held-out boost/unit 0.789  hard-bg drift/unit 0.746  ratio 1.058
+alpha 0.99   held-out boost/unit 0.841  hard-bg drift/unit 0.821  ratio 1.025
+alpha 0.995  held-out boost/unit 0.880  hard-bg drift/unit 0.878  ratio 1.002
+alpha 0.999  held-out boost/unit 0.923  hard-bg drift/unit 0.945  ratio 0.977
+alpha 1      held-out boost/unit 0.937  hard-bg drift/unit 0.967  ratio 0.969
+wrote /home/aryan/Repos/wsp-replication/research/audit/rome_edit_tradeoff_tune_v1.json, _summary.md, _fit.svg, _check.svg; checks PASSED

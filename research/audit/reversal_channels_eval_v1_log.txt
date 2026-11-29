@@ -1,0 +1,222 @@
+[eval 1/193] image 1818: 5 pairs
+[eval 2/193] image 4134: 10 pairs
+[eval 3/193] image 8532: 19 pairs
+[eval 4/193] image 10764: 59 pairs
+[eval 5/193] image 12639: 30 pairs
+[eval 6/193] image 13201: 58 pairs
+[eval 7/193] image 15278: 16 pairs
+[eval 8/193] image 16249: 43 pairs
+[eval 9/193] image 17178: 78 pairs
+[eval 10/193] image 22892: 11 pairs
+[eval 11/193] image 22935: 17 pairs
+[eval 12/193] image 33109: 66 pairs
+[eval 13/193] image 38118: 78 pairs
+[eval 14/193] image 39405: 25 pairs
+[eval 15/193] image 45090: 74 pairs
+[eval 16/193] image 47121: 23 pairs
+[eval 17/193] image 50006: 60 pairs
+[eval 18/193] image 51008: 8 pairs
+[eval 19/193] image 51598: 79 pairs
+[eval 20/193] image 51961: 80 pairs
+[eval 21/193] image 53505: 80 pairs
+[eval 22/193] image 54931: 46 pairs
+[eval 23/193] image 62353: 57 pairs
+[eval 24/193] image 66771: 3 pairs
+[eval 25/193] image 73326: 13 pairs
+[eval 26/193] image 76416: 51 pairs
+[eval 27/193] image 79651: 21 pairs
+[eval 28/193] image 80671: 70 pairs
+[eval 29/193] image 81394: 31 pairs
+[eval 30/193] image 98520: 40 pairs
+[eval 31/193] image 99182: 25 pairs
+[eval 32/193] image 99810: 11 pairs
+[eval 33/193] image 110359: 79 pairs
+[eval 34/193] image 110638: 15 pairs
+[eval 35/193] image 112997: 29 pairs
+[eval 36/193] image 127494: 36 pairs
+[eval 37/193] image 130386: 63 pairs
+[eval 38/193] image 130566: 55 pairs
+[eval 39/193] image 147729: 11 pairs
+[eval 40/193] image 148620: 42 pairs
+[eval 41/193] image 156076: 8 pairs
+[eval 42/193] image 159458: 52 pairs
+[eval 43/193] image 161032: 74 pairs
+[eval 44/193] image 161128: 69 pairs
+[eval 45/193] image 163117: 21 pairs
+[eval 46/193] image 163611: 2 pairs
+[eval 47/193] image 165039: 42 pairs
+[eval 48/193] image 170116: 5 pairs
+[eval 49/193] image 174018: 5 pairs
+[eval 50/193] image 174371: 29 pairs
+[eval 51/193] image 177539: 21 pairs
+[eval 52/193] image 177893: 36 pairs
+[eval 53/193] image 179214: 42 pairs
+[eval 54/193] image 179653: 70 pairs
+[eval 55/193] image 183049: 15 pairs
+[eval 56/193] image 186929: 2 pairs
+[eval 57/193] image 189475: 1 pairs
+[eval 58/193] image 189698: 64 pairs
+[eval 59/193] image 191471: 41 pairs
+[eval 60/193] image 191614: 57 pairs
+[eval 61/193] image 191761: 32 pairs
+[eval 62/193] image 199310: 49 pairs
+[eval 63/193] image 201775: 56 pairs
+[eval 64/193] image 202228: 76 pairs
+[eval 65/193] image 206025: 27 pairs
+[eval 66/193] image 213171: 58 pairs
+[eval 67/193] image 214200: 32 pairs
+[eval 68/193] image 216739: 44 pairs
+[eval 69/193] image 217614: 80 pairs
+[eval 70/193] image 223130: 66 pairs
+[eval 71/193] image 223955: 71 pairs
+[eval 72/193] image 226592: 38 pairs
+[eval 73/193] image 229216: 11 pairs
+[eval 74/193] image 230450: 45 pairs
+[eval 75/193] image 231527: 1 pairs
+[eval 76/193] image 235241: 18 pairs
+[eval 77/193] image 236308: 51 pairs
+[eval 78/193] image 237316: 54 pairs
+[eval 79/193] image 238013: 61 pairs
+[eval 80/193] image 241602: 59 pairs
+[eval 81/193] image 243344: 54 pairs
+[eval 82/193] image 244099: 72 pairs
+[eval 83/193] image 247838: 72 pairs
+[eval 84/193] image 251572: 5 pairs
+[eval 85/193] image 257624: 41 pairs
+[eval 86/193] image 261061: 43 pairs
+[eval 87/193] image 261161: 24 pairs
+[eval 88/193] image 267940: 59 pairs
+[eval 89/193] image 273617: 80 pairs
+[eval 90/193] image 276804: 70 pairs
+[eval 91/193] image 277051: 19 pairs
+[eval 92/193] image 279769: 70 pairs
+[eval 93/193] image 280918: 9 pairs
+[eval 94/193] image 283412: 12 pairs
+[eval 95/193] image 286907: 67 pairs
+[eval 96/193] image 289059: 14 pairs
+[eval 97/193] image 290293: 43 pairs
+[eval 98/193] image 290833: 20 pairs
+[eval 99/193] image 293044: 6 pairs
+[eval 100/193] image 294350: 19 pairs
+[eval 101/193] image 296649: 33 pairs
+[eval 102/193] image 297396: 5 pairs
+[eval 103/193] image 299720: 30 pairs
+[eval 104/193] image 304291: 86 pairs
+[eval 105/193] image 304560: 52 pairs
+[eval 106/193] image 306582: 55 pairs
+[eval 107/193] image 314541: 60 pairs
+[eval 108/193] image 320696: 87 pairs
+[eval 109/193] image 323355: 42 pairs
+[eval 110/193] image 323799: 33 pairs
+[eval 111/193] image 324158: 77 pairs
+[eval 112/193] image 326462: 11 pairs
+[eval 113/193] image 329827: 78 pairs
+[eval 114/193] image 330369: 31 pairs
+[eval 115/193] image 331075: 22 pairs
+[eval 116/193] image 335450: 45 pairs
+[eval 117/193] image 338625: 55 pairs
+[eval 118/193] image 344816: 52 pairs
+[eval 119/193] image 345361: 16 pairs
+[eval 120/193] image 352684: 42 pairs
+[eval 121/193] image 356498: 20 pairs
+[eval 122/193] image 357238: 93 pairs
+[eval 123/193] image 361103: 33 pairs
+[eval 124/193] image 363188: 35 pairs
+[eval 125/193] image 376900: 28 pairs
+[eval 126/193] image 377368: 15 pairs
+[eval 127/193] image 378515: 14 pairs
+[eval 128/193] image 384808: 26 pairs
+[eval 129/193] image 390301: 81 pairs
+[eval 130/193] image 402346: 47 pairs
+[eval 131/193] image 403565: 56 pairs
+[eval 132/193] image 405972: 32 pairs
+[eval 133/193] image 407002: 48 pairs
+[eval 134/193] image 407403: 49 pairs
+[eval 135/193] image 407825: 23 pairs
+[eval 136/193] image 408112: 50 pairs
+[eval 137/193] image 408774: 66 pairs
+[eval 138/193] image 417043: 87 pairs
+[eval 139/193] image 418961: 41 pairs
+[eval 140/193] image 423229: 60 pairs
+[eval 141/193] image 430048: 70 pairs
+[eval 142/193] image 430056: 33 pairs
+[eval 143/193] image 434996: 2 pairs
+[eval 144/193] image 439426: 25 pairs
+[eval 145/193] image 439593: 22 pairs
+[eval 146/193] image 439994: 15 pairs
+[eval 147/193] image 443844: 82 pairs
+[eval 148/193] image 447187: 33 pairs
+[eval 149/193] image 448256: 12 pairs
+[eval 150/193] image 450686: 22 pairs
+[eval 151/193] image 451084: 63 pairs
+[eval 152/193] image 451090: 58 pairs
+[eval 153/193] image 461573: 45 pairs
+[eval 154/193] image 464358: 41 pairs
+[eval 155/193] image 465718: 16 pairs
+[eval 156/193] image 473406: 36 pairs
+[eval 157/193] image 474167: 12 pairs
+[eval 158/193] image 475572: 16 pairs
+[eval 159/193] image 478393: 6 pairs
+[eval 160/193] image 478721: 45 pairs
+[eval 161/193] image 479126: 25 pairs
+[eval 162/193] image 480985: 17 pairs
+[eval 163/193] image 485424: 39 pairs
+[eval 164/193] image 485895: 118 pairs
+[eval 165/193] image 488385: 24 pairs
+[eval 166/193] image 489046: 61 pairs
+[eval 167/193] image 491216: 16 pairs
+[eval 168/193] image 491757: 14 pairs
+[eval 169/193] image 492110: 14 pairs
+[eval 170/193] image 492992: 50 pairs
+[eval 171/193] image 493442: 34 pairs
+[eval 172/193] image 496954: 17 pairs
+[eval 173/193] image 500464: 49 pairs
+[eval 174/193] image 504711: 26 pairs
+[eval 175/193] image 510329: 61 pairs
+[eval 176/193] image 512657: 27 pairs
+[eval 177/193] image 521052: 11 pairs
+[eval 178/193] image 526256: 69 pairs
+[eval 179/193] image 533206: 19 pairs
+[eval 180/193] image 535608: 44 pairs
+[eval 181/193] image 543043: 26 pairs
+[eval 182/193] image 550691: 25 pairs
+[eval 183/193] image 552612: 53 pairs
+[eval 184/193] image 553731: 14 pairs
+[eval 185/193] image 553788: 28 pairs
+[eval 186/193] image 554579: 17 pairs
+[eval 187/193] image 554838: 71 pairs
+[eval 188/193] image 559513: 22 pairs
+[eval 189/193] image 561958: 53 pairs
+[eval 190/193] image 568213: 54 pairs
+[eval 191/193] image 572517: 47 pairs
+[eval 192/193] image 572555: 43 pairs
+[eval 193/193] image 581781: 10 pairs
+# Reversal channels: frozen evaluation on [3000:3200] (v1)
+
+Manifest `research/audit/reversal_channels_manifest_v1.json`. Prior exposure: [3000:3200] rows were used by shortlist_fresh_v1 (MAE and aggregate sign agreement) and by the frozen cancellation test (cancellation_frozen_v1: reversal counts, 302 in 99 images, and flag performance from the three shortlist contributions). No contribution of any channel outside {229, 173, 43} has been saved or analysed on this slice; the fresh test computed the 672-channel sum only as a reconstruction check.
+
+Gate: replay vs saved rows {'sum_vs_measured_max_abs': 6.0041719434078544e-06, 'explicit_vs_real_max_abs': 7.62939453125e-06, 'S_vs_saved_max_abs': 0.0, 'shortlist_channels_vs_saved_max_abs': 0.0, 'M_vs_saved_max_abs': 0.0, 'unmatched_pairs': 0, 'pairs': 7669, 'saved_pairs': 7669, 'passed': True}.
+
+Frozen list L [621, 255, 554, 596, 135]; control C [653, 484, 65, 331, 402]. 302 reversal pairs in 99 images.
+
+## Recurrence: substantial. Specificity: reversal-specific.
+
+- E_L (share of R explained by L) 0.799 [0.731, 0.867]
+- E_C (magnitude control) -0.037 [-0.114, 0.039]
+- E_L − E_C +0.836 [0.705, 0.969]
+- oracle top-5 per pair 1.435 [1.343, 1.528]; E_L/O 0.557
+- reversal images with positive list share 0.980
+- by reversal type {'S-M+': {'pairs': 199, 'images': 77, 'E_L': 0.9089804099177228}, 'S+M-': {'pairs': 103, 'images': 61, 'E_L': 0.6582240759484153}}
+- list contribution aligned to sign(R): {'reversal': 0.7349432256565299, 'non_reversal_nonzero_S': 0.8941951809159309}
+
+## Sign recovery (descriptive): S + set contributions in M's 0.05-rule category, reversal pairs
+
+| set | direction | evaluation recovered / pairs | images with a recovery / images | discovery (in-sample) |
+|---|---|---:|---:|---:|
+| list | all | 273 / 302 (0.904) | 88 / 99 | 61 / 67 (0.910) |
+| list | S-M+ | 188 / 199 (0.945) | 70 / 77 | 44 / 46 (0.957) |
+| list | S+M- | 85 / 103 (0.825) | 49 / 61 | 17 / 21 (0.810) |
+| control | all | 70 / 302 (0.232) | 45 / 99 | 16 / 67 (0.239) |
+| control | S-M+ | 35 / 199 (0.176) | 24 / 77 | 7 / 46 (0.152) |
+| control | S+M- | 35 / 103 (0.340) | 26 / 61 | 9 / 21 (0.429) |
+wrote research/audit/reversal_channels_eval_v1.json, research/audit/reversal_channels_eval_v1_summary.md, research/audit/reversal_channels_eval_vectors_v1.npz

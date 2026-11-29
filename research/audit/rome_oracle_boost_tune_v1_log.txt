@@ -1,0 +1,93 @@
+24 target objects in 21 images
+[1/24] fit image 5037 ann 1276505 nms           min boost 1.000 clean 1.000 lost@min 0 0s
+[2/24] fit image 16228 ann 1703142 nms           min boost 1.500 clean 1.500 lost@min 0 1s
+[3/24] fit image 47740 ann 1269043 score_ranking min boost 1.500 clean 1.500 lost@min 0 1s
+[4/24] fit image 61268 ann 205534 score_ranking min boost 1.500 clean 1.500 lost@min 0 1s
+[5/24] fit image 105912 ann 552296 score_ranking min boost 1.500 clean 1.500 lost@min 0 2s
+[6/24] fit image 105912 ann 553182 nms           min boost 1.000 clean 1.000 lost@min 0 2s
+[7/24] fit image 156071 ann 2018032 score_ranking min boost 0.250 clean 0.250 lost@min 0 3s
+[8/24] fit image 326248 ann 1265901 score_ranking min boost 0.250 clean 0.250 lost@min 0 3s
+[9/24] fit image 342397 ann 472686 nms           min boost 1.000 clean 1.000 lost@min 0 3s
+[10/24] fit image 367095 ann 1700890 score_ranking min boost 5.000 clean 5.000 lost@min 0 4s
+[11/24] fit image 383842 ann 1750914 score_ranking min boost 1.500 clean 1.500 lost@min 0 4s
+[12/24] fit image 392722 ann 238150 score_ranking min boost 0.250 clean 0.250 lost@min 0 5s
+[13/24] fit image 414673 ann 534572 score_ranking min boost 0.500 clean 0.500 lost@min 0 5s
+[14/24] fit image 417249 ann 526050 nms           min boost 0.250 clean 0.250 lost@min 0 5s
+[15/24] fit image 555050 ann 184327 score_ranking min boost 1.000 clean 1.000 lost@min 0 6s
+[16/24] fit image 569030 ann 2003285 nms           min boost 1.000 clean 1.000 lost@min 0 6s
+[17/24] check image 31118 ann 2152737 nms           min boost 0.250 clean 0.250 lost@min 0 7s
+[18/24] check image 79969 ann 2008882 nms           min boost 0.250 clean 0.250 lost@min 0 7s
+[19/24] check image 140203 ann 1263676 score_ranking min boost 0.500 clean 0.500 lost@min 0 8s
+[20/24] check image 434459 ann 2021368 score_ranking min boost 2.000 clean 2.000 lost@min 0 8s
+[21/24] check image 434459 ann 2030149 score_ranking min boost 0.500 clean 0.500 lost@min 0 9s
+[22/24] check image 436617 ann 1685926 score_ranking min boost 0.500 clean 0.500 lost@min 0 9s
+[23/24] check image 436617 ann 1697963 score_ranking min boost 0.250 clean 0.250 lost@min 0 10s
+[24/24] check image 511384 ann 1249895 score_ranking min boost 2.000 clean 2.000 lost@min 0 10s
+{
+ "tuning_split_sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c",
+ "protected_slices_untouched": [
+  "heldout_500_1500",
+  "reserve_1500_2500",
+  "pilots_2500_3000",
+  "corrected_circuit_3000_3200"
+ ],
+ "baseline_matches_model_output_all": true,
+ "anchor_still_argmax_all": true,
+ "baseline_target_unmatched_all": true,
+ "baseline_stage_matches_census_all": true,
+ "boost_changes_one_logit_only_all": true,
+ "delta0_identical_to_baseline_all": true,
+ "max_decoded_iou_abs_diff": 0.0,
+ "max_person_logit_abs_diff": 0.0,
+ "max_p_correct_abs_diff": 0.0,
+ "one_to_one": "asserted in every matching call"
+}
+{
+ "fit": {
+  "score_ranking": {
+   "objects": 10,
+   "recovered_at_any_boost": 10,
+   "median_min_boost": 1.25,
+   "recovered_clean_at_some_boost": 10,
+   "collateral_loss_at_min_boost": 0
+  },
+  "nms": {
+   "objects": 6,
+   "recovered_at_any_boost": 6,
+   "median_min_boost": 1.0,
+   "recovered_clean_at_some_boost": 6,
+   "collateral_loss_at_min_boost": 0
+  },
+  "all": {
+   "objects": 16,
+   "recovered_at_any_boost": 16,
+   "median_min_boost": 1.0,
+   "recovered_clean_at_some_boost": 16,
+   "collateral_loss_at_min_boost": 0
+  }
+ },
+ "check": {
+  "score_ranking": {
+   "objects": 6,
+   "recovered_at_any_boost": 6,
+   "median_min_boost": 0.5,
+   "recovered_clean_at_some_boost": 6,
+   "collateral_loss_at_min_boost": 0
+  },
+  "nms": {
+   "objects": 2,
+   "recovered_at_any_boost": 2,
+   "median_min_boost": 0.25,
+   "recovered_clean_at_some_boost": 2,
+   "collateral_loss_at_min_boost": 0
+  },
+  "all": {
+   "objects": 8,
+   "recovered_at_any_boost": 8,
+   "median_min_boost": 0.5,
+   "recovered_clean_at_some_boost": 8,
+   "collateral_loss_at_min_boost": 0
+  }
+ }
+}
+wrote /home/aryan/Repos/wsp-replication/research/audit/rome_oracle_boost_tune_v1.json and /home/aryan/Repos/wsp-replication/research/audit/rome_oracle_boost_tune_v1_summary.md; checks PASSED

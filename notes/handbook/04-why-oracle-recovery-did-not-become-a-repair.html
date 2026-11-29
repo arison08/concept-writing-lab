@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Why oracle recovery didn't become a practical repair</title>
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+
+<p class="nav"><a href="00-start-here.html">Start here</a> · <a href="01-how-ssdlite-makes-a-detection.html">1. Detection</a> · <a href="02-tracing-channel-229.html">2. Channel 229</a> · <a href="03-testing-the-explanation.html">3. Testing</a> · <b>4. Oracle to repair</b></p>
+
+<h1>4. Why oracle recovery didn't become a practical repair</h1>
+<p class="sub">The ROME-style classification track, from feasibility census to anchor selector. Written 2026-11-30 from the saved tuning and confirmation artifacts.</p>
+
+<p>This track is separate from channel 229. Chapters 2–3 concern box regression. Here the failure is classification: a small person whose anchor already has a usable box but too little person evidence to survive post-processing. The question was whether a weight edit can fix such misses without adding false positives. Ground truth could locate a fixable miss, and a one-logit boost at that anchor fixed it. Every deployable way of choosing where to boost recovered almost nothing at the agreed false-positive budget.</p>
+
+<h2>4.1 Feasibility census</h2>
+<p>The 500 tuning images [0:500] were split by image into 250 fit and 250 check (seed 20261130, <a href="../../research/audit/rome_feasibility_split.json">split file</a>). For every small object the census selected the anchor whose decoded box best overlaps it (ground truth used, class scores ignored), then sorted the object into groups <span class="tune">[TUNING]</span>:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>group</th><th>meaning</th><th class="n">fit</th><th class="n">check</th></tr>
+<tr><td>1 no usable box</td><td>no decoded box reaches IoU 0.5</td><td class="n">558</td><td class="n">391</td></tr>
+<tr><td>2 usable, weak, miss</td><td>box ok, correct class outranked or below threshold, final miss</td><td class="n">101</td><td class="n">70</td></tr>
+<tr><td>3 usable, weak, rescued</td><td>weak at that anchor, matched anyway</td><td class="n">9</td><td class="n">16</td></tr>
+<tr><td>4 usable, strong, miss</td><td>correct class top-ranked, still missed</td><td class="n">79</td><td class="n">40</td></tr>
+<tr><td>5 usable, strong, hit</td><td>detected</td><td class="n">233</td><td class="n">160</td></tr>
+<tr><td colspan="2">all small, non-crowd objects</td><td class="n">980</td><td class="n">677</td></tr>
+</table>
+<p>Three findings shaped the rest of the track. First, <b>most small misses have no usable box</b> (558 of 980 fit), so no classification edit can recover them. Second, group 2 was spread over more than 100 class × level × type cells, all at level 0. The best fit cell, person / L0 / tall 1:3, held only 5 objects in 4 images, so no single cell supported a rank-one edit. Third, <b>misses were outranked, not below the threshold</b>. 90 of 101 fit weak misses had p &gt; 0.001. Their candidates were lost to the per-class top-300 cut (47) or the 300-detection cap (32), and the cap was binding in 499 of 500 images. <a href="../../research/audit/rome_feasibility_tune_v1_summary.md">[census summary]</a></p>
+<p>The person / L0 / tall 1:3 cell was then chosen <span class="posthoc">[POST HOC]</span>, after both halves had been seen. Counting groups 2 and 4 together, it holds 16 fit misses in 15 images and 8 check misses in 6. That pool of 24 is the target set for everything below.</p>
+
+<h2>4.2 Single-anchor oracle</h2>
+<p>For each target, the oracle raised only the census anchor's raw person logit, with all other logits and all boxes fixed, and reran softmax, top-k, NMS, the cap, and matching. Each target was boosted alone <span class="tune">[TUNING]</span> <span class="posthoc">[POST HOC]</span>.</p>
+<ul>
+<li>Every target was recovered at some grid value: 24 of 24 in 21 images, covering 16 score-ranking and 8 NMS losses. No previously matched object was lost at any target's minimum boost.</li>
+<li>A common <b>+1.5</b> boost recovered 21 of 24. One target needed +5.0. It started below threshold at p = 0.000384, with a background-minus-person gap of 7.76.</li>
+</ul>
+<p><a href="../../research/audit/rome_oracle_boost_tune_v1_summary.md">[oracle summary]</a></p>
+<p><b>Fresh confirmation.</b> The target definition and the fixed +1.5 boost were registered, and the oracle was rerun on [3200:4000] <span class="fresh">[FRESH]</span>. That slice held 29 targets in 27 images (25 strong misses, 4 weak). The boost recovered 28 of 29 (96.6%, image bootstrap 89.3–100%): all 17 score-ranking and all 11 NMS losses. The single assignment loss stayed matched to another object. No previously matched objects were lost. All five preregistered criteria passed. <a href="../../research/audit/rome_fresh_manifest_v1.json">[manifest]</a> · <a href="../../research/audit/rome_fresh_v1_summary.md">[confirmation]</a></p>
+<p>The confirmation shows that these misses are <b>locally recoverable under oracle targeting</b>. The oracle used ground truth to pick one anchor per object and boosted one object at a time. A deployed edit has neither advantage.</p>
+
+<h2>4.3 Shared row edits</h2>
+<p>A real edit changes the shared person row for type 5 at level 0 (row 456), which every cell's tall anchor reads. For a feature vector x entering the 1 × 1 classifier, the person logit changes by δ·u·x:</p>
+<pre>
+bias          : the same +δ at every anchor (u·x ≡ 1)
+identity      : u = k / (k·k)          k = mean feature of the fit targets
+preservation  : solve (C + λI) u = k, then scale so u·k = 1
+                C = weighted second moment of background, look-alike,
+                    and larger-person features (λ_rel = 0.01)
+</pre>
+<p>Each edit was scaled to a mean fit-target increase of +1.5 <span class="tune">[TUNING]</span>. On the 8 check targets <a href="../../research/audit/rome_edit_tune_tune_v1_summary.md">[summary]</a>:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>edit</th><th class="n">check-target Δlogit mean [min, max]</th><th class="n">person FP ≥ 0.1</th><th class="n">small-person recall, full output</th></tr>
+<tr><td>none</td><td class="n">0</td><td class="n">1,567</td><td class="n">33.81%</td></tr>
+<tr><td>bias</td><td class="n">+1.500</td><td class="n">10,117</td><td class="n">32.38%</td></tr>
+<tr><td>identity</td><td class="n">+1.171 [0.925, 1.346]</td><td class="n">7,202</td><td class="n">32.86%</td></tr>
+<tr><td>preservation</td><td class="n">+0.139 [−0.364, 0.737]</td><td class="n">1,926</td><td class="n">33.81%</td></tr>
+</table>
+<p>The preservation edit kept false positives low but barely moved the check targets. Its fitted direction transferred weakly: leave-one-target-image-out increases averaged 0.21–0.56 across ridge strengths, against 1.41 for identity. At the no-edit person-FP budget for score 0.10, preservation gained +1.43 points of small-person recall over no edit. The interval is [−2.07, +4.53] in the run summary and [−2.13, +4.37] in the post hoc recheck, which recomputes the budget in every replicate. Post hoc comparisons against bias and identity also spanned zero <span class="posthoc">[POST HOC]</span> <a href="../../research/audit/rome_edit_tune_matched_control_recheck.json">[recheck]</a>.</p>
+
+<h3>Gross recoveries versus net recall</h3>
+<p>“Recovered three check targets” is a <b>gross</b> count. Net recall subtracts the small people the edit knocked out. Preservation recovered 4 small people (3 targets and 1 other small person) and lost 4 other small people, so whole-output small-person recall stayed at 71/210 = 33.81%. Bias recovered 7 small people and lost 10, for 68/210 = 32.38%. Every claim in this chapter is about net recall at a matched false-positive budget.</p>
+
+<h2>4.4 Shrinkage sweep</h2>
+<p>The next run interpolated between preservation and identity with A_α = (1−α)(C + 0.01 s I) + α s I, then calibrated each α on fit to a target boost <span class="tune">[TUNING]</span> <a href="../../research/audit/rome_edit_tradeoff_tune_v1_summary.md">[summary]</a>.</p>
+<ul>
+<li><b>Direction quality, within fit.</b> Held-out target boost per nominal unit was 0.165 for α = 0, 0.387 for α = 0.5, and 0.937 for identity. The boost-to-look-alike-drift ratios were 1.357, 1.352, and 0.969 (bias = 1). Preservation is cleaner per unit but weak.</li>
+<li><b>Calibration did not equalize targets.</b> At a nominal +1.0, pure preservation achieved +0.564 on check, ranging from −1.476 to +2.985, and gave 703 person FPs at score ≥ 0.30. A +0.5 bias achieved +0.500 and gave 63.</li>
+<li><b>End to end.</b> The best point at the score-0.10 budget was 50% shrinkage at calibrated +0.25: 22.38% recall vs 20.48%, a +1.90-point difference [−1.48, +5.18]. Several settings tie at 22.38%, and every interval spans zero.</li>
+</ul>
+<p>Figures: <a href="../../research/audit/rome_edit_tradeoff_tune_v1_fit.svg">fit</a> · <a href="../../research/audit/rome_edit_tradeoff_tune_v1_check.svg">check</a></p>
+
+<h2>4.5 Anchor selector</h2>
+<p>If a shared row cannot target well, the boost can be applied only at chosen anchors. Each selector ranks all 200,000 L0 tall-1:3 candidates in the 500 tuning images and boosts the top N by +1.5. The selectors are person score, a 3-feature logistic “score_margin”, a 15-feature “overlap” model, an 18-feature “full” model, and random. They were trained across 5 image folds on labels from ground truth (decoded IoU ≥ 0.5 with a missed small person). Only 44 of the 200,000 candidates were recoverable <span class="tune">[TUNING]</span> <a href="../../research/audit/rome_anchor_selector_tune_v1_summary.md">[summary]</a>.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>at net person-FP budget 50 (primary)</th><th class="n">N boosted</th><th class="n">small people recovered (gross)</th><th class="n">existing matches lost</th><th class="n">net person FP (all / ≥0.1)</th></tr>
+<tr><td>person score</td><td class="n">2,560*</td><td class="n">1</td><td class="n">4 (4 person)</td><td class="n">+34 / +14</td></tr>
+<tr><td>score_margin</td><td class="n">1,280</td><td class="n">1</td><td class="n">3</td><td class="n">+11 / +15</td></tr>
+<tr><td>overlap</td><td class="n">640</td><td class="n">1 (not a target)</td><td class="n">7</td><td class="n">+27 / +108</td></tr>
+<tr><td>full</td><td class="n">160</td><td class="n">1</td><td class="n">4 (3 person)</td><td class="n">+23 / +48</td></tr>
+<tr><td>random</td><td class="n">160</td><td class="n">0</td><td class="n">0</td><td class="n">+37 / +21</td></tr>
+<tr><td>oracle (census anchors)</td><td class="n">24</td><td class="n">21</td><td class="n">0</td><td class="n">−12 / −4</td></tr>
+</table>
+<p>* The grid's largest N was still within budget, so the budget did not bind for person score. The bootstrap differences from person score were +0 for every fitted selector, with intervals spanning zero. At budget 200, overlap recovered 6 small people against 1 for person score. It also lost 11 matches (10 person) and added 619 net person FPs at score ≥ 0.1, and it too hit the grid limit.</p>
+
+<h2>4.6 Why the 50-FP result did not justify opening [4000:5000]</h2>
+<p>[4000:5000] <span class="sealed">[SEALED]</span> is reserved for one evaluation of a fitted edit. It is the last unused part of val2017 (see the split ledger on the Start Here page). Opening it requires a candidate that has already shown a gain on tuning. The selector result gave none:</p>
+<ol>
+<li><b>No primary-endpoint gain.</b> At budget 50, every fitted selector matched person score at one gross small-person recovery. The paired intervals included zero.</li>
+<li><b>Gross recovery, unknown net.</b> The full selector recovered 1 small person and lost 3 existing person matches. The saved records do not say whether those were small, so net small-person recall at the primary budget could be anywhere from +1 to −2.</li>
+<li><b>Tiny scale.</b> One recovery out of 309 missed small persons, and 1 of the 24 census targets. The oracle recovered 21 targets with no losses. The gap is in targeting, not in the size of the boost.</li>
+<li><b>The budget metric hides score-0.1 drift.</b> The full selector's +23 net FPs at all scores became +48 at score ≥ 0.1.</li>
+</ol>
+<p>Spending the sealed slice would score a method expected to show nothing and leave no untouched data for a better candidate. All edit and selector work so far has used tuning images only, and the check half's counts have been seen.</p>
+
+<div class="calc">
+<h3 class="calc">Calculation by hand: what a +1.5 logit boost does, and gross vs net</h3>
+<p><b>(a) Boost.</b> Raising one logit by δ multiplies its softmax numerator by e^δ, which gives p′ = p·e^δ / (1 − p + p·e^δ). Take the chapter 1 example: image 105912, anchor 857, p = 0.00953 <span class="tune">[TUNING]</span>.</p>
+<pre>
+e^1.5 = 4.4817
+p·e^δ = 0.00953 × 4.4817 = 0.04271
+p′    = 0.04271 / (1 − 0.00953 + 0.04271) = 0.04271 / 1.03318 = 0.0413
+</pre>
+<p>The saved oracle value is 0.041, and the object was recovered at +1.5. The new score just clears the image's effective survival level of about 0.04. That is why +1.5 suffices for most targets but not for the one at p = 0.000384, which becomes 0.0017.</p>
+<p><b>(b) Net recall.</b> Check half: 210 small persons, 71 detected without an edit. The preservation edit gains 3 targets + 1 other small person and loses 4 small persons: 71 + 4 − 4 = 71, so 71/210 = 33.81%, unchanged. Bias gains 7 and loses 10: 68/210 = 32.38%.</p>
+</div>
+
+<div class="qa">
+<h3 class="qa">Questions</h3>
+<p><b>Q1.</b> The fresh confirmation recovered 28 of 29 targets with zero lost matches. Why doesn't that show that a +1.5 person edit at L0 tall 1:3 would improve small-person recall?</p>
+<p class="a"><b>A.</b> The oracle boosted one ground-truth-chosen anchor per object, one object at a time. A shared row edit changes every tall-1:3 anchor in every image, including background and look-alikes. The bias version of exactly +1.5 raised person FPs at score ≥ 0.1 from 1,567 to 10,117 and lowered net recall. The confirmation establishes recoverability, not a repair.</p>
+<p><b>Q2.</b> At budget 50, the full selector used 160 boosts and person score used 2,560, and both recovered one small person. Is the full selector better?</p>
+<p class="a"><b>A.</b> Not on the endpoint. Both recovered one, and the paired difference was 0 with an interval spanning zero. The full selector is more economical in boosts. It also lost 4 existing matches and added more FPs at score ≥ 0.1 (+48 vs +14). And person score's budget did not bind, so its 2,560 is a grid limit, not a budget-limited cutoff.</p>
+</div>
+
+<div class="links">
+<h3 class="links">Scripts and saved results</h3>
+<ul>
+<li><a href="../../research/rome_feasibility.py">rome_feasibility.py</a> → <a href="../../research/audit/rome_feasibility_tune_v1_summary.md">census summary</a> · <a href="../../research/audit/rome_feasibility_tune_v1.json">records</a> · <a href="../../research/audit/rome_feasibility_split.json">fit/check split</a> <span class="tune">[TUNING]</span></li>
+<li><a href="../../research/rome_oracle_boost.py">rome_oracle_boost.py</a> → <a href="../../research/audit/rome_oracle_boost_smoke_summary.md">smoke</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/rome_oracle_boost_tune_v1_summary.md">tune_v1</a> <span class="tune">[TUNING]</span></li>
+<li><a href="../../research/rome_fresh_confirm.py">rome_fresh_confirm.py</a> → <a href="../../research/audit/rome_fresh_smoke_summary.md">smoke on 3 tuning images</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/rome_fresh_manifest_v1.json">manifest</a> · <a href="../../research/audit/rome_fresh_v1_summary.md">confirmation</a> <span class="fresh">[FRESH]</span></li>
+<li><a href="../../research/rome_edit_tune.py">rome_edit_tune.py</a> → <a href="../../research/audit/rome_edit_tune_smoke_summary.md">smoke</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/rome_edit_tune_tune_v1_summary.md">tune_v1</a> <span class="tune">[TUNING]</span> · <a href="../../research/audit/rome_edit_tune_matched_control_recheck.json">matched-control recheck</a> <span class="posthoc">[POST HOC]</span></li>
+<li><a href="../../research/rome_edit_tradeoff.py">rome_edit_tradeoff.py</a> → <a href="../../research/audit/rome_edit_tradeoff_smoke_summary.md">smoke</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/rome_edit_tradeoff_tune_v1_summary.md">tune_v1</a> <span class="tune">[TUNING]</span></li>
+<li><a href="../../research/rome_anchor_selector.py">rome_anchor_selector.py</a> → <a href="../../research/audit/rome_anchor_selector_smoke_summary.md">smoke</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/rome_anchor_selector_tune_v1_summary.md">tune_v1</a> · <a href="../../research/audit/rome_anchor_selector_tune_v1.json">records</a> · <a href="../../research/audit/rome_anchor_selector_tune_v1.svg">curves</a> <span class="tune">[TUNING]</span></li>
+<li>Design background: <a href="../research_track.md">research_track.md §7–10</a></li>
+</ul>
+</div>
+
+<div class="gap">
+<h3 class="gap">Gaps</h3>
+<ul>
+<li><b>Net small-person recall for the selectors is unresolved.</b> The selector records count lost matches by class but not by size, so “lost 3 person matches” cannot be split into small and larger.</li>
+<li>The budget is defined on net person FPs at all scores. A score-0.1 budget would rank the selectors differently. The script's metadata fixes the all-score definition and the primary budget of 50.</li>
+<li>The target cell was chosen post hoc on tuning. Only the oracle step has a fresh confirmation. No edit or selector has been tested off tuning.</li>
+<li>The “effective survival score ≈ 0.04” is a summary statement in STATUS, inferred from the binding cap. It is not a saved per-image quantity.</li>
+<li>No conditional (context-gated) edit has been run. research_track.md §8–9 describes one as a design only.</li>
+</ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+[25/500] image 177935 (fit) small=12 final=300 cap_binding=True 2s
+[50/500] image 93154 (fit) small=17 final=300 cap_binding=True 4s
+[75/500] image 292446 (fit) small=2 final=300 cap_binding=True 6s
+[100/500] image 303499 (fit) small=2 final=300 cap_binding=True 8s
+[125/500] image 398810 (fit) small=0 final=300 cap_binding=True 10s
+[150/500] image 492758 (fit) small=6 final=300 cap_binding=True 12s
+[175/500] image 273715 (fit) small=2 final=300 cap_binding=True 14s
+[200/500] image 321214 (fit) small=0 final=300 cap_binding=True 16s
+[225/500] image 55150 (fit) small=4 final=300 cap_binding=True 19s
+[250/500] image 173091 (fit) small=0 final=300 cap_binding=True 21s
+[275/500] image 436617 (check) small=16 final=300 cap_binding=True 23s
+[300/500] image 107851 (check) small=11 final=300 cap_binding=True 25s
+[325/500] image 451043 (check) small=1 final=300 cap_binding=True 27s
+[350/500] image 258541 (check) small=0 final=300 cap_binding=True 29s
+[375/500] image 15254 (check) small=0 final=300 cap_binding=True 31s
+[400/500] image 425226 (check) small=8 final=300 cap_binding=True 33s
+[425/500] image 195918 (check) small=1 final=300 cap_binding=True 35s
+[450/500] image 108026 (check) small=0 final=300 cap_binding=True 37s
+[475/500] image 51976 (check) small=2 final=300 cap_binding=True 39s
+[500/500] image 449190 (check) small=0 final=300 cap_binding=True 41s
+{
+ "tuning_split": {
+  "matches_independent_rebuild": true,
+  "size_500": true,
+  "unique": true,
+  "disjoint_from_heldout_500_1500": true,
+  "disjoint_from_reserve_1500_2500": true,
+  "person_images": 277,
+  "baseline_tune_n_images_matches": true,
+  "baseline_tune_person_images_matches": true,
+  "sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c"
+ },
+ "fit_check_split_file": "research/audit/rome_feasibility_split.json (written)",
+ "matching_unit_test": {
+  "one_detection_two_objects_matches_one": true,
+  "two_detections_one_object_matches_one": true,
+  "wrong_class_matches_none": true
+ },
+ "anchor_geometry_max_abs_px": 3.0517578125e-05,
+ "readout_cls_max_abs (row a*K+k vs head cls_logits)": 1.33514404296875e-05,
+ "readout_reg_max_abs (row a*4+j vs head bbox_regression)": 3.24249267578125e-05,
+ "decoded_clipped_in_frame_all": true,
+ "postprocess_same_count_all": true,
+ "postprocess_labels_equal_all": true,
+ "postprocess_box_max_abs_px": 0.0,
+ "postprocess_score_max_abs": 0.0,
+ "final_score_vs_anchor_softmax_max_abs": 0.0,
+ "one_to_one_all": true,
+ "iou_320_vs_orig_frame_max_abs": 2.4437904357910156e-06,
+ "objects_with_tied_best_anchor": 0,
+ "tolerances": {
+  "readout": 0.0001,
+  "anchor_px": 0.001,
+  "box_px": 0.001,
+  "score": 1e-06,
+  "iou_frame": 0.0001
+ }
+}
+{
+ "fit": {
+  "1_no_usable_box": 558,
+  "2_usable_weak_miss": 101,
+  "3_usable_weak_rescued": 9,
+  "4_usable_strong_miss": 79,
+  "5_usable_strong_hit": 233,
+  "total_small_eligible": 980,
+  "images_with_small": 133,
+  "3_other_anchor": 8,
+  "3_same_anchor": 1,
+  "1_no_usable_box_final_miss": 558,
+  "misses_lost_one_to_one_assignment": 1
+ },
+ "check": {
+  "1_no_usable_box": 391,
+  "2_usable_weak_miss": 70,
+  "3_usable_weak_rescued": 16,
+  "4_usable_strong_miss": 40,
+  "5_usable_strong_hit": 160,
+  "total_small_eligible": 677,
+  "images_with_small": 135,
+  "3_other_anchor": 13,
+  "3_same_anchor": 3,
+  "1_no_usable_box_final_miss": 391,
+  "misses_lost_one_to_one_assignment": 3
+ }
+}
+wrote research/audit/rome_feasibility_tune_v1.json and research/audit/rome_feasibility_tune_v1_summary.md; checks PASSED

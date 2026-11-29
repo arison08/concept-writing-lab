@@ -1,0 +1,35 @@
+{
+  "scope": "Post hoc tuning check, image bootstrap. Recompute the matched FP budget and the thresholds each replicate.",
+  "baseline_score_threshold": 0.1,
+  "bootstrap_reps": 2000,
+  "seed": 229,
+  "recall": {
+    "none": 0.20476190476190476,
+    "bias": 0.19047619047619047,
+    "identity": 0.2,
+    "preservation": 0.21904761904761905
+  },
+  "preservation_minus": {
+    "none": {
+      "difference": 0.01428571428571429,
+      "ci95": [
+        -0.021291128938495527,
+        0.04368998355350417
+      ]
+    },
+    "bias": {
+      "difference": 0.02857142857142858,
+      "ci95": [
+        -0.009807579748317257,
+        0.06498240072202166
+      ]
+    },
+    "identity": {
+      "difference": 0.019047619047619035,
+      "ci95": [
+        -0.015627045157068035,
+        0.060344827586206906
+      ]
+    }
+  }
+}

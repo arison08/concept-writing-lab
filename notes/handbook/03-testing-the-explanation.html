@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. How we tested the explanation</title>
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+
+<p class="nav"><a href="00-start-here.html">Start here</a> · <a href="01-how-ssdlite-makes-a-detection.html">1. Detection</a> · <a href="02-tracing-channel-229.html">2. Channel 229</a> · <b>3. Testing</b> · <a href="04-why-oracle-recovery-did-not-become-a-repair.html">4. Oracle to repair</a></p>
+
+<h1>3. How we tested the explanation</h1>
+<p class="sub">From a discovery-chosen three-channel shortlist to a registered fresh-image test. Written 2026-11-30 from the saved fit, validation, and fresh-test artifacts.</p>
+
+<p>Chapter 2 described the swap on the images used to choose the channels. This chapter asks whether that description predicts new cases. The claim under test is narrow. Under the joint 53+72 window swap, the summed exact contributions of channels 229, 173, and 43, plus one discovery-fitted constant, should predict the type-5 dw and dh change at each pair better than a constant that knows only the swap direction.</p>
+
+<h2>3.1 Discovery versus validation versus fresh</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>stage</th><th>images</th><th>what was decided or measured</th><th>label</th></tr>
+<tr><td>Discovery</td><td>46 images of [2900:3000], 1,762 pairs</td><td>Choose 53+72, find 173 and 43, fit the constants</td><td><span class="disc">[DISCOVERY]</span></td></tr>
+<tr><td>Validation</td><td>the other 46 images of [2900:3000], 1,883 pairs</td><td>Score the frozen shortlist. These images had been used in the boundary analysis, so this tests a held-out pair split, not fresh data.</td><td><span class="valid">[VALIDATION]</span></td></tr>
+<tr><td>Direction-only recheck</td><td>validation pairs</td><td>Baseline added after validation was seen. Its constants were fit on discovery only.</td><td><span class="posthoc">[POST HOC]</span></td></tr>
+<tr><td>Fresh test</td><td>[3000:3200], 193 of 200 images, 7,669 pairs</td><td>Manifest written before any image was read. Nothing refitted. One primary endpoint.</td><td><span class="fresh">[FRESH]</span></td></tr>
+</table>
+<p>Discovery numbers show how well the explanation fits the data it was built on. Validation shows whether the channel choice survives other pairs from the same protocol. Only the fresh test measures generalization of the corrected prediction. Every hypothesis, channel list, and constant was fixed before the stage that tests it.</p>
+
+<h2>3.2 Image-level metrics and the image bootstrap</h2>
+<p><b>MAE</b> is the mean absolute error in encoded offset units, image-weighted. Average |measured − predicted| over the pairs within an image, then average across images. One image with 118 pairs counts the same as an image with 1. <b>Sign agreement</b> treats |x| &lt; 0.05 as zero and is also image-weighted.</p>
+<p>Pairs from one image share content and cells, so they are not independent. Intervals therefore resample <b>whole images</b> with replacement. Each replicate recomputes per-image MAEs and their paired difference, and the 2.5th and 97.5th percentiles form the interval. The fresh test used 5,000 replicates with numpy seed 20261130. Validation used 2,000. An interval that excludes zero means the difference holds across images in this sample. It does not mean every pair improves.</p>
+
+<h2>3.3 The frozen three-channel shortlist</h2>
+<p>Channels 229, 173, and 43 were frozen from discovery. On validation <span class="valid">[VALIDATION]</span>, their exact summed contribution beat zero and 229 alone in all four conditions <a href="../../research/audit/shortlist_validation_validation_summary.md">[summary]</a>:</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>condition</th><th class="n">zero MAE</th><th class="n">229 alone</th><th class="n">shortlist</th><th class="n">shortlist sign agreement</th><th class="n">shortlist − 229 alone</th></tr>
+<tr><td>into_inactive dw</td><td class="n">1.391</td><td class="n">1.456</td><td class="n">0.972</td><td class="n">0.82</td><td class="n">−0.484 [−0.545, −0.426]</td></tr>
+<tr><td>into_inactive dh</td><td class="n">1.722</td><td class="n">1.770</td><td class="n">1.117</td><td class="n">0.85</td><td class="n">−0.654 [−0.736, −0.574]</td></tr>
+<tr><td>into_active dw</td><td class="n">1.377</td><td class="n">1.717</td><td class="n">1.081</td><td class="n">0.81</td><td class="n">−0.636 [−0.697, −0.579]</td></tr>
+<tr><td>into_active dh</td><td class="n">1.743</td><td class="n">1.993</td><td class="n">1.161</td><td class="n">0.92</td><td class="n">−0.832 [−0.911, −0.758]</td></tr>
+</table>
+<p>229 alone is worse than predicting zero because its sign is wrong in this intervention. Its sign agreement is 0.02–0.04. Adding 173 and 43 fixes the sign. In every condition, the shortlist's residual still points the same way as the full effect. On average it captures roughly a third of the full effect, and it underestimates the size.</p>
+
+<h2>3.4 The direction-only baseline</h2>
+<p>This baseline predicts one constant per condition: the image-weighted discovery median of the full effect. A median minimizes absolute error. It uses only the swap direction, which we already knew. For into_active dw the constant is +1.0624. On validation the raw shortlist beat this baseline in three of four conditions. It lost on into_active dw by +0.093 encoded units [0.035, 0.153] <span class="posthoc">[POST HOC]</span> <a href="../../research/audit/shortlist_validation_direction_baseline.json">[recheck]</a>. The comparison was added after validation was seen. Its constants used only discovery data.</p>
+
+<h2>3.5 The residual correction</h2>
+<p>The raw shortlist captures variation between pairs but misses the typical size. The direction-only constant captures the typical size but no variation. The correction adds the two:</p>
+<pre>
+residual   = measured change − (contribution of 229 + 173 + 43)
+constant c = image-weighted discovery median of residual, per condition
+prediction = shortlist contribution + c
+</pre>
+<p>The constants are −0.5174 (inactive dw), −0.5398 (inactive dh), +0.8632 (active dw), and +0.8442 (active dh). The 672-channel reconstruction during the discovery replay matched within 8.22 × 10⁻⁶ <span class="disc">[DISCOVERY]</span> <a href="../../research/audit/shortlist_validation_residual_fit_v1_summary.md">[fit summary]</a>. On the discovery pairs, active-width MAE was 0.763 corrected, 0.965 direction-only, and 1.075 raw. Those pairs fitted the constants, so these are in-sample numbers. The discovery smoke replayed the same code path and matched the saved fit, with MAE differences within 1.0 × 10⁻⁷. It read no fresh image <span class="smoke">[SMOKE]</span> <a href="../../research/audit/shortlist_fresh_discovery_smoke_summary.md">[smoke]</a>.</p>
+
+<h2>3.6 The fresh-image test</h2>
+<p>The manifest registered COCO val2017 [3000:3200], the fit file's SHA-256, the constants, the pairing rule, and one primary endpoint before any fresh image was read. The endpoint was the paired image-weighted MAE, corrected minus direction-only, for into_active dw. The decision rule called the correction better if the interval's upper bound fell below 0. A scan of 64 saved files found no overlap with earlier image IDs <span class="fresh">[FRESH]</span> <a href="../../research/audit/shortlist_fresh_manifest_v1.json">[manifest]</a>.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>condition</th><th class="n">raw</th><th class="n">corrected</th><th class="n">direction-only</th><th class="n">corrected − direction-only</th><th class="n">sign: raw / corr / dir</th></tr>
+<tr><td><b>into_active dw (primary)</b></td><td class="n">1.105</td><td class="n">0.790</td><td class="n">1.001</td><td class="n"><b>−0.210 [−0.224, −0.198]</b></td><td class="n">0.80 / 0.84 / 0.84</td></tr>
+<tr><td>into_active dh</td><td class="n">1.160</td><td class="n">0.863</td><td class="n">1.246</td><td class="n">−0.383 [−0.404, −0.362]</td><td class="n">0.92 / 0.84 / 0.84</td></tr>
+<tr><td>into_inactive dw</td><td class="n">1.008</td><td class="n">0.906</td><td class="n">1.270</td><td class="n">−0.365 [−0.384, −0.345]</td><td class="n">0.83 / 0.76 / 0.70</td></tr>
+<tr><td>into_inactive dh</td><td class="n">1.117</td><td class="n">1.023</td><td class="n">1.565</td><td class="n">−0.542 [−0.572, −0.513]</td><td class="n">0.84 / 0.79 / 0.69</td></tr>
+</table>
+<p>The correction had lower MAE than direction-only in all 193 contributing images. Across pairs it won 6,277 and lost 1,392 <span class="derived">[RECOUNT]</span>. The improvement, 0.210 encoded units, is about 21% of the baseline error. The raw shortlist still lost to direction-only on the primary condition (+0.104 [+0.071, +0.135]), repeating the validation result, and the correction reversed that. All reconstruction gates passed. The 672-channel sum matched the head within 8.09 × 10⁻⁶. <a href="../../research/audit/shortlist_fresh_v1_summary.md">[fresh summary]</a></p>
+<p>Sign and magnitude behave differently. On the primary condition, sign agreement is 0.84 for both corrected and direction-only. The gain is in magnitude. In the inactive conditions, the constant lowered sign agreement below the raw shortlist: 0.76 vs 0.83 for dw and 0.79 vs 0.84 for dh. Adding a negative constant to a small positive raw prediction can flip its sign.</p>
+
+<h2>3.7 What the correction predicts, and what it leaves open</h2>
+<p>The residual on fresh pairs centred where discovery put it. For into_active dw, the image-weighted median was +0.855 against the frozen +0.863, and half the residuals fell above the constant. The spread is wide, from p5 −0.610 to p95 +2.976. The model therefore predicts: <b>the three channels track which pairs move more or less than usual, and the omitted 669 channels add a roughly stable typical offset.</b> The largest losses are pairs where the omitted channels contributed far more than usual. In image 163117, cell (2, 14), the measured change was +2.340 and the raw shortlist −1.135. The omitted channels contributed +3.475, and the corrected prediction of −0.272 lost to direction-only by 1.334.</p>
+<p>Questions the correction leaves open:</p>
+<ul>
+<li><b>What the constant is made of.</b> It is a calibration number with no identified pathway. The discovery contributor ranking points to 621, 255, and 554, but no frozen test covers them.</li>
+<li><b>Why the omitted part varies.</b> The residual spans more than 3.5 units between p5 and p95. Whether that variation is predictable from the same upstream inputs is untested.</li>
+<li><b>Transfer.</b> The tests cover one intervention (the 53+72 window swap), one anchor type (5), and matched far-background cells. Other swaps, anchors, and intact-image variation are untested.</li>
+<li><b>Upstream cause.</b> The visual cue behind 53, 72, and 229 is still unknown (chapter 2).</li>
+<li><b>Detection outcome.</b> Every endpoint is an encoded offset change before NMS. No test measured final detections or AP.</li>
+</ul>
+
+<h2>3.8 Follow-up: flagging pairs where the shortlist has the wrong sign</h2>
+<p><i>Added after the rest of this chapter was written. A separate session completed this analysis on 2026-11-30.</i> The question here is which raw shortlist predictions to distrust. For each pair, S is the raw shortlist sum and Σ|c| = |c229| + |c173| + |c43|. <b>Normalized cancellation</b> r = |S| / Σ|c| is small when the three contributions nearly cancel. The alternative flag is plain magnitude |S|. Each flag marks the 20% of pairs with the smallest value, and the analysis counts the sign errors those pairs contain.</p>
+<ul>
+<li><b>Discovery</b> <span class="disc">[DISCOVERY]</span>, into_active dw, 1,762 pairs. Of 340 sign disagreements, 260 were near-zero predictions where the head moved. Magnitude catches those by construction, and it caught 269 of 340 overall against 207 for cancellation. On the subset with a nonzero prediction (|S| ≥ 0.05, chosen post hoc), cancellation caught 43 of 67 opposite-sign reversals against 32 for magnitude: +16.4 points [−7.1, +32.2]. <a href="../../research/audit/cancellation_sign_errors_v1_summary.md">[discovery summary]</a></li>
+<li><b>Frozen re-score</b> <span class="valid">[FROZEN RE-SCORE]</span>. That reversal endpoint was frozen in a manifest. It was then scored once on the saved [3000:3200] rows, which had previously been scored only for MAE and aggregate sign agreement. No images were read. Among 6,153 nonzero predictions in 193 images, 302 reversed sign. Cancellation caught 165 (54.6%) and magnitude 133 (44.0%), a difference of +10.6 points [+4.2, +17.1]. Over all sign errors, magnitude still flags more (80.0% vs 56.8%). <a href="../../research/audit/cancellation_frozen_manifest_v1.json">[manifest]</a> · <a href="../../research/audit/cancellation_frozen_v1_summary.md">[summary]</a></li>
+</ul>
+<p>Example: in the pair worked below, S = +0.2148 and Σ|c| = 0.2896 + 0.3035 + 0.2009 = 0.7940, so r = 0.27. The three channels largely cancel, yet this pair's sign was right. The flag is a warning about a class of pairs, not a verdict on any one pair. STATUS describes the result as a warning signal for this intervention and population. Which omitted channels drive the reversals is still open. The rows were not fresh images, because the slice had been used once already.</p>
+
+<div class="calc">
+<h3 class="calc">Calculation by hand: one fresh pair, three predictions</h3>
+<p>Fresh image 1818, recipient (19, 5), donor (18, 5), into_active, dw. This is the first row of <a href="../../research/audit/shortlist_fresh_v1.json">shortlist_fresh_v1.json</a> for this condition <span class="fresh">[FRESH]</span>.</p>
+<pre>
+gate 0.8798 → 0.6312, stays in (0, 6):   Δpost_229 = −0.2486
+229:  −0.2486 × 1.1646 = −0.2896      173: +0.3035      43: +0.2009
+raw shortlist  = −0.2896 + 0.3035 + 0.2009 = +0.2148
+corrected      = +0.2148 + 0.8632          = +1.0780
+direction-only =                             +1.0624
+measured       = +1.6009     (omitted 669 channels: +1.3861)
+
+abs error:  raw 1.3861    corrected 0.5229    direction-only 0.5385
+</pre>
+<p>The corrected prediction wins this pair by 0.016. All three predictions have the right sign. Check the decomposition: −0.2896 + 0.3035 + 0.2009 + 1.3861 = 1.6009. The image-level MAE averages such errors over the pair's image, then over images.</p>
+</div>
+
+<div class="qa">
+<h3 class="qa">Questions</h3>
+<p><b>Q1.</b> Why does the fresh test count “corrected lower in 193 of 193 images” and also report 1,392 pairs where the correction lost? Which number does the primary endpoint use?</p>
+<p class="a"><b>A.</b> Image MAE averages a pair's wins and losses within its image. The correction can lose individual pairs and still have the lower average in every image. The endpoint is the image-weighted paired MAE difference, −0.210, with an image-bootstrap interval. The pair count shows the per-pair spread and is not the test statistic.</p>
+<p><b>Q2.</b> The validation set was disjoint from discovery. Why was a fresh slice still needed for the corrected shortlist?</p>
+<p class="a"><b>A.</b> Three reasons. The validation images had already been used in the boundary analysis. The direction-only comparison was designed after validation results were seen. And the correction was motivated by the validation loss on into_active dw. Scoring the corrected model on validation would test it on the data that prompted it. A registered, untouched slice with one primary endpoint removes that choice.</p>
+</div>
+
+<div class="links">
+<h3 class="links">Scripts and saved results</h3>
+<ul>
+<li><a href="../../research/shortlist_validation.py">shortlist_validation.py</a> → <a href="../../research/audit/shortlist_validation_validation_summary.md">validation summary</a> <span class="valid">[VALIDATION]</span> · <a href="../../research/audit/shortlist_validation_direction_baseline.json">direction-only recheck</a> <span class="posthoc">[POST HOC]</span> · <a href="../../research/audit/shortlist_validation_residual_fit_v1_summary.md">residual fit summary</a> · <a href="../../research/audit/shortlist_validation_residual_fit_v1.json">fit rows and constants</a> <span class="disc">[DISCOVERY]</span> · <a href="../../research/audit/shortlist_validation_log.txt">log</a></li>
+<li><a href="../../research/cancellation_sign_errors.py">cancellation_sign_errors.py</a> → <a href="../../research/audit/cancellation_sign_errors_v1_summary.md">discovery summary</a> <span class="disc">[DISCOVERY]</span> · <a href="../../research/cancellation_frozen_test.py">cancellation_frozen_test.py</a> → <a href="../../research/audit/cancellation_frozen_manifest_v1.json">manifest</a> · <a href="../../research/audit/cancellation_frozen_v1_summary.md">frozen summary</a> <span class="valid">[FROZEN RE-SCORE]</span></li>
+<li><a href="../../research/shortlist_fresh_test.py">shortlist_fresh_test.py</a> → <a href="../../research/audit/shortlist_fresh_discovery_smoke_summary.md">discovery smoke</a> <span class="smoke">[SMOKE]</span> · <a href="../../research/audit/shortlist_fresh_manifest_v1.json">manifest</a> · <a href="../../research/audit/shortlist_fresh_v1_summary.md">fresh summary</a> · <a href="../../research/audit/shortlist_fresh_v1.json">fresh rows</a> · <a href="../../research/audit/shortlist_fresh_v1_records.json">cell records</a> · <a href="../../research/audit/shortlist_fresh_v1_log.txt">log</a> <span class="fresh">[FRESH]</span></li>
+<li>Commands to reproduce: <a href="../REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>, “Fresh-image test of the corrected shortlist”</li>
+<li>Background: <a href="../concepts/07-experiment-design-controls-and-uncertainty.pdf">concept 07</a>, <a href="../concepts/11-held-out-validation-and-error-metrics.pdf">11</a>, <a href="../concepts/12-direction-only-baseline.pdf">12</a>, <a href="../concepts/13-residual-correction-and-next-experiment.pdf">13</a>, <a href="../research_track.md">research_track.md §11</a></li>
+</ul>
+</div>
+
+<div class="gap">
+<h3 class="gap">Gaps</h3>
+<ul>
+<li>The fresh test supports a calibrated prediction for one intervention and one anchor type. It does not identify the pathway behind the constant.</li>
+<li>Slice [3000:3200] is now used. A later test of the same question needs new images (see the split ledger on the Start Here page).</li>
+<li>The cancellation follow-up (3.8) flags likely reversals but does not identify the omitted channels behind them. Its frozen re-score reused records from an already-scored slice.</li>
+<li>The pair win/loss counts (6,277 / 1,392) are my recount of the saved fresh rows. The saved summary reports only image counts.</li>
+</ul>
+</div>
+
+</body>
+</html>

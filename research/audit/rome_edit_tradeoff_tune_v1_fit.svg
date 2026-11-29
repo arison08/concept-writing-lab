@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="22" text-anchor="middle" font-size="15">Fit, leave one target image out of key and moment; points at nominal delta [0.5, 1.0, 1.5, 2.0, 3.0]</text>
+<rect x="60.0" y="60" width="510.0" height="310" fill="none" stroke="#999"/>
+<text x="60.0" y="386" text-anchor="middle" fill="#444">-0.12</text>
+<text x="162.0" y="386" text-anchor="middle" fill="#444">0.528</text>
+<text x="264.0" y="386" text-anchor="middle" fill="#444">1.18</text>
+<text x="366.0" y="386" text-anchor="middle" fill="#444">1.82</text>
+<text x="467.99999999999994" y="386" text-anchor="middle" fill="#444">2.47</text>
+<text x="570.0" y="386" text-anchor="middle" fill="#444">3.12</text>
+<text x="54.0" y="374.0" text-anchor="end" fill="#444">-0.18</text>
+<line x1="60.0" x2="570.0" y1="370.0" y2="370.0" stroke="#eee"/>
+<text x="54.0" y="312.0" text-anchor="end" fill="#444">0.492</text>
+<line x1="60.0" x2="570.0" y1="308.0" y2="308.0" stroke="#eee"/>
+<text x="54.0" y="250.0" text-anchor="end" fill="#444">1.16</text>
+<line x1="60.0" x2="570.0" y1="246.0" y2="246.0" stroke="#eee"/>
+<text x="54.0" y="188.0" text-anchor="end" fill="#444">1.84</text>
+<line x1="60.0" x2="570.0" y1="184.0" y2="184.0" stroke="#eee"/>
+<text x="54.0" y="126.00000000000003" text-anchor="end" fill="#444">2.51</text>
+<line x1="60.0" x2="570.0" y1="122.00000000000003" y2="122.00000000000003" stroke="#eee"/>
+<text x="54.0" y="64.0" text-anchor="end" fill="#444">3.18</text>
+<line x1="60.0" x2="570.0" y1="60.0" y2="60.0" stroke="#eee"/>
+<line x1="60.0" x2="570.0" y1="353.39285714285717" y2="353.39285714285717" stroke="#bbb" stroke-dasharray="4"/>
+<text x="315.0" y="404" text-anchor="middle">mean person-logit drift, held-out look-alike background</text>
+<text x="14.0" y="215.0" text-anchor="middle" transform="rotate(-90 14.0 215.0)">held-out target boost (LOIO)</text>
+<text x="315.0" y="52" text-anchor="middle" font-size="13">Held-out target boost vs look-alike background drift</text>
+<polyline fill="none" stroke="#2a6fdb" stroke-width="1.6" points="157.6,307.3 236.3,261.1 315.0,215.0 393.7,168.9 551.1,76.6"/>
+<circle cx="157.6" cy="307.3" r="3.2" fill="#2a6fdb"/>
+<circle cx="236.3" cy="261.1" r="3.2" fill="#2a6fdb"/>
+<circle cx="315.0" cy="215.0" r="3.2" fill="#2a6fdb"/>
+<circle cx="393.7" cy="168.9" r="3.2" fill="#2a6fdb"/>
+<circle cx="551.1" cy="76.6" r="3.2" fill="#2a6fdb"/>
+<rect x="68.0" y="65" width="10" height="10" fill="#2a6fdb"/><text x="82.0" y="74" fill="#222">bias</text>
+<polyline fill="none" stroke="#d1495b" stroke-width="1.6" points="88.4,345.8 98.0,338.2 107.5,330.6 117.1,323.0 136.1,307.9"/>
+<circle cx="88.4" cy="345.8" r="3.2" fill="#d1495b"/>
+<circle cx="98.0" cy="338.2" r="3.2" fill="#d1495b"/>
+<circle cx="107.5" cy="330.6" r="3.2" fill="#d1495b"/>
+<circle cx="117.1" cy="323.0" r="3.2" fill="#d1495b"/>
+<circle cx="136.1" cy="307.9" r="3.2" fill="#d1495b"/>
+<rect x="68.0" y="80" width="10" height="10" fill="#d1495b"/><text x="82.0" y="89" fill="#222">α=0</text>
+<polyline fill="none" stroke="#1b998b" stroke-width="1.6" points="101.4,335.5 124.0,317.6 146.5,299.8 169.1,281.9 214.2,246.2"/>
+<circle cx="101.4" cy="335.5" r="3.2" fill="#1b998b"/>
+<circle cx="124.0" cy="317.6" r="3.2" fill="#1b998b"/>
+<circle cx="146.5" cy="299.8" r="3.2" fill="#1b998b"/>
+<circle cx="169.1" cy="281.9" r="3.2" fill="#1b998b"/>
+<circle cx="214.2" cy="246.2" r="3.2" fill="#1b998b"/>
+<rect x="68.0" y="95" width="10" height="10" fill="#1b998b"/><text x="82.0" y="104" fill="#222">α=0.5</text>
+<polyline fill="none" stroke="#edae49" stroke-width="1.6" points="112.5,328.9 146.1,304.4 179.7,279.9 213.3,255.4 280.5,206.4"/>
+<circle cx="112.5" cy="328.9" r="3.2" fill="#edae49"/>
+<circle cx="146.1" cy="304.4" r="3.2" fill="#edae49"/>
+<circle cx="179.7" cy="279.9" r="3.2" fill="#edae49"/>
+<circle cx="213.3" cy="255.4" r="3.2" fill="#edae49"/>
+<circle cx="280.5" cy="206.4" r="3.2" fill="#edae49"/>
+<rect x="68.0" y="110" width="10" height="10" fill="#edae49"/><text x="82.0" y="119" fill="#222">α=0.8</text>
+<polyline fill="none" stroke="#7b2cbf" stroke-width="1.6" points="120.6,324.8 162.3,296.1 203.9,267.5 245.6,238.9 329.0,181.7"/>
+<circle cx="120.6" cy="324.8" r="3.2" fill="#7b2cbf"/>
+<circle cx="162.3" cy="296.1" r="3.2" fill="#7b2cbf"/>
+<circle cx="203.9" cy="267.5" r="3.2" fill="#7b2cbf"/>
+<circle cx="245.6" cy="238.9" r="3.2" fill="#7b2cbf"/>
+<circle cx="329.0" cy="181.7" r="3.2" fill="#7b2cbf"/>
+<rect x="68.0" y="125" width="10" height="10" fill="#7b2cbf"/><text x="82.0" y="134" fill="#222">α=0.9</text>
+<polyline fill="none" stroke="#5c677d" stroke-width="1.6" points="128.3,321.1 177.7,288.8 227.1,256.5 276.5,224.3 375.4,159.7"/>
+<circle cx="128.3" cy="321.1" r="3.2" fill="#5c677d"/>
+<circle cx="177.7" cy="288.8" r="3.2" fill="#5c677d"/>
+<circle cx="227.1" cy="256.5" r="3.2" fill="#5c677d"/>
+<circle cx="276.5" cy="224.3" r="3.2" fill="#5c677d"/>
+<circle cx="375.4" cy="159.7" r="3.2" fill="#5c677d"/>
+<rect x="68.0" y="140" width="10" height="10" fill="#5c677d"/><text x="82.0" y="149" fill="#222">α=0.95</text>
+<polyline fill="none" stroke="#00798c" stroke-width="1.6" points="137.6,317.0 196.3,280.6 255.0,244.2 313.7,207.9 431.0,135.1"/>
+<circle cx="137.6" cy="317.0" r="3.2" fill="#00798c"/>
+<circle cx="196.3" cy="280.6" r="3.2" fill="#00798c"/>
+<circle cx="255.0" cy="244.2" r="3.2" fill="#00798c"/>
+<circle cx="313.7" cy="207.9" r="3.2" fill="#00798c"/>
+<circle cx="431.0" cy="135.1" r="3.2" fill="#00798c"/>
+<rect x="68.0" y="155" width="10" height="10" fill="#00798c"/><text x="82.0" y="164" fill="#222">α=0.98</text>
+<polyline fill="none" stroke="#e36414" stroke-width="1.6" points="143.5,314.6 208.1,275.8 272.7,236.9 337.3,198.1 466.5,120.5"/>
+<circle cx="143.5" cy="314.6" r="3.2" fill="#e36414"/>
+<circle cx="208.1" cy="275.8" r="3.2" fill="#e36414"/>
+<circle cx="272.7" cy="236.9" r="3.2" fill="#e36414"/>
+<circle cx="337.3" cy="198.1" r="3.2" fill="#e36414"/>
+<circle cx="466.5" cy="120.5" r="3.2" fill="#e36414"/>
+<rect x="68.0" y="170" width="10" height="10" fill="#e36414"/><text x="82.0" y="179" fill="#222">α=0.99</text>
+<polyline fill="none" stroke="#6a994e" stroke-width="1.6" points="148.0,312.8 217.2,272.2 286.3,231.6 355.4,191.0 493.7,109.8"/>
+<circle cx="148.0" cy="312.8" r="3.2" fill="#6a994e"/>
+<circle cx="217.2" cy="272.2" r="3.2" fill="#6a994e"/>
+<circle cx="286.3" cy="231.6" r="3.2" fill="#6a994e"/>
+<circle cx="355.4" cy="191.0" r="3.2" fill="#6a994e"/>
+<circle cx="493.7" cy="109.8" r="3.2" fill="#6a994e"/>
+<rect x="68.0" y="185" width="10" height="10" fill="#6a994e"/><text x="82.0" y="194" fill="#222">α=0.995</text>
+<polyline fill="none" stroke="#9e2a2b" stroke-width="1.6" points="153.3,310.8 227.7,268.2 302.1,225.6 376.5,183.0 525.3,97.8"/>
+<circle cx="153.3" cy="310.8" r="3.2" fill="#9e2a2b"/>
+<circle cx="227.7" cy="268.2" r="3.2" fill="#9e2a2b"/>
+<circle cx="302.1" cy="225.6" r="3.2" fill="#9e2a2b"/>
+<circle cx="376.5" cy="183.0" r="3.2" fill="#9e2a2b"/>
+<circle cx="525.3" cy="97.8" r="3.2" fill="#9e2a2b"/>
+<rect x="68.0" y="200" width="10" height="10" fill="#9e2a2b"/><text x="82.0" y="209" fill="#222">α=0.999</text>
+<polyline fill="none" stroke="#3d405b" stroke-width="1.6" points="155.0,310.2 231.1,266.9 307.2,223.7 383.3,180.5 535.5,94.0"/>
+<circle cx="155.0" cy="310.2" r="3.2" fill="#3d405b"/>
+<circle cx="231.1" cy="266.9" r="3.2" fill="#3d405b"/>
+<circle cx="307.2" cy="223.7" r="3.2" fill="#3d405b"/>
+<circle cx="383.3" cy="180.5" r="3.2" fill="#3d405b"/>
+<circle cx="535.5" cy="94.0" r="3.2" fill="#3d405b"/>
+<rect x="68.0" y="215" width="10" height="10" fill="#3d405b"/><text x="82.0" y="224" fill="#222">identity (α=1)</text>
+<rect x="630.0" y="60" width="510.0" height="310" fill="none" stroke="#999"/>
+<text x="630.0" y="386" text-anchor="middle" fill="#444">-0.121</text>
+<text x="732.0" y="386" text-anchor="middle" fill="#444">0.531</text>
+<text x="834.0" y="386" text-anchor="middle" fill="#444">1.18</text>
+<text x="936.0" y="386" text-anchor="middle" fill="#444">1.83</text>
+<text x="1038.0" y="386" text-anchor="middle" fill="#444">2.48</text>
+<text x="1140.0" y="386" text-anchor="middle" fill="#444">3.14</text>
+<text x="624.0" y="374.0" text-anchor="end" fill="#444">-0.18</text>
+<line x1="630.0" x2="1140.0" y1="370.0" y2="370.0" stroke="#eee"/>
+<text x="624.0" y="312.0" text-anchor="end" fill="#444">0.492</text>
+<line x1="630.0" x2="1140.0" y1="308.0" y2="308.0" stroke="#eee"/>
+<text x="624.0" y="250.0" text-anchor="end" fill="#444">1.16</text>
+<line x1="630.0" x2="1140.0" y1="246.0" y2="246.0" stroke="#eee"/>
+<text x="624.0" y="188.0" text-anchor="end" fill="#444">1.84</text>
+<line x1="630.0" x2="1140.0" y1="184.0" y2="184.0" stroke="#eee"/>
+<text x="624.0" y="126.00000000000003" text-anchor="end" fill="#444">2.51</text>
+<line x1="630.0" x2="1140.0" y1="122.00000000000003" y2="122.00000000000003" stroke="#eee"/>
+<text x="624.0" y="64.0" text-anchor="end" fill="#444">3.18</text>
+<line x1="630.0" x2="1140.0" y1="60.0" y2="60.0" stroke="#eee"/>
+<line x1="630.0" x2="1140.0" y1="353.39285714285717" y2="353.39285714285717" stroke="#bbb" stroke-dasharray="4"/>
+<text x="885.0" y="404" text-anchor="middle">95th pct drift, held-out uniform background</text>
+<text x="584.0" y="215.0" text-anchor="middle" transform="rotate(-90 584.0 215.0)">held-out target boost (LOIO)</text>
+<text x="885.0" y="52" text-anchor="middle" font-size="13">Held-out target boost vs background upper tail</text>
+<polyline fill="none" stroke="#2a6fdb" stroke-width="1.6" points="727.2,307.3 805.5,261.1 883.8,215.0 962.1,168.9 1118.7,76.6"/>
+<circle cx="727.2" cy="307.3" r="3.2" fill="#2a6fdb"/>
+<circle cx="805.5" cy="261.1" r="3.2" fill="#2a6fdb"/>
+<circle cx="883.8" cy="215.0" r="3.2" fill="#2a6fdb"/>
+<circle cx="962.1" cy="168.9" r="3.2" fill="#2a6fdb"/>
+<circle cx="1118.7" cy="76.6" r="3.2" fill="#2a6fdb"/>
+<rect x="638.0" y="65" width="10" height="10" fill="#2a6fdb"/><text x="652.0" y="74" fill="#222">bias</text>
+<polyline fill="none" stroke="#d1495b" stroke-width="1.6" points="674.7,345.8 700.4,338.2 726.2,330.6 752.0,323.0 803.6,307.9"/>
+<circle cx="674.7" cy="345.8" r="3.2" fill="#d1495b"/>
+<circle cx="700.4" cy="338.2" r="3.2" fill="#d1495b"/>
+<circle cx="726.2" cy="330.6" r="3.2" fill="#d1495b"/>
+<circle cx="752.0" cy="323.0" r="3.2" fill="#d1495b"/>
+<circle cx="803.6" cy="307.9" r="3.2" fill="#d1495b"/>
+<rect x="638.0" y="80" width="10" height="10" fill="#d1495b"/><text x="652.0" y="89" fill="#222">α=0</text>
+<polyline fill="none" stroke="#1b998b" stroke-width="1.6" points="693.8,335.5 738.8,317.6 783.7,299.8 828.7,281.9 918.5,246.2"/>
+<circle cx="693.8" cy="335.5" r="3.2" fill="#1b998b"/>
+<circle cx="738.8" cy="317.6" r="3.2" fill="#1b998b"/>
+<circle cx="783.7" cy="299.8" r="3.2" fill="#1b998b"/>
+<circle cx="828.7" cy="281.9" r="3.2" fill="#1b998b"/>
+<circle cx="918.5" cy="246.2" r="3.2" fill="#1b998b"/>
+<rect x="638.0" y="95" width="10" height="10" fill="#1b998b"/><text x="652.0" y="104" fill="#222">α=0.5</text>
+<polyline fill="none" stroke="#edae49" stroke-width="1.6" points="705.6,328.9 762.4,304.4 819.1,279.9 875.8,255.4 989.3,206.4"/>
+<circle cx="705.6" cy="328.9" r="3.2" fill="#edae49"/>
+<circle cx="762.4" cy="304.4" r="3.2" fill="#edae49"/>
+<circle cx="819.1" cy="279.9" r="3.2" fill="#edae49"/>
+<circle cx="875.8" cy="255.4" r="3.2" fill="#edae49"/>
+<circle cx="989.3" cy="206.4" r="3.2" fill="#edae49"/>
+<rect x="638.0" y="110" width="10" height="10" fill="#edae49"/><text x="652.0" y="119" fill="#222">α=0.8</text>
+<polyline fill="none" stroke="#7b2cbf" stroke-width="1.6" points="712.4,324.8 775.9,296.1 839.4,267.5 902.9,238.9 1029.9,181.7"/>
+<circle cx="712.4" cy="324.8" r="3.2" fill="#7b2cbf"/>
+<circle cx="775.9" cy="296.1" r="3.2" fill="#7b2cbf"/>
+<circle cx="839.4" cy="267.5" r="3.2" fill="#7b2cbf"/>
+<circle cx="902.9" cy="238.9" r="3.2" fill="#7b2cbf"/>
+<circle cx="1029.9" cy="181.7" r="3.2" fill="#7b2cbf"/>
+<rect x="638.0" y="125" width="10" height="10" fill="#7b2cbf"/><text x="652.0" y="134" fill="#222">α=0.9</text>
+<polyline fill="none" stroke="#5c677d" stroke-width="1.6" points="719.8,321.1 790.7,288.8 861.5,256.5 932.4,224.3 1074.2,159.7"/>
+<circle cx="719.8" cy="321.1" r="3.2" fill="#5c677d"/>
+<circle cx="790.7" cy="288.8" r="3.2" fill="#5c677d"/>
+<circle cx="861.5" cy="256.5" r="3.2" fill="#5c677d"/>
+<circle cx="932.4" cy="224.3" r="3.2" fill="#5c677d"/>
+<circle cx="1074.2" cy="159.7" r="3.2" fill="#5c677d"/>
+<rect x="638.0" y="140" width="10" height="10" fill="#5c677d"/><text x="652.0" y="149" fill="#222">α=0.95</text>
+<polyline fill="none" stroke="#00798c" stroke-width="1.6" points="725.5,317.0 802.1,280.6 878.8,244.2 955.4,207.9 1108.6,135.1"/>
+<circle cx="725.5" cy="317.0" r="3.2" fill="#00798c"/>
+<circle cx="802.1" cy="280.6" r="3.2" fill="#00798c"/>
+<circle cx="878.8" cy="244.2" r="3.2" fill="#00798c"/>
+<circle cx="955.4" cy="207.9" r="3.2" fill="#00798c"/>
+<circle cx="1108.6" cy="135.1" r="3.2" fill="#00798c"/>
+<rect x="638.0" y="155" width="10" height="10" fill="#00798c"/><text x="652.0" y="164" fill="#222">α=0.98</text>
+<polyline fill="none" stroke="#e36414" stroke-width="1.6" points="726.7,314.6 804.4,275.8 882.2,236.9 960.0,198.1 1115.5,120.5"/>
+<circle cx="726.7" cy="314.6" r="3.2" fill="#e36414"/>
+<circle cx="804.4" cy="275.8" r="3.2" fill="#e36414"/>
+<circle cx="882.2" cy="236.9" r="3.2" fill="#e36414"/>
+<circle cx="960.0" cy="198.1" r="3.2" fill="#e36414"/>
+<circle cx="1115.5" cy="120.5" r="3.2" fill="#e36414"/>
+<rect x="638.0" y="170" width="10" height="10" fill="#e36414"/><text x="652.0" y="179" fill="#222">α=0.99</text>
+<polyline fill="none" stroke="#6a994e" stroke-width="1.6" points="726.9,312.8 805.0,272.2 883.0,231.6 961.1,191.0 1117.2,109.8"/>
+<circle cx="726.9" cy="312.8" r="3.2" fill="#6a994e"/>
+<circle cx="805.0" cy="272.2" r="3.2" fill="#6a994e"/>
+<circle cx="883.0" cy="231.6" r="3.2" fill="#6a994e"/>
+<circle cx="961.1" cy="191.0" r="3.2" fill="#6a994e"/>
+<circle cx="1117.2" cy="109.8" r="3.2" fill="#6a994e"/>
+<rect x="638.0" y="185" width="10" height="10" fill="#6a994e"/><text x="652.0" y="194" fill="#222">α=0.995</text>
+<polyline fill="none" stroke="#9e2a2b" stroke-width="1.6" points="727.6,310.8 806.3,268.2 885.0,225.6 963.7,183.0 1121.1,97.8"/>
+<circle cx="727.6" cy="310.8" r="3.2" fill="#9e2a2b"/>
+<circle cx="806.3" cy="268.2" r="3.2" fill="#9e2a2b"/>
+<circle cx="885.0" cy="225.6" r="3.2" fill="#9e2a2b"/>
+<circle cx="963.7" cy="183.0" r="3.2" fill="#9e2a2b"/>
+<circle cx="1121.1" cy="97.8" r="3.2" fill="#9e2a2b"/>
+<rect x="638.0" y="200" width="10" height="10" fill="#9e2a2b"/><text x="652.0" y="209" fill="#222">α=0.999</text>
+<polyline fill="none" stroke="#3d405b" stroke-width="1.6" points="727.4,310.2 805.9,266.9 884.4,223.7 962.9,180.5 1119.9,94.0"/>
+<circle cx="727.4" cy="310.2" r="3.2" fill="#3d405b"/>
+<circle cx="805.9" cy="266.9" r="3.2" fill="#3d405b"/>
+<circle cx="884.4" cy="223.7" r="3.2" fill="#3d405b"/>
+<circle cx="962.9" cy="180.5" r="3.2" fill="#3d405b"/>
+<circle cx="1119.9" cy="94.0" r="3.2" fill="#3d405b"/>
+<rect x="638.0" y="215" width="10" height="10" fill="#3d405b"/><text x="652.0" y="224" fill="#222">identity (α=1)</text>
+</svg>

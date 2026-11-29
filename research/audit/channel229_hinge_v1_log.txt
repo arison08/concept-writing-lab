@@ -1,0 +1,272 @@
+manifest verified: protocol ec3f3d6e4bcf, 7669 pairs
+image 1818: 10 pair-directions, 10 so far
+image 4134: 20 pair-directions, 30 so far
+image 8532: 38 pair-directions, 68 so far
+image 10764: 118 pair-directions, 186 so far
+image 12639: 60 pair-directions, 246 so far
+image 13201: 116 pair-directions, 362 so far
+image 15278: 32 pair-directions, 394 so far
+image 16249: 86 pair-directions, 480 so far
+image 17178: 156 pair-directions, 636 so far
+image 22892: 22 pair-directions, 658 so far
+image 22935: 34 pair-directions, 692 so far
+image 33109: 132 pair-directions, 824 so far
+image 38118: 156 pair-directions, 980 so far
+image 39405: 50 pair-directions, 1030 so far
+image 45090: 148 pair-directions, 1178 so far
+image 47121: 46 pair-directions, 1224 so far
+image 50006: 120 pair-directions, 1344 so far
+image 51008: 16 pair-directions, 1360 so far
+image 51598: 158 pair-directions, 1518 so far
+image 51961: 160 pair-directions, 1678 so far
+image 53505: 160 pair-directions, 1838 so far
+image 54931: 92 pair-directions, 1930 so far
+image 62353: 114 pair-directions, 2044 so far
+image 66771: 6 pair-directions, 2050 so far
+image 73326: 26 pair-directions, 2076 so far
+image 76416: 102 pair-directions, 2178 so far
+image 79651: 42 pair-directions, 2220 so far
+image 80671: 140 pair-directions, 2360 so far
+image 81394: 62 pair-directions, 2422 so far
+image 98520: 80 pair-directions, 2502 so far
+image 99182: 50 pair-directions, 2552 so far
+image 99810: 22 pair-directions, 2574 so far
+image 110359: 158 pair-directions, 2732 so far
+image 110638: 30 pair-directions, 2762 so far
+image 112997: 58 pair-directions, 2820 so far
+image 127494: 72 pair-directions, 2892 so far
+image 130386: 126 pair-directions, 3018 so far
+image 130566: 110 pair-directions, 3128 so far
+image 147729: 22 pair-directions, 3150 so far
+image 148620: 84 pair-directions, 3234 so far
+image 156076: 16 pair-directions, 3250 so far
+image 159458: 104 pair-directions, 3354 so far
+image 161032: 148 pair-directions, 3502 so far
+image 161128: 138 pair-directions, 3640 so far
+image 163117: 42 pair-directions, 3682 so far
+image 163611: 4 pair-directions, 3686 so far
+image 165039: 84 pair-directions, 3770 so far
+image 170116: 10 pair-directions, 3780 so far
+image 174018: 10 pair-directions, 3790 so far
+image 174371: 58 pair-directions, 3848 so far
+image 177539: 42 pair-directions, 3890 so far
+image 177893: 72 pair-directions, 3962 so far
+image 179214: 84 pair-directions, 4046 so far
+image 179653: 140 pair-directions, 4186 so far
+image 183049: 30 pair-directions, 4216 so far
+image 186929: 4 pair-directions, 4220 so far
+image 189475: 2 pair-directions, 4222 so far
+image 189698: 128 pair-directions, 4350 so far
+image 191471: 82 pair-directions, 4432 so far
+image 191614: 114 pair-directions, 4546 so far
+image 191761: 64 pair-directions, 4610 so far
+image 199310: 98 pair-directions, 4708 so far
+image 201775: 112 pair-directions, 4820 so far
+image 202228: 152 pair-directions, 4972 so far
+image 206025: 54 pair-directions, 5026 so far
+image 213171: 116 pair-directions, 5142 so far
+image 214200: 64 pair-directions, 5206 so far
+image 216739: 88 pair-directions, 5294 so far
+image 217614: 160 pair-directions, 5454 so far
+image 223130: 132 pair-directions, 5586 so far
+image 223955: 142 pair-directions, 5728 so far
+image 226592: 76 pair-directions, 5804 so far
+image 229216: 22 pair-directions, 5826 so far
+image 230450: 90 pair-directions, 5916 so far
+image 231527: 2 pair-directions, 5918 so far
+image 235241: 36 pair-directions, 5954 so far
+image 236308: 102 pair-directions, 6056 so far
+image 237316: 108 pair-directions, 6164 so far
+image 238013: 122 pair-directions, 6286 so far
+image 241602: 118 pair-directions, 6404 so far
+image 243344: 108 pair-directions, 6512 so far
+image 244099: 144 pair-directions, 6656 so far
+image 247838: 144 pair-directions, 6800 so far
+image 251572: 10 pair-directions, 6810 so far
+image 257624: 82 pair-directions, 6892 so far
+image 261061: 86 pair-directions, 6978 so far
+image 261161: 48 pair-directions, 7026 so far
+image 267940: 118 pair-directions, 7144 so far
+image 273617: 160 pair-directions, 7304 so far
+image 276804: 140 pair-directions, 7444 so far
+image 277051: 38 pair-directions, 7482 so far
+image 279769: 140 pair-directions, 7622 so far
+image 280918: 18 pair-directions, 7640 so far
+image 283412: 24 pair-directions, 7664 so far
+image 286907: 134 pair-directions, 7798 so far
+image 289059: 28 pair-directions, 7826 so far
+image 290293: 86 pair-directions, 7912 so far
+image 290833: 40 pair-directions, 7952 so far
+image 293044: 12 pair-directions, 7964 so far
+image 294350: 38 pair-directions, 8002 so far
+image 296649: 66 pair-directions, 8068 so far
+image 297396: 10 pair-directions, 8078 so far
+image 299720: 60 pair-directions, 8138 so far
+image 304291: 172 pair-directions, 8310 so far
+image 304560: 104 pair-directions, 8414 so far
+image 306582: 110 pair-directions, 8524 so far
+image 314541: 120 pair-directions, 8644 so far
+image 320696: 174 pair-directions, 8818 so far
+image 323355: 84 pair-directions, 8902 so far
+image 323799: 66 pair-directions, 8968 so far
+image 324158: 154 pair-directions, 9122 so far
+image 326462: 22 pair-directions, 9144 so far
+image 329827: 156 pair-directions, 9300 so far
+image 330369: 62 pair-directions, 9362 so far
+image 331075: 44 pair-directions, 9406 so far
+image 335450: 90 pair-directions, 9496 so far
+image 338625: 110 pair-directions, 9606 so far
+image 344816: 104 pair-directions, 9710 so far
+image 345361: 32 pair-directions, 9742 so far
+image 352684: 84 pair-directions, 9826 so far
+image 356498: 40 pair-directions, 9866 so far
+image 357238: 186 pair-directions, 10052 so far
+image 361103: 66 pair-directions, 10118 so far
+image 363188: 70 pair-directions, 10188 so far
+image 376900: 56 pair-directions, 10244 so far
+image 377368: 30 pair-directions, 10274 so far
+image 378515: 28 pair-directions, 10302 so far
+image 384808: 52 pair-directions, 10354 so far
+image 390301: 162 pair-directions, 10516 so far
+image 402346: 94 pair-directions, 10610 so far
+image 403565: 112 pair-directions, 10722 so far
+image 405972: 64 pair-directions, 10786 so far
+image 407002: 96 pair-directions, 10882 so far
+image 407403: 98 pair-directions, 10980 so far
+image 407825: 46 pair-directions, 11026 so far
+image 408112: 100 pair-directions, 11126 so far
+image 408774: 132 pair-directions, 11258 so far
+image 417043: 174 pair-directions, 11432 so far
+image 418961: 82 pair-directions, 11514 so far
+image 423229: 120 pair-directions, 11634 so far
+image 430048: 140 pair-directions, 11774 so far
+image 430056: 66 pair-directions, 11840 so far
+image 434996: 4 pair-directions, 11844 so far
+image 439426: 50 pair-directions, 11894 so far
+image 439593: 44 pair-directions, 11938 so far
+image 439994: 30 pair-directions, 11968 so far
+image 443844: 164 pair-directions, 12132 so far
+image 447187: 66 pair-directions, 12198 so far
+image 448256: 24 pair-directions, 12222 so far
+image 450686: 44 pair-directions, 12266 so far
+image 451084: 126 pair-directions, 12392 so far
+image 451090: 116 pair-directions, 12508 so far
+image 461573: 90 pair-directions, 12598 so far
+image 464358: 82 pair-directions, 12680 so far
+image 465718: 32 pair-directions, 12712 so far
+image 473406: 72 pair-directions, 12784 so far
+image 474167: 24 pair-directions, 12808 so far
+image 475572: 32 pair-directions, 12840 so far
+image 478393: 12 pair-directions, 12852 so far
+image 478721: 90 pair-directions, 12942 so far
+image 479126: 50 pair-directions, 12992 so far
+image 480985: 34 pair-directions, 13026 so far
+image 485424: 78 pair-directions, 13104 so far
+image 485895: 236 pair-directions, 13340 so far
+image 488385: 48 pair-directions, 13388 so far
+image 489046: 122 pair-directions, 13510 so far
+image 491216: 32 pair-directions, 13542 so far
+image 491757: 28 pair-directions, 13570 so far
+image 492110: 28 pair-directions, 13598 so far
+image 492992: 100 pair-directions, 13698 so far
+image 493442: 68 pair-directions, 13766 so far
+image 496954: 34 pair-directions, 13800 so far
+image 500464: 98 pair-directions, 13898 so far
+image 504711: 52 pair-directions, 13950 so far
+image 510329: 122 pair-directions, 14072 so far
+image 512657: 54 pair-directions, 14126 so far
+image 521052: 22 pair-directions, 14148 so far
+image 526256: 138 pair-directions, 14286 so far
+image 533206: 38 pair-directions, 14324 so far
+image 535608: 88 pair-directions, 14412 so far
+image 543043: 52 pair-directions, 14464 so far
+image 550691: 50 pair-directions, 14514 so far
+image 552612: 106 pair-directions, 14620 so far
+image 553731: 28 pair-directions, 14648 so far
+image 553788: 56 pair-directions, 14704 so far
+image 554579: 34 pair-directions, 14738 so far
+image 554838: 142 pair-directions, 14880 so far
+image 559513: 44 pair-directions, 14924 so far
+image 561958: 106 pair-directions, 15030 so far
+image 568213: 108 pair-directions, 15138 so far
+image 572517: 94 pair-directions, 15232 so far
+image 572555: 86 pair-directions, 15318 so far
+image 581781: 20 pair-directions, 15338 so far
+# Channel 229 combined-then-ReLU6 test: evaluation (v1)
+
+COCO val2017 [3000:3200]: previously exposed for joint 53+72 swaps (scored in shortlist_fresh_v1 and, records only, in cancellation_frozen_v1). The 53-only, 72-only and control 40/74 swaps are new measurements, made only after this manifest freezes the protocol.
+Protocol `research/channel229_causal_protocol.md` frozen in `research/audit/channel229_hinge_manifest_v1.json` (sha256 ec3f3d6e4bcf). [4000:5000] sealed: not read, and its IDs are never computed by this script.
+
+193 images, 15338 pair-directions. Joint replay vs saved rows (max abs): gate_base 0.00e+00, gate_swap 0.00e+00, contrib_229 0.00e+00, measured 0.00e+00.
+Selection unchanged with joint values hidden and shuffled: True.
+
+## Primary: into_inactive:dw (active donor, inactive recipient), informative pairs
+
+- informative pairs 1905 in 178 images (of 7669 pairs in 193 images; 15 images without an informative pair)
+- MAE combined-then-ReLU6 +0.0075 [+0.0066, +0.0086]
+- MAE plain addition +0.1254 [+0.1165, +0.1345]
+- D = MAE_combined_then_ReLU6 − MAE_plain_addition = **-0.1178 [-0.1262, -0.1097]**
+- Q = MAE ratio +0.060 [+0.055, +0.066]
+- pre-ReLU6 interaction ε on informative pairs: signed +0.0049 [+0.0040, +0.0059], absolute +0.0072 [+0.0064, +0.0081]
+- **Verdict: combined-then-ReLU6 performed better; meets the proposed bar (Q = 0.060 <= 0.15)**
+
+## Gate tolerance (separate check)
+
+| configs | direction | mean ε | mean \|ε\| | mean joint gate change | \|ε\|/\|joint\| | share \|ε\|>0.05 | pass |
+|---|---|---|---|---|---:|---:|---|
+| target | into_inactive | +0.0046 [+0.0041, +0.0052] | +0.0062 [+0.0057, +0.0068] | +0.224 [+0.202, +0.248] | 0.021 | 0.0050 | yes |
+| target | into_active | +0.0041 [+0.0035, +0.0047] | +0.0056 [+0.0050, +0.0062] | -0.351 [-0.374, -0.330] | 0.012 | 0.0049 | yes |
+| control | into_inactive | +0.0002 [+0.0000, +0.0004] | +0.0016 [+0.0014, +0.0017] | +0.113 [+0.104, +0.122] | 0.002 | 0.0000 | yes |
+| control | into_active | +0.0005 [+0.0003, +0.0006] | +0.0014 [+0.0013, +0.0015] | -0.114 [-0.124, -0.104] | 0.004 | 0.0000 | yes |
+
+Gate tolerance for 53/72 (both directions, |mean ε| ≤ 0.02 and ≤ 10% of |mean joint gate change|): **passed**.
+
+## All conditions
+
+| configs:direction:offset | informative pairs / images | MAE combined | MAE plain | D | Q | verdict |
+|---|---|---|---|---|---|---|
+| target:into_inactive:dw | 1905 / 178 | 0.0075 | 0.1254 | -0.1178 [-0.1262, -0.1097] | 0.060 | combined-then-ReLU6 performed better |
+| target:into_inactive:dh | 1905 / 178 | 0.0056 | 0.0929 | -0.0873 [-0.0936, -0.0813] | 0.060 | combined-then-ReLU6 performed better |
+| target:into_active:dw | 2983 / 188 | 0.0006 | 0.1485 | -0.1479 [-0.1576, -0.1389] | 0.004 | combined-then-ReLU6 performed better |
+| target:into_active:dh | 2983 / 188 | 0.0004 | 0.1101 | -0.1096 [-0.1168, -0.1029] | 0.004 | combined-then-ReLU6 performed better |
+| control:into_inactive:dw | 1054 / 167 | 0.0017 | 0.0676 | -0.0659 [-0.0722, -0.0597] | 0.025 | combined-then-ReLU6 performed better |
+| control:into_inactive:dh | 1054 / 167 | 0.0013 | 0.0501 | -0.0488 [-0.0535, -0.0443] | 0.025 | combined-then-ReLU6 performed better |
+| control:into_active:dw | 1302 / 177 | 0.0005 | 0.0670 | -0.0665 [-0.0721, -0.0610] | 0.008 | combined-then-ReLU6 performed better |
+| control:into_active:dh | 1302 / 177 | 0.0004 | 0.0497 | -0.0493 [-0.0534, -0.0452] | 0.008 | combined-then-ReLU6 performed better |
+
+## Total width interaction I = joint − 53-only − 72-only (all pairs)
+
+A small signed mean with a large absolute mean means effects that cancel across pairs.
+
+| configs:direction:offset | mean signed I | mean \|I\| | mean joint | mean \|joint\| | ReLU6-hinge part (signed) | pre-ReLU6 residual part (signed) |
+|---|---|---|---|---|---|---|
+| target:into_inactive:dw | -0.0156 [-0.0267, -0.0058] | +0.1287 [+0.1184, +0.1406] | -0.811 [-0.896, -0.725] | +1.412 [+1.341, +1.485] | -0.0692 [-0.0862, -0.0540] | +0.0535 [+0.0462, +0.0625] |
+| target:into_inactive:dh | -0.0149 [-0.0327, +0.0012] | +0.1820 [+0.1677, +0.1978] | -0.984 [-1.090, -0.875] | +1.704 [+1.609, +1.801] | -0.1152 [-0.1448, -0.0899] | +0.1003 [+0.0872, +0.1156] |
+| target:into_active:dw | +0.0222 [+0.0091, +0.0324] | +0.1020 [+0.0930, +0.1128] | +1.225 [+1.165, +1.284] | +1.387 [+1.331, +1.443] | -0.0156 [-0.0297, -0.0057] | +0.0379 [+0.0331, +0.0428] |
+| target:into_active:dh | +0.0082 [-0.0091, +0.0228] | +0.1430 [+0.1310, +0.1579] | +1.498 [+1.422, +1.571] | +1.719 [+1.650, +1.788] | -0.0602 [-0.0799, -0.0455] | +0.0684 [+0.0593, +0.0778] |
+| control:into_inactive:dw | +0.0006 [-0.0027, +0.0039] | +0.0363 [+0.0333, +0.0393] | -0.221 [-0.249, -0.195] | +0.373 [+0.353, +0.396] | -0.0009 [-0.0048, +0.0031] | +0.0015 [-0.0002, +0.0030] |
+| control:into_inactive:dh | -0.0018 [-0.0060, +0.0021] | +0.0477 [+0.0440, +0.0515] | -0.522 [-0.585, -0.464] | +0.883 [+0.838, +0.933] | -0.0040 [-0.0094, +0.0014] | +0.0022 [-0.0005, +0.0047] |
+| control:into_active:dw | +0.0083 [+0.0049, +0.0111] | +0.0315 [+0.0288, +0.0345] | +0.182 [+0.164, +0.201] | +0.264 [+0.250, +0.280] | +0.0044 [+0.0030, +0.0057] | +0.0039 [+0.0015, +0.0060] |
+| control:into_active:dh | +0.0098 [+0.0071, +0.0126] | +0.0355 [+0.0332, +0.0379] | +0.570 [+0.512, +0.632] | +0.856 [+0.809, +0.905] | +0.0036 [+0.0015, +0.0059] | +0.0062 [+0.0024, +0.0095] |
+
+## Sign rule (informative pairs with |predicted I| ≥ 0.05)
+
+- target:into_inactive:dw: 1250 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 128, 'failures': 0}, '0.05-0.2': {'pairs': 449, 'failures': 0}, '>=0.2': {'pairs': 673, 'failures': 0}}
+- target:into_inactive:dh: 1104 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 98, 'failures': 0}, '0.05-0.2': {'pairs': 387, 'failures': 0}, '>=0.2': {'pairs': 619, 'failures': 0}}
+- target:into_active:dw: 2178 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 132, 'failures': 0}, '0.05-0.2': {'pairs': 667, 'failures': 0}, '>=0.2': {'pairs': 1379, 'failures': 0}}
+- target:into_active:dh: 1962 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 95, 'failures': 0}, '0.05-0.2': {'pairs': 573, 'failures': 0}, '>=0.2': {'pairs': 1294, 'failures': 0}}
+- control:into_inactive:dw: 489 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 96, 'failures': 0}, '0.05-0.2': {'pairs': 270, 'failures': 0}, '>=0.2': {'pairs': 123, 'failures': 0}}
+- control:into_inactive:dh: 378 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 60, 'failures': 0}, '0.05-0.2': {'pairs': 212, 'failures': 0}, '>=0.2': {'pairs': 106, 'failures': 0}}
+- control:into_active:dw: 608 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 111, 'failures': 0}, '0.05-0.2': {'pairs': 337, 'failures': 0}, '>=0.2': {'pairs': 160, 'failures': 0}}
+- control:into_active:dh: 465 pairs, 0 failures, image-weighted agreement 1.0000; by |g0+a+b|: {'<0.05': {'pairs': 70, 'failures': 0}, '0.05-0.2': {'pairs': 257, 'failures': 0}, '>=0.2': {'pairs': 138, 'failures': 0}}
+
+## Checks (max abs)
+
+- features0_explicit_vs_real: 6.68e-06
+- features0_last_layer_vs_full_block: 0.00e+00
+- baseline_head_explicit_vs_real: 8.58e-06
+- identity_swap: 0.00e+00
+- explicit_vs_real_head_change: 1.34e-05
+- interaction_from_posts_vs_head: 1.16e-05
+saved: /home/aryan/Repos/wsp-replication/research/audit/channel229_hinge_v1.json
+saved: /home/aryan/Repos/wsp-replication/research/audit/channel229_hinge_v1_summary.md

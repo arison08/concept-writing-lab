@@ -1,0 +1,283 @@
+manifest verified: 200 fresh images, fit sha256 f8e6f5805ba8
+records saved: /home/aryan/Repos/wsp-replication/research/audit/shortlist_fresh_v1_records.json (80000 cells)
+image 1818: 5 pairs, 20 rows so far
+image 4134: 10 pairs, 60 rows so far
+image 8532: 19 pairs, 136 rows so far
+image 10764: 59 pairs, 372 rows so far
+image 12639: 30 pairs, 492 rows so far
+image 13201: 58 pairs, 724 rows so far
+image 15278: 16 pairs, 788 rows so far
+image 16249: 43 pairs, 960 rows so far
+image 17178: 78 pairs, 1272 rows so far
+image 22892: 11 pairs, 1316 rows so far
+image 22935: 17 pairs, 1384 rows so far
+image 33109: 66 pairs, 1648 rows so far
+image 38118: 78 pairs, 1960 rows so far
+image 39405: 25 pairs, 2060 rows so far
+image 45090: 74 pairs, 2356 rows so far
+image 47121: 23 pairs, 2448 rows so far
+image 50006: 60 pairs, 2688 rows so far
+image 51008: 8 pairs, 2720 rows so far
+image 51598: 79 pairs, 3036 rows so far
+image 51961: 80 pairs, 3356 rows so far
+image 53505: 80 pairs, 3676 rows so far
+image 54931: 46 pairs, 3860 rows so far
+image 62353: 57 pairs, 4088 rows so far
+image 66771: 3 pairs, 4100 rows so far
+image 73326: 13 pairs, 4152 rows so far
+image 76416: 51 pairs, 4356 rows so far
+image 79651: 21 pairs, 4440 rows so far
+image 80671: 70 pairs, 4720 rows so far
+image 81394: 31 pairs, 4844 rows so far
+image 98520: 40 pairs, 5004 rows so far
+image 99182: 25 pairs, 5104 rows so far
+image 99810: 11 pairs, 5148 rows so far
+image 110359: 79 pairs, 5464 rows so far
+image 110638: 15 pairs, 5524 rows so far
+image 112997: 29 pairs, 5640 rows so far
+image 127494: 36 pairs, 5784 rows so far
+image 130386: 63 pairs, 6036 rows so far
+image 130566: 55 pairs, 6256 rows so far
+image 147729: 11 pairs, 6300 rows so far
+image 148620: 42 pairs, 6468 rows so far
+image 156076: 8 pairs, 6500 rows so far
+image 159458: 52 pairs, 6708 rows so far
+image 161032: 74 pairs, 7004 rows so far
+image 161128: 69 pairs, 7280 rows so far
+image 163117: 21 pairs, 7364 rows so far
+image 163611: 2 pairs, 7372 rows so far
+image 165039: 42 pairs, 7540 rows so far
+image 170116: 5 pairs, 7560 rows so far
+image 174018: 5 pairs, 7580 rows so far
+image 174371: 29 pairs, 7696 rows so far
+image 177539: 21 pairs, 7780 rows so far
+image 177893: 36 pairs, 7924 rows so far
+image 179214: 42 pairs, 8092 rows so far
+image 179653: 70 pairs, 8372 rows so far
+image 183049: 15 pairs, 8432 rows so far
+image 186929: 2 pairs, 8440 rows so far
+image 189475: 1 pairs, 8444 rows so far
+image 189698: 64 pairs, 8700 rows so far
+image 191471: 41 pairs, 8864 rows so far
+image 191614: 57 pairs, 9092 rows so far
+image 191761: 32 pairs, 9220 rows so far
+image 199310: 49 pairs, 9416 rows so far
+image 201775: 56 pairs, 9640 rows so far
+image 202228: 76 pairs, 9944 rows so far
+image 206025: 27 pairs, 10052 rows so far
+image 213171: 58 pairs, 10284 rows so far
+image 214200: 32 pairs, 10412 rows so far
+image 216739: 44 pairs, 10588 rows so far
+image 217614: 80 pairs, 10908 rows so far
+image 223130: 66 pairs, 11172 rows so far
+image 223955: 71 pairs, 11456 rows so far
+image 226592: 38 pairs, 11608 rows so far
+image 229216: 11 pairs, 11652 rows so far
+image 230450: 45 pairs, 11832 rows so far
+image 231527: 1 pairs, 11836 rows so far
+image 235241: 18 pairs, 11908 rows so far
+image 236308: 51 pairs, 12112 rows so far
+image 237316: 54 pairs, 12328 rows so far
+image 238013: 61 pairs, 12572 rows so far
+image 241602: 59 pairs, 12808 rows so far
+image 243344: 54 pairs, 13024 rows so far
+image 244099: 72 pairs, 13312 rows so far
+image 247838: 72 pairs, 13600 rows so far
+image 251572: 5 pairs, 13620 rows so far
+image 257624: 41 pairs, 13784 rows so far
+image 261061: 43 pairs, 13956 rows so far
+image 261161: 24 pairs, 14052 rows so far
+image 267940: 59 pairs, 14288 rows so far
+image 273617: 80 pairs, 14608 rows so far
+image 276804: 70 pairs, 14888 rows so far
+image 277051: 19 pairs, 14964 rows so far
+image 279769: 70 pairs, 15244 rows so far
+image 280918: 9 pairs, 15280 rows so far
+image 283412: 12 pairs, 15328 rows so far
+image 286907: 67 pairs, 15596 rows so far
+image 289059: 14 pairs, 15652 rows so far
+image 290293: 43 pairs, 15824 rows so far
+image 290833: 20 pairs, 15904 rows so far
+image 293044: 6 pairs, 15928 rows so far
+image 294350: 19 pairs, 16004 rows so far
+image 296649: 33 pairs, 16136 rows so far
+image 297396: 5 pairs, 16156 rows so far
+image 299720: 30 pairs, 16276 rows so far
+image 304291: 86 pairs, 16620 rows so far
+image 304560: 52 pairs, 16828 rows so far
+image 306582: 55 pairs, 17048 rows so far
+image 314541: 60 pairs, 17288 rows so far
+image 320696: 87 pairs, 17636 rows so far
+image 323355: 42 pairs, 17804 rows so far
+image 323799: 33 pairs, 17936 rows so far
+image 324158: 77 pairs, 18244 rows so far
+image 326462: 11 pairs, 18288 rows so far
+image 329827: 78 pairs, 18600 rows so far
+image 330369: 31 pairs, 18724 rows so far
+image 331075: 22 pairs, 18812 rows so far
+image 335450: 45 pairs, 18992 rows so far
+image 338625: 55 pairs, 19212 rows so far
+image 344816: 52 pairs, 19420 rows so far
+image 345361: 16 pairs, 19484 rows so far
+image 352684: 42 pairs, 19652 rows so far
+image 356498: 20 pairs, 19732 rows so far
+image 357238: 93 pairs, 20104 rows so far
+image 361103: 33 pairs, 20236 rows so far
+image 363188: 35 pairs, 20376 rows so far
+image 376900: 28 pairs, 20488 rows so far
+image 377368: 15 pairs, 20548 rows so far
+image 378515: 14 pairs, 20604 rows so far
+image 384808: 26 pairs, 20708 rows so far
+image 390301: 81 pairs, 21032 rows so far
+image 402346: 47 pairs, 21220 rows so far
+image 403565: 56 pairs, 21444 rows so far
+image 405972: 32 pairs, 21572 rows so far
+image 407002: 48 pairs, 21764 rows so far
+image 407403: 49 pairs, 21960 rows so far
+image 407825: 23 pairs, 22052 rows so far
+image 408112: 50 pairs, 22252 rows so far
+image 408774: 66 pairs, 22516 rows so far
+image 417043: 87 pairs, 22864 rows so far
+image 418961: 41 pairs, 23028 rows so far
+image 423229: 60 pairs, 23268 rows so far
+image 430048: 70 pairs, 23548 rows so far
+image 430056: 33 pairs, 23680 rows so far
+image 434996: 2 pairs, 23688 rows so far
+image 439426: 25 pairs, 23788 rows so far
+image 439593: 22 pairs, 23876 rows so far
+image 439994: 15 pairs, 23936 rows so far
+image 443844: 82 pairs, 24264 rows so far
+image 447187: 33 pairs, 24396 rows so far
+image 448256: 12 pairs, 24444 rows so far
+image 450686: 22 pairs, 24532 rows so far
+image 451084: 63 pairs, 24784 rows so far
+image 451090: 58 pairs, 25016 rows so far
+image 461573: 45 pairs, 25196 rows so far
+image 464358: 41 pairs, 25360 rows so far
+image 465718: 16 pairs, 25424 rows so far
+image 473406: 36 pairs, 25568 rows so far
+image 474167: 12 pairs, 25616 rows so far
+image 475572: 16 pairs, 25680 rows so far
+image 478393: 6 pairs, 25704 rows so far
+image 478721: 45 pairs, 25884 rows so far
+image 479126: 25 pairs, 25984 rows so far
+image 480985: 17 pairs, 26052 rows so far
+image 485424: 39 pairs, 26208 rows so far
+image 485895: 118 pairs, 26680 rows so far
+image 488385: 24 pairs, 26776 rows so far
+image 489046: 61 pairs, 27020 rows so far
+image 491216: 16 pairs, 27084 rows so far
+image 491757: 14 pairs, 27140 rows so far
+image 492110: 14 pairs, 27196 rows so far
+image 492992: 50 pairs, 27396 rows so far
+image 493442: 34 pairs, 27532 rows so far
+image 496954: 17 pairs, 27600 rows so far
+image 500464: 49 pairs, 27796 rows so far
+image 504711: 26 pairs, 27900 rows so far
+image 510329: 61 pairs, 28144 rows so far
+image 512657: 27 pairs, 28252 rows so far
+image 521052: 11 pairs, 28296 rows so far
+image 526256: 69 pairs, 28572 rows so far
+image 533206: 19 pairs, 28648 rows so far
+image 535608: 44 pairs, 28824 rows so far
+image 543043: 26 pairs, 28928 rows so far
+image 550691: 25 pairs, 29028 rows so far
+image 552612: 53 pairs, 29240 rows so far
+image 553731: 14 pairs, 29296 rows so far
+image 553788: 28 pairs, 29408 rows so far
+image 554579: 17 pairs, 29476 rows so far
+image 554838: 71 pairs, 29760 rows so far
+image 559513: 22 pairs, 29848 rows so far
+image 561958: 53 pairs, 30060 rows so far
+image 568213: 54 pairs, 30276 rows so far
+image 572517: 47 pairs, 30464 rows so far
+image 572555: 43 pairs, 30636 rows so far
+image 581781: 10 pairs, 30676 rows so far
+# Fresh-image test of the corrected shortlist: v1
+
+COCO val2017 ids[3000:3200], registered in `research/audit/shortlist_fresh_manifest_v1.json` before scoring. Frozen fit: `research/audit/shortlist_validation_residual_fit_v1.json` (46 discovery images). Nothing refitted.
+Predictions: raw shortlist = exact 229+173+43 contribution; corrected = raw + frozen residual constant; direction-only = frozen discovery median.
+
+## Primary endpoint
+
+Active-recipient width (`into_active:dw`): paired image-weighted MAE, corrected minus direction-only = **-0.210 [-0.224, -0.198]** (95% image bootstrap, 5000 resamples, seed 20261130).
+7669 pairs from 193 images. Corrected lower in 193 images, higher in 0.
+Pre-registered reading: **corrected shortlist better than direction-only (interval below zero)**.
+
+## All conditions
+
+MAE: mean absolute error in encoded offset units, averaged within image, then across images.
+
+| condition | pairs | images | raw MAE | corrected MAE | direction-only MAE | corrected − direction-only | corrected − raw | raw − direction-only |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| into_inactive:dw | 7669 | 193 | 1.008 | 0.906 | 1.270 | -0.365 [-0.384, -0.345] | -0.102 [-0.124, -0.080] | -0.262 [-0.293, -0.232] |
+| into_inactive:dh | 7669 | 193 | 1.117 | 1.023 | 1.565 | -0.542 [-0.572, -0.513] | -0.093 [-0.116, -0.070] | -0.448 [-0.481, -0.415] |
+| into_active:dw (primary) | 7669 | 193 | 1.105 | 0.790 | 1.001 | -0.210 [-0.224, -0.198] | -0.315 [-0.343, -0.284] | +0.104 [+0.071, +0.135] |
+| into_active:dh | 7669 | 193 | 1.160 | 0.863 | 1.246 | -0.383 [-0.404, -0.362] | -0.297 [-0.328, -0.264] | -0.086 [-0.129, -0.046] |
+
+## Sign agreement (|x| < 0.05 counts as zero)
+
+| condition | raw | corrected | direction-only |
+|---|---:|---:|---:|
+| into_inactive:dw | 0.83 | 0.76 | 0.70 |
+| into_inactive:dh | 0.84 | 0.79 | 0.69 |
+| into_active:dw | 0.80 | 0.84 | 0.84 |
+| into_active:dh | 0.92 | 0.84 | 0.84 |
+
+## Residual (measured − raw shortlist) versus the frozen correction
+
+| condition | fitted constant | image-weighted median | image-weighted mean | p5 | p25 | p50 | p75 | p95 | share above constant |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| into_inactive:dw | -0.517 | -0.491 | -0.587 [-0.646, -0.525] | -2.774 | -1.341 | -0.521 | +0.156 | +1.461 | 0.50 |
+| into_inactive:dh | -0.540 | -0.469 | -0.653 [-0.723, -0.582] | -3.164 | -1.505 | -0.526 | +0.186 | +1.586 | 0.50 |
+| into_active:dw | +0.863 | +0.855 | +0.960 [+0.911, +1.007] | -0.610 | +0.221 | +0.856 | +1.595 | +2.976 | 0.50 |
+| into_active:dh | +0.844 | +0.867 | +0.991 [+0.936, +1.044] | -0.670 | +0.190 | +0.850 | +1.643 | +3.236 | 0.50 |
+
+Measured change versus the frozen direction-only constant:
+
+| condition | direction-only constant | image-weighted median of measured | p5 | p50 | p95 |
+|---|---:|---:|---:|---:|---:|
+| into_inactive:dw | -0.794 | -0.695 | -3.796 | -0.759 | +2.060 |
+| into_inactive:dh | -0.840 | -0.732 | -4.731 | -0.826 | +2.421 |
+| into_active:dw | +1.062 | +1.047 | -0.672 | +1.038 | +3.867 |
+| into_active:dh | +1.337 | +1.289 | -0.903 | +1.268 | +4.753 |
+
+## Pairs where the corrected prediction loses most to direction-only (into_active:dw)
+
+| image | recipient | donor | measured | raw | corrected | direction-only | omitted channels | extra abs error |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 163117 | (2, 14) | (3, 17) | +2.340 | -1.135 | -0.272 | +1.062 | +3.475 | +1.334 |
+| 130386 | (14, 11) | (15, 15) | +2.708 | -0.822 | +0.041 | +1.062 | +3.530 | +1.021 |
+| 163117 | (2, 13) | (3, 16) | +2.902 | -0.794 | +0.069 | +1.062 | +3.696 | +0.993 |
+| 130386 | (14, 10) | (15, 13) | +1.740 | -0.688 | +0.175 | +1.062 | +2.428 | +0.887 |
+| 257624 | (12, 0) | (14, 1) | +1.213 | +1.358 | +2.221 | +1.062 | -0.145 | +0.858 |
+| 161128 | (13, 19) | (13, 18) | +1.044 | +0.959 | +1.823 | +1.062 | +0.084 | +0.760 |
+| 491216 | (6, 15) | (7, 16) | +0.468 | +0.948 | +1.811 | +1.062 | -0.479 | +0.749 |
+| 535608 | (7, 19) | (7, 18) | +1.074 | +0.971 | +1.834 | +1.062 | +0.103 | +0.749 |
+
+## Checks
+
+- full_672_sum_vs_measured_head: max abs 8.09e-06
+- explicit_vs_real_head_change: max abs 1.05e-05
+- baseline_head_explicit_vs_real: max abs 8.58e-06
+- features0_explicit_vs_real: max abs 6.68e-06
+- features0_last_layer_vs_full_block: max abs 0.00e+00
+- identity_swap: max abs 0.00e+00
+- gate_vs_record_pre: max abs 3.70e-06
+
+## Counts
+
+- slice_images: 200
+- images_with_usable_masks: 200
+- images_with_far_background_cells: 195
+- images_with_matched_pairs: 193
+- matched_pairs: 7669
+- rows (pairs x 2 directions x 2 offsets): 30676
+- unmatched_active: 7556
+- active_far_cells: 15225
+- inactive_far_cells: 22384
+
+Constants, shortlist and swap come from the frozen discovery fit. Nothing was refitted on these images. The fitted constant is a prediction aid; it does not identify a pathway.
+saved: /home/aryan/Repos/wsp-replication/research/audit/shortlist_fresh_v1.json
+saved: /home/aryan/Repos/wsp-replication/research/audit/shortlist_fresh_v1_summary.md
+saved: /home/aryan/Repos/wsp-replication/research/audit/shortlist_fresh_v1_records.json

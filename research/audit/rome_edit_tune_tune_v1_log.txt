@@ -1,0 +1,55 @@
+[fit 50/250] 1s
+[fit 100/250] 3s
+[fit 150/250] 4s
+[fit 200/250] 6s
+[fit 250/250] 7s
+[check 25/250] 15s
+[check 50/250] 22s
+[check 75/250] 29s
+[check 100/250] 37s
+[check 125/250] 43s
+[check 150/250] 50s
+[check 175/250] 57s
+[check 200/250] 63s
+[check 225/250] 70s
+[check 250/250] 77s
+{
+ "tuning_sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c",
+ "budget_unit_test": {
+  "budget0_stops_before_first_fp": true,
+  "budget1_keeps_tie_group_out": true,
+  "budget2_counts_ignored_as_non_fp": true
+ },
+ "moment_symmetric_max_abs": 0.0,
+ "fit_key_readout_max_abs": 2.86102294921875e-06,
+ "fit_mean_increase": {
+  "none": 0.0,
+  "bias": 1.5,
+  "identity": 1.4999999999999996,
+  "preservation": 1.5000000000000002
+ },
+ "fit_mean_increase_ok": true,
+ "identity_loio_heldout_target_increase": {
+  "mean": 1.4056668411114026,
+  "median": 1.4127131114808715,
+  "min": 0.8815221102112509,
+  "fraction_ge_1": 0.9375
+ },
+ "l0_type5_person_readout_max_abs": 4.76837158203125e-06,
+ "census_final_hit_mismatch_check": 0,
+ "edit_only_row_entries_changed_all": true,
+ "edit_regression_unchanged_all": true,
+ "edit_analytic_delta_max_abs": 5.7220458984375e-06,
+ "traced_postprocess_equals_model_all": true,
+ "solve": {
+  "lambda_rel": 0.01,
+  "lambda": 0.004532259574292427,
+  "solve_rel_residual": 2.1560271266612636e-14,
+  "min_eig_A": 0.004532259574292411
+ }
+}
+none          norm 0.000 check-target inc 0 recovered {} lost {} FP@0.1 1567
+bias          norm 0.000 check-target inc 1.500 recovered {'small_person_other': 3, 'larger_person': 2, 'check_target': 4, 'other_class': 1} lost {'small_person_other': 10, 'other_class': 19, 'larger_person': 4} FP@0.1 10117
+identity      norm 0.128 check-target inc 1.171 recovered {'small_person_other': 3, 'larger_person': 2, 'check_target': 4} lost {'small_person_other': 9, 'other_class': 13, 'larger_person': 1} FP@0.1 7202
+preservation  norm 1.415 check-target inc 0.139 recovered {'check_target': 3, 'small_person_other': 1, 'larger_person': 3} lost {'larger_person': 2, 'small_person_other': 4} FP@0.1 1926
+wrote /home/aryan/Repos/wsp-replication/research/audit/rome_edit_tune_tune_v1.json and /home/aryan/Repos/wsp-replication/research/audit/rome_edit_tune_tune_v1_summary.md; checks PASSED

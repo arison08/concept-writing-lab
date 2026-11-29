@@ -1,0 +1,151 @@
+[census 50/800] 4s
+[census 100/800] 8s
+[census 150/800] 12s
+[census 200/800] 16s
+[census 250/800] 20s
+[census 300/800] 24s
+[census 350/800] 29s
+[census 400/800] 33s
+[census 450/800] 37s
+[census 500/800] 41s
+[census 550/800] 45s
+[census 600/800] 49s
+[census 650/800] 53s
+[census 700/800] 57s
+[census 750/800] 61s
+[census 800/800] 65s
+29 targets in 27 images; applying +1.5
+{
+ "n_images_scored": 800,
+ "small_objects": 2549,
+ "census_groups_all_small": {
+  "1_no_usable_box": 1505,
+  "2_usable_weak_miss": 272,
+  "3_usable_weak_rescued": 32,
+  "4_usable_strong_miss": 185,
+  "5_usable_strong_hit": 555
+ },
+ "person_L0_tall_1to3_groups": {
+  "1_no_usable_box": 138,
+  "2_usable_weak_miss": 4,
+  "4_usable_strong_miss": 25,
+  "5_usable_strong_hit": 123
+ },
+ "targets_by_census_group": {
+  "4_usable_strong_miss": 25,
+  "2_usable_weak_miss": 4
+ },
+ "by_mechanism": {
+  "score_ranking": {
+   "objects": 17,
+   "images": 17,
+   "recovered": 17,
+   "recovered_images": 17,
+   "recovered_fraction": 1.0,
+   "recovered_fraction_image_bootstrap_95": [
+    1.0,
+    1.0
+   ],
+   "recovered_by_other_anchor": 0,
+   "objects_with_lost_match": 0,
+   "lost_matches": 0,
+   "lost_person_matches": 0,
+   "gained_other_matches": 0,
+   "traces": {
+    "dropped_by_per_class_topk": 13,
+    "dropped_by_detection_cap": 4
+   },
+   "not_recovered_target_stage_after": {}
+  },
+  "nms": {
+   "objects": 11,
+   "images": 11,
+   "recovered": 11,
+   "recovered_images": 11,
+   "recovered_fraction": 1.0,
+   "recovered_fraction_image_bootstrap_95": [
+    1.0,
+    1.0
+   ],
+   "recovered_by_other_anchor": 0,
+   "objects_with_lost_match": 0,
+   "lost_matches": 0,
+   "lost_person_matches": 0,
+   "gained_other_matches": 0,
+   "traces": {
+    "nms_suppressed/suppressor_unmatched": 9,
+    "nms_suppressed/suppressor_matched_other_object": 1,
+    "nms_suppressed/suppressor_dropped_by_cap": 1
+   },
+   "not_recovered_target_stage_after": {}
+  },
+  "assignment": {
+   "objects": 1,
+   "images": 1,
+   "recovered": 0,
+   "recovered_images": 0,
+   "recovered_fraction": 0.0,
+   "recovered_fraction_image_bootstrap_95": [
+    0.0,
+    0.0
+   ],
+   "recovered_by_other_anchor": 0,
+   "objects_with_lost_match": 0,
+   "lost_matches": 0,
+   "lost_person_matches": 0,
+   "gained_other_matches": 0,
+   "traces": {
+    "in_final_output/assigned_to_other_object": 1
+   },
+   "not_recovered_target_stage_after": {
+    "in_final_output/matched_other_object": 1
+   }
+  },
+  "all": {
+   "objects": 29,
+   "images": 27,
+   "recovered": 28,
+   "recovered_images": 26,
+   "recovered_fraction": 0.9655172413793104,
+   "recovered_fraction_image_bootstrap_95": [
+    0.8928571428571429,
+    1.0
+   ],
+   "recovered_by_other_anchor": 0,
+   "objects_with_lost_match": 0,
+   "lost_matches": 0,
+   "lost_person_matches": 0,
+   "gained_other_matches": 0,
+   "traces": {
+    "nms_suppressed/suppressor_unmatched": 9,
+    "dropped_by_per_class_topk": 13,
+    "nms_suppressed/suppressor_matched_other_object": 1,
+    "dropped_by_detection_cap": 4,
+    "in_final_output/assigned_to_other_object": 1,
+    "nms_suppressed/suppressor_dropped_by_cap": 1
+   },
+   "not_recovered_target_stage_after": {
+    "in_final_output/matched_other_object": 1
+   }
+  }
+ },
+ "max_targets_one_image": 2,
+ "top_image_share": 0.06896551724137931,
+ "lost_match_causes": {},
+ "criteria": {
+  "min_target_objects": 12,
+  "min_target_images": 10,
+  "max_top_image_share": 0.25,
+  "min_recovered_fraction_at_boost": 0.6666666666666666,
+  "max_lost_matches_per_recovered": 0.1
+ },
+ "criteria_met": {
+  "min_target_objects": true,
+  "min_target_images": true,
+  "max_top_image_share": true,
+  "min_recovered_fraction_at_boost": true,
+  "max_lost_matches_per_recovered": true
+ },
+ "verdict": "confirmed"
+}
+wrote research/audit/rome_fresh_v1.json and research/audit/rome_fresh_v1_summary.md; checks PASSED

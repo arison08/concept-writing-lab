@@ -1,0 +1,51 @@
+{
+ "question": "Do the discovery-nominated channels explain a substantial, reversal-specific share of the omitted remainder in into_active:dw reversals on [3000:3200]?",
+ "written_before_scoring": true,
+ "nomination": {
+  "path": "research/audit/reversal_channels_nomination_v1.json",
+  "sha256": "3beb72af1cf42ec465861eb89b0e2b1eafb652aa1920780abed5f3c7d189f871",
+  "frozen_list": [
+   621,
+   255,
+   554,
+   596,
+   135
+  ],
+  "frozen_control": [
+   653,
+   484,
+   65,
+   331,
+   402
+  ]
+ },
+ "evaluation": {
+  "rows": "research/audit/shortlist_fresh_v1.json",
+  "rows_sha256": "a7b59395b43b9e801d002af4bef51b7050f4dd5a4e36f8c36cad99b968e14fd4",
+  "pairs": 7669,
+  "images": 193,
+  "slice": [
+   3000,
+   3200
+  ],
+  "slice_check": {
+   "inside_eval_slice": true,
+   "disjoint_from_rome_edit_evaluation_4000_5000": true
+  },
+  "read_for_manifest": "pair list and image IDs only"
+ },
+ "prior_exposure": "[3000:3200] rows were used by shortlist_fresh_v1 (MAE and aggregate sign agreement) and by the frozen cancellation test (cancellation_frozen_v1: reversal counts, 302 in 99 images, and flag performance from the three shortlist contributions). No contribution of any channel outside {229, 173, 43} has been saved or analysed on this slice; the fresh test computed the 672-channel sum only as a reconstruction check.",
+ "rule": {
+  "population": "reversal pairs, 0.05 zero rule",
+  "primary": "E_L image-weighted mean share of R",
+  "decision_primary": "substantial if lower >= 0.25; minor if upper < 0.1; else partial",
+  "specificity": "E_L - E_C; reversal-specific if lower > 0",
+  "interval": "paired image bootstrap 5000, seed 20261206, 95% percentile",
+  "gate": "replay matches saved rows (S, c229/c173/c43, M) and 672-sum within 0.0001; otherwise stop before scoring",
+  "context": "oracle top-|L| share, E_L/O, image consistency, reversal-type split, non-reversal aligned contribution"
+ },
+ "scripts": {
+  "research/reversal_channels.py": "5215bee00907bb133ddf41603f981243ba52fff32379cb04b6e2d40a736b5bcd"
+ },
+ "sealed": "[4000:5000] untouched; only [3000:3200] images are replayed"
+}

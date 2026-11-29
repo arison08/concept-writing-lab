@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. How SSDLite makes a detection</title>
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+
+<p class="nav"><a href="00-start-here.html">Start here</a> · <b>1. Detection</b> · <a href="02-tracing-channel-229.html">2. Channel 229</a> · <a href="03-testing-the-explanation.html">3. Testing</a> · <a href="04-why-oracle-recovery-did-not-become-a-repair.html">4. Oracle to repair</a></p>
+
+<h1>1. How SSDLite makes a detection</h1>
+<p class="sub">One grid cell and one anchor, from pixels to a scored box and an evaluation result. Written 2026-11-30 from the saved census records and the local checkpoint.</p>
+
+<p>The running example is one real miss from the tuning census <span class="tune">[TUNING]</span>: image 105912, COCO person annotation 552296, area 213 px². The anchor whose decoded box best overlaps that person is <b>anchor 857</b>. It sits at level 0, grid row 7, column 2, and has type 5, the tall 1:3 shape. Its decoded box had IoU 0.532 with the person, and the person was still missing from the final output. This chapter explains how the detector produces those numbers and which numbers depend on ground truth. <a href="../../research/audit/rome_feasibility_tune_v1_summary.md">Census example records</a></p>
+
+<h2>1.1 From image to grids of anchors</h2>
+<p>The transform resizes every image to 320 × 320. The MobileNetV3 backbone and the SSDLite extra layers produce six feature maps. Each map position is a <i>grid cell</i>. Each cell owns six fixed default boxes called <i>anchors</i>. Every image gets the same 3,234 anchors <span class="derived">[CHECKPOINT]</span>.</p>
+<pre>
+level 0   features.0   672 ch × 20 × 20   stride 16 px   2,400 anchors
+level 1   features.1   480 ch × 10 × 10                    600
+level 2   extra        512 ch ×  5 ×  5                    150
+level 3                256 ch ×  3 ×  3                     54
+level 4                256 ch ×  2 ×  2                     24
+level 5                128 ch ×  1 ×  1                      6
+                                                total     3,234
+</pre>
+<p>At level 0 the cell in row i and column j has its centre at (16j + 8, 16i + 8) pixels. Its anchor index is a = (20i + j) × 6 + t, where t is the anchor type. For row 7, column 2, type 5: (140 + 2) × 6 + 5 = 857.</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>type t</th><th>name in our records</th><th class="n">width × height at level 0 (px)</th></tr>
+<tr><td>0</td><td>square_s</td><td class="n">64.00 × 64.00</td></tr>
+<tr><td>1</td><td>square_l</td><td class="n">84.66 × 84.66</td></tr>
+<tr><td>2</td><td>wide_2to1</td><td class="n">90.51 × 45.25</td></tr>
+<tr><td>3</td><td>tall_1to2</td><td class="n">45.25 × 90.51</td></tr>
+<tr><td>4</td><td>wide_3to1</td><td class="n">110.85 × 36.95</td></tr>
+<tr><td>5</td><td>tall_1to3</td><td class="n">36.95 × 110.85</td></tr>
+</table>
+<p>Read from the checkpoint's anchor generator <span class="derived">[CHECKPOINT]</span>. Level 0 uses scale 0.2 of 320 = 64 px. Type 1 uses √(0.2 × 0.35). Types 2–5 keep the area of type 0 and change the aspect ratio by 2 or 3. Type 5 is the shape channel 229 affects in <a href="02-tracing-channel-229.html">chapter 2</a>.</p>
+
+<h2>1.2 Two heads read the same cell</h2>
+<p>At level 0 both heads read the 672-channel features.0 map. Each head first runs its own block: a depthwise 3 × 3 convolution (one 3 × 3 filter per channel), BatchNorm with eps 0.001, and ReLU6. A 1 × 1 convolution then mixes the 672 clipped values into outputs for the six anchor types at that cell.</p>
+<ul>
+<li><b>Classification head:</b> 546 outputs per cell = 6 types × 91 classes. Class 0 is background and classes 1–90 are COCO category IDs. The output row for type t and class k is 91t + k. Person (k = 1) at type 5 is row 456.</li>
+<li><b>Regression head:</b> 24 outputs per cell = 6 types × 4 offsets (dx, dy, dw, dh). Type 5 uses rows 20–23.</li>
+</ul>
+<p>Our census rebuilt both readouts by hand and matched the model's raw outputs within 1.3 × 10⁻⁵ for classification and 3.2 × 10⁻⁵ for regression <span class="tune">[TUNING]</span>.</p>
+
+<h2>1.3 Class logits become scores</h2>
+<p>The 91 logits of one anchor pass through a softmax that includes background. The score for class k is p_k = exp(l_k) / Σ exp(l_m). For anchor 857 the census saved these logits:</p>
+<pre>
+person (correct)   6.73
+background        11.29
+car (competitor)   8.39        person rank among foreground classes: 3 of 80
+saved p_person     0.00953     census tier: outranked
+</pre>
+<p>The census calls a usable-box case <b>outranked</b> when the correct-class score exceeds the 0.001 score threshold and another foreground class has a higher logit. It calls a case <b>below threshold</b> when p_correct ≤ 0.001. Background usually holds most of the probability at small-object anchors.</p>
+
+<h2>1.4 Box offsets become a box</h2>
+<p>The regression head predicts four encoded offsets relative to the anchor. With anchor centre (x_a, y_a), width w_a, height h_a, and torchvision's coder weights (10, 10, 5, 5):</p>
+<pre>
+x = x_a + (dx / 10) · w_a          w = w_a · exp(dw / 5)
+y = y_a + (dy / 10) · h_a          h = h_a · exp(dh / 5)
+dw/5 and dh/5 are clamped at log(1000/16) ≈ 4.135 before exp
+</pre>
+<p>The box is converted to corners and clipped to the 320 × 320 frame. After post-processing it is rescaled to the original image size. Because width is w_a · exp(dw/5), a change of Δdw multiplies the width by exp(Δdw/5), whatever the starting width. Chapters 2 and 3 measure changes in dw and dh in these encoded units.</p>
+
+<h2>1.5 Post-processing: what decides which candidates survive</h2>
+<p>Every anchor proposes one box. That box can become a candidate for every foreground class. torchvision's <code>postprocess_detections</code> applies these steps in order for each image. The census replays them and labels where each candidate is lost (<code>traced_postprocess</code> in <a href="../../research/rome_feasibility.py">rome_feasibility.py</a>).</p>
+<ol>
+<li><b>Score threshold.</b> For each class, keep anchors with p_k &gt; 0.001.</li>
+<li><b>Per-class top-k.</b> Keep the 300 highest-scoring candidates of that class.</li>
+<li><b>NMS.</b> Within each class, suppress a candidate whose box has IoU &gt; 0.55 with a higher-scoring candidate of the same class.</li>
+<li><b>Detection cap.</b> Sort all survivors by score and keep the top 300 for the image.</li>
+</ol>
+<p>The census found the cap binding in 499 of 500 tuning images, with an effective survival score of about 0.04 <span class="tune">[TUNING]</span>. With 91 classes and a 0.001 threshold, an image usually has far more than 300 candidates, so the cap is usually the operative score cutoff. Anchor 857's person candidate scored 0.0095. It was lost at step 2 because at least 300 other person candidates in that image scored higher. The census label is <code>dropped_by_per_class_topk</code>.</p>
+
+<h2>1.6 Evaluation</h2>
+<p>Evaluation compares final detections with COCO annotations. Our small-object analyses use one-to-one greedy matching (<code>greedy_match</code> in <a href="../../research/rome_feasibility.py">rome_feasibility.py</a>). Detections are taken in decreasing score order. Each can match one unmatched annotation of the same class with IoU ≥ 0.5, the highest-IoU one. An object is <b>small</b> when its COCO area is ≤ 1024 (32²) and it is not a crowd annotation. <b>Recall</b> is matched small objects divided by all small objects of that class. The earlier COCO audit used pycocotools AP (<a href="../../detector/baseline_eval.py">baseline_eval.py</a>, <a href="../../research/audit/detector_rechecks.json">detector_rechecks.json</a>).</p>
+
+<h2>1.7 What the detector computes and what uses ground truth</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Computed by the detector from pixels alone</th><th>Requires COCO annotations</th></tr>
+<tr><td>Feature maps, gates, ReLU6 values</td><td>Whether an object is small (COCO area) or crowd</td></tr>
+<tr><td>91 logits and 4 offsets per anchor</td><td>The census anchor for an object: argmax IoU between decoded boxes and the annotation, ignoring class scores</td></tr>
+<tr><td>Decoded boxes, scores, threshold, top-k, NMS, cap</td><td>Decoded IoU, “usable box” (IoU ≥ 0.5), final hit or miss</td></tr>
+<tr><td>The final ≤ 300 detections</td><td>Census groups, loss mechanisms, recall, AP, false-positive counts</td></tr>
+<tr><td></td><td>Chapter 2 pairing: foreground masks and distance to object boundaries</td></tr>
+<tr><td></td><td>Chapter 4: oracle anchor choice and selector training labels</td></tr>
+</table>
+<p>Moving an annotation changes nothing the detector computed. It can change the census anchor, the IoU, the group, and whether the object counts as recovered. Keep this split in mind for chapter 4. The oracle boost used ground truth to choose its anchor, and a deployable repair cannot.</p>
+
+<div class="calc">
+<h3 class="calc">Calculation by hand: anchor 857's box and a bound on its score</h3>
+<p><b>(a) Geometry.</b> Row 7, column 2 gives centre (16·2 + 8, 16·7 + 8) = (40, 120). Type 5 gives w_a = 36.95, h_a = 110.85. Index (20·7 + 2)·6 + 5 = 857.</p>
+<p><b>(b) Decode.</b> The census did not save anchor 857's raw offsets, so use illustrative values dx = +0.4, dy = −0.5, dw = −1.0, dh = −2.5.</p>
+<pre>
+x = 40  + 0.04 × 36.95   = 41.48        w = 36.95  × e^(−0.2) = 36.95  × 0.8187 = 30.25
+y = 120 − 0.05 × 110.85  = 114.46       h = 110.85 × e^(−0.5) = 110.85 × 0.6065 = 67.23
+corners: (26.35, 80.85) to (56.61, 148.08)
+</pre>
+<p><b>(c) Score bound from three logits.</b> Leaving out the other 88 classes can only shrink the denominator, so it gives an upper bound:</p>
+<pre>
+p_person ≤ 1 / (1 + e^(11.29 − 6.73) + e^(8.39 − 6.73))
+         = 1 / (1 + e^4.56 + e^1.66) = 1 / (1 + 95.6 + 5.26) = 1 / 101.9 = 0.0098
+</pre>
+<p>The saved value is 0.00953 = 1/104.9. The other 88 classes add about 3.1 to the denominator, in units of exp(6.73). Background contributes about 95 of the 105, and this is why the score is so low.</p>
+</div>
+
+<div class="qa">
+<h3 class="qa">Questions</h3>
+<p><b>Q1.</b> The census lists a bicycle at anchor 1330, level 0, cell (11, 1), classification row 366. Which anchor type is it, and is the row consistent?</p>
+<p class="a"><b>A.</b> (20·11 + 1)·6 = 1326, so t = 1330 − 1326 = 4, wide 3:1. Bicycle is COCO class 2, and 91·4 + 2 = 366. The record says <code>wide_3to1 (row 366)</code>.</p>
+<p><b>Q2.</b> Person is anchor 857's third-ranked foreground class, and its box overlaps the person at IoU 0.53. Name two different post-processing steps that could make it a miss even if person were the top foreground class.</p>
+<p class="a"><b>A.</b> (1) Score ranking: a person score near 0.01 can fall outside that class's top 300, or below the image's cap cutoff of about 0.04. Being the top foreground class does not help when background holds most of the probability. (2) NMS: a higher-scoring person box with IoU &gt; 0.55 can suppress it, and that box may itself match nothing. The fresh confirmation in chapter 4 had both kinds, plus one assignment loss where the surviving box matched a different person.</p>
+</div>
+
+<div class="links">
+<h3 class="links">Scripts and saved results</h3>
+<ul>
+<li>Model code: torchvision 0.20.1 <code>models/detection/ssd.py</code> and <code>ssdlite.py</code> in <code>.venv</code>. Settings: score_thresh 0.001, topk_candidates 300, nms_thresh 0.55, detections_per_img 300.</li>
+<li><a href="../../research/rome_feasibility.py">research/rome_feasibility.py</a>: anchor layout, readout checks, traced post-processing, greedy matching, census groups</li>
+<li><a href="../../research/audit/rome_feasibility_tune_v1_summary.md">rome_feasibility_tune_v1_summary.md</a> · <a href="../../research/audit/rome_feasibility_tune_v1.json">rome_feasibility_tune_v1.json</a>: census with the anchor 857 example <span class="tune">[TUNING]</span></li>
+<li><a href="../../research/trace_detection.py">research/trace_detection.py</a>: earlier per-detection channel trace</li>
+<li><a href="../../detector/baseline_eval.py">detector/baseline_eval.py</a> · <a href="../../research/audit/detector_rechecks.json">detector_rechecks.json</a>: COCO AP audit</li>
+<li>Background: <a href="../concepts/01-detector-pipeline-and-fixed-anchors.pdf">concept 01</a>, <a href="../concepts/02-box-offsets-anchor-shapes-and-iou.pdf">concept 02</a></li>
+</ul>
+</div>
+
+<div class="gap">
+<h3 class="gap">Gaps</h3>
+<ul>
+<li>The census saves logits, decoded IoU, and the post-processing trace for each object, but not the four raw offsets. Part (b) of the calculation uses illustrative offsets.</li>
+<li>The handbook does not walk through COCO AP. The repair work in chapter 4 uses small-object recall at fixed false-positive budgets.</li>
+<li>The census also uses ground truth to select the anchor. A deployable method would have to select the anchor without it (chapter 4).</li>
+<li>The anchor table and head settings come from my reading of the checkpoint on 2026-11-30 <span class="derived">[CHECKPOINT]</span>, not from a saved run file.</li>
+</ul>
+</div>
+
+</body>
+</html>

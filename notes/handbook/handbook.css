@@ -1,0 +1,56 @@
+/* Shared style for the SSDLite research handbook. Edit freely; build.sh re-renders every PDF.
+   PDFs are made with LibreOffice, which honours simple class selectors (h3.calc, p.key, .fresh)
+   and HTML table attributes, but not boxed <div>s or descendant selectors. The div rules below
+   only affect the browser view; the coloured h3 headings carry the structure into the PDF. */
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.8pt; color: #161616; }
+h1 { font-size: 20pt; margin: 0 0 4px 0; }
+h2 { font-size: 14pt; border-bottom: 1px solid #999; padding-bottom: 2px; margin-top: 22px; }
+h3 { font-size: 11.6pt; margin-top: 16px; margin-bottom: 5px; }
+p, li, td, th { line-height: 1.4; }
+p { margin: 6px 0; }
+p.sub { color: #555; font-style: italic; margin-top: 0; }
+p.nav { font-size: 9pt; color: #444; }
+/* No margin, padding or border on pre outside @media screen: LibreOffice applies them to every line. */
+pre { background: #f4f4f4; font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; margin: 0; padding: 0; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.2pt; }
+th, td { border: 1px solid #aaa; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #eeeeee; }
+td.n, th.n { text-align: right; }
+a { color: #1d4f91; }
+p.a { margin-left: 18px; color: #1f3550; }
+
+/* Section headings for the recurring blocks (visible in browser and PDF). */
+h3.calc  { color: #2f6b2f; border-bottom: 2px solid #6c9a6c; }
+h3.qa    { color: #1d4f91; border-bottom: 2px solid #7aa7d9; }
+h3.gap   { color: #8b1e1e; border-bottom: 2px solid #d98b84; }
+h3.links { color: #555555; border-bottom: 2px solid #bbbbbb; }
+h3.next  { color: #6b4a00; border-bottom: 2px solid #c9a24a; }
+p.key    { background: #fff8e0; border-left: 4px solid #c9a24a; padding: 4px 8px; }
+
+/* Browser-only boxes. */
+div.calc, div.qa, div.gap, div.links, div.next { padding: 2px 12px 6px 12px; margin: 12px 0; border-radius: 4px; }
+div.calc  { background: #f3f9f3; border: 1px solid #a9c9a9; }
+div.qa    { background: #f1f6fd; border: 1px solid #a9c4e6; }
+div.gap   { background: #fff4f2; border: 1px solid #e3b0aa; }
+div.links { background: #fbfbf6; border: 1px solid #cccccc; font-size: 9.6pt; }
+div.next  { background: #fffaf0; border: 1px solid #e0c98f; }
+
+/* Evidence labels: one bare class per span (LibreOffice ignores span.x and multi-class spans).
+   The bracketed text keeps them readable even where colour is lost. */
+.smoke, .disc, .tune, .valid, .fresh, .posthoc, .derived, .sealed { font-family: "DejaVu Sans", sans-serif; font-size: 7.8pt; font-weight: bold; }
+.smoke   { color: #7a6a00; background: #fff6c2; }
+.disc    { color: #5d2f86; background: #f3ebfa; }
+.tune    { color: #5d2f86; background: #f3ebfa; }
+.valid   { color: #1b4f72; background: #e3effa; }
+.fresh   { color: #1d5e20; background: #e2f4e2; }
+.posthoc { color: #8a3b12; background: #fdeadf; }
+.derived { color: #444444; background: #ececec; }
+.sealed  { color: #ffffff; background: #8b1e1e; }
+
+/* Page layout for the browser only (kept last so it wins there). LibreOffice ignores it;
+   it would otherwise apply body margins and pre spacing to every line. */
+@media screen {
+  body { max-width: 780px; margin: 28px auto; padding: 0 18px; line-height: 1.45; }
+  pre { padding: 6px 10px; margin: 8px 0; border-left: 3px solid #888; }
+}
