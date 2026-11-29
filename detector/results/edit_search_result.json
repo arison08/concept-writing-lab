@@ -1,0 +1,1188 @@
+{
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "factors": [
+    0.5,
+    0.8,
+    1.2,
+    1.5
+  ],
+  "tune": {
+    "baseline_AP": 0.24575045348464183,
+    "candidates": [
+      {
+        "group": "top",
+        "channel": 222,
+        "factor": 0.5,
+        "tune_AP": 0.24510595516244962,
+        "delta": -0.0006444983221922107
+      },
+      {
+        "group": "top",
+        "channel": 222,
+        "factor": 0.8,
+        "tune_AP": 0.24573086000459418,
+        "delta": -1.959348004765271e-05
+      },
+      {
+        "group": "top",
+        "channel": 222,
+        "factor": 1.2,
+        "tune_AP": 0.24586712189088275,
+        "delta": 0.00011666840624091623
+      },
+      {
+        "group": "top",
+        "channel": 222,
+        "factor": 1.5,
+        "tune_AP": 0.24566844613340813,
+        "delta": -8.200735123370384e-05
+      },
+      {
+        "group": "top",
+        "channel": 255,
+        "factor": 0.5,
+        "tune_AP": 0.24570332417762059,
+        "delta": -4.712930702124862e-05
+      },
+      {
+        "group": "top",
+        "channel": 255,
+        "factor": 0.8,
+        "tune_AP": 0.2457483272071132,
+        "delta": -2.1262775286301494e-06
+      },
+      {
+        "group": "top",
+        "channel": 255,
+        "factor": 1.2,
+        "tune_AP": 0.24570255213172007,
+        "delta": -4.790135292176423e-05
+      },
+      {
+        "group": "top",
+        "channel": 255,
+        "factor": 1.5,
+        "tune_AP": 0.2458573809089395,
+        "delta": 0.00010692742429765922
+      },
+      {
+        "group": "top",
+        "channel": 173,
+        "factor": 0.5,
+        "tune_AP": 0.24509878480708722,
+        "delta": -0.0006516686775546177
+      },
+      {
+        "group": "top",
+        "channel": 173,
+        "factor": 0.8,
+        "tune_AP": 0.24554537929765965,
+        "delta": -0.00020507418698217927
+      },
+      {
+        "group": "top",
+        "channel": 173,
+        "factor": 1.2,
+        "tune_AP": 0.24558872009234567,
+        "delta": -0.000161733392296165
+      },
+      {
+        "group": "top",
+        "channel": 173,
+        "factor": 1.5,
+        "tune_AP": 0.2453355008003484,
+        "delta": -0.0004149526842934237
+      },
+      {
+        "group": "top",
+        "channel": 43,
+        "factor": 0.5,
+        "tune_AP": 0.24564807333668784,
+        "delta": -0.00010238014795399542
+      },
+      {
+        "group": "top",
+        "channel": 43,
+        "factor": 0.8,
+        "tune_AP": 0.24569855919872427,
+        "delta": -5.1894285917564176e-05
+      },
+      {
+        "group": "top",
+        "channel": 43,
+        "factor": 1.2,
+        "tune_AP": 0.24577270261071274,
+        "delta": 2.2249126070905678e-05
+      },
+      {
+        "group": "top",
+        "channel": 43,
+        "factor": 1.5,
+        "tune_AP": 0.24574959161881366,
+        "delta": -8.618658281778213e-07
+      },
+      {
+        "group": "top",
+        "channel": 494,
+        "factor": 0.5,
+        "tune_AP": 0.24567187978191718,
+        "delta": -7.857370272465469e-05
+      },
+      {
+        "group": "top",
+        "channel": 494,
+        "factor": 0.8,
+        "tune_AP": 0.24573174633356842,
+        "delta": -1.8707151073410477e-05
+      },
+      {
+        "group": "top",
+        "channel": 494,
+        "factor": 1.2,
+        "tune_AP": 0.2456697630901985,
+        "delta": -8.069039444333348e-05
+      },
+      {
+        "group": "top",
+        "channel": 494,
+        "factor": 1.5,
+        "tune_AP": 0.24580321777308867,
+        "delta": 5.2764288446832674e-05
+      },
+      {
+        "group": "top",
+        "channel": 229,
+        "factor": 0.5,
+        "tune_AP": 0.24512789245116762,
+        "delta": -0.0006225610334742171
+      },
+      {
+        "group": "top",
+        "channel": 229,
+        "factor": 0.8,
+        "tune_AP": 0.24561783692558717,
+        "delta": -0.00013261655905466574
+      },
+      {
+        "group": "top",
+        "channel": 229,
+        "factor": 1.2,
+        "tune_AP": 0.24570680522683724,
+        "delta": -4.3648257804590473e-05
+      },
+      {
+        "group": "top",
+        "channel": 229,
+        "factor": 1.5,
+        "tune_AP": 0.2455946635878187,
+        "delta": -0.00015578989682313304
+      },
+      {
+        "group": "top",
+        "channel": 130,
+        "factor": 0.5,
+        "tune_AP": 0.24552372018643764,
+        "delta": -0.0002267332982041903
+      },
+      {
+        "group": "top",
+        "channel": 130,
+        "factor": 0.8,
+        "tune_AP": 0.24571951196170283,
+        "delta": -3.094152293900421e-05
+      },
+      {
+        "group": "top",
+        "channel": 130,
+        "factor": 1.2,
+        "tune_AP": 0.24566522682577074,
+        "delta": -8.522665887109038e-05
+      },
+      {
+        "group": "top",
+        "channel": 130,
+        "factor": 1.5,
+        "tune_AP": 0.24569820777070264,
+        "delta": -5.224571393919186e-05
+      },
+      {
+        "group": "top",
+        "channel": 7,
+        "factor": 0.5,
+        "tune_AP": 0.24506699034074453,
+        "delta": -0.000683463143897306
+      },
+      {
+        "group": "top",
+        "channel": 7,
+        "factor": 0.8,
+        "tune_AP": 0.24572960882968756,
+        "delta": -2.0844654954277342e-05
+      },
+      {
+        "group": "top",
+        "channel": 7,
+        "factor": 1.2,
+        "tune_AP": 0.24574667282771362,
+        "delta": -3.7806569282150537e-06
+      },
+      {
+        "group": "top",
+        "channel": 7,
+        "factor": 1.5,
+        "tune_AP": 0.24572871768654864,
+        "delta": -2.173579809319759e-05
+      },
+      {
+        "group": "top",
+        "channel": 290,
+        "factor": 0.5,
+        "tune_AP": 0.24547584398170413,
+        "delta": -0.0002746095029377005
+      },
+      {
+        "group": "top",
+        "channel": 290,
+        "factor": 0.8,
+        "tune_AP": 0.24528236779692927,
+        "delta": -0.00046808568771256054
+      },
+      {
+        "group": "top",
+        "channel": 290,
+        "factor": 1.2,
+        "tune_AP": 0.24587063290733005,
+        "delta": 0.0001201794226882158
+      },
+      {
+        "group": "top",
+        "channel": 290,
+        "factor": 1.5,
+        "tune_AP": 0.24592912957145185,
+        "delta": 0.00017867608681002012
+      },
+      {
+        "group": "top",
+        "channel": 539,
+        "factor": 0.5,
+        "tune_AP": 0.24569066348466595,
+        "delta": -5.978999997588441e-05
+      },
+      {
+        "group": "top",
+        "channel": 539,
+        "factor": 0.8,
+        "tune_AP": 0.2457687608009717,
+        "delta": 1.8307316329874146e-05
+      },
+      {
+        "group": "top",
+        "channel": 539,
+        "factor": 1.2,
+        "tune_AP": 0.245895765991692,
+        "delta": 0.0001453125070501604
+      },
+      {
+        "group": "top",
+        "channel": 539,
+        "factor": 1.5,
+        "tune_AP": 0.24610713332153103,
+        "delta": 0.00035667983688919547
+      },
+      {
+        "group": "top",
+        "channel": 621,
+        "factor": 0.5,
+        "tune_AP": 0.24560491232360926,
+        "delta": -0.0001455411610325752
+      },
+      {
+        "group": "top",
+        "channel": 621,
+        "factor": 0.8,
+        "tune_AP": 0.24570645874848374,
+        "delta": -4.3994736158098346e-05
+      },
+      {
+        "group": "top",
+        "channel": 621,
+        "factor": 1.2,
+        "tune_AP": 0.2456947730513497,
+        "delta": -5.5680433292126796e-05
+      },
+      {
+        "group": "top",
+        "channel": 621,
+        "factor": 1.5,
+        "tune_AP": 0.2457359875216976,
+        "delta": -1.4465962944243405e-05
+      },
+      {
+        "group": "top",
+        "channel": 131,
+        "factor": 0.5,
+        "tune_AP": 0.24510831090874016,
+        "delta": -0.0006421425759016719
+      },
+      {
+        "group": "top",
+        "channel": 131,
+        "factor": 0.8,
+        "tune_AP": 0.24525366251070477,
+        "delta": -0.0004967909739370668
+      },
+      {
+        "group": "top",
+        "channel": 131,
+        "factor": 1.2,
+        "tune_AP": 0.24571164883151397,
+        "delta": -3.8804653127860744e-05
+      },
+      {
+        "group": "top",
+        "channel": 131,
+        "factor": 1.5,
+        "tune_AP": 0.2455674302490711,
+        "delta": -0.00018302323557073397
+      },
+      {
+        "group": "top",
+        "channel": 670,
+        "factor": 0.5,
+        "tune_AP": 0.2461550549239689,
+        "delta": 0.00040460143932707915
+      },
+      {
+        "group": "top",
+        "channel": 670,
+        "factor": 0.8,
+        "tune_AP": 0.2458163860374557,
+        "delta": 6.593255281386878e-05
+      },
+      {
+        "group": "top",
+        "channel": 670,
+        "factor": 1.2,
+        "tune_AP": 0.24586912341294914,
+        "delta": 0.00011866992830730783
+      },
+      {
+        "group": "top",
+        "channel": 670,
+        "factor": 1.5,
+        "tune_AP": 0.24593063032786122,
+        "delta": 0.00018017684321938732
+      },
+      {
+        "group": "top",
+        "channel": 101,
+        "factor": 0.5,
+        "tune_AP": 0.24553742771893908,
+        "delta": -0.00021302576570275678
+      },
+      {
+        "group": "top",
+        "channel": 101,
+        "factor": 0.8,
+        "tune_AP": 0.2459304019152518,
+        "delta": 0.00017994843060997745
+      },
+      {
+        "group": "top",
+        "channel": 101,
+        "factor": 1.2,
+        "tune_AP": 0.2457927644425523,
+        "delta": 4.231095791046302e-05
+      },
+      {
+        "group": "top",
+        "channel": 101,
+        "factor": 1.5,
+        "tune_AP": 0.24576201854957114,
+        "delta": 1.1565064929303093e-05
+      },
+      {
+        "group": "top",
+        "channel": 221,
+        "factor": 0.5,
+        "tune_AP": 0.24571973642460548,
+        "delta": -3.071706003635044e-05
+      },
+      {
+        "group": "top",
+        "channel": 221,
+        "factor": 0.8,
+        "tune_AP": 0.24575014393015704,
+        "delta": -3.095544847953047e-07
+      },
+      {
+        "group": "top",
+        "channel": 221,
+        "factor": 1.2,
+        "tune_AP": 0.24595634243576897,
+        "delta": 0.00020588895112713668
+      },
+      {
+        "group": "top",
+        "channel": 221,
+        "factor": 1.5,
+        "tune_AP": 0.24578953226027764,
+        "delta": 3.907877563580353e-05
+      },
+      {
+        "group": "top",
+        "channel": 428,
+        "factor": 0.5,
+        "tune_AP": 0.2457931855003816,
+        "delta": 4.2732015739760376e-05
+      },
+      {
+        "group": "top",
+        "channel": 428,
+        "factor": 0.8,
+        "tune_AP": 0.24562715052823497,
+        "delta": -0.00012330295640686217
+      },
+      {
+        "group": "top",
+        "channel": 428,
+        "factor": 1.2,
+        "tune_AP": 0.24573392845168776,
+        "delta": -1.652503295407337e-05
+      },
+      {
+        "group": "top",
+        "channel": 428,
+        "factor": 1.5,
+        "tune_AP": 0.24578861615252479,
+        "delta": 3.816266788295164e-05
+      },
+      {
+        "group": "top",
+        "channel": 577,
+        "factor": 0.5,
+        "tune_AP": 0.2448360286105587,
+        "delta": -0.0009144248740831362
+      },
+      {
+        "group": "top",
+        "channel": 577,
+        "factor": 0.8,
+        "tune_AP": 0.2454408009681811,
+        "delta": -0.0003096525164607289
+      },
+      {
+        "group": "top",
+        "channel": 577,
+        "factor": 1.2,
+        "tune_AP": 0.24551235584694955,
+        "delta": -0.00023809763769228054
+      },
+      {
+        "group": "top",
+        "channel": 577,
+        "factor": 1.5,
+        "tune_AP": 0.24536077623027858,
+        "delta": -0.0003896772543632576
+      },
+      {
+        "group": "top",
+        "channel": 146,
+        "factor": 0.5,
+        "tune_AP": 0.24456482416951514,
+        "delta": -0.0011856293151266961
+      },
+      {
+        "group": "top",
+        "channel": 146,
+        "factor": 0.8,
+        "tune_AP": 0.2453208336167253,
+        "delta": -0.0004296198679165364
+      },
+      {
+        "group": "top",
+        "channel": 146,
+        "factor": 1.2,
+        "tune_AP": 0.24679327461970335,
+        "delta": 0.0010428211350615169
+      },
+      {
+        "group": "top",
+        "channel": 146,
+        "factor": 1.5,
+        "tune_AP": 0.24704947193715368,
+        "delta": 0.0012990184525118464
+      },
+      {
+        "group": "top",
+        "channel": 547,
+        "factor": 0.5,
+        "tune_AP": 0.24548645095812752,
+        "delta": -0.00026400252651431755
+      },
+      {
+        "group": "top",
+        "channel": 547,
+        "factor": 0.8,
+        "tune_AP": 0.24575576300112376,
+        "delta": 5.309516481921683e-06
+      },
+      {
+        "group": "top",
+        "channel": 547,
+        "factor": 1.2,
+        "tune_AP": 0.24578871276018496,
+        "delta": 3.82592755431288e-05
+      },
+      {
+        "group": "top",
+        "channel": 547,
+        "factor": 1.5,
+        "tune_AP": 0.24574969467777213,
+        "delta": -7.588068696995354e-07
+      },
+      {
+        "group": "top",
+        "channel": 596,
+        "factor": 0.5,
+        "tune_AP": 0.24590374506431625,
+        "delta": 0.00015329157967441942
+      },
+      {
+        "group": "top",
+        "channel": 596,
+        "factor": 0.8,
+        "tune_AP": 0.24586434388401104,
+        "delta": 0.00011389039936920975
+      },
+      {
+        "group": "top",
+        "channel": 596,
+        "factor": 1.2,
+        "tune_AP": 0.24587558768888312,
+        "delta": 0.00012513420424128952
+      },
+      {
+        "group": "top",
+        "channel": 596,
+        "factor": 1.5,
+        "tune_AP": 0.24586457888504112,
+        "delta": 0.00011412540039928976
+      },
+      {
+        "group": "control",
+        "channel": 165,
+        "factor": 0.5,
+        "tune_AP": 0.24558360624187797,
+        "delta": -0.0001668472427638623
+      },
+      {
+        "group": "control",
+        "channel": 165,
+        "factor": 0.8,
+        "tune_AP": 0.24581086658252124,
+        "delta": 6.0413097879408184e-05
+      },
+      {
+        "group": "control",
+        "channel": 165,
+        "factor": 1.2,
+        "tune_AP": 0.2457725168113121,
+        "delta": 2.2063326670263006e-05
+      },
+      {
+        "group": "control",
+        "channel": 165,
+        "factor": 1.5,
+        "tune_AP": 0.24580106942725935,
+        "delta": 5.0615942617515675e-05
+      },
+      {
+        "group": "control",
+        "channel": 430,
+        "factor": 0.5,
+        "tune_AP": 0.24567182765226975,
+        "delta": -7.862583237208676e-05
+      },
+      {
+        "group": "control",
+        "channel": 430,
+        "factor": 0.8,
+        "tune_AP": 0.24582232761176592,
+        "delta": 7.187412712408858e-05
+      },
+      {
+        "group": "control",
+        "channel": 430,
+        "factor": 1.2,
+        "tune_AP": 0.24584129814198394,
+        "delta": 9.084465734210401e-05
+      },
+      {
+        "group": "control",
+        "channel": 430,
+        "factor": 1.5,
+        "tune_AP": 0.2459962702127911,
+        "delta": 0.0002458167281492729
+      },
+      {
+        "group": "control",
+        "channel": 18,
+        "factor": 0.5,
+        "tune_AP": 0.24567513886666664,
+        "delta": -7.531461797519179e-05
+      },
+      {
+        "group": "control",
+        "channel": 18,
+        "factor": 0.8,
+        "tune_AP": 0.24558349714237943,
+        "delta": -0.00016695634226240874
+      },
+      {
+        "group": "control",
+        "channel": 18,
+        "factor": 1.2,
+        "tune_AP": 0.2454863311155119,
+        "delta": -0.0002641223691299266
+      },
+      {
+        "group": "control",
+        "channel": 18,
+        "factor": 1.5,
+        "tune_AP": 0.24556675380323417,
+        "delta": -0.0001836996814076619
+      },
+      {
+        "group": "control",
+        "channel": 183,
+        "factor": 0.5,
+        "tune_AP": 0.24588172955609502,
+        "delta": 0.0001312760714531902
+      },
+      {
+        "group": "control",
+        "channel": 183,
+        "factor": 0.8,
+        "tune_AP": 0.24588892990167055,
+        "delta": 0.0001384764170287156
+      },
+      {
+        "group": "control",
+        "channel": 183,
+        "factor": 1.2,
+        "tune_AP": 0.24571406766027828,
+        "delta": -3.6385824363549535e-05
+      },
+      {
+        "group": "control",
+        "channel": 183,
+        "factor": 1.5,
+        "tune_AP": 0.24564625271187043,
+        "delta": -0.00010420077277140116
+      },
+      {
+        "group": "control",
+        "channel": 93,
+        "factor": 0.5,
+        "tune_AP": 0.24605297250939812,
+        "delta": 0.00030251902475628145
+      },
+      {
+        "group": "control",
+        "channel": 93,
+        "factor": 0.8,
+        "tune_AP": 0.2460434069153932,
+        "delta": 0.0002929534307513637
+      },
+      {
+        "group": "control",
+        "channel": 93,
+        "factor": 1.2,
+        "tune_AP": 0.245807277885926,
+        "delta": 5.682440128415567e-05
+      },
+      {
+        "group": "control",
+        "channel": 93,
+        "factor": 1.5,
+        "tune_AP": 0.24550760423735704,
+        "delta": -0.00024284924728479318
+      },
+      {
+        "group": "control",
+        "channel": 492,
+        "factor": 0.5,
+        "tune_AP": 0.24579649587814223,
+        "delta": 4.6042393500395074e-05
+      },
+      {
+        "group": "control",
+        "channel": 492,
+        "factor": 0.8,
+        "tune_AP": 0.2459655944210994,
+        "delta": 0.00021514093645755294
+      },
+      {
+        "group": "control",
+        "channel": 492,
+        "factor": 1.2,
+        "tune_AP": 0.24567493890991768,
+        "delta": -7.55145747241559e-05
+      },
+      {
+        "group": "control",
+        "channel": 492,
+        "factor": 1.5,
+        "tune_AP": 0.24535457002669295,
+        "delta": -0.0003958834579488868
+      },
+      {
+        "group": "control",
+        "channel": 311,
+        "factor": 0.5,
+        "tune_AP": 0.24537285727836086,
+        "delta": -0.00037759620628097235
+      },
+      {
+        "group": "control",
+        "channel": 311,
+        "factor": 0.8,
+        "tune_AP": 0.2458657324742335,
+        "delta": 0.00011527898959165506
+      },
+      {
+        "group": "control",
+        "channel": 311,
+        "factor": 1.2,
+        "tune_AP": 0.24572743263653324,
+        "delta": -2.3020848108595837e-05
+      },
+      {
+        "group": "control",
+        "channel": 311,
+        "factor": 1.5,
+        "tune_AP": 0.2459849232983954,
+        "delta": 0.00023446981375357945
+      },
+      {
+        "group": "control",
+        "channel": 626,
+        "factor": 0.5,
+        "tune_AP": 0.24576042148399108,
+        "delta": 9.967999349241863e-06
+      },
+      {
+        "group": "control",
+        "channel": 626,
+        "factor": 0.8,
+        "tune_AP": 0.24574362561440888,
+        "delta": -6.827870232956057e-06
+      },
+      {
+        "group": "control",
+        "channel": 626,
+        "factor": 1.2,
+        "tune_AP": 0.24577219306896061,
+        "delta": 2.1739584318780647e-05
+      },
+      {
+        "group": "control",
+        "channel": 626,
+        "factor": 1.5,
+        "tune_AP": 0.24606054846204112,
+        "delta": 0.0003100949773992834
+      },
+      {
+        "group": "control",
+        "channel": 57,
+        "factor": 0.5,
+        "tune_AP": 0.24580784161368627,
+        "delta": 5.7388129044433356e-05
+      },
+      {
+        "group": "control",
+        "channel": 57,
+        "factor": 0.8,
+        "tune_AP": 0.24536491741882113,
+        "delta": -0.0003855360658207019
+      },
+      {
+        "group": "control",
+        "channel": 57,
+        "factor": 1.2,
+        "tune_AP": 0.24535720842704087,
+        "delta": -0.00039324505760096606
+      },
+      {
+        "group": "control",
+        "channel": 57,
+        "factor": 1.5,
+        "tune_AP": 0.245096751753433,
+        "delta": -0.0006537017312088222
+      },
+      {
+        "group": "control",
+        "channel": 283,
+        "factor": 0.5,
+        "tune_AP": 0.24565273014251712,
+        "delta": -9.772334212471145e-05
+      },
+      {
+        "group": "control",
+        "channel": 283,
+        "factor": 0.8,
+        "tune_AP": 0.24567280597595853,
+        "delta": -7.764750868330395e-05
+      },
+      {
+        "group": "control",
+        "channel": 283,
+        "factor": 1.2,
+        "tune_AP": 0.2459733193867822,
+        "delta": 0.00022286590214037894
+      },
+      {
+        "group": "control",
+        "channel": 283,
+        "factor": 1.5,
+        "tune_AP": 0.24626271746301315,
+        "delta": 0.0005122639783713134
+      },
+      {
+        "group": "control",
+        "channel": 623,
+        "factor": 0.5,
+        "tune_AP": 0.24545562502682206,
+        "delta": -0.00029482845781977907
+      },
+      {
+        "group": "control",
+        "channel": 623,
+        "factor": 0.8,
+        "tune_AP": 0.24562807433605427,
+        "delta": -0.0001223791485875647
+      },
+      {
+        "group": "control",
+        "channel": 623,
+        "factor": 1.2,
+        "tune_AP": 0.24595684405704712,
+        "delta": 0.00020639057240529057
+      },
+      {
+        "group": "control",
+        "channel": 623,
+        "factor": 1.5,
+        "tune_AP": 0.24618654601637488,
+        "delta": 0.0004360925317330455
+      },
+      {
+        "group": "control",
+        "channel": 336,
+        "factor": 0.5,
+        "tune_AP": 0.24605817757698045,
+        "delta": 0.0003077240923386182
+      },
+      {
+        "group": "control",
+        "channel": 336,
+        "factor": 0.8,
+        "tune_AP": 0.24598196198855626,
+        "delta": 0.00023150850391442934
+      },
+      {
+        "group": "control",
+        "channel": 336,
+        "factor": 1.2,
+        "tune_AP": 0.24557091910719736,
+        "delta": -0.00017953437744447354
+      },
+      {
+        "group": "control",
+        "channel": 336,
+        "factor": 1.5,
+        "tune_AP": 0.24463517143325383,
+        "delta": -0.0011152820513880002
+      },
+      {
+        "group": "control",
+        "channel": 574,
+        "factor": 0.5,
+        "tune_AP": 0.24612454622355728,
+        "delta": 0.00037409273891544914
+      },
+      {
+        "group": "control",
+        "channel": 574,
+        "factor": 0.8,
+        "tune_AP": 0.24600958873703144,
+        "delta": 0.0002591352523896029
+      },
+      {
+        "group": "control",
+        "channel": 574,
+        "factor": 1.2,
+        "tune_AP": 0.24577533407130775,
+        "delta": 2.4880586665915194e-05
+      },
+      {
+        "group": "control",
+        "channel": 574,
+        "factor": 1.5,
+        "tune_AP": 0.24552721341353673,
+        "delta": -0.00022324007110510746
+      },
+      {
+        "group": "control",
+        "channel": 540,
+        "factor": 0.5,
+        "tune_AP": 0.24575449763760096,
+        "delta": 4.0441529591261904e-06
+      },
+      {
+        "group": "control",
+        "channel": 540,
+        "factor": 0.8,
+        "tune_AP": 0.2459137688249754,
+        "delta": 0.0001633153403335641
+      },
+      {
+        "group": "control",
+        "channel": 540,
+        "factor": 1.2,
+        "tune_AP": 0.24603235153219288,
+        "delta": 0.0002818980475510491
+      },
+      {
+        "group": "control",
+        "channel": 540,
+        "factor": 1.5,
+        "tune_AP": 0.24609358642809176,
+        "delta": 0.0003431329434499253
+      },
+      {
+        "group": "control",
+        "channel": 23,
+        "factor": 0.5,
+        "tune_AP": 0.2459669059573592,
+        "delta": 0.00021645247271737111
+      },
+      {
+        "group": "control",
+        "channel": 23,
+        "factor": 0.8,
+        "tune_AP": 0.2458424291246011,
+        "delta": 9.197563995927416e-05
+      },
+      {
+        "group": "control",
+        "channel": 23,
+        "factor": 1.2,
+        "tune_AP": 0.24576665431871395,
+        "delta": 1.6200834072110926e-05
+      },
+      {
+        "group": "control",
+        "channel": 23,
+        "factor": 1.5,
+        "tune_AP": 0.24569520257319719,
+        "delta": -5.5250911444648665e-05
+      },
+      {
+        "group": "control",
+        "channel": 550,
+        "factor": 0.5,
+        "tune_AP": 0.24578762874127558,
+        "delta": 3.717525663374244e-05
+      },
+      {
+        "group": "control",
+        "channel": 550,
+        "factor": 0.8,
+        "tune_AP": 0.2460011254594819,
+        "delta": 0.00025067197484007764
+      },
+      {
+        "group": "control",
+        "channel": 550,
+        "factor": 1.2,
+        "tune_AP": 0.24581529621432588,
+        "delta": 6.484272968404481e-05
+      },
+      {
+        "group": "control",
+        "channel": 550,
+        "factor": 1.5,
+        "tune_AP": 0.24553602799494076,
+        "delta": -0.00021442548970107556
+      },
+      {
+        "group": "control",
+        "channel": 207,
+        "factor": 0.5,
+        "tune_AP": 0.24584070050836015,
+        "delta": 9.024702371832061e-05
+      },
+      {
+        "group": "control",
+        "channel": 207,
+        "factor": 0.8,
+        "tune_AP": 0.2455460753470245,
+        "delta": -0.00020437813761733925
+      },
+      {
+        "group": "control",
+        "channel": 207,
+        "factor": 1.2,
+        "tune_AP": 0.24589176868885892,
+        "delta": 0.00014131520421709065
+      },
+      {
+        "group": "control",
+        "channel": 207,
+        "factor": 1.5,
+        "tune_AP": 0.24554893738158154,
+        "delta": -0.00020151610306029522
+      },
+      {
+        "group": "control",
+        "channel": 276,
+        "factor": 0.5,
+        "tune_AP": 0.24564604849083796,
+        "delta": -0.00010440499380387491
+      },
+      {
+        "group": "control",
+        "channel": 276,
+        "factor": 0.8,
+        "tune_AP": 0.24586139324564146,
+        "delta": 0.00011093976099962877
+      },
+      {
+        "group": "control",
+        "channel": 276,
+        "factor": 1.2,
+        "tune_AP": 0.24563699869211275,
+        "delta": -0.00011345479252908297
+      },
+      {
+        "group": "control",
+        "channel": 276,
+        "factor": 1.5,
+        "tune_AP": 0.24573103764301582,
+        "delta": -1.941584162601373e-05
+      },
+      {
+        "group": "control",
+        "channel": 172,
+        "factor": 0.5,
+        "tune_AP": 0.2459000866391731,
+        "delta": 0.00014963315453125903
+      },
+      {
+        "group": "control",
+        "channel": 172,
+        "factor": 0.8,
+        "tune_AP": 0.24588046516522494,
+        "delta": 0.00013001168058310308
+      },
+      {
+        "group": "control",
+        "channel": 172,
+        "factor": 1.2,
+        "tune_AP": 0.2455885549644609,
+        "delta": -0.00016189852018094752
+      },
+      {
+        "group": "control",
+        "channel": 172,
+        "factor": 1.5,
+        "tune_AP": 0.24538780909977834,
+        "delta": -0.0003626443848634975
+      },
+      {
+        "group": "control",
+        "channel": 369,
+        "factor": 0.5,
+        "tune_AP": 0.2457356660560742,
+        "delta": -1.4787428567641925e-05
+      },
+      {
+        "group": "control",
+        "channel": 369,
+        "factor": 0.8,
+        "tune_AP": 0.24573577997491225,
+        "delta": -1.46735097295847e-05
+      },
+      {
+        "group": "control",
+        "channel": 369,
+        "factor": 1.2,
+        "tune_AP": 0.2457235880033305,
+        "delta": -2.6865481311338923e-05
+      },
+      {
+        "group": "control",
+        "channel": 369,
+        "factor": 1.5,
+        "tune_AP": 0.24530216140394787,
+        "delta": -0.0004482920806939683
+      }
+    ],
+    "summary": {
+      "top_x0.5": {
+        "mean_delta": -0.0003093132689796135,
+        "max_delta": 0.00040460143932707915,
+        "min_delta": -0.0011856293151266961
+      },
+      "top_x0.8": {
+        "mean_delta": -9.850830979845903e-05,
+        "max_delta": 0.00017994843060997745,
+        "min_delta": -0.0004967909739370668
+      },
+      "top_x1.2": {
+        "mean_delta": 6.027027219547704e-05,
+        "max_delta": 0.0010428211350615169,
+        "min_delta": -0.00023809763769228054
+      },
+      "top_x1.5": {
+        "mean_delta": 5.308281355317634e-05,
+        "max_delta": 0.0012990184525118464,
+        "min_delta": -0.0004149526842934237
+      },
+      "control_x0.5": {
+        "mean_delta": 2.5821719410465406e-05,
+        "max_delta": 0.00037409273891544914,
+        "min_delta": -0.00037759620628097235
+      },
+      "control_x0.8": {
+        "mean_delta": 5.766482844593024e-05,
+        "max_delta": 0.0002929534307513637,
+        "min_delta": -0.0003855360658207019
+      },
+      "control_x1.2": {
+        "mean_delta": -6.208799952092669e-06,
+        "max_delta": 0.0002818980475510491,
+        "min_delta": -0.00039324505760096606
+      },
+      "control_x1.5": {
+        "mean_delta": -0.00010439574545151182,
+        "max_delta": 0.0005122639783713134,
+        "min_delta": -0.0011152820513880002
+      }
+    }
+  },
+  "selected": {
+    "group": "top",
+    "channel": 146,
+    "factor": 1.5,
+    "tune_AP": 0.24704947193715368,
+    "delta": 0.0012990184525118464
+  },
+  "held_out_test": {
+    "baseline_AP": 0.21835016803222376,
+    "edited_AP": 0.21921834944373708,
+    "delta": 0.0008681814115133191
+  }
+}

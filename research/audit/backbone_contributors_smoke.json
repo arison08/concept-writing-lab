@@ -1,0 +1,99 @@
+{
+  "source": "research/audit/boundary_preference_smoke2.json",
+  "channel": 229,
+  "layout": {
+    "input_channels": 112,
+    "conv_kernel": [
+      1,
+      1
+    ],
+    "bias": false,
+    "bn": "BatchNorm2d",
+    "backbone_nonlinearity": "Hardswish"
+  },
+  "layout_max_abs_error": 2.505330009228146e-06,
+  "dz_identity_max_error": 1.6653345369377348e-16,
+  "pairs": 21,
+  "nonlinearity_sign_flip_rate": 0.0,
+  "corr_dz_vs_dpost": 0.9953239082262305,
+  "corr_dpatch_mean_vs_dpost_center": -0.2790660439588193,
+  "contradicting_pairs_total": 2,
+  "contradicting_panels_saved": 2,
+  "consistent_top_inputs": [
+    {
+      "input": 53,
+      "images_in_top5": 1,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 72,
+      "images_in_top5": 1,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 88,
+      "images_in_top5": 1,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 32,
+      "images_in_top5": 1,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 74,
+      "images_in_top5": 1,
+      "same_sign_share": 1.0
+    }
+  ],
+  "per_image": {
+    "136355": {
+      "pairs": 21,
+      "mean_dz": 0.1277725484143935,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.05237139520122702
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.015900921420678133
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.013196317734770428
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.010043724031304288
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.009891678520332048
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.023976648545198403
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0073316676209959205
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.006009424539138547
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.004614542298281186
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.004330925232429227
+        }
+      ]
+    }
+  }
+}

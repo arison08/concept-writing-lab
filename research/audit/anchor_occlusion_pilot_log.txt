@@ -1,0 +1,112 @@
+nohup: ignoring input
+image 382088: 1 objects so far
+image 478474: 3 objects so far
+image 483667: 6 objects so far
+image 377239: 10 objects so far
+image 422670: 14 objects so far
+image 321790: 16 objects so far
+image 348708: 19 objects so far
+image 423798: 19 objects so far
+image 387387: 20 objects so far
+image 106235: 26 objects so far
+image 475150: 27 objects so far
+image 210502: 28 objects so far
+image 282296: 30 objects so far
+image 364322: 44 objects so far
+image 488673: 51 objects so far
+image 512776: 54 objects so far
+image 73118: 56 objects so far
+image 390555: 69 objects so far
+image 240940: 72 objects so far
+image 279730: 79 objects so far
+image 11699: 84 objects so far
+image 290768: 86 objects so far
+image 116589: 89 objects so far
+image 9483: 92 objects so far
+image 37689: 92 objects so far
+image 151480: 97 objects so far
+image 511599: 97 objects so far
+image 292060: 98 objects so far
+image 195842: 103 objects so far
+image 499109: 104 objects so far
+image 6614: 106 objects so far
+image 231508: 111 objects so far
+image 527528: 113 objects so far
+image 34139: 116 objects so far
+image 571857: 119 objects so far
+image 253819: 121 objects so far
+image 257169: 125 objects so far
+image 480212: 127 objects so far
+image 462643: 129 objects so far
+image 230008: 132 objects so far
+image 304180: 137 objects so far
+image 250282: 149 objects so far
+image 63740: 154 objects so far
+image 1532: 157 objects so far
+image 470773: 164 objects so far
+image 495448: 165 objects so far
+image 491683: 165 objects so far
+image 313588: 169 objects so far
+image 270122: 169 objects so far
+image 402433: 172 objects so far
+image 391144: 178 objects so far
+image 315492: 182 objects so far
+image 361551: 186 objects so far
+image 189820: 191 objects so far
+image 523782: 193 objects so far
+image 19109: 204 objects so far
+image 509008: 205 objects so far
+image 512330: 206 objects so far
+image 410880: 209 objects so far
+image 218424: 213 objects so far
+image 450100: 217 objects so far
+image 528524: 219 objects so far
+image 52412: 220 objects so far
+image 106266: 221 objects so far
+image 68387: 225 objects so far
+image 529122: 230 objects so far
+image 527215: 231 objects so far
+image 153527: 233 objects so far
+image 206218: 235 objects so far
+image 555009: 243 objects so far
+image 557172: 244 objects so far
+image 547886: 250 objects so far
+image 494913: 255 objects so far
+image 176799: 257 objects so far
+image 523957: 259 objects so far
+image 91779: 267 objects so far
+image 323202: 269 objects so far
+image 162092: 281 objects so far
+image 513567: 291 objects so far
+image 356531: 295 objects so far
+image 305317: 295 objects so far
+image 362520: 297 objects so far
+image 385719: 302 objects so far
+image 50811: 308 objects so far
+image 319369: 314 objects so far
+image 289516: 315 objects so far
+image 209222: 318 objects so far
+image 515025: 323 objects so far
+image 512929: 329 objects so far
+image 455267: 334 objects so far
+image 329447: 339 objects so far
+image 404839: 342 objects so far
+image 94185: 344 objects so far
+image 262938: 349 objects so far
+image 153529: 356 objects so far
+image 541773: 367 objects so far
+image 229601: 369 objects so far
+image 520910: 370 objects so far
+image 13774: 370 objects so far
+image 458755: 376 objects so far
+{
+  "images": 100,
+  "candidate_objects": 902,
+  "excluded_crowd_or_small": 485,
+  "excluded_no_mask": 0,
+  "excluded_no_anchor": 41,
+  "excluded_interior_too_tall": 0,
+  "eligible_objects": 376
+}
+saved: /home/aryan/Repos/wsp-replication/research/audit/anchor_occlusion_pilot.json
+saved: /home/aryan/Repos/wsp-replication/research/audit/anchor_occlusion_pilot_summary.md

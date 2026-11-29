@@ -1,0 +1,29 @@
+{
+  "dissect_features0_train_sheep_orange.json": {
+    "channels": 672,
+    "saved_label_count": 654,
+    "saved_pooled_iou_cutoff": 0.005578789031580193,
+    "null_best_labels_above_saved_cutoff": 619,
+    "pooled_null_best_iou_cutoff": 0.03045744127095874,
+    "real_best_labels_above_pooled_null_best_cutoff": 284,
+    "fixed_cut_label_count": 210
+  },
+  "dissect_features0_tune_shiftnull.json": {
+    "channels": 672,
+    "saved_label_count": 656,
+    "saved_pooled_iou_cutoff": 0.006271798624446759,
+    "null_best_labels_above_saved_cutoff": 647,
+    "pooled_null_best_iou_cutoff": 0.03137020940850013,
+    "real_best_labels_above_pooled_null_best_cutoff": 320,
+    "fixed_cut_label_count": 214
+  },
+  "dissect_features1_tune.json": {
+    "channels": 480,
+    "saved_label_count": 478,
+    "saved_pooled_iou_cutoff": 0.008588726154185594,
+    "null_best_labels_above_saved_cutoff": 470,
+    "pooled_null_best_iou_cutoff": 0.04157600465048773,
+    "real_best_labels_above_pooled_null_best_cutoff": 218,
+    "fixed_cut_label_count": 230
+  }
+}

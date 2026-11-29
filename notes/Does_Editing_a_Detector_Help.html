@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Technical Brief: Weight-Space Editing and Interpretability of an SSDLite Detector</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.8pt; line-height: 1.5; color: #111; max-width: 800px; margin: 28px auto; padding: 0 22px; }
+  h1 { font-size: 19pt; margin-bottom: 2px; }
+  h2 { font-size: 13.5pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 26px; }
+  h3 { font-size: 11.5pt; margin-top: 16px; margin-bottom: 4px; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 9.3pt; width: 100%; }
+  th, td { border: 1px solid #aaa; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 10px 0; }
+  .ask { background: #eef6ff; border: 1px solid #7aa7d9; padding: 8px 12px; margin: 10px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+  pre { background: #f4f4f4; padding: 8px 10px; font-size: 8.8pt; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<h1>Weight-Space Editing and Interpretability of a Pretrained Object Detector</h1>
+<p class="sub">Technical brief for review. Status as of 2026-11-28. Single-author project run on a 4 GB laptop GPU. All numbers are from our own runs unless marked otherwise.</p>
+
+<h2>1. Summary</h2>
+<p>We study a pretrained SSDLite-MobileNetV3 detector (COCO, 320×320 input). The aims are (i) to test whether gradient-free weight edits, in the style of Weight-Space Programming (arXiv 2611.09382, which studies LLMs), can improve it, and (ii) to build a measured understanding of what its internal units represent, so that edits can be targeted. Our main finding so far is negative for the edit method: single-channel edits move tuning AP by at most ±0.0013, which is indistinguishable from noise. Interpretability results are mixed: channels are weakly labelled by object category, labels do not predict which category a channel's removal damages, and a first measurement suggests a distributed code. The decisive tests (sparse autoencoder, matched-budget comparison, larger edits) are written but not finished.</p>
+
+<h2>2. Setting</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Model</td><td>torchvision SSDLite320 MobileNetV3-Large, COCO_V1 weights. Six detection sources: features.0 (672 ch, 20×20), features.1 (480 ch, 10×10), extra.0–extra.3 (512, 256, 256, 128 ch; 5×5 to 1×1). Verified by hooks on the pretrained model.</td></tr>
+<tr><td>Software</td><td>torch 2.5.1+cu121, torchvision 0.20.1, pycocotools 2.0.11, numpy, scipy (planned: motmetrics).</td></tr>
+<tr><td>Hardware</td><td>NVIDIA RTX 3050 Laptop, 4 GB. Every experiment fits in that budget; the bottleneck is CPU-side image decoding and COCO scoring.</td></tr>
+<tr><td>Data</td><td>COCO val2017 (5,000 images). Tuning split: 500 images (seed 0). Held-out split: 1,000 other val2017 images, disjoint, touched once at the end. Train subset: 5,000 train2017 images, used only for diagnosis and fine-tuning.</td></tr>
+<tr><td>Metric</td><td>COCO AP (IoU 0.50:0.95), AP50, APs/APm/APl via pycocotools.</td></tr>
+</table>
+
+<h2>3. Protocol and its limits</h2>
+<ul>
+  <li><b>Selection on tuning, confirmation once on held-out.</b> Every ranking, label and candidate edit is chosen on tuning data. The held-out split is scored once for a single final choice.</li>
+  <li><b>Noise floor.</b> Tuning and held-out differ by 0.028 AP for the same unedited model (0.246 vs 0.218), so cross-split comparisons are meaningless. Within a split, we treat changes under about 0.005 as noise until shown otherwise by paired resampling (planned).</li>
+  <li><b>Controls</b> are used throughout: scrambled labels for probes, shuffled and shifted nulls for labels, random-channel groups for edits and specificity.</li>
+  <li><b>Known weaknesses of the protocol:</b> 500 tuning images are few for per-category statistics; the probe test set is 100 images; ablation uses three random draws per layer. Results on these scales are indicative only.</li>
+</ul>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Baseline</h3>
+<table>
+<tr><th>Split</th><th>N</th><th>AP</th><th>AP50</th><th>APs</th><th>APm</th><th>APl</th></tr>
+<tr><td>Tuning</td><td>500</td><td>0.246</td><td>0.380</td><td>0.018</td><td>0.232</td><td>0.512</td></tr>
+<tr><td>Held-out</td><td>1,000</td><td>0.218</td><td>0.347</td><td>0.012</td><td>0.189</td><td>0.483</td></tr>
+</table>
+
+<h3>4.2 Linear probes (what information is readable)</h3>
+<p>Logistic probes on spatially pooled (mean, max) features, 400 training / 100 test tuning images, ROC AUC. Each probe has a control trained on shuffled labels (controls 0.42–0.57).</p>
+<table>
+<tr><th>Layer</th><th>Person</th><th>Small object present</th><th>20-category mean</th></tr>
+<tr><td>features.0</td><td>0.976</td><td>0.892</td><td>0.899</td></tr>
+<tr><td>features.1</td><td>0.986</td><td>0.901</td><td>0.873</td></tr>
+<tr><td>extra.0</td><td>0.961</td><td>0.852</td><td>0.875</td></tr>
+<tr><td>extra.1</td><td>0.956</td><td>0.847</td><td>0.844</td></tr>
+<tr><td>extra.2</td><td>0.928</td><td>0.778</td><td>0.828</td></tr>
+<tr><td>extra.3</td><td>0.846</td><td>0.796</td><td>0.794</td></tr>
+</table>
+<p>Readability is highest in the early layers and lowest in extra.3. Pooling discards location, so these probes say nothing about where a fact is encoded.</p>
+
+<h3>4.3 Channel ablation (what the detector uses)</h3>
+<p>Zeroing a random 10% of each layer's channels, three draws, tuning AP:</p>
+<table>
+<tr><th>Layer</th><th>Channels zeroed</th><th>ΔAP</th><th>Spread over draws</th></tr>
+<tr><td>features.0</td><td>67 / 672</td><td>−0.026</td><td>0.001</td></tr>
+<tr><td>features.1</td><td>48 / 480</td><td>−0.006</td><td>0.003</td></tr>
+<tr><td>extra.0</td><td>51 / 512</td><td>−0.005</td><td>0.001</td></tr>
+<tr><td>extra.1</td><td>26 / 256</td><td>−0.003</td><td>0.001</td></tr>
+<tr><td>extra.2</td><td>26 / 256</td><td>−0.0005</td><td>0.0001</td></tr>
+<tr><td>extra.3</td><td>13 / 128</td><td>−0.001</td><td>0.001</td></tr>
+</table>
+<p>The features.0 drop includes downstream effects, since features.1 and the heads consume its output.</p>
+
+<h3>4.4 Single-channel sweep of features.0</h3>
+<p>All 672 channels were zeroed one at a time. Top channels by ΔAP: 222 (+0.0145), 255 (+0.0130), 173 (+0.0122), 43 (+0.0095), 494 (+0.0079). Zeroing the top 20 jointly gives AP 0.182; zeroing 20 random channels gives 0.237 (mean of three draws). The sum of the top-10 single-channel drops (about 0.086) exceeds the joint top-20 drop (0.063), so effects overlap. The ranking was built and checked on the same tuning images.</p>
+
+<h3>4.5 Weight-edit search (single-channel BatchNorm scaling)</h3>
+<p><b>Method.</b> For each candidate channel, scale its BatchNorm weight and bias in features.0 by a factor in {0.5, 0.8, 1.2, 1.5}. The candidates are the top-20 sweep channels (top group) and 20 random channels (control group): 160 tuning evaluations in total. The best single edit is then to be scored once on held-out, against the unedited model.</p>
+<p><b>Result.</b> The run was killed by a hangup signal at 127 of 160 candidates; the top group finished and the control group was partly done. Across the 127 completed candidates, ΔAP ranges from −0.0012 to +0.0013 (mean −0.00005). No candidate is distinguishable from zero at our noise level. The held-out step has not run.</p>
+<p><b>Reading.</b> A single-channel output scale does not change detection accuracy measurably. This rules out that edit family at this scale; it does not test larger or head-level edits.</p>
+
+<h3>4.6 Dissection: channel labels</h3>
+<p><b>Method.</b> Each channel's 20×20 map is upsampled to 40×40, thresholded at its 99.5th percentile, and its overlap (IoU) with each of the 80 COCO category masks is accumulated over the images. A label is the best category.</p>
+<p><b>Results (features.0, tuning).</b></p>
+<ul>
+  <li>At a fixed IoU cut of 0.04: 214 of 672 channels labelled. Typical best IoU 0.10–0.15; maximum 0.23 (toilet, channel 458).</li>
+  <li>Labels include many colour or texture-like categories (orange, carrot, banana), so some labels may reflect colour rather than object shape.</li>
+  <li><b>Shuffled-mask null:</b> the 95th percentile of null IoU is 0.0066, and 655 of 672 channels exceed it. This null is too easy: sparse random masks rarely overlap, so almost any structured map beats it. We therefore do not rely on it.</li>
+  <li><b>Shifted-activation null</b> (each map rolled by a random offset, keeping its pattern but breaking alignment) is implemented; its run on the tuning split is queued, not done.</li>
+</ul>
+<p><b>Specificity check.</b> For 20 top-overlap labelled channels and 20 random labelled controls, we zeroed each channel and measured AP for all 80 categories. "Share" is the label category's AP loss as a fraction of total category loss; "rank" 1 means the label category lost most.</p>
+<table>
+<tr><th>Group</th><th>n</th><th>Median share</th><th>Median rank (of 80)</th><th>Rank-1 count</th></tr>
+<tr><td>Tested (top overlap)</td><td>20</td><td>0.00</td><td>37.5</td><td>0</td></tr>
+<tr><td>Random labelled controls</td><td>20</td><td>0.00</td><td>26.0</td><td>1</td></tr>
+</table>
+<p>The labels do not predict specificity at this layer. Two channels stand out: channel 547 (labelled sheep; sheep AP −0.034, share 0.17, rank 2) and channel 80 (orange; AP −0.007, share 0.09, rank 2). These come from 500 images and are unconfirmed. A replication on 5,000 training images is running. An earlier single-channel observation (channel 222, cows −0.09) was not in this test set and is not yet confirmed in this framework.</p>
+
+<h3>4.7 Geometry of features.0</h3>
+<p>On 100 tuning images (40,000 spatial vectors × 672 channels):</p>
+<ul>
+  <li>Per-location Hoyer sparsity (on absolute values; Hardswish outputs have negative tails): median 0.31, 10th–90th percentile 0.25–0.39.</li>
+  <li>Per-channel Hoyer sparsity: median 0.25.</li>
+  <li>PCA: 87 components explain 90% of variance; 249 explain 99%.</li>
+  <li>Pairwise channel correlation: median |r| 0.08; 40 of 225,456 pairs with |r| &gt; 0.8.</li>
+</ul>
+<p>Interpretation (tentative): energy at a location is spread over many channels, and the variance lives in a few hundred mixed directions, while channels are nearly uncorrelated pairwise. This pattern is consistent with superposition in the sense of Elhage et al. (2022), with the caveat that absolute-value Hoyer is a crude sparsity measure and PCA variance is not a direct count of features.</p>
+
+<h3>4.8 Sparse autoencoder (designed, not yet completed)</h3>
+<p>A TopK sparse autoencoder (K = 16 active features per location, dictionary size 4× the channel count) is trained on 80% of the tuning images and evaluated on the rest. Controls: a Gaussian model with matched marginals, and a per-channel-shuffled version of the real data. Features are labelled with the same pipeline as channels. The first run failed with a GPU out-of-memory error during labelling; the memory use has been fixed, but no complete run exists yet. The decision criterion is written in advance: held-out reconstruction clearly above both controls, and more units beating the null and median best-IoU higher than channels.</p>
+
+<h3>4.9 Matched-budget comparison (designed, not run)</h3>
+<p>Three arms, scored on the same 50 random subsets of 500 held-out images with paired differences: (a) unedited model; (b) heads fine-tuned for 30 minutes on 5,000 train2017 images with the backbone frozen; (c) the selected single edit. The budget is not exactly matched (the edit search's wall-clock time is recorded but not controlled).</p>
+
+<h3>4.10 Tracking (groundwork only)</h3>
+<p>A detection cache, SORT-style and ByteTrack-style trackers written from scratch (Kalman filter, Hungarian matching on IoU), and an evaluator using IDF1 and ID switches via motmetrics. Not yet run: the MOT17-02 sequence is downloaded but not extracted, and the scoring package is not installed. MOT17 is licensed for non-commercial research use.</p>
+
+<h2>5. Related work we used</h2>
+<ul>
+  <li><b>Weight-Space Programming</b> (arXiv 2611.09382): edits to LLM weights, gradient-free; reports uneven gains and that 6 of 16 trajectories kept the original weights. Our method follows its loop; we found no object-detection study of it.</li>
+  <li><b>SSDLiteX</b> (Kang, Applied Sciences 2023, doi 10.3390/app132112001; read in full): gains in small-object AP of about +1.5 on COCO. The gain came from two combined changes: a backbone whose 1/8-resolution path has more layers (same parameter count, different stride placement) and a changed head. The head change alone reduced small-object AP slightly in their own table (0.024 → 0.021); the combined change gave 0.039. The paper does not describe its training schedule. For us this is the main argument that a gain requires retraining.</li>
+  <li><b>Network Dissection</b> (Bau et al., 2017) for channel labelling; <b>Feature Visualization</b> (Olah et al.) for the cautions on visualisation.</li>
+  <li><b>Sparse autoencoders on vision models</b> (Stevens et al. 2025, arXiv 2502.06755; Olson et al., ICCV 2025 Findings, arXiv 2508.11277). We found no SAE study on a detection architecture.</li>
+  <li><b>Hesse et al. 2025</b> (arXiv 2504.12939): splitting polysemantic CNN channels by activation similarity across layers. Related to our labelling problem; not yet compared.</li>
+  <li><b>Goodfire, "Neural Networks Are Already Clean"</b> (2026): an informal essay arguing many neurons are interpretable and superposition is a last resort. Its quantitative estimates are subjective by its own account.</li>
+</ul>
+
+<h2>6. Open problems</h2>
+<ol>
+  <li><b>Does any edit improve held-out AP beyond the paired noise?</b> The single-channel family is ruled out at this scale. Head-level or multi-channel edits are untested.</li>
+  <li><b>Are there units with clean semantics at this layer?</b> The current labels are weak and the null is too lenient. A calibrated null (for example, one matched on category size and frequency) is needed.</li>
+  <li><b>Does ablation-based importance transfer to edits?</b> Importance rankings are on tuning images only, and they did not translate into edit gains.</li>
+  <li><b>Small objects.</b> The probes show small-object information is readable in early layers (AUC about 0.90), yet small-object AP is about 0.02. The likely bottleneck is in how heads use features. Untested.</li>
+  <li><b>Is the code superposed?</b> The geometry result is suggestive. The sparse-autoencoder test is the decisive one and is pending.</li>
+  <li><b>Right-sizing.</b> Whether late layers are over-built is suggested by ablation; a no-training curve and a depth test are planned.</li>
+</ol>
+
+<h2>7. Questions where we would value expert review</h2>
+<div class="ask">
+<ol>
+  <li>For a single final edit selected from about 160 candidates on 500 tuning images, what is the right held-out design? We currently plan 50 paired subsets of 500 held-out images. Would you use a different resampling scheme or a formal multiple-comparison correction?</li>
+  <li>Our shuffled-mask null is too easy, because sparse masks rarely overlap. What null for dissection-style labels is standard and cheap, and does it account for category size and frequency?</li>
+  <li>For the sparse autoencoder on a convolutional feature map: what dictionary expansion, K, and sparsity criterion would you choose, and how should we validate that its units are interpretable rather than just sparse?</li>
+  <li>Our specificity metric (share of category AP loss on the labelled category) is sensitive to small categories. What is a better statistic, and what sample size would you need?</li>
+  <li>Given that single-channel BatchNorm scaling does nothing measurable, is head-level weight editing the right next family, or does the paper's method need a different search space for detection?</li>
+  <li>Is "matched budget" the right fairness criterion when one arm is a search over edits and the other is gradient fine-tuning? How would you report wall-clock versus FLOP-based budgets?</li>
+</ol>
+</div>
+
+<h2>8. Reproducibility</h2>
+<ul>
+  <li>All scripts are in <code>detector/</code>, <code>research/</code>, <code>comparison/</code> and <code>tracking/</code> under <code>~/Repos/wsp-replication</code>. Random seeds are fixed (seed 0 for splits; seed 1 for the random control group in the edit search).</li>
+  <li>Result files are JSON in the corresponding <code>results/</code> folders. Logs are kept alongside.</li>
+  <li>The living progress log is <code>notes/PROGRESS.md</code>; the project guide is <code>notes/PROJECT_GUIDE.pdf</code>.</li>
+  <li>COCO annotations are CC BY 4.0. MOT17 is non-commercial research only.</li>
+</ul>
+
+</body>
+</html>

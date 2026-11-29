@@ -1,0 +1,54 @@
+{
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "split": "tune",
+  "n_images": 500,
+  "seed": 0,
+  "device": "cuda",
+  "coco_metrics": {
+    "AP": 0.2458,
+    "AP50": 0.3801,
+    "AP75": 0.2596,
+    "APs": 0.0184,
+    "APm": 0.2317,
+    "APl": 0.5122
+  },
+  "person_images": 277,
+  "layers": {
+    "backbone.features.0": {
+      "mean": 0.0234,
+      "std": 0.2709,
+      "channels": 672,
+      "dead_channel_frac": 0.0
+    },
+    "backbone.features.1": {
+      "mean": -0.0079,
+      "std": 0.2339,
+      "channels": 480,
+      "dead_channel_frac": 0.0
+    },
+    "backbone.extra.0": {
+      "mean": 0.0905,
+      "std": 0.1498,
+      "channels": 512,
+      "dead_channel_frac": 0.0
+    },
+    "backbone.extra.1": {
+      "mean": 0.1391,
+      "std": 0.1817,
+      "channels": 256,
+      "dead_channel_frac": 0.0
+    },
+    "backbone.extra.2": {
+      "mean": 0.1163,
+      "std": 0.1497,
+      "channels": 256,
+      "dead_channel_frac": 0.0
+    },
+    "backbone.extra.3": {
+      "mean": 0.2174,
+      "std": 0.2087,
+      "channels": 128,
+      "dead_channel_frac": 0.0
+    }
+  }
+}

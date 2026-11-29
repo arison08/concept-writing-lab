@@ -1,0 +1,21 @@
+{
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "images": 100,
+  "vectors": 40000,
+  "channels": 672,
+  "per_location_hoyer": {
+    "median": 0.3101243324304582,
+    "p10": 0.24688046182806928,
+    "p90": 0.38867279030994956
+  },
+  "per_channel_hoyer": {
+    "median": 0.251705896534697,
+    "p10": 0.18113672448666426,
+    "p90": 0.31531255662369545
+  },
+  "components_for_90pct": 87,
+  "components_for_99pct": 249,
+  "channel_pairs_total": 225456,
+  "channel_pairs_abs_corr_gt_0.8": 40,
+  "median_abs_corr": 0.08333872829063613
+}

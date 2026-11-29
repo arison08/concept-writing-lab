@@ -1,0 +1,12 @@
+all 376 93
+boundary {'target': [0.1363, [0.0211, 0.2832]], 'random': [0.1399, [0.1161, 0.1667]], 'target_minus_random': [-0.0035, [-0.1231, 0.1445]], 'mask_removed_fraction': [0.1531, [0.1486, 0.1574]], 'occluded_abs_height_error': [15.228, [13.5921, 17.0116]]}
+control {'target': [0.2167, [0.0147, 0.4825]], 'random': [0.0522, [0.0314, 0.0791]], 'target_minus_random': [0.1645, [-0.0273, 0.4121]], 'mask_removed_fraction': [0.2192, [0.215, 0.2231]], 'occluded_abs_height_error': [6.6628, [5.906, 7.4766]]}
+boundary minus control {'target': [-0.0804, [-0.2135, 0.0248]], 'random': [0.0876, [0.0563, 0.1196]], 'target_minus_random': [-0.168, [-0.283, -0.0732]], 'mask_removed_fraction': [-0.066, [-0.0728, -0.0591]], 'occluded_abs_height_error': [8.5652, [6.8961, 10.3434]]}
+features.0 212 65
+boundary {'target': [0.2427, [0.0372, 0.482]], 'random': [0.0687, [0.0451, 0.0968]], 'target_minus_random': [0.174, [-0.0254, 0.4076]], 'mask_removed_fraction': [0.1474, [0.1417, 0.1536]], 'occluded_abs_height_error': [7.9178, [6.9311, 8.9877]]}
+control {'target': [0.3824, [0.0219, 0.8264]], 'random': [0.0525, [0.0232, 0.0945]], 'target_minus_random': [0.3299, [-0.0121, 0.7403]], 'mask_removed_fraction': [0.2209, [0.2159, 0.2257]], 'occluded_abs_height_error': [5.7446, [4.663, 6.9328]]}
+boundary minus control {'target': [-0.1398, [-0.3561, 0.0547]], 'random': [0.0161, [-0.018, 0.0493]], 'target_minus_random': [-0.1559, [-0.3515, 0.0274]], 'mask_removed_fraction': [-0.0735, [-0.082, -0.065]], 'occluded_abs_height_error': [2.1732, [1.0848, 3.2399]]}
+later 164 77
+boundary {'target': [-0.0011, [-0.0064, 0.0043]], 'random': [0.2319, [0.1924, 0.2763]], 'target_minus_random': [-0.233, [-0.2784, -0.1932]], 'mask_removed_fraction': [0.1606, [0.154, 0.1675]], 'occluded_abs_height_error': [24.6778, [22.293, 27.1407]]}
+control {'target': [0.0025, [-0.003, 0.0092]], 'random': [0.0518, [0.0253, 0.0788]], 'target_minus_random': [-0.0493, [-0.0758, -0.0224]], 'mask_removed_fraction': [0.2169, [0.2101, 0.2236]], 'occluded_abs_height_error': [7.8498, [6.8671, 8.9403]]}
+boundary minus control {'target': [-0.0037, [-0.0105, 0.0032]], 'random': [0.1801, [0.1282, 0.2355]], 'target_minus_random': [-0.1837, [-0.2392, -0.1306]], 'mask_removed_fraction': [-0.0563, [-0.0678, -0.0442]], 'occluded_abs_height_error': [16.828, [14.2548, 19.3263]]}

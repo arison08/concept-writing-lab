@@ -1,0 +1,10 @@
+{
+ "game": "breakout",
+ "net": "fresh_astra.npz",
+ "mean": 473.345,
+ "se": 6.465328642029688,
+ "episodes": 1000,
+ "max": 688.0,
+ "mean_length": 7690.658,
+ "truncated": 581
+}

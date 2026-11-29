@@ -1,0 +1,127 @@
+{
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "split": "tune",
+  "n_images": 500,
+  "n_train": 400,
+  "n_val": 100,
+  "top_categories": [
+    1,
+    62,
+    67,
+    3,
+    47,
+    51,
+    44,
+    8,
+    31,
+    10,
+    77,
+    49,
+    85,
+    43,
+    81,
+    84,
+    37,
+    15,
+    18,
+    50
+  ],
+  "layers": {
+    "backbone.features.0": {
+      "channels": 672,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.9758,
+        "control_auc": 0.5378
+      },
+      "small": {
+        "val_auc": 0.8921,
+        "control_auc": 0.5212
+      },
+      "category": {
+        "val_auc": 0.8986,
+        "control_auc": 0.4573
+      }
+    },
+    "backbone.features.1": {
+      "channels": 480,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.9863,
+        "control_auc": 0.4524
+      },
+      "small": {
+        "val_auc": 0.901,
+        "control_auc": 0.5581
+      },
+      "category": {
+        "val_auc": 0.873,
+        "control_auc": 0.5132
+      }
+    },
+    "backbone.extra.0": {
+      "channels": 512,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.9608,
+        "control_auc": 0.5275
+      },
+      "small": {
+        "val_auc": 0.8517,
+        "control_auc": 0.5717
+      },
+      "category": {
+        "val_auc": 0.8747,
+        "control_auc": 0.5221
+      }
+    },
+    "backbone.extra.1": {
+      "channels": 256,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.9564,
+        "control_auc": 0.4782
+      },
+      "small": {
+        "val_auc": 0.8469,
+        "control_auc": 0.5256
+      },
+      "category": {
+        "val_auc": 0.844,
+        "control_auc": 0.4775
+      }
+    },
+    "backbone.extra.2": {
+      "channels": 256,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.9285,
+        "control_auc": 0.42
+      },
+      "small": {
+        "val_auc": 0.7782,
+        "control_auc": 0.4724
+      },
+      "category": {
+        "val_auc": 0.8276,
+        "control_auc": 0.5276
+      }
+    },
+    "backbone.extra.3": {
+      "channels": 128,
+      "constant_channels": 0,
+      "person": {
+        "val_auc": 0.8461,
+        "control_auc": 0.5029
+      },
+      "small": {
+        "val_auc": 0.7964,
+        "control_auc": 0.5573
+      },
+      "category": {
+        "val_auc": 0.7941,
+        "control_auc": 0.519
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Detector Weight-Space Notes</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11.5pt; line-height: 1.5; color: #111; max-width: 780px; margin: 32px auto; padding: 0 20px; }
+  h1 { font-size: 22pt; margin-bottom: 4px; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 28px; }
+  h3 { font-size: 12.5pt; margin-top: 18px; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 10px 12px; font-size: 9.8pt; line-height: 1.35; overflow-x: auto; border-left: 3px solid #888; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #aaa; padding: 4px 8px; text-align: left; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 12px 0; }
+  .selfcheck { background: #fff8e1; border: 1px solid #d9b54a; padding: 8px 12px; margin: 12px 0; }
+  .pending { color: #8a4b00; font-weight: bold; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.8pt; }
+</style>
+</head>
+<body>
+
+<h1>Object Detection and Weight-Space Editing</h1>
+<p class="sub">Notes for the project in ~/Repos/wsp-replication, written 2026-11-28. Covers everything done so far, the concepts behind it, and what is still running.</p>
+
+<h2>1. The big picture first</h2>
+<p>We want to understand a neural network well enough to change it on purpose, and to make a detector that finds small objects better and can follow people through video in real time.</p>
+<p>The method comes from the paper <i>Exploring Weight-Space Programming</i> (arXiv 2611.09382). Its idea: read a network's numbers (its <b>weights</b>), make targeted edits, test each edit on a benchmark, and keep the edits that help. The paper does this to language models, and we are trying the same idea on an object detector.</p>
+
+<div class="box">
+<b>Analogy.</b> A network is a recipe with millions of dials (weights). Training turns the dials using gradients, the signal that says which way to turn each dial. Weight-space programming turns a few dials by hand, checks the dish, and keeps only the turns that make it better. We don't use gradients, so the method can be applied without retraining.
+</div>
+
+<h2>2. Core concepts</h2>
+
+<h3>2.1 What a neural network is</h3>
+<p>A chain of simple steps. Each step multiplies its input by a grid of weights, adds a bias, and applies a simple nonlinear function. The output of one step is the input to the next. Training sets the weights. Inference runs a picture through the chain to get an answer.</p>
+
+<h3>2.2 Activations and hidden layers</h3>
+<p>A <b>layer</b> is one step of the chain. The numbers a layer produces for one input are its <b>activations</b>. The layers in the middle are called <b>hidden</b> because nobody writes their outputs down; you have to measure them, which is what our summaries do.</p>
+<p>A layer's output is a stack of <b>channels</b>. Each channel is a grid over the picture, and each one is like a feature detector (one channel might respond to vertical edges, another to a wheel-shaped blob). The number of channels is written C; the first layer we study has 672.</p>
+
+<h3>2.3 Object detection</h3>
+<p>A detector answers two questions for each image: <b>what</b> is there (a class like "person") and <b>where</b> (a box). Our model is <b>SSDLite with a MobileNetV3 backbone</b>, a small, fast design.</p>
+
+<pre>
+picture (320x320)
+   |
+   v
+BACKBONE  (builds features in steps, each step coarser)
+   |  features.0, features.1   fine detail, good for small objects
+   |  extra.0 ... extra.3      coarse, good for large objects
+   v
+HEADS     (at each step, guess class scores and box offsets
+   |       for a set of standard boxes called ANCHORS)
+   v
+POST-PROCESSING
+   keep confident boxes (score threshold)
+   remove duplicates (NON-MAXIMUM SUPPRESSION, NMS)
+   v
+detections: class, box, score
+</pre>
+
+<div class="box">
+<b>Why two groups in the backbone.</b> Early steps are high-resolution, so they see small things. Late steps are low-resolution, so they see big things. That is the reason for <i>multi-scale</i> detection.
+</div>
+
+<h3>2.4 How we score a detector: AP and IoU</h3>
+<p><b>IoU</b> (intersection over union) measures how well a predicted box overlaps the true box: 1.0 is perfect, 0 is no overlap. A detection counts as correct when its IoU is at least a threshold. <b>AP</b> (average precision) is the area under the precision-recall curve, averaged over classes and over IoU thresholds from 0.50 to 0.95. AP50 uses only the 0.50 threshold; AP75 uses 0.75. APs, APm and APl split by object size (small, medium, large). We use COCO's standard scorer (pycocotools).</p>
+
+<h3>2.5 Probes: what is readable</h3>
+<p>A <b>probe</b> is a small, simple classifier trained on frozen activations to predict a fact about the image. If it succeeds, that fact is <i>present</i> in the layer's numbers.</p>
+<div class="selfcheck"><b>Important limit.</b> A good probe proves readable information, not used information. The thermometer on the wall can tell you the temperature, but the heater may ignore it. A <b>control</b> probe trained on shuffled labels should score near 0.5; a real probe must beat it clearly.</div>
+
+<h3>2.6 Ablation: what is used</h3>
+<p><b>Ablation</b> switches part of the network off and measures the damage. We zero out a set of channels and see how much AP drops. A big drop means the detector relies on those channels. Ablation is on the <i>use</i> side; probes are on the <i>readable</i> side.</p>
+<p><b>Caveat:</b> zeroing channels in an early layer also changes every layer after it, so the drop is the total effect of removing those channels.</p>
+
+<h3>2.7 Tuning set, held-out set, and why</h3>
+<p>We split COCO val2017 (5,000 images) with a fixed seed into:</p>
+<ul>
+  <li><b>tuning set</b>, 500 images: used to choose edits, rank channels and fit probes;</li>
+  <li><b>held-out test set</b>, 1,000 images: touched only to check one final edit.</li>
+</ul>
+<div class="box">
+<b>Why.</b> If you try 160 edits and keep the one that scores best on the same images, some of its gain is luck for those images. This is called <i>selection bias</i> or <i>overfitting to the validation set</i>. A real improvement must hold on images you did not use to choose it.
+</div>
+
+<h3>2.8 Ranking channels with random subsets and ridge regression</h3>
+<p>Zeroing channels one at a time is slow, and we first tried random groups: zero about 20% of channels at random, measure AP, repeat. Then fit a ridge regression (a linear model with a penalty that keeps weights small) that predicts the AP drop from which channels were zeroed. Each channel gets a weight; a larger weight means the detector needs it more. We later also ran the slower one-channel-at-a-time sweep, which gives a ranking directly and is what we used.</p>
+
+<h3>2.9 Weight edits and BatchNorm</h3>
+<p>Each channel in our first layer comes from: a convolution, then <b>BatchNorm</b> (a learned rescaling with two numbers per channel, <code>gamma</code> and <code>beta</code>), then <b>Hardswish</b> (a nonlinear function). Scaling a channel's <code>gamma</code> and <code>beta</code> by a factor s scales that channel's pre-activation by s. This is a genuine weight edit: nothing is retrained and no gradients are used.</p>
+
+<h3>2.10 Tracking (later)</h3>
+<p>Tracking links detections across video frames so each person keeps the same ID. A common design is detection on each frame plus a simple matcher (SORT or ByteTrack). Real-time speed means the detector must run fast enough on each frame, which is why we care about edits that cut cost without losing accuracy.</p>
+
+<h2>3. What we did, in order</h2>
+<ol>
+  <li><b>Looked at prior work.</b> The earlier LLM weight-space experiments live in ~/Projects. They are game policies (Breakout, Asterix, Seaquest) and a math-editing study. No detector work existed.</li>
+  <li><b>Set up the environment.</b> PyTorch 2.5.1 with CUDA, torchvision 0.20.1, pycocotools 2.0.11. GPU: NVIDIA RTX 3050 Laptop, 4 GB. COCO val2017 in ~/data/coco.</li>
+  <li><b>Baseline.</b> <code>detector/baseline_eval.py</code>: scored the unedited pretrained model and recorded summaries of the six backbone layers.</li>
+  <li><b>Split.</b> Added the tuning and held-out split to the script.</li>
+  <li><b>Probes.</b> <code>detector/probe_layers.py</code>: person, small-object and category probes per layer, each with a shuffled-label control.</li>
+  <li><b>Ablation.</b> <code>detector/ablate_layers.py</code>: zeroed 10% of each layer's channels, three random draws each.</li>
+  <li><b>Channel ranking.</b> <code>detector/rank_features0.py</code> (random subsets, ridge) was written and not run; the one-at-a-time sweep <code>detector/sweep_features0.py</code> was run instead.</li>
+  <li><b>Weight-edit search.</b> <code>detector/weight_edit_search.py</code> is running now (see section 5).</li>
+</ol>
+
+<h2>4. Results so far</h2>
+
+<h3>4.1 Baseline (pretrained SSDLite, unmodified)</h3>
+<table>
+<tr><th>Split</th><th>Images</th><th>AP</th><th>AP50</th><th>AP75</th><th>APs</th><th>APm</th><th>APl</th></tr>
+<tr><td>tuning</td><td>500</td><td>0.246</td><td>0.380</td><td>0.260</td><td>0.018</td><td>0.232</td><td>0.512</td></tr>
+<tr><td>held-out test</td><td>1,000</td><td>0.218</td><td>0.347</td><td>0.228</td><td>0.012</td><td>0.189</td><td>0.483</td></tr>
+</table>
+<p>The tuning set is about 0.03 AP easier than the test set. Small objects are the weak point: APs about 0.01–0.02.</p>
+
+<h3>4.2 Probes (can each layer read the fact?)</h3>
+<table>
+<tr><th>Layer</th><th>C</th><th>Person</th><th>Control</th><th>Small object</th><th>Control</th><th>Categories</th><th>Control</th></tr>
+<tr><td>features.0</td><td>672</td><td>0.976</td><td>0.538</td><td>0.892</td><td>0.521</td><td>0.899</td><td>0.457</td></tr>
+<tr><td>features.1</td><td>480</td><td>0.986</td><td>0.452</td><td>0.901</td><td>0.558</td><td>0.873</td><td>0.513</td></tr>
+<tr><td>extra.0</td><td>512</td><td>0.961</td><td>0.527</td><td>0.852</td><td>0.572</td><td>0.875</td><td>0.522</td></tr>
+<tr><td>extra.1</td><td>256</td><td>0.956</td><td>0.478</td><td>0.847</td><td>0.526</td><td>0.844</td><td>0.477</td></tr>
+<tr><td>extra.2</td><td>256</td><td>0.928</td><td>0.420</td><td>0.778</td><td>0.472</td><td>0.828</td><td>0.528</td></tr>
+<tr><td>extra.3</td><td>128</td><td>0.846</td><td>0.503</td><td>0.796</td><td>0.557</td><td>0.794</td><td>0.519</td></tr>
+</table>
+<p>Early layers read the most. Controls range 0.42–0.57, so differences under about 0.05 are noise. Probes used only 100 validation images, so treat the scores as approximate.</p>
+
+<h3>4.3 Ablation (does the detector use the layer?)</h3>
+<table>
+<tr><th>Layer</th><th>Channels zeroed</th><th>AP change</th><th>Spread over 3 draws</th></tr>
+<tr><td>features.0</td><td>67 of 672</td><td><b>−0.026</b></td><td>0.001</td></tr>
+<tr><td>features.1</td><td>48 of 480</td><td>−0.006</td><td>0.003</td></tr>
+<tr><td>extra.0</td><td>51 of 512</td><td>−0.005</td><td>0.001</td></tr>
+<tr><td>extra.1</td><td>26 of 256</td><td>−0.003</td><td>0.001</td></tr>
+<tr><td>extra.2</td><td>26 of 256</td><td>−0.0005</td><td>0.0001</td></tr>
+<tr><td>extra.3</td><td>13 of 128</td><td>−0.001</td><td>0.001</td></tr>
+</table>
+<p>features.0 is the layer the detector depends on. Probes and ablation agree on the overall pattern.</p>
+
+<h3>4.4 Channel sweep (one channel at a time, features.0)</h3>
+<p>Each of the 672 channels was zeroed alone and the AP drop recorded.</p>
+<ul>
+  <li>Top single channels: 222 (−0.0145 AP), 255 (−0.0130), 173 (−0.0122), 43 (−0.0095), 494 (−0.0079).</li>
+  <li>Validation: zeroing the top 20 together drops AP to <b>0.182</b>. Zeroing 20 random channels drops AP only to <b>0.237</b> (mean of three draws). The ranking finds channels the detector really uses.</li>
+  <li>Effects overlap: the top 10 added up individually would cost about 0.086 AP, but zeroing the top 20 together costs about 0.063. Some channels do the same job.</li>
+  <li>Caveat: the ranking and this check both used the tuning images.</li>
+</ul>
+
+<h3>4.5 Weight-edit search</h3>
+<p class="pending">Running. Started 2026-11-28 about 13:00. It tries scale factors 0.5, 0.8, 1.2 and 1.5 on the top 20 channels and on 20 random control channels (160 tuning evaluations), picks the single best edit on tuning, and evaluates that one edit once on the held-out set. Results will be in <code>detector/results/edit_search_result.json</code> and the log file <code>detector/results/edit_search_log.txt</code>.</p>
+
+<h2>5. How to continue</h2>
+<pre>
+cd ~/Repos/wsp-replication
+
+# watch the edit search
+tail -f detector/results/edit_search_log.txt
+
+# if it stopped, rerun the same command; it resumes from saved progress
+nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --why="features0 edit search" \
+  .venv/bin/python detector/weight_edit_search.py > detector/results/edit_search_log.txt 2>&1 &
+
+# stop a running job
+pkill -f weight_edit_search.py
+</pre>
+<p>The remaining video step: the Shibuya Crossing clip (CC BY-SA 4.0, Wikimedia Commons) was blocked by a rate limit (HTTP 429). The backup is <i>A Trip Down Market Street</i> (1906, public domain by age, black and white). Download it with the URL from our chat once the Shibuya retry works, or use the backup.</p>
+
+<h2>6. Known limits (keep these in mind)</h2>
+<ul>
+  <li><b>Selection bias.</b> Every choice made on the tuning set (rankings, which edit to keep) can overfit it. Only the held-out check counts as evidence.</li>
+  <li><b>Small samples.</b> Probes use 100 validation images; ablation uses 3 draws; the baseline has 500 tuning images. Small differences are noise.</li>
+  <li><b>Readable is not used.</b> Probes show what information is present; ablation shows what the detector relies on. They can disagree.</li>
+  <li><b>Small objects.</b> The information for small objects is readable early (probe about 0.90), but small-object AP is about 0.01–0.02. The bottleneck is likely in how the heads turn features into boxes. Not yet tested.</li>
+</ul>
+
+<h2>7. Self-check</h2>
+<div class="selfcheck">
+<ol>
+  <li>What is the difference between a probe and an ablation? Which one tells you what the detector uses?</li>
+  <li>Why does the baseline score on the tuning set (0.246) differ from the held-out score (0.218), and what does that gap mean for choosing edits?</li>
+  <li>Why must the control probe be trained on shuffled labels?</li>
+  <li>In the sweep, why is the top-20 result a stronger check than the top-1 result?</li>
+  <li>Why does the edit search test on the held-out set only once?</li>
+</ol>
+<p><i>Answer key, for after you try:</i> (1) Ablation tells use; probes tell readability. (2) The tuning set is easier, so edits chosen there can look better than they are. (3) So chance-level scores show the probe is reading real information, not memorising. (4) A single channel may cost very little, while 20 together show whether the ranking captures real effects. (5) Each extra look at the held-out set makes it less independent of our choices.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "block": true,
+  "statements": 176,
+  "applied": 176,
+  "entries_written": 5626,
+  "errors": [],
+  "nonzero": {
+    "W1": 1733,
+    "b1": 13,
+    "W2": 68,
+    "b2": 20,
+    "W3": 20,
+    "b3": 5
+  },
+  "nonzero_total": 1859
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Understanding the Detector</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11pt; line-height: 1.55; color: #111; max-width: 800px; margin: 28px auto; padding: 0 22px; }
+  h1 { font-size: 20pt; margin-bottom: 2px; }
+  h2 { font-size: 14pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 28px; }
+  h3 { font-size: 12pt; margin: 18px 0 4px 0; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 9px 11px; font-size: 9pt; line-height: 1.35; overflow-x: auto; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; width: 100%; }
+  th, td { border: 1px solid #aaa; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 10px 0; }
+  .check { background: #fff8e1; border: 1px solid #d9b54a; padding: 8px 12px; margin: 10px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>Understanding the Detector</h1>
+<p class="sub">A guide to the model we are studying: how it works, what we have measured inside it, and what we still do not know. Written 2026-11-29.</p>
+
+<h2>1. The one-sentence version</h2>
+<p>The detector takes a picture and returns a list of boxes, each with a label and a confidence score. Inside, the picture is turned into a series of grids of numbers, each step more abstract and coarser than the last. At the end, small predictors read those grids and vote on what is where.</p>
+
+<h2>2. A tour of the machine</h2>
+<p>Think of an assembly line. Raw pixels enter at one end. At each station a worker looks at the previous station's output, combines it, and passes on a smaller, more summarised grid. The final stations are small inspectors that look at the grids and decide whether a person, a car or a cow is present, and roughly where.</p>
+
+<pre>
+picture (320 x 320 pixels, RGB)
+     |
+     v
+BACKBONE: six stations, each makes a grid of channels
+  features.0   672 channels, 20 x 20   fine detail; one cell covers 16 x 16 pixels
+  features.1   480 channels, 10 x 10
+  extra.0      512 channels,  5 x  5
+  extra.1      256 channels,  3 x  3
+  extra.2      256 channels,  2 x  2
+  extra.3      128 channels,  1 x  1   the whole picture in one cell
+     |
+     v
+HEADS: for each of the six grids, small inspectors read every cell
+  classification head : scores for each category at each cell and each standard box
+  regression head     : adjustments that move each standard box onto the object
+     |
+     v
+POST-PROCESSING: keep confident boxes, then remove duplicates (non-maximum suppression)
+     |
+     v
+detections: label, box, score
+</pre>
+
+<div class="box">
+<b>Channel.</b> A channel is one feature detector at a station. Each channel produces its own grid: a map of where that feature appears in the picture. features.0 has 672 such maps.
+<br><b>Activation.</b> The number a channel outputs at one cell for one picture.
+<br><b>Standard box (anchor).</b> At each cell, the heads start from a set of standard box shapes and sizes, then adjust them. This is why a cell can predict several objects.
+</div>
+
+<h2>2b. The two operations that do almost all the work</h2>
+<p>Almost every number in this detector is produced by one of two operations: a <b>convolution</b> or a <b>matrix multiplication</b>. Once these two are clear, the rest of the model is bookkeeping.</p>
+
+<h3>Matrix multiplication: a weighted sum</h3>
+<p>A matrix multiplication takes a list of inputs and produces a list of outputs, where each output is a weighted sum of all the inputs. If the input is <code>x = (x1, x2, x3)</code> and the weights are a 2 x 3 table <code>W</code>, then each output is <code>y_i = W_i1 x1 + W_i2 x2 + W_i3 x3</code>. Each row of <code>W</code> is one output channel's "recipe" for mixing the inputs.</p>
+<div class="box">
+<b>Analogy.</b> A school's report card. Each subject score is a weighted sum of the exam marks, with the weights set by how much each exam counts. A matrix multiplication computes many such report cards at once.
+</div>
+
+<h3>Convolution: the same recipe, slid across the picture</h3>
+<p>A convolution is a matrix multiplication whose recipe is reused at every position. Take a small window (for example 3 x 3 cells) of the input grid, multiply it by a small filter of weights, add the results, and write one number to the output grid. Then slide the window one cell to the right, and repeat. The same filter is applied everywhere, so a filter that detects a vertical edge finds edges anywhere in the picture.</p>
+<pre>
+input grid (5 x 5)           filter (3 x 3)        output cell
+ a b c d e                    w1 w2 w3
+ f g h i j      slide the     w4 w5 w6     out = sum of (window x filter)
+ k l m n o      window  --->  w7 w8 w9     over the 9 values under the window
+ ...
+</pre>
+<p>Each output channel has its own filter, and each filter looks across all input channels. So one convolution layer with 672 output channels has 672 filters, and each filter weighs every input channel at each window position.</p>
+
+<h3>Where these appear in our detector</h3>
+<table>
+<tr><th>Part</th><th>Operation</th><th>What it does</th></tr>
+<tr><td>Backbone stations (features.0 and the others)</td><td>Convolution with stride (the window moves two or more cells at a time, which halves the grid size)</td><td>Builds the grids from 320 x 320 down to 1 x 1</td></tr>
+<tr><td>Batch normalisation (after each convolution)</td><td>A per-channel scale and shift: out = gamma x (in − mean) / spread + beta</td><td>Keeps values in a usable range. We fold it into the convolution for the direction-removal test.</td></tr>
+<tr><td>Activation (Hardswish)</td><td>A simple nonlinear function applied to each value</td><td>Without it, stacked convolutions would collapse into one big linear map</td></tr>
+<tr><td>Heads: first layer (depthwise 3 x 3)</td><td>A convolution where each channel has its own 3 x 3 filter and does not mix with others</td><td>Reads local context for each channel separately (verified: weight shape 672 x 1 x 3 x 3)</td></tr>
+<tr><td>Heads: second layer (pointwise 1 x 1)</td><td>A matrix multiplication applied at every cell: it mixes channels, but not positions</td><td>Turns the mixed channels into the category scores or box adjustments</td></tr>
+</table>
+
+<h3>Why this matters for what we do</h3>
+<ul>
+  <li><b>A weight is a recipe.</b> Changing a convolution's filter changes what that channel detects everywhere in the picture, not just in one place. This is why an edit to a channel affects the whole grid.</li>
+  <li><b>The same filter sees different things.</b> Its output depends on what is in each window, so a channel can fire on a cow's fur and on a helmet if both share the pattern the filter responds to. That explains the mixed patches we saw for channel 222.</li>
+  <li><b>Folding batch normalisation</b> merges the scale and shift into the convolution's own weights. That is why the direction-removal edit can be written as a single matrix change.</li>
+  <li><b>Pointwise layers are matrix multiplications.</b> The heads' second layer is the same recipe applied at every cell, which is why we can reason about it as one table of weights.</li>
+</ul>
+
+<div class="check"><b>Check yourself.</b> A convolution with a 3 x 3 filter over 672 input channels has 672 x 3 x 3 weights per output channel. Why does a depthwise convolution (one filter per channel) have far fewer weights, and what does it give up? It has 3 x 3 weights per channel, but each output channel sees only its own input channel, so it cannot combine channels by itself. The pointwise 1 x 1 layer after it does the mixing.</div>
+
+<h2>3. Why there are six grids</h2>
+<p>Large and small objects need different views. A small object covers only a few pixels, so it is visible mainly in the fine grid (features.0, 20 x 20). A large object is best judged in a coarse grid (extra.2 or extra.3), where one cell sees a big area. The detector therefore reads every grid, and each grid is responsible for objects of a certain size.</p>
+<div class="check"><b>Check yourself.</b> Why does a fine grid help with small objects? Because one cell covers only 16 x 16 pixels, so a small object still fills part of a cell and can be seen.</div>
+
+<h2>4. How the detector is scored</h2>
+<p><b>AP</b> (average precision) is the main score, from 0 to 1. A predicted box counts as correct when it overlaps the true box by enough. The overlap is measured as IoU (intersection over union): 1 is perfect, 0 is no overlap. AP averages over several overlap thresholds and over categories. Small-object AP (APs) is the weak spot: about 0.02, against about 0.5 for large objects.</p>
+<p>Our unedited detector scores <b>0.246 AP</b> on the tuning images and <b>0.218 AP</b> on held-out images. The gap between the two sets is 0.03, so comparisons must always be made within a set.</p>
+
+<h2>5. How we look inside</h2>
+<p>We cannot read the detector's 3 million weights by eye, so we measure it. Each method answers a different question:</p>
+<table>
+<tr><th>Method</th><th>Question it answers</th><th>What we found</th></tr>
+<tr><td><b>Probes</b></td><td>Is information present in a layer? (a simple classifier reads it)</td><td>Early layers read people and small objects well (AUC 0.90 to 0.99). Controls near 0.5.</td></tr>
+<tr><td><b>Ablation</b></td><td>Does the detector rely on the layer? (switch part of it off)</td><td>features.0 matters most: switching off 10% of its channels costs 0.026 AP. Deeper layers barely matter.</td></tr>
+<tr><td><b>Sweep</b></td><td>Which single channels matter most?</td><td>Top: channels 222, 255, 173, 43, 494. Top 20 together drop AP to 0.182; 20 random drop it to 0.237.</td></tr>
+<tr><td><b>Dissection</b></td><td>What does each channel respond to? (overlap with object masks)</td><td>Labels exist (214 channels above a fixed cut) but are weak (best overlap about 0.2). Some look like colour or texture.</td></tr>
+<tr><td><b>Specificity</b></td><td>Does removing a labelled channel hurt its own category most?</td><td>No: labelled channels did no better than random ones. Two leads (channel 547, sheep/cow; channel 80) only partly replicated.</td></tr>
+<tr><td><b>Geometry</b></td><td>Is the code made of separate signals or shared directions?</td><td>Energy at a cell is spread over many channels; variance lives in a few hundred mixed directions. Channels are nearly uncorrelated in pairs.</td></tr>
+<tr><td><b>Sparse autoencoder</b></td><td>Are there cleaner units than channels?</td><td>No clear gain once dead units are excluded, across all settings tried.</td></tr>
+<tr><td><b>Pairwise interaction</b></td><td>Do channels combine additively?</td><td>The top channels are strongly redundant (69% of pairs have a joint loss below the sum). Random pairs are close to additive.</td></tr>
+<tr><td><b>Weight edits</b></td><td>Can a small weight change improve AP?</td><td>No measurable gain. Structured and random searches are the same within noise.</td></tr>
+</table>
+
+<h2>6. What the detector is doing, as far as we can tell</h2>
+<ul>
+  <li><b>The early grids carry the most information.</b> People and small objects are readable there, and removing early channels costs the most AP.</li>
+  <li><b>Information is shared, not stored in single units.</b> Many channels contribute a little, and the strongest ones overlap. A single channel is therefore a weak handle for control.</li>
+  <li><b>Names are only partly right.</b> A channel labelled "cow" may respond to brown and white texture, which is also found on other animals. The labels are a useful hint, not a definition.</li>
+  <li><b>Weight size does not predict importance.</b> The channels with the largest weights are not among the most important ones for AP. The weights atlas gives a prediction that the intervention atlas will test.</li>
+</ul>
+
+<h2>7. What we do not know yet</h2>
+<ul>
+  <li>How the information from the six grids is combined into the final boxes, cell by cell.</li>
+  <li>Which channels the heads read most, and whether that matches the ablation ranking.</li>
+  <li>Whether any channel group has one clear job (test 3 and test 4 will show this).</li>
+  <li>Whether a new object class can be added by editing the heads, without training (proposed test).</li>
+</ul>
+
+<h2>8. The atlas: how we will go deeper</h2>
+<p>The atlas builds one entry for each channel of the first station, from four sources of evidence:</p>
+<ol>
+  <li><b>Weights</b> (done): what each channel reads, and which heads read it.</li>
+  <li><b>Activation patches</b> (done): the image regions each channel fires on, saved as pictures.</li>
+  <li><b>Intervention</b> (running, about 3 hours left): removing the channel, and recording the change in AP for each category and in each head's outputs.</li>
+  <li><b>Composition</b> (next): how removing pairs of channels combines.</li>
+</ol>
+<p>A prediction from one source becomes a finding when the other sources agree with it. Where they disagree, we have a specific question to investigate.</p>
+
+<h2>9. How to read any result in this project</h2>
+<ul>
+  <li>A number is only meaningful next to its control. Always compare with the random version of the same test.</li>
+  <li>Differences under about 0.001 AP on 500 images are noise.</li>
+  <li>Tuning results choose; only the held-out result is evidence, and only once.</li>
+  <li>A negative result is a finding. It tells us what the method cannot do.</li>
+</ul>
+
+<h2>10. Glossary</h2>
+<table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>Weight</td><td>One learned number. The detector has about 3 million.</td></tr>
+<tr><td>Channel</td><td>One feature detector inside a station; produces one grid.</td></tr>
+<tr><td>Activation</td><td>What a channel outputs at one cell for one picture.</td></tr>
+<tr><td>Cell</td><td>One square of a grid. At features.0 each cell covers 16 x 16 pixels.</td></tr>
+<tr><td>Head</td><td>A small predictor that reads one grid and outputs labels or box adjustments.</td></tr>
+<tr><td>Anchor</td><td>A standard box shape at a cell, which the head adjusts.</td></tr>
+<tr><td>NMS</td><td>Removing duplicate boxes for the same object, keeping the most confident.</td></tr>
+<tr><td>AP, IoU</td><td>Detection score (0 to 1) and box overlap (0 to 1).</td></tr>
+<tr><td>Ablation</td><td>Switching part of the model off and measuring the damage.</td></tr>
+<tr><td>Probe</td><td>A simple classifier reading a layer, to test whether information is present.</td></tr>
+<tr><td>Control</td><td>The same test on random or scrambled data, to show the result is not luck.</td></tr>
+<tr><td>Redundant</td><td>Two units doing overlapping jobs, so removing both costs less than the sum.</td></tr>
+</table>
+
+</body>
+</html>

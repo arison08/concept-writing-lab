@@ -1,0 +1,422 @@
+{
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "base_tune_AP": 0.24575045348464183,
+  "seeds": [
+    3,
+    4,
+    5
+  ],
+  "n_fault": 8,
+  "results": {
+    "outlier": {
+      "seed_3": {
+        "faulty_channels": [
+          57,
+          119,
+          121,
+          158,
+          391,
+          536,
+          539,
+          583
+        ],
+        "damaged_tune_AP": 0.08339218286120473,
+        "candidates": {
+          "clip_1x": {
+            "tune_AP": 0.24490977443317785,
+            "recovery": 0.9948220743653164
+          },
+          "clip_2x": {
+            "tune_AP": 0.241100970876982,
+            "recovery": 0.9713628225417384
+          },
+          "clip_5x": {
+            "tune_AP": 0.21852627075364298,
+            "recovery": 0.83232032081605
+          },
+          "random_0": {
+            "tune_AP": 0.22745189526861245,
+            "recovery": 0.8872951889314599
+          },
+          "random_1": {
+            "tune_AP": 0.24186783819333157,
+            "recovery": 0.9760861256011076
+          },
+          "random_2": {
+            "tune_AP": 0.2272490790081349,
+            "recovery": 0.8860459993478387
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "clip_1x"
+      },
+      "seed_4": {
+        "faulty_channels": [
+          54,
+          341,
+          483,
+          587,
+          628,
+          629,
+          651,
+          654
+        ],
+        "damaged_tune_AP": 0.08723166006130838,
+        "candidates": {
+          "clip_1x": {
+            "tune_AP": 0.24673533085300448,
+            "recovery": 1.0062130006612682
+          },
+          "clip_2x": {
+            "tune_AP": 0.24394875930178753,
+            "recovery": 0.9886341919216936
+          },
+          "clip_5x": {
+            "tune_AP": 0.21274896358113035,
+            "recovery": 0.7918133920223634
+          },
+          "random_0": {
+            "tune_AP": 0.24375995814340207,
+            "recovery": 0.9874431586422434
+          },
+          "random_1": {
+            "tune_AP": 0.24325491137726593,
+            "recovery": 0.9842571214839403
+          },
+          "random_2": {
+            "tune_AP": 0.23952976741179802,
+            "recovery": 0.9607574222683419
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "clip_1x"
+      },
+      "seed_5": {
+        "faulty_channels": [
+          15,
+          192,
+          313,
+          345,
+          422,
+          446,
+          536,
+          539
+        ],
+        "damaged_tune_AP": 0.07734103939835525,
+        "candidates": {
+          "clip_1x": {
+            "tune_AP": 0.24593776227994063,
+            "recovery": 1.0011122228309806
+          },
+          "clip_2x": {
+            "tune_AP": 0.2440968884284898,
+            "recovery": 0.9901812789675477
+          },
+          "clip_5x": {
+            "tune_AP": 0.2241328219118977,
+            "recovery": 0.8716364421191558
+          },
+          "random_0": {
+            "tune_AP": 0.23340551830272913,
+            "recovery": 0.9266968818287816
+          },
+          "random_1": {
+            "tune_AP": 0.22911236620636077,
+            "recovery": 0.9012045296365896
+          },
+          "random_2": {
+            "tune_AP": 0.243495551192224,
+            "recovery": 0.9866105923789837
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "clip_1x"
+      }
+    },
+    "dead": {
+      "seed_3": {
+        "faulty_channels": [
+          57,
+          119,
+          121,
+          158,
+          391,
+          536,
+          539,
+          583
+        ],
+        "damaged_tune_AP": 0.24027570178015864,
+        "candidates": {
+          "revive_1x": {
+            "tune_AP": 0.24457736911540862,
+            "recovery": 0.7857282973632217
+          },
+          "revive_2x": {
+            "tune_AP": 0.2413155529651318,
+            "recovery": 0.1899357708079505
+          },
+          "revive_5x": {
+            "tune_AP": 0.21862635854210036,
+            "recovery": -3.954397278022664
+          },
+          "random_0": {
+            "tune_AP": 0.244598040286848,
+            "recovery": 0.7895040250226995
+          },
+          "random_1": {
+            "tune_AP": 0.24105813139889437,
+            "recovery": 0.14291600075579872
+          },
+          "random_2": {
+            "tune_AP": 0.2441265081660435,
+            "recovery": 0.7033755307535673
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "random_0"
+      },
+      "seed_4": {
+        "faulty_channels": [
+          54,
+          341,
+          483,
+          587,
+          628,
+          629,
+          651,
+          654
+        ],
+        "damaged_tune_AP": 0.24660903966533548,
+        "candidates": {
+          "revive_1x": {
+            "tune_AP": 0.24685300704042407,
+            "recovery": -0.2841501302658779
+          },
+          "revive_2x": {
+            "tune_AP": 0.24360250464249877,
+            "recovery": 3.5017277128869457
+          },
+          "revive_5x": {
+            "tune_AP": 0.2093550472924505,
+            "recovery": 43.38992777962907
+          },
+          "random_0": {
+            "tune_AP": 0.24480596169212884,
+            "recovery": 2.1000547338764988
+          },
+          "random_1": {
+            "tune_AP": 0.24735250241075749,
+            "recovery": -0.8659151080458354
+          },
+          "random_2": {
+            "tune_AP": 0.2464735798084919,
+            "recovery": 0.15777083289895857
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "random_1"
+      },
+      "seed_5": {
+        "faulty_channels": [
+          15,
+          192,
+          313,
+          345,
+          422,
+          446,
+          536,
+          539
+        ],
+        "damaged_tune_AP": 0.23503888041603885,
+        "candidates": {
+          "revive_1x": {
+            "tune_AP": 0.24441912670024762,
+            "recovery": 0.8757113660274136
+          },
+          "revive_2x": {
+            "tune_AP": 0.24045902027267615,
+            "recovery": 0.5060078311489506
+          },
+          "revive_5x": {
+            "tune_AP": 0.22026901993925038,
+            "recovery": -1.3788694136887183
+          },
+          "random_0": {
+            "tune_AP": 0.24089246299231012,
+            "recovery": 0.5464727298951905
+          },
+          "random_1": {
+            "tune_AP": 0.2296384539753319,
+            "recovery": -0.5041674463796834
+          },
+          "random_2": {
+            "tune_AP": 0.24390839226647112,
+            "recovery": 0.8280307470832617
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "revive_1x"
+      }
+    },
+    "direction": {
+      "seed_3": {
+        "faulty_channels": [
+          57,
+          119,
+          121,
+          158,
+          391,
+          536,
+          539,
+          583
+        ],
+        "damaged_tune_AP": 0.22697106489454294,
+        "candidates": {
+          "project_1.0": {
+            "tune_AP": 0.24689117898160798,
+            "recovery": 1.0607434843521781
+          },
+          "project_0.5": {
+            "tune_AP": 0.24226197121381315,
+            "recovery": 0.8142387727858232
+          },
+          "random_0": {
+            "tune_AP": 0.22434286451646943,
+            "recovery": -0.13995132831210422
+          },
+          "random_1": {
+            "tune_AP": 0.22746684352773286,
+            "recovery": 0.026400147737041347
+          },
+          "random_2": {
+            "tune_AP": 0.2280772971317904,
+            "recovery": 0.058906722758306315
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "project_1.0"
+      },
+      "seed_4": {
+        "faulty_channels": [
+          54,
+          341,
+          483,
+          587,
+          628,
+          629,
+          651,
+          654
+        ],
+        "damaged_tune_AP": 0.21682702489769692,
+        "candidates": {
+          "project_1.0": {
+            "tune_AP": 0.24400920476639296,
+            "recovery": 0.9397979837343758
+          },
+          "project_0.5": {
+            "tune_AP": 0.24323593034313548,
+            "recovery": 0.913062756929124
+          },
+          "random_0": {
+            "tune_AP": 0.2173638821202861,
+            "recovery": 0.018561327229078602
+          },
+          "random_1": {
+            "tune_AP": 0.21768346850419645,
+            "recovery": 0.02961072211494664
+          },
+          "random_2": {
+            "tune_AP": 0.21321396840628243,
+            "recovery": -0.12491798752535553
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "project_1.0"
+      },
+      "seed_5": {
+        "faulty_channels": [
+          15,
+          192,
+          313,
+          345,
+          422,
+          446,
+          536,
+          539
+        ],
+        "damaged_tune_AP": 0.2218915310186792,
+        "candidates": {
+          "project_1.0": {
+            "tune_AP": 0.24546496558765418,
+            "recovery": 0.9880343340150868
+          },
+          "project_0.5": {
+            "tune_AP": 0.23798745926647297,
+            "recovery": 0.6746293035972757
+          },
+          "random_0": {
+            "tune_AP": 0.22195521831871184,
+            "recovery": 0.002669328429374849
+          },
+          "random_1": {
+            "tune_AP": 0.22228919726444074,
+            "recovery": 0.016667401737394276
+          },
+          "random_2": {
+            "tune_AP": 0.22154815340373146,
+            "recovery": -0.01439200011809432
+          },
+          "oracle": {
+            "tune_AP": 0.24575045348464183,
+            "recovery": 1.0
+          }
+        },
+        "selected": "project_1.0"
+      }
+    }
+  },
+  "summary": {
+    "outlier": {
+      "selected_recovery_mean": 1.0007157659525217,
+      "random_control_recovery_mean": 0.9440441133465876,
+      "random_control_recovery_max": 0.9874431586422434,
+      "oracle_recovery_mean": 1.0
+    },
+    "dead": {
+      "selected_recovery_mean": 0.2664334276680926,
+      "random_control_recovery_mean": 0.43311578287338404,
+      "random_control_recovery_max": 2.1000547338764988,
+      "oracle_recovery_mean": 1.0
+    },
+    "direction": {
+      "selected_recovery_mean": 0.9961919340338804,
+      "random_control_recovery_mean": -0.01404951843882356,
+      "random_control_recovery_max": 0.058906722758306315,
+      "oracle_recovery_mean": 1.0
+    }
+  }
+}

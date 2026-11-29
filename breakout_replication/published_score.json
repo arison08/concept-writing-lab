@@ -1,0 +1,10 @@
+{
+ "game": "breakout",
+ "net": "/home/aryan/Projects/lm_understand-logs/exp5_write_from_scratch/networks/breakout/hand.npz",
+ "mean": 502.88,
+ "se": 7.7473791364230715,
+ "episodes": 1000,
+ "max": 821.0,
+ "mean_length": 7188.392,
+ "truncated": 517
+}

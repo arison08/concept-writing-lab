@@ -1,0 +1,2 @@
+features.0: 672 channels, grid (20, 20), 400 locations per image, 500 images
+training SAE: dictionary 2688, k 16, steps 3000

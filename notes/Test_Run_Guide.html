@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Test Run Guide: What to Run, in Order</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.8pt; line-height: 1.5; color: #111; max-width: 800px; margin: 28px auto; padding: 0 22px; }
+  h1 { font-size: 19pt; margin-bottom: 2px; }
+  h2 { font-size: 13.5pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 26px; }
+  h3 { font-size: 11.5pt; margin: 18px 0 4px 0; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 8px 10px; font-size: 8.8pt; overflow-x: auto; white-space: pre-wrap; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 9.3pt; width: 100%; }
+  th, td { border: 1px solid #aaa; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 10px 0; }
+  .running { border: 1px solid #d9b54a; background: #fff8e1; padding: 8px 12px; margin: 10px 0; }
+  .rule { background: #eef6ff; border: 1px solid #7aa7d9; padding: 8px 12px; margin: 10px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<h1>Test Run Guide: What to Run, in Order</h1>
+<p class="sub">Each test is one command. Run them one at a time. Written 2026-11-29. Project: <code>~/Repos/wsp-replication</code>.</p>
+
+<div class="rule">
+<b>Rules for every run.</b>
+<ul>
+  <li>Only one GPU job at a time. Check with <code>pgrep -af "[.]venv/bin/python"</code> before starting.</li>
+  <li>Long runs: use the <code>nohup systemd-inhibit ...</code> form shown, so the laptop does not sleep. Watch with <code>tail -f</code> on the log.</li>
+  <li>Tuning split for all searches and diagnostics. The held-out split is scored only where a test says so, once.</li>
+  <li>Never overwrite a result file. If you rerun a test, copy the old file first.</li>
+</ul>
+</div>
+
+<h2>Status at a glance</h2>
+<table>
+<tr><th>Test</th><th>Status</th></tr>
+<tr><td>Baseline, probes, ablation, channel sweep</td><td>Done</td></tr>
+<tr><td>Weight-edit search (160 candidates, structured)</td><td>Done. Held-out +0.0009, noise level</td></tr>
+<tr><td>Random-search baseline (160 candidates)</td><td>Done. Same as structured within noise</td></tr>
+<tr><td>Dissection (features.0, tuning and 5,000-image train check)</td><td>Done. Weak labels; channel 547 replicates in part</td></tr>
+<tr><td>Sparse autoencoder (features.0, features.1, extra.0)</td><td>Done. No cleaner units than channels once dead features are excluded</td></tr>
+<tr><td>Pairwise interaction (top 10)</td><td>Done. Top channels are redundant (69% negative interactions)</td></tr>
+<tr><td>Flow map (backbone only)</td><td>Done. Missing the heads; see Test 4</td></tr>
+<tr><td><b>Atlas stage 3 (intervention, 672 channels)</b></td><td><b>RUNNING now</b>, about 6 hours from 02:20</td></tr>
+</table>
+
+<h2>Test 3 (running): Intervention atlas</h2>
+<div class="running">
+<b>Status:</b> running in your terminal. Do not start anything else on the GPU until it finishes. Check progress with
+<code>tail -3 research/results/atlas_intervention_log.txt</code>. It is resumable: if it stops, run the same command again.
+</div>
+<p><b>What it does.</b> Zeroes each of the 672 features.0 channels in turn and records overall AP, AP for each of the 80 categories, and how much each head's outputs change.<br>
+<b>Output:</b> <code>research/results/atlas_intervention.jsonl</code> (one line per channel).<br>
+<b>How to read it:</b> channels whose removal hurts one category much more than the rest are candidates for a category-specific role. Channels that change the heads a lot but AP little are candidates for "used by the heads but redundant".</p>
+
+<h2>Test 4: Composition (after Test 3)</h2>
+<p><b>Question.</b> When two of the most important channels are removed together, is the loss the sum of the two single losses? If not, how do they combine?<br>
+<b>Needs:</b> Test 3 finished.<br>
+<b>Time:</b> about 1 hour.</p>
+<pre>cd ~/Repos/wsp-replication
+nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --why="atlas stage 4" .venv/bin/python research/atlas_composition.py --top 15 --controls 10 &gt; research/results/atlas_composition_log.txt 2&gt;&amp;1 &amp;</pre>
+<p><b>Output:</b> <code>research/results/atlas_composition.jsonl</code>.<br>
+<b>How to read it:</b> interaction near 0 means independent. Negative means redundant. Compare the top pairs with the 10 random control pairs; the top pairs should show larger interactions.</p>
+
+<h2>Test 1: Weights atlas (CPU only)</h2>
+<p><b>Question.</b> Can each channel's job be predicted from its filter weights alone?<br>
+<b>Time:</b> minutes, no GPU.</p>
+<pre>cd ~/Repos/wsp-replication
+.venv/bin/python research/atlas_weights.py</pre>
+<p><b>Output:</b> <code>research/results/atlas_weights.json</code>.<br>
+<b>How to read it:</b> this is a prediction. It becomes a finding only when Test 3 and Test 2 agree with it.</p>
+
+<h2>Test 2: Activation patches (light GPU)</h2>
+<p><b>Question.</b> What does each channel actually fire on? Compare with Test 1's prediction.<br>
+<b>Time:</b> a few minutes.</p>
+<pre>cd ~/Repos/wsp-replication
+.venv/bin/python research/atlas_patches.py</pre>
+<p><b>Output:</b> <code>research/results/atlas_patches/ch_000.png</code> to <code>ch_671.png</code>, and <code>atlas_patches_index.json</code>.<br>
+<b>How to read it:</b> open a few pictures for channels from Test 3's top list, and check whether the patches share one object or pattern.</p>
+
+<h2>Test D1: Discovery test (priority finding)</h2>
+<p><b>Question.</b> If a fault lies along a direction of the activations, can an edit search find the repair without being told which direction?<br>
+<b>Time:</b> about 40 minutes.</p>
+<pre>.venv/bin/python research/discovery_test.py</pre>
+<p><b>Output:</b> <code>research/results/discovery_test.json</code>.<br>
+<b>How to read it:</b> "found the planted component" over 3 seeds, and the held-out recovery of the selected repair. Found in 3 of 3 seeds with positive recovery is the result that would make the approach worth pursuing. Chance is 1 in 16 per seed.</p>
+
+<h2>Test D2: Planted-fault repair (harder version)</h2>
+<p><b>Question.</b> Does a repair work for outlier, dead and direction faults, compared with random controls?<br>
+<b>Time:</b> about 70 minutes.</p>
+<pre>.venv/bin/python research/planted_fault_repair.py</pre>
+<p><b>Output:</b> <code>research/results/planted_fault_repair_tune.json</code>.<br>
+<b>How to read it:</b> compare each selected repair's recovery with the random controls' recovery. A repair counts only if it beats the controls clearly.</p>
+
+<h2>Test 5: Direction removal on features.0</h2>
+<p><b>Question.</b> Does removing one direction from features.0's output change AP beyond random directions? (Folded batch-norm check first.)<br>
+<b>Time:</b> about 15 minutes.</p>
+<pre>.venv/bin/python research/direction_removal_features0.py</pre>
+<p><b>Output:</b> <code>research/results/direction_removal_features0_tune.json</code>.<br>
+<b>How to read it:</b> first confirm the folded AP equals the original AP. Then compare principal directions with random ones.</p>
+
+<h2>Test 6: Right-sizing and depth test</h2>
+<p><b>Question.</b> How much of each layer can be removed before AP falls, and does removing a whole layer hurt?<br>
+<b>Time:</b> about 20 minutes.</p>
+<pre>.venv/bin/python research/right_sizing.py</pre>
+<p><b>Output:</b> <code>research/results/right_sizing_tune.json</code>.<br>
+<b>How to read it:</b> the "keep 50%" curve against the random-50% control shows whether ranking matters. The "layer removed" entry shows whether a layer is needed at all.</p>
+
+<h2>Test 7: Flow map including the heads</h2>
+<p><b>Question.</b> Since features.0 feeds the heads directly, how much do the head outputs change when channels are removed?<br>
+<b>Time:</b> about 10 minutes.</p>
+<pre>.venv/bin/python research/flow_with_heads.py</pre>
+<p><b>Output:</b> <code>research/results/flow_with_heads_tune.json</code>.<br>
+<b>How to read it:</b> compare the redundant group with the random control groups, for the head outputs of features.0 specifically.</p>
+
+<h2>Test 8: Shifted-null labels (features.0)</h2>
+<p><b>Question.</b> With a stronger null, how many channels have real object labels?<br>
+<b>Time:</b> about 10 minutes.</p>
+<pre>.venv/bin/python detector/dissect.py --layer features.0 --data tune --tag shiftnull</pre>
+<p><b>Output:</b> <code>detector/results/dissect_features0_tune_shiftnull.json</code>.</p>
+
+<h2>Test 9: features.1 labels and specificity</h2>
+<p><b>Question.</b> Do features.1 channels have labels that predict which category their removal hurts?<br>
+<b>Time:</b> about 20 minutes.</p>
+<pre>.venv/bin/python detector/dissect.py --layer features.1 --data tune --causal 20 --controls 20</pre>
+<p><b>Output:</b> <code>detector/results/dissect_features1_tune.json</code>.</p>
+
+<h2>Test 10: Tracking on MOT17-02</h2>
+<p><b>Question.</b> How well does the current detector track people in a labelled video?<br>
+<b>Needs:</b> extract the sequence first (once).</p>
+<pre>cd ~/data/mot17 && unzip -q MOT17.zip "train/MOT17-02-FRCNN/*"
+cd ~/Repos/wsp-replication
+.venv/bin/python tracking/cache_dets.py --seq ~/data/mot17/train/MOT17-02-FRCNN
+.venv/bin/python tracking/evaluate.py --seq ~/data/mot17/train/MOT17-02-FRCNN</pre>
+<p><b>Output:</b> <code>tracking/results/tracking_eval_MOT17-02-FRCNN.json</code>. Read IDF1 and ID switches for SORT-style and ByteTrack-style.</p>
+
+<h2>Test 11: Matched-budget comparison</h2>
+<p><b>Question.</b> Does ordinary fine-tuning of the heads beat the weight edit at the same budget, on held-out images?</p>
+<h3>11a. Head fine-tune (30 minutes)</h3>
+<pre>.venv/bin/python comparison/finetune_head.py --minutes 30</pre>
+<h3>11b. Editability-training arm (30 minutes)</h3>
+<pre>.venv/bin/python comparison/finetune_editable.py --minutes 30</pre>
+<h3>11c. Held-out comparison (once)</h3>
+<pre>.venv/bin/python comparison/compare_heldout.py --finetune comparison/results/finetuned_head.pt \
+    --finetune-editable comparison/results/finetuned_editable.pt --edit-channel 146 --edit-factor 1.5</pre>
+<p><b>Output:</b> <code>comparison/results/comparison_heldout.json</code>. Read the gain over the unchanged model for each arm, and the number of paired subsets where each arm wins. Gaps under about two standard errors are noise.</p>
+
+<h2>Test 12: New-class test (proposed, not yet built)</h2>
+<p><b>Question.</b> Can a new object class be added by editing the head from a few examples, at the same budget as fine-tuning?<br>
+<b>Status:</b> to be built after Test 3. Needs a small labelled set for one new class.</p>
+
+<h2>Housekeeping (ask first)</h2>
+<p>Delete the empty file <code>~/data/video/shibuya_crossing.webm</code> (0 bytes). Confirm before deleting.</p>
+
+<h2>What would count as a finding</h2>
+<ul>
+  <li><b>Discovery (D1):</b> the search finds the planted direction in most seeds, and its held-out repair recovers the loss. This would show that weight-space repair works on this detector.</li>
+  <li><b>Atlas (Tests 3, 4, 1, 2):</b> a prediction from weights that matches intervention on several channels. That gives control over which channel to edit.</li>
+  <li><b>Comparison (11):</b> an edit that beats the fine-tune at the same budget, outside the noise.</li>
+</ul>
+<p>A negative result on any of these is still a result. Record it in the progress notes, and do not drop it from the report.</p>
+
+</body>
+</html>

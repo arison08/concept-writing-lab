@@ -1,0 +1,164 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What We Have Done and Why</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11.5pt; line-height: 1.5; color: #111; max-width: 780px; margin: 32px auto; padding: 0 20px; }
+  h1 { font-size: 22pt; margin-bottom: 4px; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 30px; }
+  h3 { font-size: 12.5pt; margin-top: 18px; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 10px 12px; font-size: 9.6pt; line-height: 1.35; overflow-x: auto; border-left: 3px solid #888; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #aaa; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 12px 0; }
+  .steer { background: #eef6ff; border: 1px solid #7aa7d9; padding: 8px 12px; margin: 12px 0; }
+  .warn { background: #fff1f0; border: 1px solid #d98b84; padding: 8px 12px; margin: 12px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt; }
+</style>
+</head>
+<body>
+
+<h1>What We Have Done, and Why</h1>
+<p class="sub">A plain-language guide to every experiment so far, what each one showed, and where you can steer. Written 2026-11-28.</p>
+
+<h2>1. The question, in one paragraph</h2>
+<p>Can we improve a pretrained object detector (SSDLite with MobileNetV3, trained on COCO) by editing its numbers directly, without training it, and can we first understand enough about its internal parts to make those edits sensible? Two long-term aims sit behind this: making the detector better at small objects, and using it to track people in video in real time.</p>
+
+<div class="box">
+<b>Why this question is hard.</b> The detector has about 3 million numbers (weights). We can't read them one by one. So we ask a series of smaller questions: what can each internal layer be used to predict, which layers the detector actually relies on, and which pieces could be changed without breaking it.
+</div>
+
+<h2>2. The detector, as a machine</h2>
+<p>Think of the detector as an assembly line of six stations. A picture goes in at 320×320 pixels. Each station turns its input into a smaller grid of numbers with more channels. The grid sizes go from 20×20 down to 1×1. Early stations see fine detail; late stations see big, blurry patterns. The last stations feed a set of heads, which read every grid and guess boxes and labels for each possible object.</p>
+<pre>
+picture 320x320
+  -> features.0  672 channels, 20x20   (fine detail; the first station)
+  -> features.1  480 channels, 10x10
+  -> extra.0     512 channels,  5x5
+  -> extra.1     256 channels,  3x3
+  -> extra.2     256 channels,  2x2
+  -> extra.3     128 channels,  1x1   (coarse; big objects)
+  heads read all six grids -> boxes, labels, scores
+  post-processing keeps confident boxes, removes duplicates (NMS)
+</pre>
+<p><b>Channel</b> here means one of the many feature detectors at a station, each producing its own grid. <b>Activation</b> is the number a channel outputs at one spot for one picture.</p>
+
+<h2>3. How we measure the detector</h2>
+<p><b>AP</b> (average precision) is the score: 0 to 1, higher is better. A predicted box counts as correct when it overlaps the true box enough (IoU, a 0–1 overlap score). AP averages over several overlap thresholds and over object categories. AP_small, AP_medium and AP_large split the score by object size. Small-object AP is our weakest number: about 0.01–0.02.</p>
+
+<h3>3.1 Splitting the data, and why it matters</h3>
+<p>We split the 5,000 validation images with a fixed random seed into two sets:</p>
+<ul>
+  <li><b>Tuning set (500 images):</b> we look at this freely, to find and choose things.</li>
+  <li><b>Held-out test set (1,000 images):</b> we look at this only once, at the very end, to check a final choice.</li>
+</ul>
+<div class="box">
+<b>Why.</b> If we try many things and keep the best one on the same images, the score is inflated by luck. This is a standard trap. The held-out set is our protection. The unedited detector scores 0.246 on tuning and 0.218 on held-out. The 0.03 gap just shows that the two sets differ a little, and that small gains on tuning can be noise.
+</div>
+
+<h2>4. Experiment by experiment</h2>
+
+<h3>Experiment A: Baseline</h3>
+<p><b>Question:</b> how good is the unedited detector?<br>
+<b>What we did:</b> ran it on the tuning and held-out images and scored it.<br>
+<b>Result:</b> tuning AP 0.246, held-out AP 0.218. Small-object AP 0.018 and 0.012.<br>
+<b>Meaning:</b> every later change is measured against these numbers.</p>
+
+<h3>Experiment B: Probes (what can each layer tell us?)</h3>
+<p><b>Question:</b> does each layer contain information about the picture, such as whether a person is present?<br>
+<b>What we did:</b> froze the detector, read each layer's numbers for each picture, and trained a simple linear classifier to predict "is there a person?", "is there a small object?", and which of the 20 most common categories appear. Each probe was compared with a control trained on scrambled labels.<br>
+<b>Result:</b> early layers are best. For person, features.1 scored 0.986 against a control of 0.45. The deepest layer, extra.3, scored lowest at 0.85. Small-object scores were 0.89–0.90 in the early layers.<br>
+<b>Meaning:</b> the information is present in the early layers, and it's readable. Readable is not the same as used. A thermometer can show the temperature without the heater using it.<br>
+<b>Limit:</b> 400 images to train on and 100 to test. Scores are approximate. Differences under about 0.05 are noise.</p>
+
+<h3>Experiment C: Ablation (what does the detector use?)</h3>
+<p><b>Question:</b> if we switch off part of a layer, how much does detection get worse?<br>
+<b>What we did:</b> for each layer, switched off a random 10% of its channels, three times with different random picks, and measured the AP drop.<br>
+<b>Result:</b> switching off part of features.0 drops AP by 0.026, about 11%. The other layers drop AP by 0.006 or less. The deepest layers barely matter.<br>
+<b>Meaning:</b> the detector depends most on its first station. That matches the probes. It also means features.0 is the place to look for edits.<br>
+<b>Limit:</b> features.0 feeds everything after it, so its drop includes every downstream effect.</p>
+
+<h3>Experiment D: Single-channel sweep (which channels does features.0 depend on?)</h3>
+<p><b>Question:</b> which of the 672 channels in features.0 matter most?<br>
+<b>What we did:</b> switched off each channel alone and measured the AP drop. Overnight run, all 672.<br>
+<b>Result:</b> the top channels were 222, 255, 173, 43, 494. Switching off the top 20 together dropped AP to 0.182. Switching off 20 random channels dropped it to only 0.237.<br>
+<b>Meaning:</b> the ranking finds channels the detector really uses. Effects overlap, though: removing the top 10 one by one would cost more than removing them together, so some channels do similar jobs.<br>
+<b>Limit:</b> the ranking and the check both used the tuning images.</p>
+
+<h3>Experiment E: Weight-edit search (can a small edit improve things?)</h3>
+<p><b>Question:</b> if we turn up or down one channel's output strength, does detection improve?<br>
+<b>What we did:</b> for 20 top channels and 20 random ones, tried scale factors 0.5, 0.8, 1.2, 1.5. The edit scales the BatchNorm weight and bias of a channel. That's a real weight change, with no training and no gradients. 160 tuning checks in total. The best edit on tuning is then tested once on held-out.<br>
+<b>Result so far:</b> every change stayed within ±0.001 AP of 0.246. Mostly noise.<br>
+<b>Meaning:</b> one channel's output scale, on its own, doesn't move detection. This edit is too small to matter. It doesn't rule out bigger or more targeted edits.<br>
+<b>Status:</b> the search was still running at last check (about 82 of 160 done, control group in progress). Its final result will be in <code>detector/results/edit_search_result.json</code>.</p>
+
+<h3>Experiment F: Dissection (what does each channel respond to?)</h3>
+<p><b>Question:</b> can we name what each channel responds to, using the COCO object masks?<br>
+<b>What we did:</b> for each channel, found where its strongest spots are (top 0.5% of its activations), and measured how much those spots overlap each object category. The overlap score is IoU. Each channel gets the category with the best overlap.<br>
+<b>Result:</b> most channels have some category overlap, but the overlaps are weak (typical 0.10–0.15, top 0.23 for "toilet"). Labels include cow, car, sheep, orange, chair, cup. Many are colour or texture groups, such as orange, carrot and banana. The most important channels from the sweep (255, 173, 43, 494) got no clear label.<br>
+<b>Null test:</b> shuffled masks gave a threshold of 0.0066. Almost every channel beats that, so this test is too easy to be useful. A stronger null (shifting each activation map randomly, so the pattern stays but misses the objects) is now built in.</p>
+
+<h3>Experiment G: Specificity check (do labels predict damage?)</h3>
+<p><b>Question:</b> if a channel is labelled "sheep", does switching it off hurt sheep more than other categories?<br>
+<b>What we did:</b> switched off each tested channel, measured AP for all 80 categories, and compared the damage to its own label with the damage to other categories. We compared 20 well-labelled channels with 20 random labelled controls.<br>
+<b>Result:</b> the tested channels did no better than the controls. Median share of damage on own label: 0.00 for both. Median rank: 37.5 of 80 for tested, 26 for controls.<br>
+<b>Two leads:</b> channel 547 (sheep) lost 0.034 sheep AP, the second-largest category drop, about 17% of the total damage. Channel 80 (orange) lost 0.007, rank 2, about 9% of the damage. Each is one channel on 500 images, so they're leads, not findings.<br>
+<b>Meaning:</b> at this layer, labels don't tell us much about what a channel does.</p>
+
+<h3>Experiment H: Literature check (what do others get?)</h3>
+<p><b>Question:</b> is there a published method that does what we're trying, and how much gain do they report?<br>
+<b>What we found:</b> we found no published weight-editing study on this detector. The closest is SSDLiteX (2023), which reports about +1.5 small-object AP. We read its full paper. Its gain came from two changes together: a rewired backbone (the downsampling step moved one block later, with the same number of parameters) and a changed head. Changing the head alone made small-object AP slightly worse (0.024 to 0.021). The combined change reached 0.039.<br>
+<b>Meaning:</b> the gain needed the backbone change, and the rewiring changes what each layer computes, so it needs training to recover. This is the main evidence against "just add the right weights".</p>
+
+<div class="warn">
+<b>The honest state of the main claim.</b> We have not shown any improvement. We have shown that the detector's first station is the most used part, that some channels have partial labels, and that small edits don't move accuracy. The claim "exceptional results without training" is not supported yet. A fair test needs a matched-budget comparison (planned, not yet run) on held-out images.
+</div>
+
+<h3>Experiment I: Tracking groundwork (not run yet)</h3>
+<p>Tracking connects detections across video frames, so each person keeps an ID. We wrote three pieces: a detection cache, two trackers (SORT and ByteTrack style, written from scratch), and an evaluator (IDF1 and ID switches). A pedestrian video from the MOT17 benchmark is the test. The zip is downloaded but not extracted, and the scoring package isn't installed. Re-identification (an appearance model for recognising people after they reappear) is the next step after that.</p>
+
+<h2>5. Where you can steer</h2>
+<p>These are the decisions that change what we do next. Each one has a cost.</p>
+<div class="steer">
+<table>
+<tr><th>Decision</th><th>Option A</th><th>Option B</th><th>What it changes</th></tr>
+<tr><td><b>Main goal</b></td><td>Small-object AP (the weakest number, most room to improve)</td><td>Overall AP, or tracking quality</td><td>Which numbers we judge success by</td></tr>
+<tr><td><b>Edit type</b></td><td>Bigger, targeted edits to the detection head or to one station</td><td>Keep single-channel scaling and study it</td><td>Whether edits can matter at all</td></tr>
+<tr><td><b>Which layer to study</b></td><td>features.0 (most used, weakest labels)</td><td>features.1 or extra.0 (deeper, labels may be clearer)</td><td>Where the labels are most likely to be useful</td></tr>
+<tr><td><b>Comparison budget</b></td><td>Full comparison, 30-minute fine-tune arm</td><td>Shorter arm, a few minutes, to get an answer sooner</td><td>How convincing the comparison is</td></tr>
+<tr><td><b>Specificity controls</b></td><td>20 tested + 20 controls on 5,000 images (about 1.5 hours)</td><td>10 + 10 (about 1 hour)</td><td>How firm the label result is</td></tr>
+<tr><td><b>Tracking</b></td><td>Start now, on the MOT17 sequence</td><td>Wait until a detector edit helps</td><td>Whether tracking work is parallel or blocked</td></tr>
+</table>
+</div>
+
+<h2>6. What we will do next, in order</h2>
+<ol>
+  <li><b>Finish the download</b> of the 5,000-image training subset (parallel version now running in about 15 minutes).</li>
+  <li><b>Run the sheep and orange check</b> on those images, to see if the leads survive more data.</li>
+  <li><b>Read the final edit-search result</b> and decide whether a bigger edit is worth trying.</li>
+  <li><b>Run the matched-budget comparison</b> on held-out images, and the SSDLiteX-style test of the head alone.</li>
+  <li><b>Extract MOT17-02 and run the tracking evaluation</b>, which doesn't depend on the detector edits.</li>
+</ol>
+
+<h2>7. Glossary</h2>
+<table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>Weight</td><td>One of the detector's learned numbers.</td></tr>
+<tr><td>Channel</td><td>One feature detector inside a layer, producing its own grid.</td></tr>
+<tr><td>Activation</td><td>The number a channel outputs at one spot for one picture.</td></tr>
+<tr><td>Probe</td><td>A simple classifier on frozen activations, showing what information is readable.</td></tr>
+<tr><td>Control</td><td>The same test with scrambled labels, to show the result isn't luck.</td></tr>
+<tr><td>Ablation</td><td>Switching part of the network off and measuring the damage.</td></tr>
+<tr><td>AP, IoU</td><td>Detection score (0–1, higher better), and box overlap (0–1).</td></tr>
+<tr><td>Tuning / held-out</td><td>Images to explore with, versus images to check a final choice once.</td></tr>
+<tr><td>Dissection</td><td>Naming a channel by the object category its strongest activations overlap.</td></tr>
+<tr><td>Null test</td><td>A baseline built from scrambled data, to see how much overlap happens by chance.</td></tr>
+<tr><td>Matched budget</td><td>Giving two methods the same compute, so the comparison is fair.</td></tr>
+<tr><td>IDF1</td><td>Tracking score: how well each person keeps the same ID.</td></tr>
+</table>
+
+</body>
+</html>

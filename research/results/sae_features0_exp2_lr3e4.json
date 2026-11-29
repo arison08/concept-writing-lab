@@ -1,0 +1,145 @@
+{
+  "layer": "features.0",
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "images": 500,
+  "grid": [
+    20,
+    20
+  ],
+  "channels": 672,
+  "dictionary": 1344,
+  "k": 16,
+  "steps": 3000,
+  "explained_variance_heldout": {
+    "real": 0.776088297367096,
+    "gaussian_control": 0.1442508101463318,
+    "shuffled_control": 0.4154618978500366
+  },
+  "dead_feature_resampling": {
+    "enabled": true,
+    "every_steps": 500,
+    "features_resampled": 118
+  },
+  "null_threshold_95pct": 0.03731642380847253,
+  "channels_summary": {
+    "units": 672,
+    "above_shift_null_95pct": 255,
+    "above_fixed_cut_0.04": 221,
+    "median_best_iou": 0.030685910245202112,
+    "top_units": [
+      {
+        "unit": 220,
+        "label": "orange",
+        "iou": 0.2330357142857143
+      },
+      {
+        "unit": 458,
+        "label": "toilet",
+        "iou": 0.2130591054313099
+      },
+      {
+        "unit": 640,
+        "label": "orange",
+        "iou": 0.15632250580046403
+      },
+      {
+        "unit": 191,
+        "label": "fire hydrant",
+        "iou": 0.13559322033898305
+      },
+      {
+        "unit": 80,
+        "label": "orange",
+        "iou": 0.12971175166297116
+      },
+      {
+        "unit": 394,
+        "label": "orange",
+        "iou": 0.12056128293241695
+      },
+      {
+        "unit": 91,
+        "label": "orange",
+        "iou": 0.11677115987460815
+      },
+      {
+        "unit": 73,
+        "label": "cow",
+        "iou": 0.11652794292508918
+      },
+      {
+        "unit": 338,
+        "label": "banana",
+        "iou": 0.11294452347083926
+      },
+      {
+        "unit": 533,
+        "label": "orange",
+        "iou": 0.11152310325156874
+      }
+    ]
+  },
+  "sae_summary": {
+    "units": 1344,
+    "above_shift_null_95pct": 180,
+    "above_fixed_cut_0.04": 171,
+    "median_best_iou": 1.228335237252951e-05,
+    "top_units": [
+      {
+        "unit": 787,
+        "label": "orange",
+        "iou": 0.44296296296296295
+      },
+      {
+        "unit": 889,
+        "label": "teddy bear",
+        "iou": 0.36763129689174706
+      },
+      {
+        "unit": 1014,
+        "label": "elephant",
+        "iou": 0.36597636597636596
+      },
+      {
+        "unit": 1125,
+        "label": "toilet",
+        "iou": 0.36324346573369004
+      },
+      {
+        "unit": 1258,
+        "label": "pizza",
+        "iou": 0.35861604512164325
+      },
+      {
+        "unit": 566,
+        "label": "pizza",
+        "iou": 0.33957789898031776
+      },
+      {
+        "unit": 1028,
+        "label": "bus",
+        "iou": 0.3234047705533358
+      },
+      {
+        "unit": 902,
+        "label": "train",
+        "iou": 0.31347912524850896
+      },
+      {
+        "unit": 919,
+        "label": "horse",
+        "iou": 0.29574512680779713
+      },
+      {
+        "unit": 1068,
+        "label": "umbrella",
+        "iou": 0.2880162993146879
+      }
+    ],
+    "never_active": 600,
+    "live_units": 744,
+    "above_null_among_live": 180,
+    "above_0.04_among_live": 171,
+    "median_best_iou_among_live": 0.012119485862332635
+  }
+}

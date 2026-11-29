@@ -1,0 +1,160 @@
+nohup: ignoring input
+fresh-slice check passed: 100 images, no overlap with earlier IDs
+image 49091: 0 usable masks, 400 cells so far
+image 136355: 19 usable masks, 800 cells so far
+image 187513: 2 usable masks, 1200 cells so far
+image 369503: 2 usable masks, 1600 cells so far
+image 133645: 8 usable masks, 2000 cells so far
+image 519338: 1 usable masks, 2400 cells so far
+image 170670: 21 usable masks, 2800 cells so far
+image 463618: 5 usable masks, 3200 cells so far
+image 512648: 1 usable masks, 3600 cells so far
+image 336309: 1 usable masks, 4000 cells so far
+image 310622: 0 usable masks, 4400 cells so far
+image 494759: 3 usable masks, 4800 cells so far
+image 401446: 3 usable masks, 5200 cells so far
+image 234757: 3 usable masks, 5600 cells so far
+image 168619: 1 usable masks, 6000 cells so far
+image 187734: 27 usable masks, 6400 cells so far
+image 55072: 1 usable masks, 6800 cells so far
+image 60449: 5 usable masks, 7200 cells so far
+image 290163: 13 usable masks, 7600 cells so far
+image 181542: 21 usable masks, 8000 cells so far
+image 136334: 2 usable masks, 8400 cells so far
+image 545007: 3 usable masks, 8800 cells so far
+image 311950: 1 usable masks, 9200 cells so far
+image 372819: 8 usable masks, 9600 cells so far
+image 95843: 1 usable masks, 10000 cells so far
+image 360943: 1 usable masks, 10400 cells so far
+image 550797: 1 usable masks, 10800 cells so far
+image 67616: 37 usable masks, 11200 cells so far
+image 180135: 2 usable masks, 11600 cells so far
+image 173799: 16 usable masks, 12000 cells so far
+image 109827: 1 usable masks, 12400 cells so far
+image 197528: 1 usable masks, 12800 cells so far
+image 562561: 3 usable masks, 13200 cells so far
+image 457884: 10 usable masks, 13600 cells so far
+image 474028: 15 usable masks, 14000 cells so far
+image 41990: 4 usable masks, 14400 cells so far
+image 568147: 7 usable masks, 14800 cells so far
+image 417632: 17 usable masks, 15200 cells so far
+image 459634: 3 usable masks, 15600 cells so far
+image 232538: 4 usable masks, 16000 cells so far
+image 3255: 10 usable masks, 16400 cells so far
+image 512476: 6 usable masks, 16800 cells so far
+image 419312: 12 usable masks, 17200 cells so far
+image 426795: 2 usable masks, 17600 cells so far
+image 233238: 25 usable masks, 18000 cells so far
+image 109916: 3 usable masks, 18400 cells so far
+image 455937: 14 usable masks, 18800 cells so far
+image 1993: 4 usable masks, 19200 cells so far
+image 325031: 17 usable masks, 19600 cells so far
+image 45070: 2 usable masks, 20000 cells so far
+image 458790: 0 usable masks, 20400 cells so far
+image 165831: 23 usable masks, 20800 cells so far
+image 264441: 2 usable masks, 21200 cells so far
+image 223182: 11 usable masks, 21600 cells so far
+image 50145: 11 usable masks, 22000 cells so far
+image 327601: 3 usable masks, 22400 cells so far
+image 560911: 5 usable masks, 22800 cells so far
+image 347693: 2 usable masks, 23200 cells so far
+image 286507: 1 usable masks, 23600 cells so far
+image 331817: 17 usable masks, 24000 cells so far
+image 263796: 1 usable masks, 24400 cells so far
+image 189436: 5 usable masks, 24800 cells so far
+image 384670: 4 usable masks, 25200 cells so far
+image 2431: 9 usable masks, 25600 cells so far
+image 95155: 8 usable masks, 26000 cells so far
+image 263966: 3 usable masks, 26400 cells so far
+image 579655: 16 usable masks, 26800 cells so far
+image 64084: 17 usable masks, 27200 cells so far
+image 314182: 9 usable masks, 27600 cells so far
+image 23937: 6 usable masks, 28000 cells so far
+image 311392: 4 usable masks, 28400 cells so far
+image 64718: 3 usable masks, 28800 cells so far
+image 523100: 10 usable masks, 29200 cells so far
+image 170955: 2 usable masks, 29600 cells so far
+image 498463: 2 usable masks, 30000 cells so far
+image 532058: 5 usable masks, 30400 cells so far
+image 525083: 9 usable masks, 30800 cells so far
+image 471087: 2 usable masks, 31200 cells so far
+image 476770: 17 usable masks, 31600 cells so far
+image 517056: 15 usable masks, 32000 cells so far
+image 42102: 3 usable masks, 32400 cells so far
+image 581615: 1 usable masks, 32800 cells so far
+image 357567: 2 usable masks, 33200 cells so far
+image 499266: 5 usable masks, 33600 cells so far
+image 423971: 1 usable masks, 34000 cells so far
+image 225757: 9 usable masks, 34400 cells so far
+image 30504: 3 usable masks, 34800 cells so far
+image 30675: 1 usable masks, 35200 cells so far
+image 214753: 4 usable masks, 35600 cells so far
+image 66926: 12 usable masks, 36000 cells so far
+image 289229: 2 usable masks, 36400 cells so far
+image 146489: 6 usable masks, 36800 cells so far
+image 76731: 1 usable masks, 37200 cells so far
+image 551794: 3 usable masks, 37600 cells so far
+image 255912: 5 usable masks, 38000 cells so far
+image 545594: 9 usable masks, 38400 cells so far
+image 86755: 5 usable masks, 38800 cells so far
+image 128658: 1 usable masks, 39200 cells so far
+image 367386: 19 usable masks, 39600 cells so far
+image 185409: 12 usable masks, 40000 cells so far
+# Boundary preference of channel 229: _pilot
+
+Images: 100 (val2017, ids[2900:3000], no overlap with earlier IDs).
+
+## Bands (pixels from the nearest annotated boundary)
+
+| band | cells | images | mean pre | fraction pre > 0 |
+|---|---|---|---|---|
+| near_boundary | 6669 | 97 | -0.735 | 0.325 |
+| transition | 8397 | 97 | -0.827 | 0.290 |
+| deep_interior | 5649 | 72 | -0.937 | 0.220 |
+| far_background | 18085 | 92 | -0.347 | 0.412 |
+| no_mask | 1200 | 3 | -0.368 | 0.368 |
+
+## Profile by 8-pixel bin of signed distance (positive = inside)
+
+| bin (px) | cells | images | mean pre | fraction pre > 0 |
+|---|---|---|---|---|
+| -48 to -40 | 1566 | 90 | -0.346 | 0.418 |
+| -40 to -32 | 1741 | 91 | -0.409 | 0.386 |
+| -32 to -24 | 1957 | 92 | -0.358 | 0.411 |
+| -24 to -16 | 2131 | 93 | -0.470 | 0.376 |
+| -16 to -8 | 2365 | 92 | -0.497 | 0.379 |
+| -8 to 0 | 2815 | 95 | -0.707 | 0.318 |
+| 0 to 8 | 3633 | 96 | -0.764 | 0.330 |
+| 8 to 16 | 2229 | 91 | -1.168 | 0.209 |
+| 16 to 24 | 1940 | 84 | -1.201 | 0.186 |
+| 24 to 32 | 1145 | 72 | -0.992 | 0.225 |
+| 32 to 40 | 1094 | 64 | -0.886 | 0.250 |
+| 40 to 48 | 579 | 57 | -0.798 | 0.235 |
+| tail: d < -48 (clipped range) | 12774 | 85 | -0.337 | 0.416 |
+| tail: d >= 48 (clipped range) | 2831 | 45 | -0.963 | 0.202 |
+
+## Window types (cross-check)
+
+| window | cells | images | mean pre | fraction pre > 0 |
+|---|---|---|---|---|
+| interior | 9217 | 89 | -1.049 | 0.207 |
+| crossing | 7324 | 97 | -0.755 | 0.317 |
+| background | 23459 | 96 | -0.370 | 0.405 |
+
+## Paired within-image contrasts (mean difference in pre, 95% cluster bootstrap)
+
+- near_minus_deep_interior: +0.419 [+0.229, +0.619] over 72 images (47 with the first band higher)
+- near_minus_far_background: -0.334 [-0.482, -0.192] over 92 images (28 with the first band higher)
+- deep_interior_minus_far_background: -0.644 [-0.898, -0.396] over 67 images (22 with the first band higher)
+
+## Sanity checks before scaling up
+
+- Crops: red outline = annotated mask edge; the cell is the centre of each 64 px tile.
+- Cells in the no-mask band should be the only ones with d = NaN.
+- Fully interior windows should have d > 0 at their centre; fully background windows d < 0.
+- Band counts per image: a band with very few cells makes its mean unreliable.
+- Crops: check that near-boundary crops straddle an edge, and that counterexamples are real.
+
+Crops: /home/aryan/Repos/wsp-replication/research/audit/boundary_crops
+saved: /home/aryan/Repos/wsp-replication/research/audit/boundary_preference_pilot.json
+saved: /home/aryan/Repos/wsp-replication/research/audit/boundary_preference_pilot_summary.md

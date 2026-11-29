@@ -1,0 +1,258 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Project Guide: Weight-Space Study of an Object Detector</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11pt; line-height: 1.5; color: #111; max-width: 800px; margin: 28px auto; padding: 0 22px; }
+  h1 { font-size: 21pt; margin-bottom: 2px; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 30px; }
+  h3 { font-size: 12pt; margin-top: 20px; margin-bottom: 4px; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 9px 11px; font-size: 9pt; line-height: 1.35; overflow-x: auto; border-left: 3px solid #888; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; width: 100%; }
+  th, td { border: 1px solid #aaa; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 10px 0; }
+  .steer { background: #eef6ff; border: 1px solid #7aa7d9; padding: 8px 12px; margin: 10px 0; }
+  .warn { background: #fff1f0; border: 1px solid #d98b84; padding: 8px 12px; margin: 10px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>Project Guide: Weight-Space Study of an Object Detector</h1>
+<p class="sub">Everything done so far, why each step was taken, what it showed, what is queued, and where you can steer. Written 2026-11-28 evening. Project folder: <code>~/Repos/wsp-replication</code>.</p>
+
+<h2>1. The big question</h2>
+<p>Can we understand how a pretrained object detector "thinks" well enough to change it on purpose, instead of retraining it? The detector is SSDLite with a MobileNetV3 backbone, trained on COCO. It has about 3 million weights and cannot be read directly. Three goals sit behind the question:</p>
+<ol>
+  <li><b>Better small-object detection.</b> Small-object AP is the weakest number (about 0.01–0.02).</li>
+  <li><b>Understanding as a tool for editing.</b> If we know what each unit represents, edits can be targeted instead of blind.</li>
+  <li><b>Real-time person tracking.</b> The detector must be accurate and fast enough to follow people through video. Re-identification (recognising a person after they leave and return) is the hard part.</li>
+</ol>
+<div class="box">
+<b>The honest status.</b> Nothing has been shown to improve the detector yet. Every edit tested so far changes AP by about 0.001, which is noise. What we have is a detailed picture of where the detector depends on its parts, and a set of tests ready to check any claimed improvement.
+</div>
+
+<h2>2. The detector, in plain terms</h2>
+<p>A 320×320 picture passes through six stations. Each station produces a grid of numbers with many channels. A channel is one feature detector; its grid is a map of where that feature fires.</p>
+<pre>
+picture 320x320
+  features.0   672 channels, 20x20   fine detail (first station)
+  features.1   480 channels, 10x10
+  extra.0      512 channels,  5x5
+  extra.1      256 channels,  3x3
+  extra.2      256 channels,  2x2
+  extra.3      128 channels,  1x1    coarse, large objects
+  heads read all six grids -> boxes, labels, scores
+  NMS removes duplicates -> final detections
+</pre>
+<p>The channel counts above are for the pretrained model (reduced-tail version). A randomly initialised model of the same design has different channel counts, so always load the pretrained weights before measuring.</p>
+
+<h2>3. How we measure, and the rules that protect the results</h2>
+<h3>3.1 The score</h3>
+<p><b>AP</b> is average precision, from 0 to 1. A predicted box counts as correct when its overlap with the true box (IoU) is high enough. AP is averaged over several IoU thresholds and over object categories. AP_small, AP_medium and AP_large split the score by object size.</p>
+<h3>3.2 Data splits</h3>
+<table>
+<tr><th>Set</th><th>Source</th><th>Use</th></tr>
+<tr><td>Tuning</td><td>500 images from COCO val2017 (seed 0)</td><td>Explore, rank channels, choose candidate edits</td></tr>
+<tr><td>Held-out test</td><td>1,000 other val2017 images</td><td>Check one final choice, once</td></tr>
+<tr><td>Train subset</td><td>5,000 train2017 images (downloaded)</td><td>Diagnosis and fine-tuning only; never for held-out claims</td></tr>
+</table>
+<h3>3.3 The rules</h3>
+<ul>
+  <li><b>Choose on tuning; confirm on held-out, once.</b> Choosing among many candidates on the same images inflates the score by luck. The held-out set is the protection.</li>
+  <li><b>Small differences are noise.</b> On 500 images, changes under about 0.005 AP cannot be trusted. Tuning and held-out differ by 0.03 for the same unedited model.</li>
+  <li><b>Controls.</b> Every claim needs a comparison: a shuffled or random baseline, or a matched-budget alternative.</li>
+  <li><b>Readable is not used.</b> A probe shows information is present. Ablation shows the model relies on it. These can disagree.</li>
+</ul>
+
+<h2>4. Experiments, in order, with reasons</h2>
+
+<h3>4.1 Baseline (done)</h3>
+<p><b>Why:</b> every later change needs a reference point.<br>
+<b>Result:</b> tuning AP 0.246 (small 0.018); held-out AP 0.218 (small 0.012).<br>
+<b>Files:</b> <code>detector/results/baseline_tune.json</code>, <code>baseline_test.json</code>.</p>
+
+<h3>4.2 Probes: what each layer can tell us (done)</h3>
+<p><b>Why:</b> to find out whether information about people and small objects is present in each layer, before trying to edit anything.<br>
+<b>Method:</b> a linear classifier on frozen activations, trained on 400 tuning images and tested on 100, against a control trained on scrambled labels.<br>
+<b>Result:</b> early layers are best. Person presence reaches 0.98 at features.1 against a control of 0.45. The deepest layer, extra.3, is weakest at 0.85. Small-object presence reaches about 0.90 in the early layers.<br>
+<b>Meaning:</b> the information is there and readable early on. That is not yet evidence that the detector uses it.<br>
+<b>Limit:</b> 100 test images, so differences under about 0.05 are noise.<br>
+<b>File:</b> <code>detector/results/probes_tune.json</code>.</p>
+
+<h3>4.3 Ablation: what the detector relies on (done)</h3>
+<p><b>Why:</b> the probe showed readability; ablation tests use. It answers "which layers can I cut without losing accuracy?"<br>
+<b>Method:</b> switch off a random 10% of a layer's channels, three draws each, and measure the AP drop.<br>
+<b>Result:</b> features.0 drops AP by 0.026 (about 11%). Every other layer drops 0.006 or less. The deepest layers barely matter.<br>
+<b>Meaning:</b> features.0 is the layer the detector depends on most. The deeper layers may be over-built for this job.<br>
+<b>Limit:</b> features.0 feeds everything after it, so its drop includes all downstream effects.<br>
+<b>File:</b> <code>detector/results/ablation_tune.json</code>.</p>
+
+<h3>4.4 Channel sweep: which features.0 channels matter most (done)</h3>
+<p><b>Why:</b> to rank channels by how much the detector needs them, so edits can target the important ones.<br>
+<b>Method:</b> switch off each of the 672 channels alone and record the AP drop (overnight run). Chosen over random subsets after comparing the two.<br>
+<b>Result:</b> top channels 222, 255, 173, 43, 494. Switching off the top 20 together drops AP to 0.182; 20 random channels drop it only to 0.237.<br>
+<b>Meaning:</b> the ranking finds real dependencies. The effects overlap, so the top channels partly do the same job.<br>
+<b>Limit:</b> the ranking and the check both used the tuning images.<br>
+<b>File:</b> <code>detector/results/features0_sweep_tune.json</code>.</p>
+
+<h3>4.5 Weight-edit search: can a small edit help? (interrupted)</h3>
+<p><b>Why:</b> the first real test of the method in the paper: change weights directly, keep only what helps.<br>
+<b>Method:</b> for the top 20 channels and 20 random control channels, scale the channel's BatchNorm weight and bias by 0.5, 0.8, 1.2 or 1.5. That is 160 tuning checks, then the best single edit is checked once on held-out.<br>
+<b>Result so far:</b> 127 of 160 candidates done, before the run was killed by a hangup signal. Every change stays within about ±0.001 AP of the baseline. The top group finished; the control group was partly done.<br>
+<b>Meaning:</b> scaling one channel's output does not move detection. The edit is too small to matter. This says nothing about larger, targeted edits.<br>
+<b>Status:</b> not finished. No held-out result yet. Restarting the same command resumes from the saved progress.<br>
+<b>Files:</b> <code>detector/results/edit_search_partial.json</code>, <code>edit_search_log.txt</code>.</p>
+
+<h3>4.6 Dissection: naming channels by what they respond to (partly done)</h3>
+<p><b>Why:</b> to label channels with object categories, so that edits could be planned by meaning rather than by rank.<br>
+<b>Method:</b> upsample each channel's map, keep its strongest 0.5% of activations, and measure overlap (IoU) with each COCO category mask. Each channel gets its best-matching category.<br>
+<b>Result (tuning, features.0):</b>
+<ul>
+  <li>At the fixed cut-off of 0.04: 214 of 672 channels get a label. Overlaps are weak: typically 0.10–0.15, top 0.23 (toilet).</li>
+  <li>Many labels are colour or texture groups (orange, carrot, banana), not clean object shapes.</li>
+  <li>The four most important sweep channels (255, 173, 43, 494) got no clear label. Channel 222 was labelled "cow" with IoU 0.048.</li>
+</ul>
+<b>Null tests:</b> shuffled masks: almost all channels beat the null, so this test is too easy. A stronger shifted null is now built into the script. Its result on the tuning split has not been run yet (the step-2 command).<br>
+<b>Specificity check:</b> zero a labelled channel and see whether its own category loses the most AP. Tested channels (top 20 by overlap) did no better than 20 random labelled controls: median share of damage on own label 0.00 for both; median rank 37.5 (tested) vs 26 (controls) out of 80. Two leads only: channel 547 (sheep, −0.034 AP, rank 2) and channel 80 (orange, −0.007, rank 2). Channel 222's earlier "cow" result (−0.09 for cows) was not in this test set, so it has not been confirmed in this framework.<br>
+<b>Meaning:</b> at this layer, labels do not predict what a channel's removal damages.<br>
+<b>Files:</b> <code>detector/results/dissection_features0_tune.json</code>.</p>
+
+<h3>4.7 Sheep and orange check on 5,000 training images (running)</h3>
+<p><b>Why:</b> the two leads came from only 500 images. More images tell us whether they hold. Training images are used so the held-out set stays clean.<br>
+<b>Method:</b> the same specificity check, on 547 and 80, with 20 random labelled controls, on the train subset.<br>
+<b>Expected time:</b> about 1.5 hours.<br>
+<b>Status:</b> running in your terminal.</p>
+
+<h3>4.8 Geometry of features.0: sparse signals or a shared code? (done)</h3>
+<p><b>Why:</b> the research question: is the detector's internal language made of separate signals (one feature per concept) or of mixed directions (superposition)?<br>
+<b>Method:</b> on 100 tuning images (40,000 spatial vectors of 672 channels), measure sparsity and dimensionality.<br>
+<b>Result:</b>
+<ul>
+  <li>Energy at a single spatial location is spread across many channels (Hoyer sparsity median 0.31; 1.0 would mean one channel).</li>
+  <li>Channels are nearly uncorrelated in pairs (median |r| 0.08; 40 of about 225,000 pairs above 0.8).</li>
+  <li>Yet 87 directions carry 90% of the variance, and 249 carry 99%.</li>
+</ul>
+<b>Meaning (tentative):</b> the code is distributed over mixed directions, not a set of one-feature channels. That is the pattern superposition predicts. It is a hint, not proof: the test is whether a sparse autoencoder finds cleaner directions.<br>
+<b>File:</b> <code>research/results/geometry_features0.json</code>.</p>
+
+<h3>4.9 Sparse autoencoder: do cleaner units exist? (code ready, not run)</h3>
+<p><b>Why:</b> the test for the previous point. A sparse autoencoder learns a dictionary of directions, each active at only a few locations. If its directions are sparser than the channels and label more cleanly, they are better units to study.<br>
+<b>Method:</b> a TopK autoencoder (16 active features per location, dictionary four times the channel count), trained on 80% of the tuning images and tested on the other 20%. Labelled with the same pipeline as the channels, plus a shifted null. Two controls: Gaussian noise with matched statistics, and per-channel shuffled activations.<br>
+<b>Status:</b> the first run ran out of GPU memory. The memory use is now fixed. The script has not been run successfully yet.<br>
+<b>What would count:</b> held-out reconstruction clearly above both controls; more features above the null than channels; higher median best-IoU than channels.</p>
+
+<h3>4.10 Matched-budget comparison (set up, not run)</h3>
+<p><b>Why:</b> the main claim, that weight changes can beat normal cheap fine-tuning, needs a fair comparison. Each method gets the same compute.<br>
+<b>Arms:</b> the unchanged model; the heads fine-tuned for 30 minutes on 5,000 train images with the backbone frozen; one weight edit from the search. All scored on the same 50 random subsets of held-out images, reporting paired differences.<br>
+<b>Dependency:</b> needs the edit-search result and the train subset (ready).<br>
+<b>Status:</b> the scripts are written; nothing has been run.</p>
+
+<h3>4.11 Literature checks (done)</h3>
+<ul>
+  <li><b>SSDLiteX (Applied Sciences 2023, open access, read in full).</b> Its small-object gain came from two changes together: a backbone rewired so more layers run at 1/8 resolution (same parameter count, different stride placement), and a changed head. The head change alone made small-object AP slightly worse (0.024 to 0.021). The combined change reached 0.039. The paper does not describe its training schedule. This is the main evidence that a gain needs training, not just new weights.</li>
+  <li><b>Goodfire essay ("Neural Networks Are Already Clean").</b> Argues that many neurons are interpretable with better tools, and that superposition is a last resort. Its evidence is partly subjective. Useful warning: feature visualisation can be gamed, so held-out checks matter.</li>
+  <li><b>Sparse autoencoders on vision models</b> have been used for interpretability and intervention (Stevens et al. 2025; Olson et al. ICCV 2025). No sparse-autoencoder work on a detector was found: an open gap.</li>
+  <li><b>TinyDet and related small-object detectors</b> get their gains from architecture and training, not from edits.</li>
+</ul>
+
+<h3>4.12 Tracking groundwork (written, not run)</h3>
+<p><b>Why:</b> the real-time tracking goal. It can proceed without detector edits, using the same detector as is.<br>
+<b>Written:</b> a detection cache (run the detector once per frame), a SORT-style and a ByteTrack-style tracker written from scratch, and an evaluator (IDF1, ID switches) using the motmetrics package.<br>
+<b>Status:</b> the MOT17-02 zip (5.9 GB) is downloaded but not extracted; motmetrics is not installed; nothing has been run. The Shibuya video download failed (0 bytes). A 1906 public-domain street film is on disk as a visual test only; it has no labels.</p>
+
+<h3>4.13 Right-sizing: is every layer needed? (proposed, not built)</h3>
+<p><b>Why:</b> you proposed that more layers are not always better, and that understanding could give smaller models. The ablation results point that way for the deepest layers.<br>
+<b>Plan:</b> (1) a no-training curve: keep 100%, 75%, 50%, 25% of each layer's most important channels and measure AP; (2) a depth test: remove a late layer entirely; (3) only then, real pruning followed by a short fine-tune, compared against a matched-budget baseline.<br>
+<b>Caution:</b> removing channels without retraining almost always costs accuracy. The curve shows how much room each layer has, not whether a smaller model can match the original.</p>
+
+<h2>5. Queue: what to run, in order</h2>
+<table>
+<tr><th>#</th><th>Experiment</th><th>Command</th><th>Time (estimate)</th><th>Status</th></tr>
+<tr><td>1</td><td>Sheep and orange check, 5,000 train images</td><td><code>.venv/bin/python detector/dissect.py --layer features.0 --data train --channels 547,80 --controls 20 --tag sheep_orange</code></td><td>about 1.5 h</td><td>running</td></tr>
+<tr><td>2</td><td>Labels with shifted null, tuning split</td><td><code>.venv/bin/python detector/dissect.py --layer features.0 --data tune --tag shiftnull</code></td><td>about 10 min</td><td>not run</td></tr>
+<tr><td>3</td><td>features.1 labels and specificity</td><td><code>.venv/bin/python detector/dissect.py --layer features.1 --data tune --causal 20 --controls 20</code></td><td>about 20 min</td><td>not run</td></tr>
+<tr><td>4</td><td>Sparse autoencoder, features.0</td><td><code>.venv/bin/python research/sae_layer.py --layer features.0</code></td><td>about 15–30 min</td><td>not run</td></tr>
+<tr><td>5</td><td>Sparse autoencoder, features.1</td><td><code>.venv/bin/python research/sae_layer.py --layer features.1</code></td><td>about 15–30 min</td><td>not run</td></tr>
+<tr><td>6</td><td>Sparse autoencoder, extra.0</td><td><code>.venv/bin/python research/sae_layer.py --layer extra.0</code></td><td>about 15 min</td><td>not run</td></tr>
+<tr><td>7</td><td>Resume weight-edit search</td><td><code>nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --why="features0 edit search" .venv/bin/python detector/weight_edit_search.py &gt; detector/results/edit_search_log.txt 2&gt;&amp;1 &amp;</code></td><td>about 30 min (remaining 33 candidates plus held-out)</td><td>interrupted at 127/160</td></tr>
+<tr><td>8</td><td>Install scoring package</td><td><code>UV_HTTP_TIMEOUT=900 uv pip install --python .venv/bin/python motmetrics</code></td><td>minutes</td><td>not run</td></tr>
+<tr><td>9</td><td>Extract MOT17-02</td><td><code>cd ~/data/mot17 &amp;&amp; unzip -q MOT17.zip "train/MOT17-02-FRCNN/*"</code></td><td>minutes</td><td>not run</td></tr>
+<tr><td>10</td><td>Tracking: cache detections, then evaluate</td><td><code>.venv/bin/python tracking/cache_dets.py --seq ~/data/mot17/train/MOT17-02-FRCNN</code>, then <code>.venv/bin/python tracking/evaluate.py --seq ~/data/mot17/train/MOT17-02-FRCNN</code></td><td>about 10 min</td><td>not run</td></tr>
+<tr><td>11</td><td>Matched-budget comparison (after 7)</td><td><code>.venv/bin/python comparison/finetune_head.py --minutes 30</code>, then <code>compare_heldout.py</code></td><td>about 1 h</td><td>not run</td></tr>
+</table>
+<p>Also: delete the 0-byte file <code>~/data/video/shibuya_crossing.webm</code> when convenient.</p>
+
+<h2>6. Decisions that are yours to make</h2>
+<div class="steer">
+<table>
+<tr><th>Decision</th><th>Options</th><th>Trade-off</th></tr>
+<tr><td><b>Main goal</b></td><td>Small-object AP; overall AP; tracking quality</td><td>Small objects have the most room but are hardest to move</td></tr>
+<tr><td><b>Edit type</b></td><td>Keep single-channel scaling; move to larger or head-level edits</td><td>Larger edits may matter but are riskier and need more checks</td></tr>
+<tr><td><b>Research depth</b></td><td>Stay with features.0; move to features.1 or extra.0</td><td>Deeper layers may be cleaner but have lower resolution</td></tr>
+<tr><td><b>Units</b></td><td>Channels; sparse-autoencoder directions</td><td>Autoencoder units may be cleaner, but add machinery and need checking</td></tr>
+<tr><td><b>Specificity controls</b></td><td>20 + 20 on 5,000 images (about 1.5 h); 10 + 10 (about 1 h)</td><td>Firmer result vs faster answer</td></tr>
+<tr><td><b>Compute</b></td><td>Stay on the laptop, run sequentially; or rent a GPU</td><td>The bottleneck is image handling on the CPU, so renting helps little yet</td></tr>
+<tr><td><b>Tracking timing</b></td><td>Start now on MOT17-02; or wait for an edit that helps</td><td>Tracking does not depend on the edits, so it can run in parallel</td></tr>
+</table>
+</div>
+
+<h2>7. What would change our minds</h2>
+<ul>
+  <li><b>Sheep or orange lead fails on 5,000 images:</b> the channel labels are noise at this layer; move to the autoencoder route or a deeper layer.</li>
+  <li><b>Autoencoder units beat channels on both labelling and specificity, against both controls:</b> superposition is real here, and the units to study are the dictionary directions.</li>
+  <li><b>Edit search finds nothing above the control group after finishing:</b> single-channel edits are not enough; test head-level edits before concluding anything about the method.</li>
+  <li><b>Matched-budget fine-tune beats the weight edit:</b> the weight-only claim is false for this model at this budget, and the honest report says so.</li>
+</ul>
+
+<h2>8. Risks and limits (keep in view)</h2>
+<ul>
+  <li><b>Selection bias.</b> Every choice made on tuning data can overfit it. Only held-out results count.</li>
+  <li><b>Small samples.</b> 100 probe images, 3 ablation draws, 500 tuning images. Small differences are noise.</li>
+  <li><b>Labels are weak.</b> Overlaps around 0.1 mean a channel is partly about a category, not that it is that category.</li>
+  <li><b>Readable is not used.</b> Probes, dissection labels and autoencoder features are evidence of information, not of reliance. Only ablation or specificity tests show reliance.</li>
+  <li><b>Licences.</b> COCO annotations are CC BY 4.0. MOT17 is non-commercial research only. Keep this in mind before publishing anything.</li>
+  <li><b>Hardware.</b> A 4 GB laptop GPU limits batch sizes and the size of activation caches.</li>
+</ul>
+
+<h2>9. Files, for reference</h2>
+<table>
+<tr><th>Path</th><th>What it is</th></tr>
+<tr><td><code>detector/baseline_eval.py</code></td><td>Baseline score, and the tuning / held-out split</td></tr>
+<tr><td><code>detector/probe_layers.py</code></td><td>Linear probes per layer, with controls</td></tr>
+<tr><td><code>detector/ablate_layers.py</code></td><td>Ablation of 10% of channels per layer</td></tr>
+<tr><td><code>detector/sweep_features0.py</code></td><td>One-channel-at-a-time sweep of features.0</td></tr>
+<tr><td><code>detector/weight_edit_search.py</code></td><td>BatchNorm edit search with a held-out check</td></tr>
+<tr><td><code>detector/dissect.py</code></td><td>Dissection labels, shifted and shuffled nulls, specificity check; any backbone layer</td></tr>
+<tr><td><code>research/geometry_features0.py</code></td><td>Sparsity and dimensionality measures</td></tr>
+<tr><td><code>research/sae_layer.py</code></td><td>Sparse autoencoder with controls and labelling</td></tr>
+<tr><td><code>comparison/prepare_train_subset.py</code></td><td>Downloads 5,000 train images (parallel, with timeouts)</td></tr>
+<tr><td><code>comparison/finetune_head.py</code>, <code>compare_heldout.py</code></td><td>Matched-budget comparison</td></tr>
+<tr><td><code>tracking/</code></td><td>Detection cache, two trackers, evaluator</td></tr>
+<tr><td><code>notes/</code></td><td>PDF and HTML notes, progress log, research track</td></tr>
+</table>
+
+<h2>10. Glossary</h2>
+<table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>Weight</td><td>One learned number in the model.</td></tr>
+<tr><td>Channel</td><td>One feature detector inside a layer; produces its own grid.</td></tr>
+<tr><td>Activation</td><td>What a channel outputs at one spot for one picture.</td></tr>
+<tr><td>AP, IoU</td><td>Detection score (0–1, higher better); box overlap (0–1).</td></tr>
+<tr><td>Probe</td><td>Simple classifier on activations, showing what information is readable.</td></tr>
+<tr><td>Ablation</td><td>Switching part of the model off and measuring the damage.</td></tr>
+<tr><td>Control</td><td>The same test on scrambled or random data, to show the result is not luck.</td></tr>
+<tr><td>Dissection</td><td>Naming a channel by the category its strongest activations overlap.</td></tr>
+<tr><td>Null</td><td>A baseline built from scrambled data, showing how much overlap happens by chance.</td></tr>
+<tr><td>Superposition</td><td>Several concepts packed into shared directions instead of separate units.</td></tr>
+<tr><td>Sparse autoencoder</td><td>A small model that learns a dictionary of directions, each active at few locations.</td></tr>
+<tr><td>Matched budget</td><td>Giving two methods the same compute, so the comparison is fair.</td></tr>
+<tr><td>IDF1</td><td>Tracking score: how well each person keeps one ID.</td></tr>
+<tr><td>Re-ID</td><td>Recognising the same person again after a gap, using appearance.</td></tr>
+</table>
+
+</body>
+</html>

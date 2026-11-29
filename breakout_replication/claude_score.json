@@ -1,0 +1,10 @@
+{
+ "game": "breakout",
+ "net": "/home/aryan/Projects/weight-space-programming/claude_runs/breakout/hand.npz",
+ "mean": 123.412,
+ "se": 3.897405807460653,
+ "episodes": 1000,
+ "max": 695.0,
+ "mean_length": 1814.096,
+ "truncated": 5
+}

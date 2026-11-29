@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multi-Object Tracking: How It Works</title>
+<style>
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11.5pt; line-height: 1.5; color: #111; max-width: 780px; margin: 32px auto; padding: 0 20px; }
+  h1 { font-size: 22pt; margin-bottom: 4px; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #999; padding-bottom: 3px; margin-top: 28px; }
+  h3 { font-size: 12.5pt; margin-top: 18px; }
+  .sub { color: #555; font-style: italic; margin-top: 0; }
+  pre { background: #f4f4f4; padding: 10px 12px; font-size: 9.6pt; line-height: 1.35; overflow-x: auto; border-left: 3px solid #888; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #aaa; padding: 4px 8px; text-align: left; }
+  th { background: #eee; }
+  .box { border: 1px solid #888; background: #fafafa; padding: 8px 12px; margin: 12px 0; }
+  .selfcheck { background: #fff8e1; border: 1px solid #d9b54a; padding: 8px 12px; margin: 12px 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt; }
+</style>
+</head>
+<body>
+
+<h1>Multi-Object Tracking: How It Works</h1>
+<p class="sub">Companion to the detector notes. Written 2026-11-28 for the MOT17-02 tracking work in ~/Repos/wsp-replication/tracking.</p>
+
+<h2>1. The big picture</h2>
+<p>A detector finds people in one frame at a time. It has no idea that the person in frame 100 is the same person in frame 101. A <b>tracker</b> adds that memory. Its job is to give every person a stable <b>ID</b> across frames.</p>
+
+<div class="box">
+<b>Analogy.</b> A detector is a camera that takes a photo of a crowd and lists everyone it sees. A tracker is the clerk who keeps a notebook. Each page is a person. Every new photo, the clerk asks: "which person on my list is each face in this photo?" If a match is clear, the page gets updated. If not, a new page is opened. If a page hasn't been matched for a while, it is closed.
+</div>
+
+<pre>
+for each frame:
+    detections = detector(frame)           # boxes + confidence scores
+    predict where each track will be       # Kalman filter (motion model)
+    match detections to tracks             # Hungarian algorithm on IoU
+    update matched tracks with the box
+    start new tracks for unmatched detections
+    retire tracks unseen for too long
+</pre>
+
+<h2>2. The pieces</h2>
+
+<h3>2.1 Boxes and IoU</h3>
+<p>A box is four numbers. <b>IoU</b> (intersection over union) measures how much two boxes overlap: the overlap area divided by the area covered by both together. Identical boxes give 1.0, and boxes that don't touch give 0. IoU is how the tracker decides that a new box is "probably the same person as track 7".</p>
+
+<h3>2.2 Kalman filter: the motion model</h3>
+<p>People move smoothly, so the tracker predicts where each person will be in the next frame. A <b>Kalman filter</b> keeps two things for each track: an estimate of its box and its velocity, plus how uncertain it is about both. Each frame it does two steps:</p>
+<ul>
+  <li><b>Predict:</b> move the box by its velocity, and let the uncertainty grow a little.</li>
+  <li><b>Update:</b> when a matching detection arrives, blend the prediction with the detection, trusting whichever is more certain.</li>
+</ul>
+<div class="box">
+<b>Analogy.</b> You are following a friend through a crowd. You don't stare at their last position; you expect them to keep walking at about the same speed. When you see them again, you correct your guess. The Kalman filter does that with numbers.
+</div>
+
+<h3>2.3 Hungarian matching: who matches whom</h3>
+<p>With several tracks and several detections, there are many possible pairings. The <b>Hungarian algorithm</b> finds the pairing with the highest total IoU in one pass, with each track matched to at most one detection. A pairing is kept only if its IoU is above a threshold. Otherwise that track and detection stay unmatched.</p>
+
+<h3>2.4 Lifetimes: new, lost, removed</h3>
+<ul>
+  <li><b>New track:</b> a detection that matched nothing, if its confidence is high enough.</li>
+  <li><b>Lost track:</b> a track that matched nothing this frame. It is kept, because the person may be hidden and reappear.</li>
+  <li><b>Removed track:</b> a track unseen for more than <code>max_age</code> frames (30 in our code). It is deleted.</li>
+</ul>
+
+<h2>3. The classic trackers</h2>
+
+<h3>3.1 SORT (2016): simple and fast</h3>
+<p>SORT uses only the Kalman filter and IoU matching, with one matching pass. It only matches <i>strong</i> detections (confidence above a threshold). Its weakness: a person who is partly hidden gets a weak detection, which SORT throws away, so the track breaks and restarts with a new ID.</p>
+
+<h3>3.2 DeepSORT (2017): add appearance</h3>
+<p>DeepSORT adds a <b>re-ID</b> network. It crops each person and turns the crop into a vector, so that crops of the same person map to nearby vectors. Matching then uses appearance as well as motion. This helps when a person disappears behind something and comes back: motion alone can't tell who is who, but the clothes can.</p>
+
+<h3>3.3 ByteTrack (2022): use the weak detections too</h3>
+<p>ByteTrack's key idea is simple. Weak detections are not noise to throw away; many are partly hidden people. The tracker does two rounds:</p>
+<ol>
+  <li><b>Round 1:</b> match strong detections to all tracks, including lost ones.</li>
+  <li><b>Round 2:</b> match the leftover weak detections to the tracks that are still unmatched.</li>
+</ol>
+<p>New tracks start only from strong detections. ByteTrack needs no appearance model, so it is very fast, and it is one of the strongest motion-only trackers.</p>
+
+<div class="box">
+<b>Analogy.</b> A person half-hidden behind a pillar is still a person. ByteTrack first checks the people in full view, then looks at the half-visible ones to see whether they are the people the clerk is still waiting for.
+</div>
+
+<h2>4. Re-identification: the appearance model</h2>
+<p>Re-ID is a small neural network that turns a person's image into a vector. Trained on pairs of images, it learns to put crops of the same person close together and different people far apart. At runtime, the tracker compares the vector of a new detection with the stored vectors of each track. It is never perfect: people look alike, change pose, and wear the same clothes. A realistic goal is to <i>reduce</i> identity switches, measured on labelled video.</p>
+
+<h2>5. How we measure a tracker</h2>
+<table>
+<tr><th>Metric</th><th>What it measures</th><th>Use</th></tr>
+<tr><td><b>IDF1</b></td><td>How well the tracker keeps the same ID on the same person (precision and recall of identities).</td><td>Main score</td></tr>
+<tr><td><b>MOTA</b></td><td>Overall accuracy: missed people, false alarms and ID switches combined.</td><td>Secondary; dominated by detection quality</td></tr>
+<tr><td><b>ID switches</b></td><td>How often a person's ID changes.</td><td>Direct, easy to read</td></tr>
+<tr><td><b>Fragmentations</b></td><td>How often a track is interrupted.</td><td>Shows restarts</td></tr>
+</table>
+<p>Ground truth for MOT17 is filtered to annotated pedestrians with visibility of at least 0.25, which is the usual pedestrian evaluation. MOT17 is the standard benchmark for this problem, and its licence is for non-commercial research use.</p>
+
+<h2>6. Why we cache the detections</h2>
+<p>Running the detector is the slow part. We run it once on every frame and save the boxes. After that, a tracker experiment takes seconds on the CPU. We can try many thresholds without touching the GPU, and the GPU stays free for the detector edit search.</p>
+<div class="box">
+<b>Caveat.</b> The cached detections come from the unedited detector. If the detector is edited later, the cache must be regenerated before the tracking results can be compared fairly.
+</div>
+
+<h2>7. The same discipline as the weight edits</h2>
+<p>Tracker settings are weight-like parameters: thresholds, noise levels and <code>max_age</code>. The same rules apply:</p>
+<ul>
+  <li>Tune on some MOT17 sequences, and check the final setting on different ones.</li>
+  <li>Compare against a baseline with the same data, and against a control where that is possible.</li>
+  <li>Expect small differences to be noise unless they hold across sequences.</li>
+</ul>
+
+<h2>8. What we have built (in progress)</h2>
+<ul>
+  <li><code>tracking/cache_dets.py</code>: runs the unedited SSDLite detector on every frame of MOT17-02 and saves person detections.</li>
+  <li><code>tracking/trackers.py</code>: a Kalman filter, Hungarian matching, a SORT-style tracker and a ByteTrack-style tracker, written from scratch.</li>
+  <li><code>tracking/evaluate.py</code>: runs both trackers on the cache and reports IDF1, MOTA, ID switches and fragmentations against MOT17 ground truth.</li>
+</ul>
+<p>Not done yet: a run on real data, appearance (re-ID) matching, and tuning.</p>
+
+<h2>9. Self-check</h2>
+<div class="selfcheck">
+<ol>
+  <li>What does the Kalman filter do in the predict step, and why does it help matching?</li>
+  <li>Why does SORT lose people who are partly hidden, and how does ByteTrack's second round help?</li>
+  <li>What does a re-ID network add that motion cannot?</li>
+  <li>Why is IDF1 a better main score than MOTA for this task?</li>
+  <li>Why must tracker settings be checked on sequences they were not tuned on?</li>
+</ol>
+<p><i>Answer key, after you try:</i> (1) It predicts the box from the velocity, so matching compares against where the person should be. (2) SORT discards weak detections, so the track breaks; ByteTrack matches weak detections to existing tracks instead of starting new ones. (3) It recognises the same person after a long gap, when motion has lost them. (4) IDF1 scores identity directly; MOTA is mostly driven by detection errors. (5) Otherwise the settings fit the sequences we tuned on, not tracking in general.</p>
+</div>
+
+</body>
+</html>

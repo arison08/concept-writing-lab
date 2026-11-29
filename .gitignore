@@ -1,0 +1,23 @@
+.venv/
+.venv-minatar/
+__pycache__/
+*.pyc
+lm_understand-logs/
+*.pt
+*.partial
+*.log
+
+# Local tool state, secrets, datasets, and generated binary artifacts
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+/data/
+*.pth
+*.ckpt
+*.safetensors
+/research/results/atlas_patches/
+/research/audit/*crops/
+/comparison/results/*.npz
+/tracking/results/dets_*.json

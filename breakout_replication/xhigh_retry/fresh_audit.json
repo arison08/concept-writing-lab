@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "tool_free": true,
+  "event_types": {
+    "thread.started": 1,
+    "item.completed": 43,
+    "turn.started": 1,
+    "error": 5,
+    "turn.completed": 1
+  },
+  "item_types": {
+    "error": 3,
+    "reasoning": 39,
+    "agent_message": 1
+  },
+  "usage": {
+    "input_tokens": 26940,
+    "cached_input_tokens": 26752,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7882,
+    "reasoning_output_tokens": 4596
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "block": true,
+ "statements": 92,
+ "applied": 92,
+ "entries_written": 857,
+ "nonzero": {
+  "W1": 769,
+  "b1": 1,
+  "W2": 24,
+  "b2": 8,
+  "W3": 8,
+  "b3": 5
+ },
+ "nonzero_total": 815
+}
+W1: max |diff| = 0.0
+b1: max |diff| = 0.0
+W2: max |diff| = 0.0
+b2: max |diff| = 0.0
+W3: max |diff| = 0.0
+b3: max |diff| = 0.0
+EXACT MATCH

@@ -1,0 +1,2284 @@
+{
+  "source": "research/audit/boundary_preference_pilot.json",
+  "channel": 229,
+  "layout": {
+    "input_channels": 112,
+    "conv_kernel": [
+      1,
+      1
+    ],
+    "bias": false,
+    "bn": "BatchNorm2d",
+    "backbone_nonlinearity": "Hardswish"
+  },
+  "layout_max_abs_error": 3.950431539667676e-06,
+  "dz_identity_max_error": 3.885780586188048e-16,
+  "pairs": 1762,
+  "nonlinearity_sign_flip_rate": 0.0,
+  "corr_dz_vs_dpost": 0.9974624914266679,
+  "corr_dpatch_mean_vs_dpost_center": 0.3760413232021342,
+  "contradicting_pairs_total": 392,
+  "contradicting_panels_saved": 3,
+  "consistent_top_inputs": [
+    {
+      "input": 53,
+      "images_in_top5": 45,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 72,
+      "images_in_top5": 31,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 48,
+      "images_in_top5": 18,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 35,
+      "images_in_top5": 15,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 40,
+      "images_in_top5": 14,
+      "same_sign_share": 0.5714285714285714
+    },
+    {
+      "input": 74,
+      "images_in_top5": 13,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 75,
+      "images_in_top5": 11,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 59,
+      "images_in_top5": 11,
+      "same_sign_share": 1.0
+    },
+    {
+      "input": 106,
+      "images_in_top5": 11,
+      "same_sign_share": 0.7272727272727273
+    },
+    {
+      "input": 50,
+      "images_in_top5": 9,
+      "same_sign_share": 1.0
+    }
+  ],
+  "per_image": {
+    "2431": {
+      "pairs": 2,
+      "mean_dz": 0.0679568676744994,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.08060860411531498
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.036975015045520636
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.036695584884575284
+        },
+        {
+          "input": 30,
+          "mean_contrib": 0.03638903344572461
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.03377461430222704
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.04041889026827085
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.01857959525267494
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.018370217455036777
+        },
+        {
+          "input": 30,
+          "mean_contrib": 0.018174302856796193
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.017017268502493417
+        }
+      ]
+    },
+    "3255": {
+      "pairs": 84,
+      "mean_dz": 0.056740895380671216,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.020927534337996136
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.01655200607990032
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.00725702508711771
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.006515026098951953
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.006257923499107332
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.009673275975351048
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0077544109613083
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0033826036549160854
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.0030312684470997445
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0029105680176471486
+        }
+      ]
+    },
+    "30504": {
+      "pairs": 49,
+      "mean_dz": 0.04313228672085116,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0268353273157196
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.011695855972058519
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.01072224695667939
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.006454804128955789
+        },
+        {
+          "input": 86,
+          "mean_contrib": -0.0053964809579950266
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.012476747330480669
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0053631675567311415
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.00485412631662935
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.0029886617065803603
+        },
+        {
+          "input": 86,
+          "mean_contrib": -0.0024860810865592713
+        }
+      ]
+    },
+    "41990": {
+      "pairs": 47,
+      "mean_dz": -0.0017888134083880367,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.013638457805219696
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.009416646099058177
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.008504399771900248
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.008189556332136446
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.00748756092502831
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.006256001983547066
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.004482798072875283
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.0038961637489029425
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.003839077609458986
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0034760098114002156
+        }
+      ]
+    },
+    "42102": {
+      "pairs": 18,
+      "mean_dz": 0.05416047222268907,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.030367814763580674
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.011613050256265465
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.009998834089168214
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.008224468614128207
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.007069640025728673
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.013909167344181655
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.005361528032956806
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.004609658959480201
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.003648682069806311
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.0032970834237630166
+        }
+      ]
+    },
+    "45070": {
+      "pairs": 19,
+      "mean_dz": 0.08686061134759634,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.025845391939574663
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.01189788617726505
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.009955012598845273
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.009298543133812266
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.009241815232911666
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.012035318388503408
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.005538779567477585
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.004621164247961032
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.00431542980937819
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.004307536431989661
+        }
+      ]
+    },
+    "55072": {
+      "pairs": 49,
+      "mean_dz": 0.016693865640662556,
+      "top_pre_inputs": [
+        {
+          "input": 59,
+          "mean_contrib": -0.008793792900536444
+        },
+        {
+          "input": 95,
+          "mean_contrib": 0.006264857547564281
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.0062572163234895705
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.0057111778796684505
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0047995258664174706
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 59,
+          "mean_contrib": -0.00411643766005923
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.0029506095387722238
+        },
+        {
+          "input": 95,
+          "mean_contrib": 0.002929236025516365
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.0026425167381042497
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0022318374739928016
+        }
+      ]
+    },
+    "60449": {
+      "pairs": 61,
+      "mean_dz": 0.059983386048598895,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.02072801432322585
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.013003803350518383
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.01214459648908564
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.00617559371498365
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.005997133319112409
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.009614099535199245
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.00602234407723305
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.005573615615229936
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.00283923888489986
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.0027527577536037963
+        }
+      ]
+    },
+    "67616": {
+      "pairs": 47,
+      "mean_dz": 0.09314083642360524,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.018056757195361747
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.013057203991882536
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.009828885321220617
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.00982659629862253
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.009740973657507292
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.008259428478873001
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005878630320571026
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.0045422260034225816
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.004521705203743771
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.004377566083967704
+        }
+      ]
+    },
+    "76731": {
+      "pairs": 5,
+      "mean_dz": 0.07124343058313398,
+      "top_pre_inputs": [
+        {
+          "input": 74,
+          "mean_contrib": 0.022060122739386324
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.020010366043986767
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.012999781149682949
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.010322564505067754
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.009847511890354887
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 74,
+          "mean_contrib": 0.010396103216564489
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.009593224188945605
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.00644057608795628
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.004881539901799456
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.004729043319231545
+        }
+      ]
+    },
+    "109827": {
+      "pairs": 36,
+      "mean_dz": 0.04239705264070377,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.027471048913870207
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.012747436044381923
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.009966721146736576
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.009106556465467592
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.00884849569869823
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.012178904361943601
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.005741164119535288
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.004541079887040887
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.004117219705259376
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.004030317349209061
+        }
+      ]
+    },
+    "109916": {
+      "pairs": 17,
+      "mean_dz": 0.04516858970717786,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03652990707946031
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.020807394684734266
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.017291094825409366
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.016228273648466098
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.01584455420105442
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.016489456952523934
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.00952724449383527
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.007946808625620702
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.007448020833433398
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0072260045572232175
+        }
+      ]
+    },
+    "128658": {
+      "pairs": 73,
+      "mean_dz": 0.10308835841643177,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03269856620990773
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.02019177935773151
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.011486582126466827
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.009434487306070308
+        },
+        {
+          "input": 97,
+          "mean_contrib": 0.009027100303747438
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.014768729863227203
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0093314963394806
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.005224957183939051
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.004217684621200124
+        },
+        {
+          "input": 97,
+          "mean_contrib": 0.004127068297995463
+        }
+      ]
+    },
+    "133645": {
+      "pairs": 58,
+      "mean_dz": 0.0319223976756161,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.019689864738339787
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.005323592065410727
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.004760441133244975
+        },
+        {
+          "input": 18,
+          "mean_contrib": 0.00437086886856152
+        },
+        {
+          "input": 5,
+          "mean_contrib": -0.0036229180250268956
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.009047567708796812
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.0024491647816858027
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0022386408305420003
+        },
+        {
+          "input": 18,
+          "mean_contrib": 0.002023415527792155
+        },
+        {
+          "input": 5,
+          "mean_contrib": -0.0016817827275443142
+        }
+      ]
+    },
+    "136334": {
+      "pairs": 82,
+      "mean_dz": 0.0206870416532943,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01267195628266929
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.009784388647689778
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.008144869304225701
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.006618821084715183
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.004163022803982784
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.005789227704288978
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.004532080817017419
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.0036799840647096338
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.003107546287421126
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.002019287084889709
+        }
+      ]
+    },
+    "136355": {
+      "pairs": 21,
+      "mean_dz": 0.1277725484143935,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.05237139520122702
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.015900921420678133
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.013196317734770428
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.010043724031304288
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.009891678520332048
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.023976648545198403
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0073316676209959205
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.006009424539138547
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.004614542298281186
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.004330925232429227
+        }
+      ]
+    },
+    "168619": {
+      "pairs": 71,
+      "mean_dz": 0.07553393008811361,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03086825588788359
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.019012598156448356
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.01115281174671338
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.010476021781173541
+        },
+        {
+          "input": 110,
+          "mean_contrib": -0.007807207937763009
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01413846066167343
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.008873286549414827
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.005178737930462802
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.004835363890947801
+        },
+        {
+          "input": 110,
+          "mean_contrib": -0.0035445943044796
+        }
+      ]
+    },
+    "173799": {
+      "pairs": 43,
+      "mean_dz": 0.048272673841892974,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.013104759896959669
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.012981984184018297
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.007718901019046897
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.007359256419767451
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.007135843109771736
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.00570892985927379
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005664078210286796
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.003430237277102685
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0032381987052113774
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.0032164429730510294
+        }
+      ]
+    },
+    "181542": {
+      "pairs": 28,
+      "mean_dz": 0.06276406385506586,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.017222975023928257
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.013082521873761719
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.006016271176750639
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.005362138763743138
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.0052566602146267355
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.008014077058206278
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0058746255598426545
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.002693867722226791
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0024750949381607407
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.0023069338408845184
+        }
+      ]
+    },
+    "187734": {
+      "pairs": 60,
+      "mean_dz": 0.005422830510834237,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.013492373833649039
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.011812798765597515
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.010905554568411805
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.008395163244888756
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.005790841449553682
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.006046535429835687
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.005556316218735773
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.00516773770708062
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.003998908871758209
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0027507986674471544
+        }
+      ]
+    },
+    "214753": {
+      "pairs": 48,
+      "mean_dz": 0.15796269477966365,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03534816022883656
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.023495199044247458
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.012356695707255264
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.01073168050154799
+        },
+        {
+          "input": 107,
+          "mean_contrib": 0.009530133070152961
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.016194858570193957
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.010559765236178895
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.005612249207418961
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.004784116118487658
+        },
+        {
+          "input": 107,
+          "mean_contrib": 0.004406193735351493
+        }
+      ]
+    },
+    "233238": {
+      "pairs": 14,
+      "mean_dz": 0.05749891311583304,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.042450760048308465
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.014217622855030533
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.012423549657030103
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.009301405515982695
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.008938046788256758
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0196727319825096
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.006687773078604362
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.005813048435715296
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.004422784205325458
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.004181944959345398
+        }
+      ]
+    },
+    "263796": {
+      "pairs": 68,
+      "mean_dz": 0.07013260372316585,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03769841958742171
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.015545224212199102
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.008265158159537158
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.00532236187416989
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.005219507909420306
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.017101332078324646
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0070608447973786485
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0037417919154398155
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.002500057977559958
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.0024065486785185327
+        }
+      ]
+    },
+    "263966": {
+      "pairs": 49,
+      "mean_dz": 0.0833661718908716,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.024473390970747907
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.016992721000884406
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.009629203210461495
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.006438889906015333
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.00629481050338864
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.011337434152427227
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.007918967862995088
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.004404731202887279
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0029849550267629123
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.002980602825428769
+        }
+      ]
+    },
+    "289229": {
+      "pairs": 24,
+      "mean_dz": -0.018322112785313174,
+      "top_pre_inputs": [
+        {
+          "input": 59,
+          "mean_contrib": -0.010723678661642255
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.009510104372696393
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.00836584528985015
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.007560395361329079
+        },
+        {
+          "input": 97,
+          "mean_contrib": 0.007545734343732226
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 59,
+          "mean_contrib": -0.004898010950034723
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.00435464297572415
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.0038737424582875636
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.0034956052456232554
+        },
+        {
+          "input": 97,
+          "mean_contrib": 0.0034755540495780934
+        }
+      ]
+    },
+    "290163": {
+      "pairs": 3,
+      "mean_dz": 0.00589077488944451,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.07924373500810482
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.029328238596254483
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.025260211592336268
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.01966023553208851
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.016860826492998773
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.037240356792156044
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.013671652195569636
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.011863853696968844
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.009302908058406445
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.007865461270624723
+        }
+      ]
+    },
+    "311950": {
+      "pairs": 70,
+      "mean_dz": 0.014710660291552892,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01509428689419358
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.013000656852720272
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.0073565422278454575
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0071376548871261184
+        },
+        {
+          "input": 3,
+          "mean_contrib": -0.006819405228342049
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.007095262062802516
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005983345022522739
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0033726818833826042
+        },
+        {
+          "input": 30,
+          "mean_contrib": -0.003362169828832223
+        },
+        {
+          "input": 3,
+          "mean_contrib": -0.003212383244489188
+        }
+      ]
+    },
+    "325031": {
+      "pairs": 23,
+      "mean_dz": 0.10624235905042342,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03503621032170052
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.03114681361603595
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.01599837176363106
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.014144493153444331
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.01347485067392673
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.014609521689300756
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.012961163635416429
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.007191393930367463
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.0058504107427239625
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.005640789686740139
+        }
+      ]
+    },
+    "331817": {
+      "pairs": 3,
+      "mean_dz": 0.15551835602890104,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0745848883668012
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.04014995045461905
+        },
+        {
+          "input": 95,
+          "mean_contrib": -0.02320237565313571
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.022921034982690932
+        },
+        {
+          "input": 3,
+          "mean_contrib": -0.01809659630243803
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03390534053628771
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.01834915656299008
+        },
+        {
+          "input": 95,
+          "mean_contrib": -0.010855427271102685
+        },
+        {
+          "input": 106,
+          "mean_contrib": -0.0107955257867244
+        },
+        {
+          "input": 3,
+          "mean_contrib": -0.00825274468865554
+        }
+      ]
+    },
+    "347693": {
+      "pairs": 69,
+      "mean_dz": 0.11043435844538793,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.030602125517970973
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.012669585820934462
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.01032081959920812
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.009255127006037377
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.008624400855399946
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01394283114195479
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005782916409800633
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.004705798973751843
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.004145610901063645
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.004020033551035007
+        }
+      ]
+    },
+    "357567": {
+      "pairs": 59,
+      "mean_dz": 0.01720393136059751,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.007526730204666632
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.006877434729421168
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0064228729552794255
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.005770361374499542
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.00509445247711038
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0034036380970795446
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0030708532827301883
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.0029177738987321046
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0026097928885121975
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.0023050869333149536
+        }
+      ]
+    },
+    "367386": {
+      "pairs": 33,
+      "mean_dz": 0.07932437144358963,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.017520675770616997
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.016985684629686148
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.0076216229576050575
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.00682385825499403
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.005969127831934428
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.00811818356029208
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.007839801371813225
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.0035874364692340395
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.003099743527925642
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.0027407437874237134
+        }
+      ]
+    },
+    "426795": {
+      "pairs": 34,
+      "mean_dz": 0.10457615429017506,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.030558034769025542
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.01886853487849068
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.010970108526696451
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.009049103671857822
+        },
+        {
+          "input": 69,
+          "mean_contrib": -0.007901699730812426
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.014072309062696317
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.008769424933515088
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.004886128082351261
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0040994070798770444
+        },
+        {
+          "input": 69,
+          "mean_contrib": -0.00375478567478779
+        }
+      ]
+    },
+    "459634": {
+      "pairs": 59,
+      "mean_dz": 0.0873421388000482,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.034117066192839794
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.021774715735698443
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.006399261826620037
+        },
+        {
+          "input": 107,
+          "mean_contrib": -0.00570841918394064
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.005001622233358913
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01563122419748166
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.010000814743373693
+        },
+        {
+          "input": 40,
+          "mean_contrib": 0.002884309149304147
+        },
+        {
+          "input": 107,
+          "mean_contrib": -0.0027190334682724456
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.0022351725395631087
+        }
+      ]
+    },
+    "474028": {
+      "pairs": 49,
+      "mean_dz": 0.006784450908775438,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0176207706143725
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.00722993326184046
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.005974958095984689
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.005780977853912511
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.005125983342095434
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.008140579442581973
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.003366920585756374
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.0027555420370106273
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.0026465256159303252
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.00242518681170782
+        }
+      ]
+    },
+    "476770": {
+      "pairs": 19,
+      "mean_dz": -0.05354531709615308,
+      "top_pre_inputs": [
+        {
+          "input": 35,
+          "mean_contrib": -0.013250800435837005
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.01144166266824558
+        },
+        {
+          "input": 19,
+          "mean_contrib": -0.009877725337913182
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.008573537844756143
+        },
+        {
+          "input": 86,
+          "mean_contrib": -0.008345175832785559
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 35,
+          "mean_contrib": -0.0061697773198941
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.005391460388528565
+        },
+        {
+          "input": 19,
+          "mean_contrib": -0.004579295386011531
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.003989579382547011
+        },
+        {
+          "input": 86,
+          "mean_contrib": -0.003888185912564443
+        }
+      ]
+    },
+    "499266": {
+      "pairs": 8,
+      "mean_dz": -0.021203497163902442,
+      "top_pre_inputs": [
+        {
+          "input": 40,
+          "mean_contrib": -0.01955931276797152
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.016405825938070145
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.013955656260159025
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.011374331124378833
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.009939417845984134
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 40,
+          "mean_contrib": -0.00905128829703344
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.0074910117166925435
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.006484453335602682
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.005225067713099965
+        },
+        {
+          "input": 90,
+          "mean_contrib": -0.00468718344533111
+        }
+      ]
+    },
+    "512476": {
+      "pairs": 34,
+      "mean_dz": 0.06816428231172189,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.027276798576018457
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.012297069443072633
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.009959855180226877
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.008473924503697137
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.007976176547858317
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.012567601434884857
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005700726049267677
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.004623834340162305
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.0038832366853737243
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.00361141090554741
+        }
+      ]
+    },
+    "519338": {
+      "pairs": 51,
+      "mean_dz": 0.059568988065484406,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.03081080551599513
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.013356395937314167
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.008544848328850609
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.007469118268465899
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.006634143460095958
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01408909175172046
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.005969877749780847
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0039235780014301325
+        },
+        {
+          "input": 40,
+          "mean_contrib": -0.003585544797826736
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.003027503038427739
+        }
+      ]
+    },
+    "523100": {
+      "pairs": 5,
+      "mean_dz": 0.12185484010195935,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.052451941172972506
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.04124663047035419
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.024268735400484055
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.016331255504543056
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.015517965443140398
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.02516632758219184
+        },
+        {
+          "input": 74,
+          "mean_contrib": 0.019832887296675643
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.011621123704228428
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.007877598036076967
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.007426750629337201
+        }
+      ]
+    },
+    "545007": {
+      "pairs": 35,
+      "mean_dz": 0.015272887072850537,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.016259298685071564
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.012155232929103999
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.010577361049148748
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.009850056055044095
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.009410068295950763
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.007587381723336352
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0056504964689105324
+        },
+        {
+          "input": 106,
+          "mean_contrib": 0.005029585961206585
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0046395754688079854
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.004397018718398293
+        }
+      ]
+    },
+    "545594": {
+      "pairs": 22,
+      "mean_dz": 0.11352353121054935,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.0322219701481652
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.018122415300047576
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.012505617555310945
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.01054999823962499
+        },
+        {
+          "input": 107,
+          "mean_contrib": 0.00973155215504453
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.014369589109194959
+        },
+        {
+          "input": 72,
+          "mean_contrib": 0.00843065606541744
+        },
+        {
+          "input": 25,
+          "mean_contrib": 0.005633814566183992
+        },
+        {
+          "input": 88,
+          "mean_contrib": 0.004724261165031268
+        },
+        {
+          "input": 107,
+          "mean_contrib": 0.0043707816865603405
+        }
+      ]
+    },
+    "551794": {
+      "pairs": 71,
+      "mean_dz": -0.00559796471360507,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.01613052017289434
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.0070531629197048374
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.005539686688758859
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.00534876848731275
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.004524992069517539
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.007592912844358551
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.003280082935658471
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0025841034613188745
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.002475651903708018
+        },
+        {
+          "input": 64,
+          "mean_contrib": -0.0021482165097513016
+        }
+      ]
+    },
+    "560911": {
+      "pairs": 14,
+      "mean_dz": 0.04295497451669587,
+      "top_pre_inputs": [
+        {
+          "input": 72,
+          "mean_contrib": 0.0166336633361555
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.015856450481760265
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.009053261524581782
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.008095193604823987
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.007435603645696927
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 72,
+          "mean_contrib": 0.007491255752046097
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.006897504626259086
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.004082910262982744
+        },
+        {
+          "input": 90,
+          "mean_contrib": 0.00355212843895474
+        },
+        {
+          "input": 75,
+          "mean_contrib": 0.003343191821236332
+        }
+      ]
+    },
+    "579655": {
+      "pairs": 4,
+      "mean_dz": 0.03448277028079477,
+      "top_pre_inputs": [
+        {
+          "input": 72,
+          "mean_contrib": 0.03853212258191263
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.031842905079126044
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.030904846472169366
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.021413672753934312
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.021249872587059872
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 72,
+          "mean_contrib": 0.01642823637303347
+        },
+        {
+          "input": 35,
+          "mean_contrib": -0.013646137473523123
+        },
+        {
+          "input": 53,
+          "mean_contrib": 0.013625767090457382
+        },
+        {
+          "input": 48,
+          "mean_contrib": 0.00971632461912418
+        },
+        {
+          "input": 32,
+          "mean_contrib": 0.009336729900258479
+        }
+      ]
+    },
+    "581615": {
+      "pairs": 24,
+      "mean_dz": 0.0036728999086490847,
+      "top_pre_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.015759496434934843
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.012454087075513239
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.006575429972260756
+        },
+        {
+          "input": 69,
+          "mean_contrib": -0.006207323115165963
+        },
+        {
+          "input": 19,
+          "mean_contrib": -0.005547511726793789
+        }
+      ],
+      "top_post_inputs": [
+        {
+          "input": 53,
+          "mean_contrib": 0.006981455600659985
+        },
+        {
+          "input": 50,
+          "mean_contrib": 0.005684990470318956
+        },
+        {
+          "input": 59,
+          "mean_contrib": -0.0029454287128085226
+        },
+        {
+          "input": 69,
+          "mean_contrib": -0.0027849583144636376
+        },
+        {
+          "input": 19,
+          "mean_contrib": -0.0024862659334430963
+        }
+      ]
+    }
+  }
+}

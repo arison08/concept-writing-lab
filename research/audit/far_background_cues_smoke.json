@@ -1,0 +1,125 @@
+{
+  "source": "research/audit/boundary_preference_smoke2.json",
+  "scope": "d <= -24 px and fg == 0",
+  "seed": 0,
+  "tolerances": {
+    "object_distance_px": 8.0,
+    "border_px": 16.0,
+    "grid_cells": 4
+  },
+  "discovery_images": [
+    136355
+  ],
+  "validation_images": [
+    187513
+  ],
+  "pairs": {
+    "discovery": 21,
+    "validation": 55
+  },
+  "contributing_images": {
+    "discovery": 1,
+    "validation": 1
+  },
+  "unmatched_active": {
+    "discovery": 34,
+    "validation": 52
+  },
+  "discovery_cue_stats": {
+    "contrast": {
+      "pairs": 21,
+      "wins": 11,
+      "ties": 0,
+      "losses": 10,
+      "balance": 0.047619047619047616,
+      "mean_diff": -0.030889514767165695,
+      "median_diff": 0.0013411492109298706
+    },
+    "edge": {
+      "pairs": 21,
+      "wins": 13,
+      "ties": 0,
+      "losses": 8,
+      "balance": 0.23809523809523808,
+      "mean_diff": -0.0039754522565220085,
+      "median_diff": 0.00048046140000224113
+    },
+    "brightness": {
+      "pairs": 21,
+      "wins": 12,
+      "ties": 0,
+      "losses": 9,
+      "balance": 0.14285714285714285,
+      "mean_diff": 0.1132294549828484,
+      "median_diff": 0.06195041537284851
+    },
+    "saturation": {
+      "pairs": 21,
+      "wins": 9,
+      "ties": 0,
+      "losses": 12,
+      "balance": -0.14285714285714285,
+      "mean_diff": -0.013168085410836198,
+      "median_diff": -0.0035206079483032227
+    }
+  },
+  "chosen_cue": "edge",
+  "direction": 1,
+  "validation_result": {
+    "pairs": 55,
+    "wins": 18,
+    "ties": 0,
+    "losses": 37,
+    "balance": -0.34545454545454546,
+    "mean_diff": -0.0188608596440066,
+    "median_diff": -0.003823956474661827,
+    "ci95_images": {
+      "ci95": [
+        -0.0188608596440066,
+        -0.0188608596440066
+      ],
+      "images": 1
+    }
+  },
+  "counterexamples": [
+    {
+      "image_id": 187513,
+      "active_cell": [
+        6,
+        7
+      ],
+      "inactive_cell": [
+        7,
+        11
+      ],
+      "active_cue": 0.009113386273384094,
+      "inactive_cue": 0.16269069910049438
+    },
+    {
+      "image_id": 187513,
+      "active_cell": [
+        6,
+        6
+      ],
+      "inactive_cell": [
+        7,
+        10
+      ],
+      "active_cue": 0.010677920654416084,
+      "inactive_cue": 0.1593409925699234
+    },
+    {
+      "image_id": 187513,
+      "active_cell": [
+        6,
+        15
+      ],
+      "inactive_cell": [
+        7,
+        16
+      ],
+      "active_cue": 0.008966547437012196,
+      "inactive_cue": 0.15248261392116547
+    }
+  ]
+}
