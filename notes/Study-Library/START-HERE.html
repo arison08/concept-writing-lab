@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read the study library</title>
+<style>
+body { max-width: 43rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+h1, h2 { line-height: 1.25; } li { margin: .45rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>How to read the study library</h1>
+<p>Start with the bootstrap and use the detector’s fresh-image test as your first worked example. Read one section at a time. Solve one small problem using the idea, then write what it lets you conclude about the research.</p>
+
+<h2>1. Statistical Learning with Python</h2>
+<p>Read §5.2, <em>The Bootstrap</em>, then try the bootstrap exercise in the Chapter 5 lab. Read §2.2, <em>Assessing Model Accuracy</em>, as needed for the distinction between fit and test error.</p>
+<ol>
+<li>Take three images with corrected and direction-only MAEs of (0.60, 1.00), (1.20, 1.00), and (0.80, 1.10). Subtract direction-only from corrected for each image. Average the three differences.</li>
+<li>Draw the first image twice and the third once. Recalculate the average. Each draw keeps both errors from the same image. All pairs from an image stay together.</li>
+<li>Open <em>Fresh-image test of the corrected shortlist</em> in the research notes EPUB. Explain the sign of the published difference of −0.210 encoded units and why the interval [−0.224, −0.198] favors the corrected predictor on the fixed test.</li>
+</ol>
+<p>Check your arithmetic after trying it. The differences are −0.40, +0.20, and −0.30. The original average is about −0.167. The resampled average is about −0.367. A single bootstrap draw is an exercise. The reported interval uses 5,000 draws.</p>
+
+<h2>2. From convolution to a box</h2>
+<p>In <em>Dive into Deep Learning</em>, use the contents and look up the headings below. This downloaded PyTorch edition has different numbering from the classic edition.</p>
+<ul>
+<li><strong>Linear Algebra</strong> and <strong>Automatic Differentiation</strong>. Review dot products first. Try the backpropagation example when we get to training or fine-tuning.</li>
+<li><strong>Convolutions for Images</strong>, <strong>Padding and Stride</strong>, and <strong>Normalization Layers</strong>. Use a 3 × 3 patch to work through one weighted sum. Then take a ReLU6 pre-activation change from −0.4 to +0.2 and a width readout weight of +1.2. Check that the isolated width contribution is +0.24 encoded units.</li>
+<li><strong>Object Detection and Bounding Boxes</strong>, <strong>Anchor Boxes</strong>, <strong>Multiscale Object Detection</strong>, and <strong>Single Shot Multibox Detection</strong>. Trace one fixed anchor from reference shape to decoded box. Then identify where score filtering and non-maximum suppression could change what appears in the final output.</li>
+</ul>
+<p>Your Goodfellow, Bengio, and Courville copy can supply the theory for this block. Use Chapter 2 for linear algebra and Chapter 9 for convolution. Open Chapter 6 for backpropagation when needed, and Chapter 14 when we return to sparse autoencoders. <a href="https://www.deeplearningbook.org/">Read the authors’ online edition</a>.</p>
+
+<h2>3. When we return to tracking</h2>
+<p>In Labbe, read Chapter 4, <em>One Dimensional Kalman Filters</em>, then Chapter 6, <em>Multivariate Kalman Filters</em>. Read Chapter 5 on multivariate Gaussians if the covariance matrices are unfamiliar. Follow one observation through prediction and correction. Then remove that observation and explain what the tracker can infer from motion alone. <a href="https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python">Open the companion notebooks</a>.</p>
+
+<h2>4. When we return to Breakout</h2>
+<p>In Sutton and Barto, read §§3.1–3.3 for the agent, environment, and returns, then §§13.1–13.4 for policy gradients. Follow one saved Breakout observation through the policy to an action and reward. After that, read §3 of the PPO paper to see how clipping changes the training objective. <a href="https://arxiv.org/abs/1707.06347">Open the PPO paper</a>.</p>
+
+<h2>How to use the files</h2>
+<p>The EPUBs have selectable text and adjustable font sizes. Calibre reconstructs the textbook text from the PDF page layout, so some equations, tables, and figures can be misplaced or missing. Use the matching file in <strong>PDF originals</strong> when checking a formula, figure, or code listing.</p>
+<ul>
+<li><a href="00-Weight-Space-Programming-Research-Notes.epub">Research notes EPUB</a></li>
+<li><a href="01-Statistical-Learning-with-Python.epub">Statistical Learning with Python EPUB</a></li>
+<li><a href="02-Dive-into-Deep-Learning.epub">Dive into Deep Learning EPUB</a></li>
+<li><a href="03-Kalman-and-Bayesian-Filters-in-Python.epub">Kalman and Bayesian Filters in Python EPUB</a></li>
+<li><a href="04-Reinforcement-Learning-An-Introduction.epub">Reinforcement Learning EPUB</a></li>
+</ul>
+</main>
+</body>
+</html>
