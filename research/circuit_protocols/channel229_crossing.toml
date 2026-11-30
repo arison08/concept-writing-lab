@@ -1,0 +1,97 @@
+# Where does channel 229 open? Fractional window swaps at five strengths.
+# New claim, written before any fractional swap was measured. Discovery images only; [3000:3200] is not used yet.
+
+[protocol]
+id = "channel229_crossing"
+version = 1
+model = "ssdlite_first_level_heads"
+question = """If the swapped inputs are blended from the recipient's window toward the donor's window,
+x(alpha) = (1 - alpha) x_recipient + alpha x_donor, does channel 229's pre-ReLU6 gate move along the straight line
+between its alpha = 0 and alpha = 1 values closely enough that the line predicts where the gate crosses zero, i.e.
+whether channel 229 is open or closed at each intermediate strength?"""
+status = "new claim; bars set before measurement"
+
+[split.discovery]
+source = "upstream_swap_pilot"                       # 46 discovery images, 1,762 pairs, both directions
+
+[units]
+kind = "matched_cell_pairs"
+directions = ["into_inactive", "into_active"]
+donor = "matched far-background cell of the opposite gate state, same image"
+recipient = "into_inactive: inactive (closed) recipient, active donor; into_active: the reverse"
+
+[intervention]
+kind = "window_swap"
+site = "output of features[0][:-1] (112 x 20 x 20 projection inputs), zero-padded"
+window = "3 x 3 around the recipient; listed inputs become (1 - strength) * recipient + strength * donor"
+[intervention.configs]
+identity = "identity"
+"53+72@0" = { channels = [53, 72], strength = 0.0 }
+"53+72@0.25" = { channels = [53, 72], strength = 0.25 }
+"53+72@0.5" = { channels = [53, 72], strength = 0.5 }
+"53+72@0.75" = { channels = [53, 72], strength = 0.75 }
+"53+72@1" = { channels = [53, 72], strength = 1.0 }
+"53@0" = { channels = [53], strength = 0.0 }
+"53@0.25" = { channels = [53], strength = 0.25 }
+"53@0.5" = { channels = [53], strength = 0.5 }
+"53@0.75" = { channels = [53], strength = 0.75 }
+"53@1" = { channels = [53], strength = 1.0 }
+"72@0" = { channels = [72], strength = 0.0 }
+"72@0.25" = { channels = [72], strength = 0.25 }
+"72@0.5" = { channels = [72], strength = 0.5 }
+"72@0.75" = { channels = [72], strength = 0.75 }
+"72@1" = { channels = [72], strength = 1.0 }
+
+[trace]
+channel = 229
+head = "reg"
+upstream_channels = [53, 72]
+fixed = "recipient cell, level 0 (20 x 20), anchor type 5"
+stages = ["upstream_window", "projection_pre_hardswish", "hardswish", "gate_pre_relu6", "post_relu6",
+          "contribution", "head_output"]
+
+[[readout]]
+name = "dw"
+kind = "regression_offset"
+anchor_type = 5
+offset = "dw"
+role = "primary"
+
+[[readout]]
+name = "dh"
+kind = "regression_offset"
+anchor_type = 5
+offset = "dh"
+role = "descriptive"
+
+[[prediction]]
+name = "linear_gate_interpolation"
+rule = "linear_gate_interpolation"                   # g_pred(alpha) = g(0) + alpha * (g(1) - g(0))
+
+[selection]
+rule = "straddling_endpoints"                        # crossing units: g(0) and g(1) on opposite sides of 0
+uses = ["baseline", "endpoints"]                     # never the intermediate strengths being scored
+
+[decision]
+kind = "gate_interpolation"
+directions = ["into_inactive", "into_active"]
+primary = { series = "53+72", direction = "into_inactive" }
+open_threshold = 0.0                                 # open = pre-ReLU6 gate > 0
+state_bar = 0.02                                     # supported if the upper 95% bound of the changed-state
+                                                     # fraction among straddling points is <= 0.02; refuted if the
+                                                     # lower bound is > 0.02; otherwise inconclusive
+route_readout = "dw"                                 # secondary: interpolate-gate-then-ReLU6 vs linear-in-strength route
+bootstrap_reps = 5000
+bootstrap_seed = 20261130
+
+[[decision.series]]
+name = "53+72"
+configs = ["53+72@0", "53+72@0.25", "53+72@0.5", "53+72@0.75", "53+72@1"]
+
+[[decision.series]]
+name = "53"
+configs = ["53@0", "53@0.25", "53@0.5", "53@0.75", "53@1"]
+
+[[decision.series]]
+name = "72"
+configs = ["72@0", "72@0.25", "72@0.5", "72@0.75", "72@1"]

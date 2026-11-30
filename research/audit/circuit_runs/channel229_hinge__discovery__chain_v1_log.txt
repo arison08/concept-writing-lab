@@ -1,0 +1,11 @@
+valid: channel229_hinge v1 model ssdlite_first_level_heads; splits {'discovery': 'upstream_swap_pilot', 'evaluation': 'shortlist_fresh_v1_pairs'}; readouts ['dw', 'dh', 'level0_offsets', 'person_margin_t5']; decision channel229_hinge_v1
+toy self-test: {'positive_path_alone': 1.0, 'both_paths_per_channel': [1.0, -3.0], 'both_paths_total': -2.0, 'sign_reversal': True, 'off_path_pre_cloned': -0.25, 'off_path_uncloned_hook': 0.0, 'hinge_joint': 0.09999999999999987, 'hinge_rule_H': 0.09999999999999987, 'plain_addition_A': 0.0, 'accounting_max_abs': 0.0, 'identity_max_abs': 0.0, 'pass': True}
+[2/2 images] 172 units, 3s
+wrote research/audit/circuit_runs/channel229_hinge__discovery__smoke__v1/ (report.md, result.json, records.jsonl.gz); pass = True
+frozen: research/audit/circuit_runs/channel229_hinge__discovery__manifest__v1.json (46 images, 3524 units; reserved False)
+[10/46 images] 762 units, 14s
+[20/46 images] 1740 units, 32s
+[30/46 images] 2482 units, 45s
+[40/46 images] 3184 units, 59s
+[46/46 images] 3524 units, 65s
+wrote research/audit/circuit_runs/channel229_hinge__discovery__run__v1/ (report.md, result.json, records.jsonl.gz); pass = True

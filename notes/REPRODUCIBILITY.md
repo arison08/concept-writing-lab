@@ -167,6 +167,120 @@ cd ~/Repos/wsp-replication
 
 Use fresh tags for reruns. [Signed summary](../research/audit/natural_orientation_signed_v1_summary.md) · [Multi-head summary](../research/audit/natural_orientation_multihead_v1_summary.md)
 
+## Matched phase control for natural texture
+
+`research/natural_orientation_phase_control.py` reuses the 184 dose-sweep windows. The four edit arms are aligned and phase-shuffled horizontal and vertical components. Each arm is applied in both signs with shared per-window RMS and a no-clipping cap. The pre-taper band magnitudes are shared between aligned and shuffled constructions. Final in-band power fractions are reported because tapering and normalization can change them. The primary readout is the difference in the even component of input 53 for aligned versus shuffled vertical edits. Exploratory readouts cover both heads and all six first-level anchors, direct and via input 53. [4000:5000] remains sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_orientation_phase_control.py --smoke --tag smoke_v1
+.venv/bin/python research/natural_orientation_phase_control.py --tag v1
+```
+
+Use fresh tags for reruns. [Summary](../research/audit/natural_orientation_phase_control_v1_summary.md) · [Records](../research/audit/natural_orientation_phase_control_v1.json)
+
+## Classification readout decomposition of the vertical phase contrast
+
+`research/natural_phase_classification_trace.py` replays the two vertical phase arms and both edit signs from the saved phase-control rows. It validates the real type-5 person-minus-background margin, then decomposes that contrast into 672 classification-head contributions. A seeded disjoint split chooses eight channels on 19 images and checks their additive reconstruction on the remaining 19. All 38 images were used in the original phase study. [4000:5000] remains sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_phase_classification_trace.py --tag v1
+```
+
+Use a fresh tag for a rerun. [Summary](../research/audit/natural_phase_classification_trace_v1_summary.md) · [Records](../research/audit/natural_phase_classification_trace_v1.json)
+
+## Circuit test runner
+
+`research/circuit_test.py` runs a protocol written in TOML (`research/circuit_protocols/`; field reference in `research/circuit_runner/PROTOCOL_FORMAT.md`) through four steps:
+
+1. `validate`
+2. `smoke`: the toy self-test, plus a limited replay compared with saved records, a full-map forward, and the frozen `measure_image`
+3. `freeze`: a manifest with protocol, code, and artifact hashes, split IDs, and seeds
+4. `run`
+
+`chain` runs all four for toy and discovery splits. Reserved splits need an explicit `freeze` and then `run --manifest`. Outputs go to `research/audit/circuit_runs/`, and existing tags are never overwritten. The hinge protocol re-expresses the frozen channel-229 test and calls `channel229_hinge_fresh.score_all` unchanged. Its discovery run must reproduce the saved discovery smoke and the protocol's stated values. No source computes the val2017 shuffle, so `[4000:5000]` stays sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/toy_signed_paths.toml --split toy --tag v1
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/channel229_hinge.toml --split discovery --tag v1
+```
+
+The first new protocol, `channel229_crossing.toml`, asks where channel 229 opens. It applies fractional swaps of 53+72, 53, and 72 at strengths 0, 0.25, 0.5, 0.75, and 1, predicts the pre-ReLU6 gate at the intermediate strengths by linear interpolation between the endpoints, and scores the predicted open/closed state. The bars were set in the protocol before any fractional swap was measured. It uses discovery only.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/channel229_crossing.toml --split discovery --tag v1
+```
+
+`channel229_hardswish_crossing.toml` asks whether Hardswish accounts for the straight line's misses. It interpolates channel 229's projection at each of the nine window positions between the two endpoint windows, applies Hardswish, then the frozen depthwise kernel and folded BatchNorm. It scores the prediction against the gates saved by the crossing run, and a leakage check guarantees that no intermediate activation enters the prediction. The full run must reproduce the saved line counts.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/channel229_hardswish_crossing.toml --split discovery --tag v1
+```
+
+`texture_edit_paths.toml` adds image-edit interventions. It regenerates the 184 matched phase-control edits exactly, then copies the edited 3×3 window of selected projection inputs (53 and 72), their complement (the other 110), a matched control (40 and 74), or all 112 inputs into the unedited image. It asks which windows carry the vertical aligned-minus-shuffled contrast into type-5 width and person margin. The full-window patch must equal the saved edit effects and a full forward of the edited image. These are previously used images, so this is not a confirmatory split.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/texture_edit_paths.toml --split phase_windows --tag v1
+```
+
+The upstream narrowing runs in two stages on disjoint image groups of the same 38 images. The groups come from the seeded permutation in the protocols: 19 rank images with 85 cells, and 19 test images with 99 cells. `margin_input_ranking.toml` patches each of the 112 projection inputs alone on the rank group and freezes their order by mean absolute person-margin contrast. `margin_input_sets.toml` patches the nested top 1, 2, 4, 8, and 16 inputs and 20 same-size random controls per size on the test group, then scores per-cell reproduction of the full-edit contrast. Run the ranking first: freezing stage 2 records the ranking's hash.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/margin_input_ranking.toml --split rank --tag v1
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/margin_input_sets.toml --split test --tag v1
+```
+
+`margin_input_set_curve.toml` is a follow-up on the same exposed test images. It keeps the stage-1 ranking frozen, patches the nested top 1 through top 64 inputs, their complements, and 20 random same-size sets drawn from all 112 inputs, and measures each ranked set's interaction with its complement. A steady R² gain with size, with ranked sets close to random ones, points to a distributed response. A large set × complement interaction points to groups that single-input ranking cannot see.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/margin_input_set_curve.toml --split test --tag v1
+```
+
+## Larger upstream sets, complements, and ranking comparison
+
+Both size-curve protocols replay 99 previously scored windows on the same 19 test images. They test top 8, 16, 32, 64 and 96 sets, their complements, and 20 same-size random controls drawn from all 112 inputs. The magnitude protocol reuses the original rank artifact. The residual protocol generates a second ranking from saved singleton patches on the 19 rank images, greedily minimizing remaining image-weighted squared error with fixed unit coefficients. The comparison reads only the paired replay records and resamples images. Both reserved slices stay untouched.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/margin_input_size_curve.toml --split test --tag v1
+.venv/bin/python research/margin_residual_ranking.py --tag v1
+.venv/bin/python research/circuit_test.py chain research/circuit_protocols/margin_residual_size_curve.toml --split test --tag v1
+.venv/bin/python research/compare_margin_rankings.py --tag v1
+```
+
+Use fresh tags for reruns and update protocol artifact references explicitly when using a different ranking. [Paired comparison](../research/audit/circuit_runs/margin_ranking_comparison_v1.md)
+
+## Long multi-head orientation context sweep
+
+`research/orientation_context_sweep.py` averages matched horizontal versus vertical perturbations over 144 interior locations and four phases at five periods and two RMS contrasts. The 46 photographs are the previously used boundary validation group. It measures inputs 53 and 72, channel 229, all six first-level anchors' offsets and classification margins under the full edit and isolated input-53 or input-72 patches. The primary diagnostic is the input-53 orientation contrast at 32 px and 0.24 RMS. Other conditions are descriptive. The CPU job writes each completed image atomically and updates its summary. A run on the same tag resumes pending images if the input and code hashes match. The time limit applies per invocation. The partial summary uses complete, deterministically ordered images. Neither reserved slice is loaded.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/orientation_context_sweep.py --smoke --tag smoke_v1
+nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --why="orientation context sweep" nice -n 10 .venv/bin/python research/orientation_context_sweep.py --tag office_v1 --hours 4.9 >> research/audit/orientation_context_sweep_office_v1.log 2>&1 &
+```
+
+The one-cell smoke took about two seconds for measurement. Multiplying by locations and images suggests approximately 3.7 hours, subject to sustained throughput. Results appear in `research/audit/orientation_context_sweep_office_v1/`. The full `office_v1` sweep completed all 46 images. See the [summary](../research/audit/orientation_context_sweep_office_v1/summary.md) and [log](../research/audit/orientation_context_sweep_office_v1.log).
+
+## Eight-channel width shortlist under pixel edits
+
+`research/orientation_width_shortlist.py` uses all 46 photos and the same waveforms as the long context sweep, restricted to the fixed sites (5,5), (5,14), (14,5), (14,14). It scores the paired horizontal-minus-vertical type-5 encoded width for each of four phases, both contrasts and all five periods. The regression channel sets come from the earlier reversal manifest. Each all-channel sum must agree with the actual head. Both reserved slices stay sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/orientation_width_shortlist.py --smoke --tag smoke_v1
+.venv/bin/python research/orientation_width_shortlist.py --tag v1
+```
+
+Use fresh tags for reruns. [Summary](../research/audit/orientation_width_shortlist_v1_summary.md) · [Records](../research/audit/orientation_width_shortlist_v1.json)
+
 ## Reproduce the completed upstream contribution diagnostic
 
 The upstream contribution diagnostic has completed. These commands reproduce it. Use fresh tags for reruns that should preserve the original artifacts. The next experiment is described in [Research status](STATUS.md).

@@ -1,0 +1,111 @@
+# Does Hardswish account for the straight line's misses? Same fractional swaps and the same discovery points as
+# channel229_crossing (v1 run), now scored against a rule built from the known operations, with nothing fitted.
+# Written before the nine-position projection windows were recorded.
+#
+# Inputs to the prediction: ONLY the two endpoint projection windows (alpha = 0 and 1), the border mask, and the
+# frozen depthwise kernel and folded BatchNorm. A leakage check recomputes every prediction with all intermediate
+# replay fields set to NaN. Scoring uses the gates SAVED by the channel229_crossing v1 run (endpoints for the straight
+# line, intermediate points as targets); the replay's own intermediate values are only an agreement check.
+#
+# What the outcome can and cannot show: the projection + BatchNorm is affine in the inputs, so each projection value
+# z_k(alpha) is exactly linear in alpha. Applying Hardswish to the interpolated z_k and then the depthwise kernel and
+# BatchNorm is the computation the network is believed to perform. If the stage model is right, the rule matches the
+# measured gate to floating-point precision. The empirical content is whether anything else bends the signal between
+# the projection and the gate (a hidden nonlinearity, wrong padding or masking, a wrong kernel).
+
+[protocol]
+id = "channel229_hardswish_crossing"
+version = 1
+model = "ssdlite_first_level_heads"
+question = """At the intermediate fractional-swap strengths of channel229_crossing, does interpolating channel 229's
+projection value at each of the nine 3x3 window positions, applying Hardswish to each, and passing them through the
+depthwise kernel and BatchNorm predict the measured pre-ReLU6 gate, and its open/closed state, where the straight
+line between endpoint gates missed?"""
+status = "new claim; bars set before the projection windows were recorded"
+
+[split.discovery]
+source = "upstream_swap_pilot"
+
+[units]
+kind = "matched_cell_pairs"
+directions = ["into_inactive", "into_active"]
+donor = "matched far-background cell of the opposite gate state, same image"
+recipient = "into_inactive: inactive (closed) recipient, active donor; into_active: the reverse"
+
+[intervention]
+kind = "window_swap"
+site = "output of features[0][:-1] (112 x 20 x 20 projection inputs), zero-padded"
+window = "3 x 3 around the recipient; listed inputs become (1 - strength) * recipient + strength * donor"
+[intervention.configs]
+identity = "identity"
+"53+72@0" = { channels = [53, 72], strength = 0.0 }
+"53+72@0.25" = { channels = [53, 72], strength = 0.25 }
+"53+72@0.5" = { channels = [53, 72], strength = 0.5 }
+"53+72@0.75" = { channels = [53, 72], strength = 0.75 }
+"53+72@1" = { channels = [53, 72], strength = 1.0 }
+"53@0" = { channels = [53], strength = 0.0 }
+"53@0.25" = { channels = [53], strength = 0.25 }
+"53@0.5" = { channels = [53], strength = 0.5 }
+"53@0.75" = { channels = [53], strength = 0.75 }
+"53@1" = { channels = [53], strength = 1.0 }
+"72@0" = { channels = [72], strength = 0.0 }
+"72@0.25" = { channels = [72], strength = 0.25 }
+"72@0.5" = { channels = [72], strength = 0.5 }
+"72@0.75" = { channels = [72], strength = 0.75 }
+"72@1" = { channels = [72], strength = 1.0 }
+
+[trace]
+channel = 229
+head = "reg"
+upstream_channels = [53, 72]
+fixed = "recipient cell, level 0 (20 x 20), anchor type 5"
+stages = ["upstream_window", "projection_pre_hardswish", "hardswish", "gate_pre_relu6", "post_relu6",
+          "contribution", "head_output"]
+
+[[readout]]
+name = "dw"
+kind = "regression_offset"
+anchor_type = 5
+offset = "dw"
+role = "primary"
+
+[[prediction]]
+name = "hardswish_composition"
+rule = "hardswish_composition"     # g(a) = s * sum_k w_k * mask_k * hardswish(z_k(0) + a (z_k(1) - z_k(0))) + b
+
+[[prediction]]
+name = "linear_gate_interpolation"
+rule = "linear_gate_interpolation" # competitor: g(0) + a (g(1) - g(0))
+
+[selection]
+rule = "all_intermediate_points"
+uses = ["baseline", "endpoints"]   # both rules read only the alpha = 0 and alpha = 1 measurements
+
+[decision]
+kind = "hardswish_interpolation"
+directions = ["into_inactive", "into_active"]
+primary = { series = "53+72", direction = "into_inactive" }
+open_threshold = 0.0
+mae_bar = 1e-4                     # accounts for the errors: Hardswish-rule gate MAE upper 95% bound <= 1e-4 (the
+                                   # runner's float tolerance) AND no wrong open/closed state on the primary
+                                   # condition. Otherwise "improves but leaves error" if the paired MAE difference
+                                   # interval is entirely below 0, else "does not improve".
+route_readout = "dw"               # secondary: channel 229's local dw contribution through ReLU6
+reference_run = "research/audit/circuit_runs/channel229_crossing__discovery__run__v1"   # scoring source, read only
+# Reported: (1) line wrong states fixed / new wrong states; (2) predicted correction vs measured line error
+# (correlation, slope, signed residual, largest errors, border vs interior, unmasked-border check); (3) which line
+# misses had a window position whose projection segment crossed a Hardswish breakpoint (-3 or +3).
+bootstrap_reps = 5000
+bootstrap_seed = 20261130
+
+[[decision.series]]
+name = "53+72"
+configs = ["53+72@0", "53+72@0.25", "53+72@0.5", "53+72@0.75", "53+72@1"]
+
+[[decision.series]]
+name = "53"
+configs = ["53@0", "53@0.25", "53@0.5", "53@0.75", "53@1"]
+
+[[decision.series]]
+name = "72"
+configs = ["72@0", "72@0.25", "72@0.5", "72@0.75", "72@1"]

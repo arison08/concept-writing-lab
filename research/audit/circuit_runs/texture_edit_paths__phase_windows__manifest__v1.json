@@ -1,0 +1,99 @@
+{
+ "purpose": "freeze protocol, code and split before the run",
+ "protocol_path": "research/circuit_protocols/texture_edit_paths.toml",
+ "protocol_sha256": "b3b809660243bf25c81e72dd2beb81eb432e37423453503ccc3ecd197e30eee5",
+ "code_sha256": {
+  "research/circuit_runner/__init__.py": "b85c07021b289652993ec82cf712c988a5e1149f336ff2554296e2f4f07dd5d0",
+  "research/circuit_runner/analysis.py": "93fc536a13551b109800f2d4dd7b892242324065f50420ae11cb976daa0e6d36",
+  "research/circuit_runner/cli.py": "266fad5f8887d766af6f6515f0d710a817c65842f7edc7338d23a6f2f0403dd6",
+  "research/circuit_runner/edits.py": "1cf124756429ba2ac1b534fd85b61ac3aa5323f1c4bad14955f04e65e11f0ff9",
+  "research/circuit_runner/engines.py": "091b0479dac795231ea0e72893202bc77ab7f10e93bfec5db3a4e02deda6c864",
+  "research/circuit_runner/protocol.py": "1f79f8a5d29829eb06d345f06448114bbfdf0378c0d6ec37f686ee3bab826099",
+  "research/circuit_runner/report.py": "8f4a88fbeec84f2409a6451e3acfc08e3e288354a00e66709e4ceea4798b3523",
+  "research/circuit_runner/sources.py": "45520c234f0a4604ff50ad457527cfe678c598061ffa6693b500f4d2ff40db8c",
+  "research/circuit_test.py": "a1cbb596397c1caa5469e11644440aed28d7721c6f12bc8c816559fbbd42349c",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/boundary_preference.py": "2456446f8cd3580fac9591262d47b2bee18fe96115d44f22a6668caf1cd15a39",
+  "research/toy_regression_head.py": "59377637cc892ffb7d8feb34b07f21e073eb87ca7da995716f36cd9fd530223c"
+ },
+ "split": "phase_windows",
+ "provenance": {
+  "source": "natural_phase_control_v1",
+  "reserved": false,
+  "description": "previously used natural-texture windows: 184 cells in 38 images from natural_orientation_phase_control_v1 (attenuation -> dose -> signed -> phase-control chain; boundary-pilot images, COCO val2017 [2900:3000])",
+  "artifacts": {
+   "research/audit/natural_orientation_phase_control_v1.json": "e396652b331cb2c7dcf1432cb0f4073c13e8ccbdddc3f8c6bfeeed9f41e0fb41",
+   "research/audit/boundary_preference_pilot.json": "1595a78815970e60e6d96ec3eabd118943363043640c5b8cd82b63c864d7b7f3"
+  },
+  "inside_boundary_pilot_images": true
+ },
+ "image_ids": [
+  1993,
+  30675,
+  50145,
+  64718,
+  95843,
+  146489,
+  170670,
+  170955,
+  180135,
+  185409,
+  187513,
+  197528,
+  223182,
+  225757,
+  232538,
+  234757,
+  286507,
+  311392,
+  327601,
+  336309,
+  369503,
+  372819,
+  384670,
+  401446,
+  417632,
+  423971,
+  455937,
+  457884,
+  463618,
+  471087,
+  494759,
+  498463,
+  512648,
+  517056,
+  525083,
+  550797,
+  562561,
+  568147
+ ],
+ "units": 184,
+ "seeds": {
+  "bootstrap_seed": 20261130,
+  "bootstrap_reps": 5000
+ },
+ "decision": {
+  "kind": "patch_decomposition",
+  "contrast": "vertical_phase",
+  "readouts": [
+   "dw",
+   "person_margin_t5"
+  ],
+  "sets": {
+   "full": "full",
+   "selected": "selected",
+   "complement": "complement",
+   "control": "control"
+  },
+  "majority_share": 0.5,
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 20261130
+ },
+ "smoke": {
+  "dir": "research/audit/circuit_runs/texture_edit_paths__phase_windows__smoke__v1",
+  "result_sha256": "3f2f0fc7b7f2f38c61252be80c6a17eb100c1a091cd18754be422cfac46a817c"
+ },
+ "sealed": "[4000:5000] sealed: no source computes the val2017 shuffle, so its IDs are never formed or read."
+}

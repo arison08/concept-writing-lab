@@ -1,0 +1,259 @@
+{
+ "step": "run",
+ "split": "toy",
+ "tag": "v1",
+ "protocol_path": "research/circuit_protocols/toy_signed_paths.toml",
+ "protocol_sha256": "996bea008e8a6c2b33938979ecee707fe4eb734421461d2f4cc7046c81755678",
+ "code_sha256": {
+  "research/circuit_runner/__init__.py": "b85c07021b289652993ec82cf712c988a5e1149f336ff2554296e2f4f07dd5d0",
+  "research/circuit_runner/analysis.py": "58a2e8a7eb4d55ca2c30b0dffacdf2c042a8c852e1747ec61ad18ef0ec8015f0",
+  "research/circuit_runner/cli.py": "ae869e00a3ee868d6b7fb4e31d29e941afe76d6c8e260ff879972291c85befa3",
+  "research/circuit_runner/engines.py": "2057d9f4d2dbd2f8c4f08ec3c6320f209b7d269f55f4dc7a642987a6e666b27a",
+  "research/circuit_runner/protocol.py": "d0686f8a2ffbdb4b0a7e39639ee06183d632141c8b03ada600b06d9ce78fdb9e",
+  "research/circuit_runner/report.py": "ca6ba156bde3ef37350b5c420624dbe2b2db5b5b34e469d970cb9328a892e515",
+  "research/circuit_runner/sources.py": "08658c90cc36e6c722489d48ee6bc36b6dc47864473ee66e55b1cfb6f7dc2db8",
+  "research/circuit_test.py": "a1cbb596397c1caa5469e11644440aed28d7721c6f12bc8c816559fbbd42349c",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/boundary_preference.py": "2456446f8cd3580fac9591262d47b2bee18fe96115d44f22a6668caf1cd15a39",
+  "research/toy_regression_head.py": "59377637cc892ffb7d8feb34b07f21e073eb87ca7da995716f36cd9fd530223c"
+ },
+ "provenance": {
+  "source": "toy_cases",
+  "reserved": false,
+  "description": "synthetic toy head, baseline input all zeros; no images",
+  "artifacts": {}
+ },
+ "units": 1,
+ "images": 1,
+ "limit": 0,
+ "seeds": {
+  "bootstrap_seed": null,
+  "bootstrap_reps": null
+ },
+ "sealed": "[4000:5000] sealed: no source computes the val2017 shuffle, so its IDs are never formed or read.",
+ "tolerance": 0.0001,
+ "checks_max": {
+  "explicit_vs_real_gate": 0.0,
+  "explicit_vs_real_reg_out": 0.0,
+  "explicit_vs_real_cls_out": null,
+  "accounting_max_abs": 0.0,
+  "identity_max_abs": 0.0,
+  "inplace_hook_holds_post": 0.0
+ },
+ "saved_record_comparison": {
+  "note": "no saved records for the toy"
+ },
+ "decision": {
+  "kind": "expectations",
+  "expectations": [
+   {
+    "config": "weak",
+    "readout": "width",
+    "quantity": "measured",
+    "value": 0.0,
+    "note": "pre-activation rose to -0.25 but ReLU6 holds post at 0",
+    "got": 0.0,
+    "ok": true
+   },
+   {
+    "config": "weak",
+    "quantity": "uncloned_hook_value",
+    "value": 0.0,
+    "note": "in-place ReLU6 overwrote the uncloned hook storage (true pre-activation -0.25)",
+    "got": 0.0,
+    "ok": true
+   },
+   {
+    "config": "pos",
+    "readout": "width",
+    "quantity": "measured",
+    "value": 1.0,
+    "got": 1.0,
+    "ok": true
+   },
+   {
+    "config": "both",
+    "readout": "width",
+    "quantity": "per_channel:0",
+    "value": 1.0,
+    "got": 1.0,
+    "ok": true
+   },
+   {
+    "config": "both",
+    "readout": "width",
+    "quantity": "per_channel:1",
+    "value": -3.0,
+    "got": -3.0,
+    "ok": true
+   },
+   {
+    "config": "both",
+    "readout": "width",
+    "quantity": "measured",
+    "value": -2.0,
+    "note": "sign reversal: the positive path pushes +1, the total is -2",
+    "got": -2.0,
+    "ok": true
+   },
+   {
+    "config": "both",
+    "readout": "width",
+    "quantity": "accounting_error",
+    "value": 0.0,
+    "got": 0.0,
+    "ok": true
+   },
+   {
+    "config": "A+B",
+    "readout": "width",
+    "quantity": "traced",
+    "value": 0.1,
+    "tol": 1e-09,
+    "note": "neither push opens the gate alone; together h0 = +0.1",
+    "got": 0.09999999999999987,
+    "ok": true
+   }
+  ],
+  "predictions_for_first_unit": {
+   "combined_then_relu6": 0.09999999999999987,
+   "plain_addition": 0.0
+  },
+  "verdict": "all expectations met",
+  "rule_supported": true,
+  "primary": {
+   "direction": "toy",
+   "readout": "width"
+  }
+ },
+ "stage_summary": {
+  "direction": "toy",
+  "singles": [
+   "A",
+   "B"
+  ],
+  "joint": "A+B",
+  "readout": "width",
+  "units": 1,
+  "rows": [
+   {
+    "stage": "upstream_window:0",
+    "A": 0.3,
+    "B": 0.3,
+    "A+B": 0.6,
+    "mean_abs_interaction": 0.0
+   },
+   {
+    "stage": "gate_pre_relu6",
+    "A": 0.29999999999999993,
+    "B": 0.29999999999999993,
+    "A+B": 0.5999999999999999,
+    "mean_abs_interaction": 0.0
+   },
+   {
+    "stage": "post_relu6",
+    "A": 0.0,
+    "B": 0.0,
+    "A+B": 0.09999999999999987,
+    "mean_abs_interaction": 0.09999999999999987
+   },
+   {
+    "stage": "contribution",
+    "A": 0.0,
+    "B": 0.0,
+    "A+B": 0.09999999999999987,
+    "mean_abs_interaction": 0.09999999999999987
+   },
+   {
+    "stage": "head_output",
+    "A": 0.0,
+    "B": 0.0,
+    "A+B": 0.09999999999999987,
+    "mean_abs_interaction": 0.09999999999999987
+   }
+  ]
+ },
+ "worked_pair": {
+  "unit": {
+   "image_id": 0,
+   "direction": "toy",
+   "recipient": [
+    2,
+    2
+   ],
+   "donor": [
+    2,
+    2
+   ],
+   "baseline": {}
+  },
+  "g0": -0.5,
+  "a": 0.29999999999999993,
+  "b": 0.29999999999999993,
+  "joint_gate_change": 0.5999999999999999,
+  "eps": 0.0,
+  "w": 1.0,
+  "H": 0.09999999999999987,
+  "A": 0.0,
+  "joint_traced": 0.09999999999999987,
+  "e_H": 0.0,
+  "e_A": 0.09999999999999987,
+  "joint_head": 0.09999999999999987,
+  "joint_contribution_sum": 0.09999999999999987,
+  "single_traced": [
+   0.0,
+   0.0
+  ]
+ },
+ "counterexamples": [
+  {
+   "unit": {
+    "image_id": 0,
+    "direction": "toy",
+    "recipient": [
+     2,
+     2
+    ],
+    "donor": [
+     2,
+     2
+    ],
+    "baseline": {}
+   },
+   "g0": -0.5,
+   "a": 0.29999999999999993,
+   "b": 0.29999999999999993,
+   "joint_gate_change": 0.5999999999999999,
+   "eps": 0.0,
+   "w": 1.0,
+   "H": 0.09999999999999987,
+   "A": 0.0,
+   "joint_traced": 0.09999999999999987,
+   "e_H": 0.0,
+   "e_A": 0.09999999999999987,
+   "joint_head": 0.09999999999999987,
+   "joint_contribution_sum": 0.09999999999999987,
+   "single_traced": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "rule_worse_than_competitor": 0,
+ "informative_units": 1,
+ "readout_summary": {
+  "width": {
+   "joint_mean_measured": 0.09999999999999987,
+   "joint_mean_traced": 0.09999999999999987,
+   "max_accounting_error": 0.0
+  }
+ },
+ "reproduction": null,
+ "pass": true,
+ "manifest": {
+  "path": "research/audit/circuit_runs/toy_signed_paths__toy__manifest__v1.json",
+  "sha256": "61c1d7d6e3dd2e340949e7217fb68c9c5d6cc58d4e3d01d3841cbf2f9b198683"
+ }
+}

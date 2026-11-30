@@ -1,0 +1,8 @@
+valid: margin_input_size_curve v1 model ssdlite_first_level_heads; splits {'test': 'natural_phase_control_v1'}; readouts ['person_margin_t5']; decision set_size_curve
+toy self-test: {'positive_path_alone': 1.0, 'both_paths_per_channel': [1.0, -3.0], 'both_paths_total': -2.0, 'sign_reversal': True, 'off_path_pre_cloned': -0.25, 'off_path_uncloned_hook': 0.0, 'hinge_joint': 0.09999999999999987, 'hinge_rule_H': 0.09999999999999987, 'plain_addition_A': 0.0, 'accounting_max_abs': 0.0, 'identity_max_abs': 0.0, 'pass': True}
+[6/6 images] 11 units, 8s
+wrote research/audit/circuit_runs/margin_input_size_curve__test__smoke__v1/ (report.md, result.json, records.jsonl.gz); pass = True
+frozen: research/audit/circuit_runs/margin_input_size_curve__test__manifest__v1.json (38 images, 99 units; reserved False)
+[10/38 images] 25 units, 18s
+[30/38 images] 84 units, 58s
+wrote research/audit/circuit_runs/margin_input_size_curve__test__run__v1/ (report.md, result.json, records.jsonl.gz); pass = True
