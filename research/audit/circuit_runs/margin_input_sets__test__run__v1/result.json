@@ -1,0 +1,498 @@
+{
+ "step": "run",
+ "split": "test",
+ "tag": "v1",
+ "protocol_path": "research/circuit_protocols/margin_input_sets.toml",
+ "protocol_sha256": "c4ccb5fa4b3a2856de683a4f4f7d017457db282c0a8acf4969c3526740de824d",
+ "code_sha256": {
+  "research/circuit_runner/__init__.py": "b85c07021b289652993ec82cf712c988a5e1149f336ff2554296e2f4f07dd5d0",
+  "research/circuit_runner/analysis.py": "a08e17c6e08911fffa0b3c0e1aff8cb89e03a1367202665abc125909149774cc",
+  "research/circuit_runner/cli.py": "f88a9c1331163c6a20bd039862587a21a7f12896c21cedb9ad1273a20883daaf",
+  "research/circuit_runner/edits.py": "219f7da052d93fb89fc7258e5136e67f084d0cdb8ddac6a280372d79c5ef98e8",
+  "research/circuit_runner/engines.py": "55c602175ef4691921071cc56a6c6900bf9d8c6d6a96c98fe665e909d0aaf8f4",
+  "research/circuit_runner/protocol.py": "a1a317ff4286eced21ad98f8f277630366abd7308cf12edebdac29b2608c01eb",
+  "research/circuit_runner/report.py": "7d891467670d3334b21f1bfe0bf5e5c5ebcc574537ea99a1a26c713946534773",
+  "research/circuit_runner/sources.py": "b204f2125261a7ff6687233f4703e3cbb520934027afcfb71d833f93257752f3",
+  "research/circuit_test.py": "a1cbb596397c1caa5469e11644440aed28d7721c6f12bc8c816559fbbd42349c",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/boundary_preference.py": "2456446f8cd3580fac9591262d47b2bee18fe96115d44f22a6668caf1cd15a39",
+  "research/toy_regression_head.py": "59377637cc892ffb7d8feb34b07f21e073eb87ca7da995716f36cd9fd530223c"
+ },
+ "provenance": {
+  "source": "natural_phase_control_v1",
+  "reserved": false,
+  "description": "previously used natural-texture windows: 184 cells in 38 images from natural_orientation_phase_control_v1 (attenuation -> dose -> signed -> phase-control chain; boundary-pilot images, COCO val2017 [2900:3000])",
+  "artifacts": {
+   "research/audit/natural_orientation_phase_control_v1.json": "e396652b331cb2c7dcf1432cb0f4073c13e8ccbdddc3f8c6bfeeed9f41e0fb41",
+   "research/audit/boundary_preference_pilot.json": "1595a78815970e60e6d96ec3eabd118943363043640c5b8cd82b63c864d7b7f3"
+  },
+  "inside_boundary_pilot_images": true,
+  "image_group": "test",
+  "group_images": [
+   50145,
+   146489,
+   180135,
+   185409,
+   187513,
+   197528,
+   223182,
+   286507,
+   311392,
+   327601,
+   372819,
+   384670,
+   417632,
+   455937,
+   463618,
+   471087,
+   494759,
+   512648,
+   517056
+  ],
+  "other_group_images": [
+   1993,
+   30675,
+   64718,
+   95843,
+   170670,
+   170955,
+   225757,
+   232538,
+   234757,
+   336309,
+   369503,
+   401446,
+   423971,
+   457884,
+   498463,
+   525083,
+   550797,
+   562561,
+   568147
+  ]
+ },
+ "units": 99,
+ "images": 19,
+ "limit": 0,
+ "depends_on": {
+  "research/audit/circuit_runs/margin_input_ranking__rank__run__v1/result.json": "331271075ff56b58af37601b3d6ed68b7bc35499eae304fd0764b4eb98547a30"
+ },
+ "seeds": {
+  "bootstrap_seed": 20261130,
+  "bootstrap_reps": 5000
+ },
+ "sealed": "[4000:5000] sealed: no source computes the val2017 shuffle, so its IDs are never formed or read.",
+ "tolerance": 0.0001,
+ "checks_max": {
+  "explicit_vs_real_gate": 7.62939453125e-06,
+  "explicit_vs_real_reg_out": 5.7220458984375e-06,
+  "explicit_vs_real_cls_out": 3.814697265625e-06,
+  "accounting_max_abs": 6.911214203778049e-06,
+  "identity_max_abs": 0.0,
+  "inplace_hook_holds_post": null
+ },
+ "saved_record_comparison": {
+  "unmatched": 0,
+  "rms": 0.0,
+  "range_error": 0.0,
+  "direct_dw": 3.814697265625e-06,
+  "direct_person_margin": 6.9141387939453125e-06,
+  "via53_dw": 0.0,
+  "via53_person_margin": 0.0,
+  "compared_configs": 396
+ },
+ "decision": {
+  "kind": "nested_set_reproduction",
+  "readout": "person_margin_t5",
+  "contrast": "vertical_phase",
+  "units": 99,
+  "images": 19,
+  "ranking_run": "research/audit/circuit_runs/margin_input_ranking__rank__run__v1",
+  "ranking_and_test_images_disjoint": true,
+  "ranking_group_images": [
+   1993,
+   30675,
+   64718,
+   95843,
+   170670,
+   170955,
+   225757,
+   232538,
+   234757,
+   336309,
+   369503,
+   401446,
+   423971,
+   457884,
+   498463,
+   525083,
+   550797,
+   562561,
+   568147
+  ],
+  "target_full_contrast": {
+   "mean": -0.004519503371535559,
+   "ci95": [
+    -0.04793202859362917,
+    0.03923458961139151
+   ]
+  },
+  "target_mean_abs": {
+   "mean": 0.12174568093009987,
+   "ci95": [
+    0.0949617558608207,
+    0.14960255640751505
+   ]
+  },
+  "zero_predictor_mae": {
+   "mean": 0.12174568093009987,
+   "ci95": [
+    0.0949617558608207,
+    0.14960255640751505
+   ]
+  },
+  "sizes": {
+   "1": {
+    "ranked": {
+     "mae": 0.11712125199770178,
+     "r2": 0.027035973073749386,
+     "r2_within_image": 0.038655373230687684,
+     "pearson_r": 0.17890049603273844,
+     "mae_ci95": [
+      0.08926627599665422,
+      0.14535917939696458
+     ],
+     "r2_ci95": [
+      -0.11397243544742994,
+      0.09836439139048747
+     ],
+     "r2_within_image_ci95": [
+      -0.08748331715680416,
+      0.10208170532769156
+     ]
+    },
+    "ranked_set": [
+     56
+    ],
+    "controls": {
+     "mae_mean": 0.1218102677984996,
+     "r2_mean": 0.0031979958656219885,
+     "r2_max": 0.04964645487254593,
+     "r2_within_mean": 0.005718553605483262,
+     "fraction_controls_r2_at_least_ranked": 0.1
+    },
+    "mae_ranked_minus_control_mean": {
+     "mean": -0.004689015800797799,
+     "ci95": [
+      -0.012052052112504173,
+      0.0024470748551683043
+     ]
+    }
+   },
+   "2": {
+    "ranked": {
+     "mae": 0.11665154529269041,
+     "r2": 0.019077524103371157,
+     "r2_within_image": 0.01751655701721866,
+     "pearson_r": 0.17500728319967512,
+     "mae_ci95": [
+      0.08954242965063909,
+      0.14500691158099888
+     ],
+     "r2_ci95": [
+      -0.09266123504686707,
+      0.1069298836719158
+     ],
+     "r2_within_image_ci95": [
+      -0.05291977088451148,
+      0.11564747236716418
+     ]
+    },
+    "ranked_set": [
+     56,
+     11
+    ],
+    "controls": {
+     "mae_mean": 0.12249458462359353,
+     "r2_mean": 0.011174896716240435,
+     "r2_max": 0.049869984832212166,
+     "r2_within_mean": 0.011915046300695864,
+     "fraction_controls_r2_at_least_ranked": 0.4
+    },
+    "mae_ranked_minus_control_mean": {
+     "mean": -0.005843039330903086,
+     "ci95": [
+      -0.01417948356011297,
+      0.0030702360075633988
+     ]
+    }
+   },
+   "4": {
+    "ranked": {
+     "mae": 0.12118946682228043,
+     "r2": 0.046550180651533046,
+     "r2_within_image": 0.027680755717484407,
+     "pearson_r": 0.23257536268956924,
+     "mae_ci95": [
+      0.09538272612402884,
+      0.14636596233460702
+     ],
+     "r2_ci95": [
+      -0.06681290652046319,
+      0.14685890950456065
+     ],
+     "r2_within_image_ci95": [
+      -0.09123709337163685,
+      0.17450726322567897
+     ]
+    },
+    "ranked_set": [
+     56,
+     11,
+     99,
+     52
+    ],
+    "controls": {
+     "mae_mean": 0.12146188076838042,
+     "r2_mean": 0.03598011981065695,
+     "r2_max": 0.11828329956481576,
+     "r2_within_mean": 0.042676134992781715,
+     "fraction_controls_r2_at_least_ranked": 0.4
+    },
+    "mae_ranked_minus_control_mean": {
+     "mean": -0.00027241394609997126,
+     "ci95": [
+      -0.008951434865339914,
+      0.007739444376437362
+     ]
+    }
+   },
+   "8": {
+    "ranked": {
+     "mae": 0.11411019246797495,
+     "r2": 0.05968772234502051,
+     "r2_within_image": 0.033119210709962044,
+     "pearson_r": 0.29383974902810694,
+     "mae_ci95": [
+      0.09151696291947732,
+      0.13720962649945057
+     ],
+     "r2_ci95": [
+      -0.10177901841770746,
+      0.16163315726028613
+     ],
+     "r2_within_image_ci95": [
+      -0.14733150300326453,
+      0.14503867454040548
+     ]
+    },
+    "ranked_set": [
+     56,
+     11,
+     99,
+     52,
+     72,
+     71,
+     25,
+     60
+    ],
+    "controls": {
+     "mae_mean": 0.12102873325927191,
+     "r2_mean": 0.05734656852612556,
+     "r2_max": 0.17065640264367465,
+     "r2_within_mean": 0.06451940485831771,
+     "fraction_controls_r2_at_least_ranked": 0.55
+    },
+    "mae_ranked_minus_control_mean": {
+     "mean": -0.006918540791296954,
+     "ci95": [
+      -0.023722126142041142,
+      0.007294859497011272
+     ]
+    }
+   },
+   "16": {
+    "ranked": {
+     "mae": 0.10342973971354208,
+     "r2": 0.27381788335146295,
+     "r2_within_image": 0.27350984251235144,
+     "pearson_r": 0.5259424202918488,
+     "mae_ci95": [
+      0.08479295481097375,
+      0.12208939280925372
+     ],
+     "r2_ci95": [
+      0.14842978772600457,
+      0.36077571879294973
+     ],
+     "r2_within_image_ci95": [
+      0.12921844320352596,
+      0.37113357301611677
+     ]
+    },
+    "ranked_set": [
+     56,
+     11,
+     99,
+     52,
+     72,
+     71,
+     25,
+     60,
+     8,
+     33,
+     102,
+     5,
+     62,
+     28,
+     10,
+     19
+    ],
+    "controls": {
+     "mae_mean": 0.11777057504767612,
+     "r2_mean": 0.11555339200030543,
+     "r2_max": 0.22966695023210115,
+     "r2_within_mean": 0.11373530409190122,
+     "fraction_controls_r2_at_least_ranked": 0.0
+    },
+    "mae_ranked_minus_control_mean": {
+     "mean": -0.01434083533413403,
+     "ci95": [
+      -0.02766880554162364,
+      0.00034999689966012915
+     ]
+    }
+   }
+  },
+  "verdict": "the ranked sets do not beat same-size controls",
+  "rule_supported": false,
+  "primary": {
+   "rule": "frozen nested upstream sets",
+   "rule_kind": "nested_set_reproduction",
+   "readout": "person_margin_t5",
+   "direction": "edit"
+  },
+  "worst_cells_top_largest": [
+   {
+    "unit": {
+     "image_id": 517056,
+     "direction": "edit",
+     "recipient": [
+      14,
+      11
+     ],
+     "donor": [
+      14,
+      11
+     ]
+    },
+    "full": -0.2935516834259033,
+    "top1": -0.039508700370788574,
+    "top2": -0.004270434379577637,
+    "top4": 0.07885551452636719,
+    "top8": 0.19873887300491333,
+    "top16": 0.19362449645996094
+   },
+   {
+    "unit": {
+     "image_id": 180135,
+     "direction": "edit",
+     "recipient": [
+      5,
+      14
+     ],
+     "donor": [
+      5,
+      14
+     ]
+    },
+    "full": 0.6565155982971191,
+    "top1": 0.12656044960021973,
+    "top2": 0.04934859275817871,
+    "top4": 0.05177593231201172,
+    "top8": 0.0423281192779541,
+    "top16": 0.18281960487365723
+   },
+   {
+    "unit": {
+     "image_id": 180135,
+     "direction": "edit",
+     "recipient": [
+      5,
+      11
+     ],
+     "donor": [
+      5,
+      11
+     ]
+    },
+    "full": -0.5512487888336182,
+    "top1": -0.004131793975830078,
+    "top2": -0.047567129135131836,
+    "top4": 0.004515647888183594,
+    "top8": -0.022175312042236328,
+    "top16": -0.09474349021911621
+   },
+   {
+    "unit": {
+     "image_id": 517056,
+     "direction": "edit",
+     "recipient": [
+      5,
+      5
+     ],
+     "donor": [
+      5,
+      5
+     ]
+    },
+    "full": 0.45007896423339844,
+    "top1": -0.04987001419067383,
+    "top2": -0.03749251365661621,
+    "top4": -0.05183911323547363,
+    "top8": -0.07738947868347168,
+    "top16": -0.0001227855682373047
+   },
+   {
+    "unit": {
+     "image_id": 50145,
+     "direction": "edit",
+     "recipient": [
+      8,
+      5
+     ],
+     "donor": [
+      8,
+      5
+     ]
+    },
+    "full": 0.4215822219848633,
+    "top1": -0.018024206161499023,
+    "top2": 0.030001163482666016,
+    "top4": 0.10062313079833984,
+    "top8": 0.0807943344116211,
+    "top16": 0.04112839698791504
+   }
+  ]
+ },
+ "stage_summary": null,
+ "worked_pair": null,
+ "counterexamples": [],
+ "rule_worse_than_competitor": 0,
+ "informative_units": 0,
+ "readout_summary": {
+  "person_margin_t5": {
+   "joint_mean_measured": null,
+   "joint_mean_traced": null,
+   "max_accounting_error": 6.911214203778049e-06
+  }
+ },
+ "reproduction": null,
+ "pass": true,
+ "manifest": {
+  "path": "research/audit/circuit_runs/margin_input_sets__test__manifest__v1.json",
+  "sha256": "f918630ff33139dacfbbd90a32ef25663f2e02c3d7a77b42ae61978cade22c6d"
+ }
+}

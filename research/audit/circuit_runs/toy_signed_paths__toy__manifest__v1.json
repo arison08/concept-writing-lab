@@ -1,0 +1,43 @@
+{
+ "purpose": "freeze protocol, code and split before the run",
+ "protocol_path": "research/circuit_protocols/toy_signed_paths.toml",
+ "protocol_sha256": "996bea008e8a6c2b33938979ecee707fe4eb734421461d2f4cc7046c81755678",
+ "code_sha256": {
+  "research/circuit_runner/__init__.py": "b85c07021b289652993ec82cf712c988a5e1149f336ff2554296e2f4f07dd5d0",
+  "research/circuit_runner/analysis.py": "58a2e8a7eb4d55ca2c30b0dffacdf2c042a8c852e1747ec61ad18ef0ec8015f0",
+  "research/circuit_runner/cli.py": "ae869e00a3ee868d6b7fb4e31d29e941afe76d6c8e260ff879972291c85befa3",
+  "research/circuit_runner/engines.py": "2057d9f4d2dbd2f8c4f08ec3c6320f209b7d269f55f4dc7a642987a6e666b27a",
+  "research/circuit_runner/protocol.py": "d0686f8a2ffbdb4b0a7e39639ee06183d632141c8b03ada600b06d9ce78fdb9e",
+  "research/circuit_runner/report.py": "ca6ba156bde3ef37350b5c420624dbe2b2db5b5b34e469d970cb9328a892e515",
+  "research/circuit_runner/sources.py": "08658c90cc36e6c722489d48ee6bc36b6dc47864473ee66e55b1cfb6f7dc2db8",
+  "research/circuit_test.py": "a1cbb596397c1caa5469e11644440aed28d7721c6f12bc8c816559fbbd42349c",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/boundary_preference.py": "2456446f8cd3580fac9591262d47b2bee18fe96115d44f22a6668caf1cd15a39",
+  "research/toy_regression_head.py": "59377637cc892ffb7d8feb34b07f21e073eb87ca7da995716f36cd9fd530223c"
+ },
+ "split": "toy",
+ "provenance": {
+  "source": "toy_cases",
+  "reserved": false,
+  "description": "synthetic toy head, baseline input all zeros; no images",
+  "artifacts": {}
+ },
+ "image_ids": [
+  0
+ ],
+ "units": 1,
+ "seeds": {
+  "bootstrap_seed": null,
+  "bootstrap_reps": null
+ },
+ "decision": {
+  "kind": "expectations"
+ },
+ "smoke": {
+  "dir": "research/audit/circuit_runs/toy_signed_paths__toy__smoke__v1",
+  "result_sha256": "b4a69cb7dd0ae827f8d3ef27b4c89ae597b26fc4bf2c4c60f9a72b2872c0a5a6"
+ },
+ "sealed": "[4000:5000] sealed: no source computes the val2017 shuffle, so its IDs are never formed or read."
+}

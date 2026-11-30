@@ -1,0 +1,109 @@
+# Channel-229 combined-then-ReLU6 test, re-expressed for the circuit runner.
+# Source of truth for the frozen test: research/channel229_causal_protocol.md + research/channel229_hinge_fresh.py
+# (manifest research/audit/channel229_hinge_manifest_v1.json, result channel229_hinge_v1). This file reproduces it;
+# it does not replace or modify it.
+
+[protocol]
+id = "channel229_hinge"
+version = 1
+model = "ssdlite_first_level_heads"
+question = """When upstream inputs 53 and 72 are swapped from a donor cell into a recipient cell, does adding their
+single-swap changes at channel 229's pre-ReLU6 gate and then applying ReLU6 predict channel 229's contribution to
+the type-5 width offset under the joint swap better than adding the two single-swap contributions?"""
+status = "reproduction of a frozen, already scored test"
+
+[split.discovery]
+source = "upstream_swap_pilot"                       # 46 discovery images, 1,762 pairs, both directions
+reference = "research/audit/channel229_hinge_discovery_smoke.json"   # read only
+
+[split.evaluation]
+source = "shortlist_fresh_v1_pairs"                  # [3000:3200], 7,669 frozen pairs
+reserved = true                                      # explicit freeze + run --manifest only
+reference = "research/audit/channel229_hinge_v1.json"                # read only
+
+[units]
+kind = "matched_cell_pairs"
+directions = ["into_inactive", "into_active"]
+donor = "the matched far-background cell of the opposite channel-229 gate state, same image"
+recipient = "the other cell of the frozen pair; into_inactive = inactive recipient, active donor"
+
+[intervention]
+kind = "window_swap"
+site = "output of features[0][:-1] (112 x 20 x 20 projection inputs), zero-padded"
+window = "3 x 3 around the recipient, replaced by the donor's 3 x 3 window; all other inputs keep recipient values"
+[intervention.configs]
+"53" = [53]
+"72" = [72]
+"53+72" = [53, 72]
+"ctrl_40" = [40]                                     # frozen matched controls (upstream_swap.py)
+"ctrl_74" = [74]
+"ctrl_40+74" = [40, 74]
+identity = "identity"                                # donor = recipient: every output must be unchanged
+
+[trace]
+channel = 229
+head = "reg"
+upstream_channels = [53, 72]
+fixed = "recipient cell, level 0 (20 x 20), anchor type 5"
+stages = ["upstream_window", "projection_pre_hardswish", "hardswish", "gate_pre_relu6", "post_relu6",
+          "contribution", "head_output"]
+
+[[readout]]
+name = "dw"
+kind = "regression_offset"
+anchor_type = 5
+offset = "dw"
+role = "primary"
+
+[[readout]]
+name = "dh"
+kind = "regression_offset"
+anchor_type = 5
+offset = "dh"
+role = "secondary"
+
+[[readout]]
+name = "level0_offsets"                              # all six first-level anchor types x dx, dy, dw, dh
+kind = "regression_offsets_all"
+role = "descriptive"
+
+[[readout]]
+name = "person_margin_t5"                            # person minus background logit, type 5, same cell
+kind = "classification_margin"
+anchor_type = 5
+positive = 1
+negative = 0
+role = "descriptive"
+
+[channel_sets]
+shortlist = [229, 173, 43]
+eight = [229, 173, 43, 621, 255, 554, 596, 135]
+
+[[prediction]]
+name = "combined_then_relu6"
+rule = "gate_sum_then_relu6"                         # w * (ReLU6(g0 + a + b) - ReLU6(g0))
+singles = ["53", "72"]
+readout = "dw"
+
+[[prediction]]
+name = "plain_addition"
+rule = "sum_of_single_contributions"                 # route(53) + route(72)
+singles = ["53", "72"]
+readout = "dw"
+
+[selection]
+rule = "informative_hinge"                           # |w (R(g0+a+b) - R(g0+a) - R(g0+b) + R(g0))| > threshold
+uses = ["baseline", "singles"]
+
+[decision]
+kind = "channel229_hinge_v1"                         # calls channel229_hinge_fresh.score_all unchanged
+target = "measured joint (53+72) channel-229 contribution to type-5 dw"
+primary = { direction = "into_inactive", offset = "dw", singles = ["53", "72"], joint = "53+72" }
+readout_keys = { dw = "dw", dh = "dh" }
+informative_threshold = 1e-6
+q_bar = 0.15
+gate_tolerance_abs = 0.02
+gate_tolerance_rel = 0.10
+zero_rule = 0.05
+bootstrap_reps = 5000
+bootstrap_seed = 20261130

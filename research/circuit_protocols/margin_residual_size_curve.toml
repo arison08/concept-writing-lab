@@ -1,0 +1,73 @@
+[protocol]
+id = "margin_residual_size_curve"
+version = 1
+model = "ssdlite_first_level_heads"
+question = """Does increasing the number of frozen ranked inputs recover the full per-cell margin response,
+and is the response left over after adding each set and its complement large enough to explain the shortfall?"""
+status = "post hoc extension on the previously scored test windows; ranking chosen on the rank group by fixed-coefficient residual reduction"
+
+[split.test]
+source = "natural_phase_control_v1"
+image_group = "test"          # the 19 images not in the rank group (same group_seed)
+group_seed = 20261208
+
+[units]
+kind = "edited_cells"
+recipient = "the saved cell"
+donor = "the same cell in the edited image"
+
+[intervention]
+kind = "image_edit_patch"
+edit = "matched_phase_edit"
+site = "pixels: luminance patch around the cell centre; features: 3x3 window of the 112 projection inputs"
+window = "each set copies the edited 3x3 window of its inputs into the unedited image"
+
+[intervention.arms]
+"aligned_v+" = { edit_arm = "aligned_vertical", sign = 1 }
+"aligned_v-" = { edit_arm = "aligned_vertical", sign = -1 }
+"shuffled_v+" = { edit_arm = "shuffled_vertical", sign = 1 }
+"shuffled_v-" = { edit_arm = "shuffled_vertical", sign = -1 }
+
+[intervention.patch_sets]
+full = "all"
+
+[intervention.generate]
+nested_from_ranking = { run = "research/audit/circuit_runs/margin_residual_ranking__rank__run__v1", sizes = [8, 16, 32, 64, 96], controls = 20, control_seed = 20261209, control_pool = "all", complements = true }
+
+[contrast]
+vertical_phase = { "aligned_v+" = 0.5, "aligned_v-" = 0.5, "shuffled_v+" = -0.5, "shuffled_v-" = -0.5 }
+
+[trace]
+channel = 229
+head = "cls"
+upstream_channels = [53, 72]
+stages = ["upstream_window", "projection_pre_hardswish", "hardswish", "gate_pre_relu6", "post_relu6",
+          "contribution", "head_output"]
+
+[[readout]]
+name = "person_margin_t5"
+kind = "classification_margin"
+anchor_type = 5
+positive = 1
+negative = 0
+role = "primary"
+
+[[prediction]]
+name = "nested_ranked_sets"
+rule = "patch_set_effect"
+
+[[prediction]]
+name = "same_size_controls"
+rule = "patch_set_effect"
+
+[decision]
+kind = "set_size_curve"
+readout = "person_margin_t5"
+contrast = "vertical_phase"
+target_set = "full"
+gain_from = 16
+gain_to = 64
+interaction_large = 0.25
+interaction_small = 0.10
+bootstrap_reps = 5000
+bootstrap_seed = 20261130

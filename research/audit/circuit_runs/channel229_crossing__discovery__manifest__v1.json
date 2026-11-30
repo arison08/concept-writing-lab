@@ -1,0 +1,136 @@
+{
+ "purpose": "freeze protocol, code and split before the run",
+ "protocol_path": "research/circuit_protocols/channel229_crossing.toml",
+ "protocol_sha256": "b5c1100e8f8c219eadbd3a3d28f079b76849c3fe47b76c325df79be4a78afa6d",
+ "code_sha256": {
+  "research/circuit_runner/__init__.py": "b85c07021b289652993ec82cf712c988a5e1149f336ff2554296e2f4f07dd5d0",
+  "research/circuit_runner/analysis.py": "3895a42727fdcc27f979d48c307019eca07b0aac10ce7d08a9188cab5192c718",
+  "research/circuit_runner/cli.py": "729b0efad4465d2f157d0869b2a3669aeeb8fefae810c04ebdeed1daec83fac5",
+  "research/circuit_runner/engines.py": "0a2c38738a94611a7bc5fac9b56e0e5a0e7ececea60cbb8dcee1e48d667c632d",
+  "research/circuit_runner/protocol.py": "9feaba4d222af058c265105bcd9624a540be6049794e1098cad8cf5d5a0a9ffe",
+  "research/circuit_runner/report.py": "a8f31b3ffe676d9ed10e1d3337b8782eeef495b207ecb08c099b58382ad42070",
+  "research/circuit_runner/sources.py": "1d232815b4cb925b9e0890b3369cb5966d48c102ae82e16eb884375c2393b428",
+  "research/circuit_test.py": "a1cbb596397c1caa5469e11644440aed28d7721c6f12bc8c816559fbbd42349c",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/boundary_preference.py": "2456446f8cd3580fac9591262d47b2bee18fe96115d44f22a6668caf1cd15a39",
+  "research/toy_regression_head.py": "59377637cc892ffb7d8feb34b07f21e073eb87ca7da995716f36cd9fd530223c"
+ },
+ "split": "discovery",
+ "provenance": {
+  "source": "upstream_swap_pilot",
+  "reserved": false,
+  "description": "discovery: 46 boundary-pilot discovery images from COCO val2017 [2900:3000], 1,762 matched far-background pairs, both directions (research/audit/upstream_swap_pilot.json)",
+  "artifacts": {
+   "research/audit/upstream_swap_pilot.json": "47f31a65e072e274ef82b9d9eff2f3fe5b25220004c4ea2224067a75b9dfb288",
+   "research/audit/boundary_preference_pilot.json": "1595a78815970e60e6d96ec3eabd118943363043640c5b8cd82b63c864d7b7f3"
+  }
+ },
+ "image_ids": [
+  2431,
+  3255,
+  30504,
+  41990,
+  42102,
+  45070,
+  55072,
+  60449,
+  67616,
+  76731,
+  109827,
+  109916,
+  128658,
+  133645,
+  136334,
+  136355,
+  168619,
+  173799,
+  181542,
+  187734,
+  214753,
+  233238,
+  263796,
+  263966,
+  289229,
+  290163,
+  311950,
+  325031,
+  331817,
+  347693,
+  357567,
+  367386,
+  426795,
+  459634,
+  474028,
+  476770,
+  499266,
+  512476,
+  519338,
+  523100,
+  545007,
+  545594,
+  551794,
+  560911,
+  579655,
+  581615
+ ],
+ "units": 3524,
+ "seeds": {
+  "bootstrap_seed": 20261130,
+  "bootstrap_reps": 5000
+ },
+ "decision": {
+  "kind": "gate_interpolation",
+  "directions": [
+   "into_inactive",
+   "into_active"
+  ],
+  "primary": {
+   "series": "53+72",
+   "direction": "into_inactive"
+  },
+  "open_threshold": 0.0,
+  "state_bar": 0.02,
+  "route_readout": "dw",
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 20261130,
+  "series": [
+   {
+    "name": "53+72",
+    "configs": [
+     "53+72@0",
+     "53+72@0.25",
+     "53+72@0.5",
+     "53+72@0.75",
+     "53+72@1"
+    ]
+   },
+   {
+    "name": "53",
+    "configs": [
+     "53@0",
+     "53@0.25",
+     "53@0.5",
+     "53@0.75",
+     "53@1"
+    ]
+   },
+   {
+    "name": "72",
+    "configs": [
+     "72@0",
+     "72@0.25",
+     "72@0.5",
+     "72@0.75",
+     "72@1"
+    ]
+   }
+  ]
+ },
+ "smoke": {
+  "dir": "research/audit/circuit_runs/channel229_crossing__discovery__smoke__v1",
+  "result_sha256": "b067fec40b6c790c01dc9e0b48c8f50f1bb812eaf2d3174a3f0afefff6dd0a23"
+ },
+ "sealed": "[4000:5000] sealed: no source computes the val2017 shuffle, so its IDs are never formed or read."
+}

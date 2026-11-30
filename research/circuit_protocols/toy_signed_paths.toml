@@ -1,0 +1,106 @@
+# Toy head (research/toy_regression_head.py): every number can be predicted by hand.
+# Kernel sums to 1, BN scale 1 and bias -0.5, readout +1 * post0 - 3 * post1 + 0.25, so h = v - 0.5.
+
+[protocol]
+id = "toy_signed_paths"
+version = 1
+model = "toy_two_channel_head"
+question = """Do the runner's stages, accounting and rules reproduce the hand calculations: a path that stays off
+contributes nothing, opposing paths reverse the sign, the in-place ReLU6 hook overwrites the pre-activation, and two
+sub-threshold pushes on one gate interact only through ReLU6?"""
+
+[split.toy]
+source = "toy_cases"
+
+[intervention]
+kind = "window_add"
+site = "3 x 3 input window around the centre cell (2, 2)"
+window = "uniform value added to the listed channels"
+[intervention.configs]
+weak = { "0" = 0.25 }                  # h0 = -0.25: still off
+pos = { "0" = 1.5 }                    # h0 = +1.0: positive path on alone
+neg = { "1" = 1.5 }                    # h1 = +1.0: negative path on alone
+both = { "0" = 1.5, "1" = 1.5 }        # +1 and -3: total -2 (sign reversal against the positive path)
+A = { "0" = 0.3 }                      # h0 = -0.2: off
+B = { "0" = 0.3 }                      # h0 = -0.2: off
+"A+B" = { "0" = 0.6 }                  # h0 = +0.1: on only together
+identity = "identity"
+
+[trace]
+channel = 0
+stages = ["upstream_window", "gate_pre_relu6", "post_relu6", "contribution", "head_output"]
+
+[[readout]]
+name = "width"
+kind = "toy_output"
+role = "primary"
+
+[comparison]
+joint = "A+B"
+
+[[prediction]]
+name = "combined_then_relu6"
+rule = "gate_sum_then_relu6"
+singles = ["A", "B"]
+readout = "width"
+
+[[prediction]]
+name = "plain_addition"
+rule = "sum_of_single_contributions"
+singles = ["A", "B"]
+readout = "width"
+
+[decision]
+kind = "expectations"
+
+[[expect]]
+config = "weak"
+readout = "width"
+quantity = "measured"
+value = 0.0
+note = "pre-activation rose to -0.25 but ReLU6 holds post at 0"
+
+[[expect]]
+config = "weak"
+quantity = "uncloned_hook_value"
+value = 0.0
+note = "in-place ReLU6 overwrote the uncloned hook storage (true pre-activation -0.25)"
+
+[[expect]]
+config = "pos"
+readout = "width"
+quantity = "measured"
+value = 1.0
+
+[[expect]]
+config = "both"
+readout = "width"
+quantity = "per_channel:0"
+value = 1.0
+
+[[expect]]
+config = "both"
+readout = "width"
+quantity = "per_channel:1"
+value = -3.0
+
+[[expect]]
+config = "both"
+readout = "width"
+quantity = "measured"
+value = -2.0
+note = "sign reversal: the positive path pushes +1, the total is -2"
+
+[[expect]]
+config = "both"
+readout = "width"
+quantity = "accounting_error"
+value = 0.0
+
+[[expect]]
+config = "A+B"
+readout = "width"
+quantity = "traced"
+value = 0.1
+tol = 1e-9
+note = "neither push opens the gate alone; together h0 = +0.1"

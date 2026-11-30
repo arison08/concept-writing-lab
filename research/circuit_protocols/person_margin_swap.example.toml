@@ -1,0 +1,85 @@
+# EXAMPLE (not frozen, not scored): trace the type-5 person-minus-background margin through the first-level
+# classification head under the same upstream window swaps. Shows a classification trace, a channel-set
+# prediction and the generic paired-MAE decision. The eight channels below were chosen by
+# natural_phase_classification_trace.py for a different contrast (vertical phase edits), so treat any result as
+# exploratory. Validate it, then smoke it on discovery before freezing anything.
+
+[protocol]
+id = "person_margin_swap"
+version = 0
+model = "ssdlite_first_level_heads"
+question = """Under the joint 53+72 window swap, does the sum over eight classification-head channels predict the
+change in the type-5 person-minus-background margin at the recipient better than predicting no change?"""
+status = "example protocol; exploratory"
+
+[split.discovery]
+source = "upstream_swap_pilot"
+
+[intervention]
+kind = "window_swap"
+site = "output of features[0][:-1], zero-padded"
+window = "3 x 3 around the recipient, replaced by the donor's window"
+[intervention.configs]
+"53" = [53]
+"72" = [72]
+"53+72" = [53, 72]
+identity = "identity"
+
+[trace]
+channel = 229                    # the classification head's depthwise channel reading feat0[229]
+head = "cls"
+upstream_channels = [53, 72]
+stages = ["upstream_window", "projection_pre_hardswish", "hardswish", "gate_pre_relu6", "post_relu6",
+          "contribution", "head_output"]
+
+[[readout]]
+name = "person_margin_t5"
+kind = "classification_margin"
+anchor_type = 5
+positive = 1                     # person
+negative = 0                     # background
+role = "primary"
+
+[[readout]]
+name = "dw"                      # same replay, regression head: type-5 width
+kind = "regression_offset"
+anchor_type = 5
+offset = "dw"
+role = "descriptive"
+
+[[readout]]
+name = "level0_offsets"
+kind = "regression_offsets_all"
+role = "descriptive"
+
+[channel_sets]
+phase_eight = [508, 628, 597, 427, 176, 390, 22, 411]
+
+[comparison]
+joint = "53+72"
+
+[[prediction]]
+name = "phase_eight_sum"
+rule = "channel_set_sum"
+channel_set = "phase_eight"
+config = "53+72"
+readout = "person_margin_t5"
+
+[[prediction]]
+name = "no_change"
+rule = "zero"
+
+[[prediction]]
+name = "combined_then_relu6_cls229"
+rule = "gate_sum_then_relu6"
+singles = ["53", "72"]
+readout = "person_margin_t5"
+
+[decision]
+kind = "paired_image_mae"
+target = { quantity = "head_output", config = "53+72", readout = "person_margin_t5" }
+prediction = "phase_eight_sum"
+baseline = "no_change"
+conditions = ["into_inactive", "into_active"]
+bootstrap_reps = 5000
+bootstrap_seed = 20261130
