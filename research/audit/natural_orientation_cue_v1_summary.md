@@ -1,0 +1,19 @@
+# Natural orientation cue for input 53 (v1)
+
+Fit on 46 discovery images and scored on 46 disjoint validation images from the prior boundary pilot.
+Photos were resized normally and contained no inserted stimuli. The validation images were used for other detector analyses.
+Each image contributes 16 fixed interior cells. The outcome is mean input-53 activation over its 3×3 feature window, centered within image.
+
+Baseline fits location, mean luminance, luminance RMS and total spectral energy at 24–48 px wavelength.
+The orientation model adds one feature, (horizontal energy − vertical energy) / (horizontal energy + vertical energy).
+The directional bands are within 22.5° of the corresponding stripe orientation, measured through a tapered circular aperture.
+Coefficients are fitted on discovery only. MAE compares within-image activation differences, with the observed image mean removed.
+This is an observational association test. [4000:5000] stayed sealed.
+
+| Validation metric | Value |
+|---|---:|
+| Baseline image-weighted MAE | 0.38139 |
+| Orientation image-weighted MAE | 0.36105 |
+| Orientation minus baseline (95% paired image bootstrap) | -0.02034 [-0.03524, -0.00502] |
+| Images with lower MAE | 29/46 |
+| Fitted directional-balance slope | +0.31308 |

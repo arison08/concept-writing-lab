@@ -84,6 +84,89 @@ The primary readout is the list's image-weighted share of R. It counts as substa
 
 `research/channel229_hinge_fresh.py` completed as `v1`. The discovery smoke, manifest and exact commands are in [the causal protocol](../research/channel229_causal_protocol.md). The manifest freezes the primary into_inactive:dw prediction, informative-pair rule, and gate tolerance. The run reused [3000:3200] joint-swap pairs and made new single and control swap measurements. [4000:5000] was not loaded. See the [manifest](../research/audit/channel229_hinge_manifest_v1.json), [summary](../research/audit/channel229_hinge_v1_summary.md), and [log](../research/audit/channel229_hinge_v1_log.txt). This run did not include the eight-channel transfer endpoint.
 
+## Eight-channel shortlist transfer to single-input swaps
+
+`research/shortlist_single_swap_transfer.py` replays only the 53 and 72 single-input swaps on the saved [3000:3200] hinge pairs in both donor directions. It checks the recomputed gates, channel-229 contributions, and full 672-channel sums against the frozen hinge records. It uses the original reversal manifest's channel lists and reports image-weighted MAE and sign agreement with paired image bootstrap intervals. The comparison is post hoc because the hinge run already measured these swaps for another endpoint. [4000:5000] remains sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/shortlist_single_swap_transfer.py --limit 2 --tag smoke_v1
+.venv/bin/python research/shortlist_single_swap_transfer.py --tag v1
+```
+
+Use fresh tags for a rerun. The run saves per-pair measurements and predictions in JSON and a Markdown summary under `research/audit/`.
+
+## Synthetic visual tuning of inputs 53 and 72
+
+`research/upstream_visual_tuning.py` sweeps 12 grating directions, four spatial periods, two RMS contrasts and eight phases. Discovery and check use interleaved phases. Each stimulus is processed through the standard model transform once. The analysis reads the upstream 3×3 feature window at cell (10, 10) and patches selected channels into the same cell on a gray recipient, with an identity check. It loads the detector checkpoint and no COCO images.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/upstream_visual_tuning.py --smoke --tag smoke_v1
+.venv/bin/python research/upstream_visual_tuning.py --tag v1
+```
+
+Use fresh tags for reruns. The [summary](../research/audit/upstream_visual_tuning_v1_summary.md) and [records](../research/audit/upstream_visual_tuning_v1.json) preserve the phase check and per-stimulus responses.
+
+## Transfer of grating orientation across locations and contexts
+
+`research/upstream_visual_transfer.py` uses the pilot's fixed 32 px period, RMS contrast of 0.24 before aperture blending, and horizontal/vertical orientations at four new cells. It averages four matched phases and compares the two orientations within each cell and background. The gray-aperture recipient controls for replacing background texture locally. Image bootstrap intervals use 46 previously used upstream discovery images. The script obtains IDs from the saved discovery records and keeps [4000:5000] sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/upstream_visual_transfer.py --smoke --tag smoke_v1
+.venv/bin/python research/upstream_visual_transfer.py --tag v1
+```
+
+Use fresh tags for reruns. [Summary](../research/audit/upstream_visual_transfer_v1_summary.md) · [Records](../research/audit/upstream_visual_transfer_v1.json)
+
+## Naturally occurring orientation cue
+
+`research/natural_orientation_cue.py` uses the existing 46/46 discovery and validation image lists in `far_background_cues_pilot.json`. It reads 16 fixed windows per image and compares two discovery-fitted least-squares models of image-centered input-53 activation. The baseline uses location, luminance, RMS and 24–48 px spectral energy. The extension adds horizontal–vertical balance. The smoke uses four discovery and three validation images. The full run reuses those images without changing the analysis. The evaluation uses resized photos with no added stimuli and does not load [4000:5000].
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_orientation_cue.py --smoke --tag smoke_v1
+.venv/bin/python research/natural_orientation_cue.py --tag v1
+```
+
+Use fresh tags for reruns. [Summary](../research/audit/natural_orientation_cue_v1_summary.md) · [Records](../research/audit/natural_orientation_cue_v1.json)
+
+## Matched attenuation of natural directional texture
+
+`research/natural_orientation_attenuation.py` subtracts tapered horizontal or vertical luminance components at wavelengths of 24–48 px. Each paired edit is individually mean-centered and uses the same RMS. All arms use the same RGB headroom. The primary outcome is the paired difference in the mean 3×3 activation of input 53. Secondary readouts compare downstream effects through an isolated input-53 patch with the head's response to the fully edited image. The smoke uses two discovery images. The full test uses the saved 46-image boundary validation list, with no shuffle or [4000:5000] access. Image bootstrap intervals account for sampling multiple cells per photo.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_orientation_attenuation.py --smoke --tag smoke_v1
+.venv/bin/python research/natural_orientation_attenuation.py --tag v1
+```
+
+Use fresh tags for reruns. [Summary](../research/audit/natural_orientation_attenuation_v1_summary.md) · [Records](../research/audit/natural_orientation_attenuation_v1.json)
+
+## Dose sweep on high-texture natural windows
+
+`research/natural_orientation_dose.py` selects the top quartile by matched pixel-edit RMS from the previous attenuation records, then runs paired 0.5×, 1×, and nominal 2× removals at the same windows. The strongest dose is capped per pair to prevent clipping. The 1× responses must reproduce the original run. The comparison uses previously scored images and keeps [4000:5000] sealed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_orientation_dose.py --tag v1
+```
+
+Use a fresh tag for a rerun. [Summary](../research/audit/natural_orientation_dose_v1_summary.md) · [Records](../research/audit/natural_orientation_dose_v1.json)
+
+## Signed doses and multi-head readouts
+
+The signed-dose runner reuses the removal measurements and applies the exact opposite pixel perturbation at each matching dose. It separates the odd response (add minus remove, divided by two) from the even response (add plus remove, divided by two). The multi-head runner replays both signs at the largest dose, measuring all four raw offsets and two fixed classification margins for all six first-level anchors, both directly and with only input 53 patched. The margins are the person logit and the baseline top COCO foreground logit, each minus background. The sample is the same 184 selected windows. The intervals are paired by image and pointwise. Neither run loads [4000:5000].
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/natural_orientation_signed.py --tag v1
+.venv/bin/python research/natural_orientation_multihead.py --tag v1
+```
+
+Use fresh tags for reruns. [Signed summary](../research/audit/natural_orientation_signed_v1_summary.md) · [Multi-head summary](../research/audit/natural_orientation_multihead_v1_summary.md)
+
 ## Reproduce the completed upstream contribution diagnostic
 
 The upstream contribution diagnostic has completed. These commands reproduce it. Use fresh tags for reruns that should preserve the original artifacts. The next experiment is described in [Research status](STATUS.md).
