@@ -1,0 +1,45 @@
+{
+ "replay_on_discovery_records": {
+  "isolated_gate": 0.0,
+  "stem_full_vs_saved_tap_stem_bn": 0.0,
+  "stem_full_vs_target": 4.000000000115023e-06
+ },
+ "resume_identical_nomination": true,
+ "resume_seconds": 0.8496278880047612,
+ "empty_reproduces_additivity": {
+  "stem_vs_additive_after_stem": 0.0,
+  "block1_vs_additive_after_block1": 2.1031301002949476e-06
+ },
+ "all_channels_reproduce_exact_replay": {
+  "stem_vs_superposition_before_hardswish": 0.0,
+  "block1_vs_exact_block1": 0.0
+ },
+ "only_selected_channels_change": {
+  "stem": {
+   "unselected_changed": 0.0,
+   "selected_not_exact": 0.0,
+   "unselected_would_differ": true
+  },
+  "block1": {
+   "unselected_changed": 0.0,
+   "selected_not_exact": 0.0,
+   "unselected_would_differ": true
+  }
+ },
+ "gate_only_vs_full_detector": 0.0,
+ "predictions_unchanged_when_targets_hidden": true,
+ "hidden_mode_has_no_targets": true,
+ "new_pair_clip_bound": 0.3417920172214508,
+ "new_pair_validation_exposure_hits": [],
+ "new_pair_seconds_per_cell": 11.174469069999759,
+ "new_pair_stem_full_vs_joint": 4.499999999990623e-06,
+ "new_pair_sets_per_arm": 142,
+ "score_ran": true,
+ "peak_gpu_mib": 1498.93505859375,
+ "throughput": {
+  "nominate_seconds_per_cell_both_passes": 11.731639769001049,
+  "conditions_per_cell": 50,
+  "sets_per_arm_after_nomination": 142
+ },
+ "passed": true
+}

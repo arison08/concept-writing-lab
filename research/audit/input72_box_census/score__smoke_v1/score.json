@@ -1,0 +1,161 @@
+{
+ "label": "Tuning-only oracle census on the 500 already-used tuning images: ground truth picks the best of the frozen candidates. Chooser training, NMS and held-out detection scoring are pending.",
+ "smoke": true,
+ "frozen": "research/audit/input72_box_census/frozen__smoke_v1.json",
+ "frozen_sha256": "bf45ded6511e6b73b74bee8616d8274e221f61f9c95deeba2286caf5567e1dc2",
+ "script_sha256": "cfa23feec1b69ee002d288156ff00dee2c91a457520a9174640e537265b8fe17",
+ "protocol_sha256": "c310863d8501970604fbe54bbdb0bd178e1ee18dc0740711cf1a227f8eb11ce6",
+ "unedited_checks": {
+  "anchor_geometry_max_abs_px": 3.0517578125e-05,
+  "readout_cls_max_abs": 6.67572021484375e-06,
+  "readout_reg_max_abs": 1.52587890625e-05,
+  "postprocess_same_count": true,
+  "postprocess_labels_equal": true,
+  "postprocess_box_max_abs_px": 0.0,
+  "postprocess_score_max_abs": 0.0,
+  "local_offsets_vs_head_max_abs": 7.089165168783218e-07,
+  "high_band_equals_v1_rule": true
+ },
+ "verification": {
+  "reproduce_box_edit_pilot": {
+   "targets": 516,
+   "offsets_max_abs": 0.0,
+   "iou_max_abs": 0.0
+  },
+  "eligible_set_reproduced": true,
+  "zero_edit_identical": true,
+  "local_vs_patched_offsets_max_abs": 5.581786483688234e-06,
+  "local_vs_patched_box_max_abs_px": 4.57763671875e-05,
+  "no_edit_box_vs_detector_max_abs_px": 0.0,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_vs_pattern_max_abs": 1.1920928955078125e-07,
+  "prior_pilot_replay": {
+   "pass": true,
+   "high_band": 1,
+   "prior_in_images": 1,
+   "same_set": true,
+   "boxes_max_abs": 0.0,
+   "iou_max_abs": 0.0,
+   "flags_equal": true
+  }
+ },
+ "tolerances": {
+  "local_vs_patched_offsets_max_abs": 0.0001,
+  "local_vs_patched_box_max_abs_px": 0.001,
+  "no_edit_box_vs_detector_max_abs_px": 0.001,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_vs_pattern_max_abs": 1e-06
+ },
+ "table": {
+  "low": {
+   "eligible": 14,
+   "eligible_images": 1,
+   "matched": 0,
+   "matched_images": 0,
+   "unmatched": 14,
+   "unmatched_images": 1,
+   "unmatched_share": 1.0,
+   "baseline_iou": null,
+   "best_gain": null,
+   "best_iou": null,
+   "gain_at_least": null,
+   "best_is_no_edit": null
+  },
+  "mid": {
+   "eligible": 0,
+   "eligible_images": 0,
+   "matched": 0,
+   "matched_images": 0,
+   "unmatched": 0,
+   "unmatched_images": 0,
+   "unmatched_share": null,
+   "baseline_iou": null,
+   "best_gain": null,
+   "best_iou": null,
+   "gain_at_least": null,
+   "best_is_no_edit": null
+  },
+  "high": {
+   "eligible": 1,
+   "eligible_images": 1,
+   "matched": 1,
+   "matched_images": 1,
+   "unmatched": 0,
+   "unmatched_images": 0,
+   "unmatched_share": 0.0,
+   "baseline_iou": {
+    "mean": 0.8019237733942226,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_gain": {
+    "mean": 0.005531079599018107,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_iou": {
+    "mean": 0.8074548529932407,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "gain_at_least": {
+    "mean": 0.0,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   }
+  },
+  "all": {
+   "eligible": 15,
+   "eligible_images": 2,
+   "matched": 1,
+   "matched_images": 1,
+   "unmatched": 14,
+   "unmatched_images": 1,
+   "unmatched_share": 0.9333333333333333,
+   "baseline_iou": {
+    "mean": 0.8019237733942226,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_gain": {
+    "mean": 0.005531079599018107,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_iou": {
+    "mean": 0.8074548529932407,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "gain_at_least": {
+    "mean": 0.0,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": null,
+    "images": 1,
+    "units": 1
+   }
+  },
+  "low_minus_high_best_gain": null,
+  "low_minus_high_gain_at_least": null,
+  "mid_minus_high_best_gain": null,
+  "mid_minus_high_gain_at_least": null
+ }
+}

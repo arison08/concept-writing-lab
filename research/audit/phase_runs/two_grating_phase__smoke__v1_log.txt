@@ -1,0 +1,57 @@
+full : 16 joint conditions per cell; clip bound {"0.12": {"max_abs_wave_sum": 0.3386, "clip_free_for_any_photo": true}}
+smoke: 16 joint conditions per cell; clip bound {"0.12": {"max_abs_wave_sum": 0.3386, "clip_free_for_any_photo": true}, "0.24": {"max_abs_wave_sum": 0.6772, "clip_free_for_any_photo": false}}
+valid: two_grating_phase v1
+{
+ "pilot_run": "research/audit/visual_runs/input53_pixel_hypotheses__discovery__pilot_v1",
+ "pilot_manifest_sha256": "ebd2bbd86204b3f547ad84a45d3122380d9976bd3c64728df1d9f97b4c6ca4e9",
+ "images": [
+  2431,
+  3255
+ ],
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "conditions": [
+  {
+   "angle": 90,
+   "period": 32,
+   "contrast": 0.24
+  },
+  {
+   "angle": 90,
+   "period": 16,
+   "contrast": 0.24
+  },
+  {
+   "angle": 0,
+   "period": 32,
+   "contrast": 0.24
+  }
+ ],
+ "hooks_before_exception_test": 0,
+ "hooks_after_exception_test": 0,
+ "max_abs": {
+  "pixels_vs_aperture_grating": 0.0,
+  "zero_second_grating": 0.0,
+  "readouts": 6.372070302518296e-07,
+  "pixel_stats": 0.0
+ },
+ "rows_compared": 52,
+ "readout_keys_compared": 76,
+ "class_mismatches": 0,
+ "tolerance": 0.0001,
+ "hooks_left": 0,
+ "pass": true,
+ "protocol_sha256": "d039b446ab5dd0fa3ce81b18c854c7c79eb508ce11df44633fb437117d5384bc"
+}
+research/audit/phase_runs/two_grating_phase__discovery__discovery_v1: 0/2 images of this call already complete; 16 joint conditions x 2 cells per image
+[1/2] image 2431: 32 joint arms in 29.0s
+[2/2] image 3255: 32 joint arms in 25.0s
+wrote research/audit/phase_runs/two_grating_phase__discovery__discovery_v1/report__v1.md; checks passed

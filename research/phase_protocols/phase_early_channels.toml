@@ -1,0 +1,55 @@
+# Early channel restoration for the spatial-frequency phase interaction at channel 229's pre-ReLU6 gate.
+# Runner: research/phase_early_channels.py (outside the hash-frozen research/phase_engine/).
+# Decision rule: research/phase_protocols/phase_early_channels_rule.toml, written from discovery results only and
+# pinned by `freeze` before the new stripe pair is measured.
+
+[protocol]
+id = "phase_early_channels"
+version = 1
+question = """Does a small, fixed set of stem or block 1 channels carry the two-grating phase interaction into
+channel 229's pre-ReLU6 gate? Each site starts from the superposition of isolated responses (A + B - C) and restores
+the exact nonlinearity only at selected channels, then runs the real detector downstream."""
+
+[sources]
+# 46 discovery images, 5 x 5 phase grid, contrasts 0.06/0.12, four cells. Only the sf (32/16 px) rows are used.
+discovery = "research/audit/phase_runs/two_grating_phase_grid__discovery__unseen_v2"
+# 46 boundary-validation images, the same 32/16 px grid, previously scored (block 2 transfer and early replay).
+validation = "research/audit/phase_runs/phase_block2_image_transfer__validation__unseen_v1"
+early_replay = "research/audit/phase_runs/phase_early_replay__v1"
+pair = "sf"
+
+[new_pair]
+# Same orientation, same 2:1 period ratio, so the phase convention B = 2 * A + rel and the 5 x 5 grid are unchanged.
+name = "sf48"
+a = { angle = 90, period = 48 }
+b = { angle = 90, period = 24 }
+exposure = """No two-grating 24/48 px stimulus has been measured on these 46 validation images (freeze scans every
+phase run manifest and refuses otherwise). The images themselves were reused in earlier studies: the boundary
+pilot, the visual pilot, the orientation context sweep (which showed single horizontal and vertical gratings at
+16, 24, 32, 48 and 64 px, contrasts 0.08 and 0.24, quarter-cycle phases), the block 2 image transfer and the early
+replay (both with the 32/16 px pair on this grid). The engineering smoke measured 24/48 px only on discovery images."""
+
+[sites]
+names = ["stem", "block1"]
+channels = 16
+
+[sets]
+sizes = [1, 2, 4, 8]
+random_per_size = 16        # distinct uniformly drawn sets per size > 1; size 1 uses all 16 single channels
+random_seed = 20261203
+
+[measure]
+threads = 4
+batch = 16                  # detector forwards of control, isolated and joint arms
+state_batch = 50            # downstream continuations per GPU batch (one cell's full condition count)
+tolerance = 1e-4
+
+[score]
+bootstrap_reps = 5000
+bootstrap_seed = 20261203
+little_gain_fraction = 0.10 # flag a site when full restoration removes < 10% of the additive MSE or its CI touches 0
+
+[smoke]
+images = [2431, 3255]       # discovery images only
+cells = [[8, 8]]
+new_pair_image = 2431       # the 24/48 px code path is exercised on a discovery image, never on validation

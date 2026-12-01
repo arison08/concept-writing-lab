@@ -1,0 +1,94 @@
+# Follow-up (proposed, not run): an independent 5 x 5 grid over the two grating phases, so the detector's mixed
+# phase harmonics can be resolved and compared with predictions sealed before the joint arms are measured.
+# Runs on the phase engine with --device cuda (research/phase_test.py). Analysis and frozen predictions:
+# research/phase_tagging/ and research/phase_protocols/two_grating_phase_grid.md.
+
+[protocol]
+id = "two_grating_phase_grid"
+version = 1
+seed = 20261202
+question = """On an independent 5 x 5 grid of the two grating phases, at two amplitudes, do the mixed phase harmonics
+of the four-arm interaction at channel 229's filter and gate match those predicted, before the joint arms are measured,
+by superposing the isolated responses at the projection inputs and applying the saved activation rules?"""
+status = "proposed; GPU smoke and evaluation pending"
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"
+exposure = "46 boundary-pilot discovery images; two-grating stimuli shown at integer-eighth phases by two_grating_phase (smoke v1 and the frozen unseen evaluation). The A phases of this grid are never integer eighths, so every joint stimulus is new."
+
+[split.validation]
+ids_from = "far_background_cues_pilot"
+group = "validation_images"
+exposure = "not used by this protocol; reserved for an image-transfer test"
+
+[units]
+cells = [[8, 8], [8, 11], [11, 8], [11, 11]]
+smoke_cells = [[8, 8]]
+
+[measure]
+threads = 4
+batch = 16                            # 7 taps keep the captured maps for 100 joint arms per cell near 1 GB
+upstream_channels = [53, 72]
+filter_channel = 229
+anchors = [{ levels = [0], types = "all" }, { levels = [1, 2, 3, 4, 5], types = [5] }]
+
+[stimulus]
+radius = 64
+fill = 0.75
+contrasts = [0.06, 0.12]              # two amplitudes, both clip-free for any photo (max |w_A + w_B| = 0.339 at 0.12)
+
+[[stimulus.pairs]]
+name = "sf"
+a = { angle = 90, period = 32 }
+b = { angle = 90, period = 16 }
+
+[[stimulus.pairs]]
+name = "ori"
+a = { angle = 90, period = 32 }
+b = { angle = 0, period = 32 }
+
+[phases.discovery]                    # smoke only; A phase 0.5 is outside the grid
+phase_a8 = [0.5]
+rel8 = [0.8, 4.0]
+
+[phases.unseen]                       # the grid: phi_A in {0.3 + 1.6 k}/8 cycle; rel in {1.6 m}/8 cycle
+phase_a8 = [0.3, 1.9, 3.5, 5.1, 6.7]  # B = (P_A / P_B) * A + rel covers a 5-point uniform B axis for both pairs:
+rel8 = [0.0, 1.6, 3.2, 4.8, 6.4]      # ori B in {0.3 + 1.6 m}, sf B in {0.6 + 1.6 m}; 25 Cartesian points per pair
+
+[engine]
+primary_tap = "b12"
+taps = ["input", "stem_bn", "b3", "b6", "b9", "b12", "proj_bn"]
+primary_readouts = ["g229_post", "f229_mean3"]
+secondary_readouts = ["g229_pre", "z229_center", "f229_center", "route229_dw", "x53", "x72", "L0t5:dw"]
+
+[checks]
+tolerance = 1e-4
+
+[replay]
+pilot_run = "visual_runs/input53_pixel_hypotheses__discovery__pilot_v1"
+images = [2431, 3255]
+cells = [[8, 8], [11, 11]]
+conditions = [{ angle = 90, period = 32, contrast = 0.24 }, { angle = 90, period = 16, contrast = 0.24 },
+              { angle = 0, period = 32, contrast = 0.24 }]
+tolerance = 1e-4
+
+[smoke]
+images = 2
+contrasts = [0.12]
+phase_a8 = [0.5]
+rel8 = [0.8, 4.0]
+bootstrap_reps = 200
+
+[evaluation]                          # the engine's joint-MAE endpoints; the mixed-harmonic test is phase_tag.py
+split = "discovery"
+phase_set = "unseen"
+endpoints = [
+  { name = "E1", readout = "g229_post", subset = "gate_informative" },
+  { name = "E2", readout = "f229_mean3", subset = "all" },
+]
+phase_profile_readout = "g229_pre"
+phase_profile_bar = 0.8
+bootstrap_reps = 5000
+bootstrap_seed = 20261202
+smoke_image_ids = [2431, 3255]

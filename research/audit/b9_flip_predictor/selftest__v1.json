@@ -1,0 +1,9 @@
+{
+ "image_id": 2431,
+ "cells": 8,
+ "checks_pass": true,
+ "readouts_vs_block89_smoke_max_abs": 0.0,
+ "images_identical": true,
+ "new_grid_rendered_into_detector": false,
+ "pass": true
+}

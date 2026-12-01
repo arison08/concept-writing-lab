@@ -1,0 +1,207 @@
+{
+ "smoke": true,
+ "cells": 16,
+ "images_measured": 2,
+ "score": {
+  "intact:x53": {
+   "nat": {
+    "mean": -0.9918657506350428,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": -0.9114026653114706,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.08046308532357216,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "intact:L0t5:dw": {
+   "nat": {
+    "mean": 0.17454180354252458,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 0.32207374973222613,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.14753194618970156,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "intact:route229_dw": {
+   "nat": {
+    "mean": -0.24108727925340645,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": -0.17404731918941252,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.06703996006399393,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "intact:L0t5:person_margin": {
+   "nat": {
+    "mean": 2.510422497987747,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 2.292412668466568,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": 0.2180098295211792,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "intact:x72": {
+   "nat": {
+    "mean": -0.34531260340008885,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": -0.3017455842345953,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.04356701916549355,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "D:x53": {
+   "nat": {
+    "mean": 0.5070649132831022,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 0.9186263903975487,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.41156147711444646,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "D:L0t5:dw": {
+   "nat": {
+    "mean": -0.6643119566142559,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 0.019981784280389547,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.6842937408946455,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "D:route229_dw": {
+   "nat": {
+    "mean": 0.1281879050657153,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 0.6391440648585558,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.5109561597928405,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "D:L0t5:person_margin": {
+   "nat": {
+    "mean": -1.8872018456459045,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": -1.7976213991641998,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.08958044648170471,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  },
+  "D:x72": {
+   "nat": {
+    "mean": 0.16213270649313927,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "shuf": {
+    "mean": 0.36467042565345764,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   },
+   "delta": {
+    "mean": -0.20253771916031837,
+    "ci95": null,
+    "images": 2,
+    "units": 16
+   }
+  }
+ }
+}

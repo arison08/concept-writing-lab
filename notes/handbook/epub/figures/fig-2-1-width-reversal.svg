@@ -2,62 +2,63 @@
 <!-- Figure 2.1 source. Discovery image means for the joint 53+72 swap, type-5 dw
      (research/audit/upstream_swap_pilot_summary.md, "Type-5 offsets by route").
      Waterfall: the channel-229 part, then the other 671 channels, ending at the net head change.
-     Scale: x = 529 + 269 * value (zero at 529 px; 269 px per encoded unit).
+     Portrait layout with large type so it stays legible on a phone-width reader.
+     Scale: x = 301.5 + 261.5 * value (zero at 301.5 px; 261.5 px per encoded unit; −1.0 at 40, +1.6 at 720).
      Colours: orange #f47230 (229 path), aqua #00b894 (other channels), ink #3a3a3a (net).
      Palette checked with the dataviz validator: CVD dE 12.6, normal-vision dE 28.1; contrast
      below 3:1 is relieved by the direct value labels and the table in section 2.6. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720"
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900"
      font-family="Fira Sans, DejaVu Sans, sans-serif">
-  <rect width="1100" height="720" fill="#ffffff"/>
+  <rect width="760" height="900" fill="#ffffff"/>
 
-  <!-- ===== Panel A: into active recipients ===== -->
-  <text x="40" y="44" font-size="23" font-weight="700" fill="#1a1a1a">A. Into active recipients (inactive donor's 53+72 window)</text>
-  <g stroke="#e6e6e6" stroke-width="1">
-    <path d="M260 66V292M394.5 66V292M663.5 66V292M798 66V292M932.5 66V292"/>
+  <!-- ===== Panel A ===== -->
+  <text x="40" y="44" font-size="32" font-weight="700" fill="#1a1a1a">A. Into active recipients</text>
+  <text x="40" y="78" font-size="23" fill="#555">inactive donor's 53+72 window swapped in</text>
+  <path d="M40 96V364M170.75 96V364M432.25 96V364M563 96V364M693.75 96V364" stroke="#e6e6e6" stroke-width="1.5"/>
+  <path d="M301.5 96V364" stroke="#8a8a8a" stroke-width="2"/>
+
+  <text x="40" y="124" font-size="27" fill="#333">Through channel 229</text>
+  <rect x="222.8" y="134" width="78.7" height="40" rx="4" fill="#f47230"/>
+  <text x="212" y="164" font-size="28" text-anchor="end" fill="#1a1a1a" font-weight="700">−0.301</text>
+  <path d="M222.8 174V224" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <text x="40" y="214" font-size="27" fill="#333">Other 671 channels</text>
+  <rect x="222.8" y="224" width="395.6" height="40" rx="4" fill="#00b894"/>
+  <text x="628" y="254" font-size="28" fill="#1a1a1a" font-weight="700">+1.513</text>
+  <path d="M618.4 264V314" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <text x="40" y="304" font-size="27" fill="#1a1a1a" font-weight="700">Full head (net)</text>
+  <rect x="301.5" y="314" width="316.9" height="40" rx="4" fill="#3a3a3a"/>
+  <text x="628" y="344" font-size="28" fill="#1a1a1a" font-weight="700">+1.212</text>
+
+  <g font-size="22" fill="#666" text-anchor="middle">
+    <text x="40" y="394" text-anchor="start">−1.0</text><text x="170.75" y="394">−0.5</text><text x="301.5" y="394">0</text>
+    <text x="432.25" y="394">+0.5</text><text x="563" y="394">+1.0</text><text x="693.75" y="394">+1.5</text>
   </g>
-  <path d="M529 66V292" stroke="#8a8a8a" stroke-width="1.5"/>
-  <!-- rows -->
-  <text x="245" y="110" font-size="20" text-anchor="end" fill="#333">Through channel 229</text>
-  <rect x="448" y="88" width="81" height="34" rx="4" fill="#f47230"/>
-  <text x="440" y="111" font-size="20" text-anchor="end" fill="#1a1a1a" font-weight="600">−0.301</text>
 
-  <path d="M448 122V150" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="245" y="172" font-size="20" text-anchor="end" fill="#333">Other 671 channels</text>
-  <rect x="448" y="150" width="407" height="34" rx="4" fill="#00b894"/>
-  <text x="865" y="173" font-size="20" fill="#1a1a1a" font-weight="600">+1.513</text>
+  <!-- ===== Panel B ===== -->
+  <text x="40" y="468" font-size="32" font-weight="700" fill="#1a1a1a">B. Into inactive recipients</text>
+  <text x="40" y="502" font-size="23" fill="#555">active donor's 53+72 window swapped in</text>
+  <path d="M40 520V788M170.75 520V788M432.25 520V788M563 520V788M693.75 520V788" stroke="#e6e6e6" stroke-width="1.5"/>
+  <path d="M301.5 520V788" stroke="#8a8a8a" stroke-width="2"/>
 
-  <path d="M855 184V212" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="245" y="234" font-size="20" text-anchor="end" fill="#333" font-weight="700">Full head (net)</text>
-  <rect x="529" y="212" width="326" height="34" rx="4" fill="#3a3a3a"/>
-  <text x="865" y="235" font-size="20" fill="#1a1a1a" font-weight="700">+1.212</text>
-  <!-- axis -->
-  <g font-size="17" fill="#666" text-anchor="middle">
-    <text x="260" y="314">−1.0</text><text x="394.5" y="314">−0.5</text><text x="529" y="314">0</text>
-    <text x="663.5" y="314">+0.5</text><text x="798" y="314">+1.0</text><text x="932.5" y="314">+1.5</text>
+  <text x="40" y="548" font-size="27" fill="#333">Through channel 229</text>
+  <rect x="301.5" y="558" width="21.2" height="40" rx="4" fill="#f47230"/>
+  <text x="333" y="588" font-size="28" fill="#1a1a1a" font-weight="700">+0.081</text>
+  <path d="M322.7 598V648" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <text x="40" y="638" font-size="27" fill="#333">Other 671 channels</text>
+  <rect x="78.7" y="648" width="244" height="40" rx="4" fill="#00b894"/>
+  <text x="333" y="678" font-size="28" fill="#1a1a1a" font-weight="700">−0.934</text>
+  <path d="M78.7 688V738" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <text x="40" y="728" font-size="27" fill="#1a1a1a" font-weight="700">Full head (net)</text>
+  <rect x="78.7" y="738" width="222.8" height="40" rx="4" fill="#3a3a3a"/>
+  <text x="312" y="768" font-size="28" fill="#1a1a1a" font-weight="700">−0.852</text>
+
+  <g font-size="22" fill="#666" text-anchor="middle">
+    <text x="40" y="818" text-anchor="start">−1.0</text><text x="170.75" y="818">−0.5</text><text x="301.5" y="818">0</text>
+    <text x="432.25" y="818">+0.5</text><text x="563" y="818">+1.0</text><text x="693.75" y="818">+1.5</text>
   </g>
-
-  <!-- ===== Panel B: into inactive recipients ===== -->
-  <text x="40" y="392" font-size="23" font-weight="700" fill="#1a1a1a">B. Into inactive recipients (active donor's 53+72 window)</text>
-  <g stroke="#e6e6e6" stroke-width="1">
-    <path d="M260 414V640M394.5 414V640M663.5 414V640M798 414V640M932.5 414V640"/>
-  </g>
-  <path d="M529 414V640" stroke="#8a8a8a" stroke-width="1.5"/>
-  <text x="245" y="458" font-size="20" text-anchor="end" fill="#333">Through channel 229</text>
-  <rect x="529" y="436" width="22" height="34" rx="4" fill="#f47230"/>
-  <text x="561" y="459" font-size="20" fill="#1a1a1a" font-weight="600">+0.081</text>
-
-  <path d="M551 470V498" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="245" y="520" font-size="20" text-anchor="end" fill="#333">Other 671 channels</text>
-  <rect x="300" y="498" width="251" height="34" rx="4" fill="#00b894"/>
-  <text x="314" y="521" font-size="20" fill="#0b2e27" font-weight="700">−0.934</text>
-
-  <path d="M300 532V560" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="245" y="582" font-size="20" text-anchor="end" fill="#333" font-weight="700">Full head (net)</text>
-  <rect x="300" y="560" width="229" height="34" rx="4" fill="#3a3a3a"/>
-  <text x="539" y="583" font-size="20" fill="#1a1a1a" font-weight="700">−0.852</text>
-  <g font-size="17" fill="#666" text-anchor="middle">
-    <text x="260" y="662">−1.0</text><text x="394.5" y="662">−0.5</text><text x="529" y="662">0</text>
-    <text x="663.5" y="662">+0.5</text><text x="798" y="662">+1.0</text><text x="932.5" y="662">+1.5</text>
-  </g>
-  <text x="596" y="700" font-size="17" fill="#666" text-anchor="middle">Change in type-5 dw, encoded units (image means, 46 discovery images)</text>
+  <text x="380" y="868" font-size="22" fill="#555" text-anchor="middle">Change in type-5 dw, encoded units</text>
 </svg>

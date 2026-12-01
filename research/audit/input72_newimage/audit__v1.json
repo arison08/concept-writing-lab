@@ -1,0 +1,225 @@
+{
+ "candidate_slice": [
+  500,
+  1500
+ ],
+ "slice_role": "original held-out detector test (baseline AP; AP of the channel-146 x1.5 edit; CPU AP rerun)",
+ "slice_roles": {
+  "[0:500]": "detector tuning, channel ranking, intervention calibration, ROME tuning",
+  "[500:1500]": "original held-out detector test (baseline AP; AP of the channel-146 x1.5 edit; CPU AP rerun)",
+  "[1500:2500]": "independent audit reserve (AP rechecks; ablation of a ranked list containing 6 shortlist channels)",
+  "[2500:2600]": "fixed-anchor group ablation of channels 255, 229, 43, 173",
+  "[2600:2700]": "occlusion and patching pilot",
+  "[2700:2800]": "height-donor pilot",
+  "[2800:2900]": "foreground cue discovery/validation",
+  "[2900:3000]": "boundary pilot: the 46 discovery and 46 validation images of this surround study",
+  "[3000:3200]": "fresh test of the regression shortlist (joint 53/72 swaps)",
+  "[3200:4000]": "ROME confirmation",
+  "[4000:5000]": "SEALED: fitted rank-one edit evaluation"
+ },
+ "shuffle_checks": {
+  "confirmation_slice_sha_matches": true,
+  "sealed_slice_sha_matches": true,
+  "n_val2017": 5000
+ },
+ "sealed": "[4000:5000] positions excluded by construction; its IDs are hashed in memory to verify the order and never written; no image opened",
+ "previously_scored_positions": [
+  2901,
+  2999
+ ],
+ "previously_scored_count": 92,
+ "previously_scored_overlap": [],
+ "scan": {
+  "roots": [
+   "/home/aryan/Repos/wsp-replication/research",
+   "/home/aryan/Repos/wsp-replication/detector",
+   "/home/aryan/Repos/wsp-replication/comparison",
+   "/home/aryan/Repos/wsp-replication/tracking",
+   "/home/aryan/Repos/wsp-replication/harness",
+   "/home/aryan/Repos/wsp-replication/notes",
+   "/home/aryan/Repos/wsp-replication/skills",
+   "/home/aryan/Repos/wsp-replication/breakout_replication",
+   "/home/aryan/Projects/weight-space-programming"
+  ],
+  "text_files_scanned": 1282,
+  "binary_or_other_skipped": {
+   ".png": 942,
+   ".npz": 430,
+   "(none)": 22,
+   ".svg": 8,
+   ".pt": 3,
+   ".html": 22,
+   ".pdf": 82,
+   ".epub": 3,
+   ".sh": 1,
+   ".css": 2
+  },
+  "unreadable": [],
+  "valid_ids_seen_anywhere": 2090
+ },
+ "files_with_pool_hits": 11,
+ "pool_ids_with_hits": 33,
+ "files_by_pool_hits": [
+  [
+   "research/audit/channel229_hinge_v1.json",
+   29
+  ],
+  [
+   "research/audit/rome_fresh_v1.json",
+   10
+  ],
+  [
+   "research/audit/anchor_occlusion_pilot.json",
+   8
+  ],
+  [
+   "research/audit/rome_edit_tune_tune_v1.json",
+   8
+  ],
+  [
+   "research/audit/channel229_hinge_discovery_smoke.json",
+   6
+  ],
+  [
+   "research/audit/rome_feasibility_tune_v1.json",
+   6
+  ],
+  [
+   "research/audit/anchor_occlusion_pilot_smoke.json",
+   1
+  ],
+  [
+   "research/audit/rome_edit_tradeoff_tune_v1.json",
+   1
+  ],
+  [
+   "research/audit/rome_edit_tune_smoke.json",
+   1
+  ],
+  [
+   "research/audit/shortlist_fresh_v1_log.txt",
+   1
+  ],
+  [
+   "breakout_replication/README.md",
+   1
+  ]
+ ],
+ "rejected_before_n": {
+  "exposure_hit": 2,
+  "missing_file": 0
+ },
+ "selection_rule": "first 100 IDs of [500:1500] in shuffle order with no strict, broad or file-name hit in any scanned record and a local image file",
+ "image_ids": [
+  362716,
+  173033,
+  542127,
+  111951,
+  346638,
+  369323,
+  95786,
+  284296,
+  549930,
+  25986,
+  222863,
+  248810,
+  137294,
+  294695,
+  356432,
+  428111,
+  213035,
+  50679,
+  460147,
+  85195,
+  416256,
+  70254,
+  467315,
+  323571,
+  215245,
+  134722,
+  69795,
+  119365,
+  183246,
+  431848,
+  85682,
+  479732,
+  437331,
+  98287,
+  61108,
+  105249,
+  537672,
+  534664,
+  131379,
+  192964,
+  183500,
+  493613,
+  303908,
+  205105,
+  451571,
+  333956,
+  369442,
+  104455,
+  85665,
+  98716,
+  176778,
+  576955,
+  142324,
+  405205,
+  180792,
+  453001,
+  327592,
+  201072,
+  105335,
+  18837,
+  566923,
+  405195,
+  334977,
+  360564,
+  408696,
+  577862,
+  91619,
+  291551,
+  490936,
+  293804,
+  473869,
+  445365,
+  416745,
+  129416,
+  55022,
+  372203,
+  150265,
+  440336,
+  88951,
+  32861,
+  532855,
+  523033,
+  373382,
+  68628,
+  110282,
+  376307,
+  565597,
+  36936,
+  509735,
+  309678,
+  501243,
+  82812,
+  308476,
+  210032,
+  382009,
+  360393,
+  88848,
+  566042,
+  85157,
+  32610
+ ],
+ "image_ids_sha256": "26be21b8f5a887745c014f143423a52a7de7164bdff81b64934acf1413d41070",
+ "image_files_present": true,
+ "images_opened": 0,
+ "exposure": {
+  "slice_level": "original held-out detector test (baseline AP; AP of the channel-146 x1.5 edit; CPU AP rerun). Those runs ran every image of the slice through the detector and saved only aggregate AP, so per-image records do not exist for them.",
+  "checkpoint": "torchvision SSDLite320_MobileNet_V3_Large COCO_V1 was trained on COCO train2017; val2017 is its standard evaluation set and may have informed the published checkpoint choice. No val2017 image was used to train it.",
+  "dissection_and_fine_tune": "Dissection used a 5,000-image train2017 subset and the comparison fine-tune used train2017 images; COCO train and val IDs are disjoint.",
+  "this_study": "No surround stimulus, SE clamp, activation patch or width readout has been run on these images, by the scan below."
+ },
+ "audit_covers": "Text-like files (incl. gzip) under research, detector, comparison, tracking, harness, notes, skills, breakout_replication and /home/aryan/Projects/weight-space-programming, with the strict rule of rome_fresh_confirm, a broad standalone-integer rule and file names. It does not cover binary arrays (npz, pt, images, PDFs), runs whose per-image records were never saved (the AP evaluations), other machines, or how torchvision chose the checkpoint."
+}

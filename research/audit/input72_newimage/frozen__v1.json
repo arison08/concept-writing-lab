@@ -1,0 +1,228 @@
+{
+ "question": "Do the measured contributions of the fixed eight-channel shortlist account for input 72's natural-versus-shuffle type-5 width change on new images? A channel-accounting test on measured activations; a pixel-to-width forecast is a separate experiment.",
+ "image_ids": [
+  362716,
+  173033,
+  542127,
+  111951,
+  346638,
+  369323,
+  95786,
+  284296,
+  549930,
+  25986,
+  222863,
+  248810,
+  137294,
+  294695,
+  356432,
+  428111,
+  213035,
+  50679,
+  460147,
+  85195,
+  416256,
+  70254,
+  467315,
+  323571,
+  215245,
+  134722,
+  69795,
+  119365,
+  183246,
+  431848,
+  85682,
+  479732,
+  437331,
+  98287,
+  61108,
+  105249,
+  537672,
+  534664,
+  131379,
+  192964,
+  183500,
+  493613,
+  303908,
+  205105,
+  451571,
+  333956,
+  369442,
+  104455,
+  85665,
+  98716,
+  176778,
+  576955,
+  142324,
+  405205,
+  180792,
+  453001,
+  327592,
+  201072,
+  105335,
+  18837,
+  566923,
+  405195,
+  334977,
+  360564,
+  408696,
+  577862,
+  91619,
+  291551,
+  490936,
+  293804,
+  473869,
+  445365,
+  416745,
+  129416,
+  55022,
+  372203,
+  150265,
+  440336,
+  88951,
+  32861,
+  532855,
+  523033,
+  373382,
+  68628,
+  110282,
+  376307,
+  565597,
+  36936,
+  509735,
+  309678,
+  501243,
+  82812,
+  308476,
+  210032,
+  382009,
+  360393,
+  88848,
+  566042,
+  85157,
+  32610
+ ],
+ "image_ids_sha256": "26be21b8f5a887745c014f143423a52a7de7164bdff81b64934acf1413d41070",
+ "audit": "research/audit/input72_newimage/audit__v2.json",
+ "audit_sha256": "7fd2d52cdcf50c34668aba908786e482ab278b12c277a280aafbb35ad8fd2b87",
+ "cells": [
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   14,
+   5
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "gate": {
+  "rule": "natural_surround_headroom_gate.assess: match unclipped RMS, one shared RGB headroom scale over S and CS for both textures",
+  "retry_budget": 64,
+  "min_fed_annulus_rms": 0.06,
+  "scale_safety": 0.999,
+  "pixel_bars": {
+   "min_native_rms": 0.03,
+   "max_clip_fraction": 0.005,
+   "rms_tolerance": 0.05,
+   "band_ratio": [
+    0.8,
+    1.25
+   ],
+   "rms_match": [
+    0.95,
+    1.05
+   ],
+   "max_coherence": 0.25,
+   "max_abs_corr": 0.25,
+   "min_pass_fraction": 0.9
+  },
+  "contrast": 0.12
+ },
+ "bars": {
+  "cell_pass_fraction": 0.9,
+  "min_images": 40,
+  "min_cells": 250,
+  "reconstruction": 1e-05
+ },
+ "lists": {
+  "shortlist": [
+   229,
+   173,
+   43,
+   621,
+   255,
+   554,
+   596,
+   135
+  ],
+  "control": [
+   229,
+   173,
+   43,
+   653,
+   484,
+   65,
+   331,
+   402
+  ]
+ },
+ "comparison": {
+  "swap": "input 72's 3x3 window at the final projection input, S and CS arms, both reciprocal directions, ctrl and C unchanged",
+  "gains": "all five SE gain vectors fixed to the matched control's natural values for all four arms",
+  "readout": "type-5 width at level 0, the cell's anchor; 672 post-ReLU6 contributions times the fixed width readout",
+  "orientation": "natural minus shuffle",
+  "zero_band": 0.05,
+  "bootstrap": {
+   "reps": 5000,
+   "seed": 20261206
+  }
+ },
+ "decision": "The shortlist passes only if the upper bound of each paired 95% image-bootstrap MAE difference is below 0: shortlist - control, shortlist - zero, shortlist - constant (direction-specific, image-weighted median fitted leaving out the entire scored image). All three must pass (intersection-union; no multiplicity correction). Otherwise it fails. MAE per cell is the mean of the two directions' absolute errors, then averaged within image and across images. Sign agreement (|x| < 0.05 is zero) and the largest misses are secondary.",
+ "smoke": "research/audit/input72_newimage/smoke__v1",
+ "smoke_sha256": "b6c65012bfefe7e66df66a5c0072c31471b32c87a7c6132d45f90e92df14eef1",
+ "parity": "research/audit/input72_newimage/parity__v1.json",
+ "parity_sha256": "e8c1cb71eda8092a896521022a0a780c8a69072113db727b88ae6e7cf153918c",
+ "code_sha256": {
+  "research/natural_surround_headroom_gate.py": "1edec758e78f93532042d68757fb9f43d3f57a9f67cc8cb142c1fb1c00a385ad",
+  "research/natural_surround_pixel_gate.py": "f2926ddd5078843ad585298db119b1a63ff33981fedae7666763d51003d5db90",
+  "research/natural_surround_controls.py": "41af3bc570e27b088599d3fde10c248a767ffba954530bdb27044727a0d2e680",
+  "research/natural_surround_width_channels.py": "2418378f4be24021313520f588f0682241efe8a971cec05f11ce2b72c5ef1927",
+  "research/input72_width_shortlist_eval.py": "5050454c551e67854625694891ba085c5eb91190483ad7357d58cd72dc942966",
+  "research/block89_transfer.py": "f66a8b8b94c989a367643b63c1d714daa81924be8d8314ee79ca3be90051ae33",
+  "research/block4_relu_interaction.py": "04425327167e06f306677e1d05bc89b7b58d7bd00ace02b4eadf14b6fdaade2a",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/spatial_trace_runner/measure.py": "2dfdffd2bbe52ee15df20960734b7e8fdd4e9c7d37a35049a89f6318b5364fb7",
+  "research/spatial_trace_runner/hooks.py": "d4cc02a5dfecbfd2d47a4a5df7eda337c1c650f7002f7d8c18a46fbeb7da9b1c",
+  "research/se_gain_runner/gains.py": "97599802251a264fff48af02ed174d6c47f60456af24a6e7df8a2b3a1ed0d109",
+  "research/spatial_trace_protocols/block89_transfer.toml": "7de6ea0a6af64fb135d929dd005547d31360fcd8c42877f710178e0cafd22f01",
+  "research/input72_newimage_test.py": "2e002658ed4936f7b4fd9af9067f07401106664873f32a8c8ad674d4d0576e4c"
+ },
+ "guide_sha256": "df9f62ab189cdf521894e9271c54be997c8474e88f11d9168428877b2026fe31",
+ "frozen_utc": "2026-12-01T10:32:01Z"
+}

@@ -1,0 +1,139 @@
+{
+ "label": "Tuning-only oracle ceiling: ground truth chooses each edit; NMS and one-to-one matching then run normally with class scores fixed. Held-out scoring is pending.",
+ "smoke": true,
+ "plan": "research/audit/input72_box_nms/plan__smoke_v1.json",
+ "plan_sha256": "a7014b751cf18754fd0fe536c52c5d0463397b3a09388888ffc9bd3ff63af292",
+ "script_sha256": "e23448f4c14c906a13a58b49d9de82fd292d551bcbf19a46fa4fc4e8811ca39c",
+ "protocol_sha256": "5bbac4db1ea55c1617766afd4a98fa6fe993df87c2856b4ab64beba9e6af8772",
+ "images": 2,
+ "plan_counts": {
+  "considered": 1309,
+  "matched": 109,
+  "borderline": 87,
+  "other_unmatched": 1113,
+  "no_better_option": 0,
+  "edits": 3,
+  "images": 2,
+  "edits_matched": 2,
+  "edits_borderline": 1
+ },
+ "verification": {
+  "unedited_checks_ok": true,
+  "baseline_postprocess_reproduced": true,
+  "matcher_equals_rome": true,
+  "zero_edit_identical": true,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_max_abs": 5.960464477539063e-08,
+  "census_boxes_reproduced_max_abs_px": 0.0,
+  "single_edit_joint_vs_isolated_max_abs_px": 0.0
+ },
+ "tolerances": {
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_max_abs": 1e-06,
+  "census_boxes_reproduced_max_abs_px": 0.001,
+  "single_edit_joint_vs_isolated_max_abs_px": 0.001
+ },
+ "summary": {
+  "images": 2,
+  "edited_images": 2,
+  "edits": 3,
+  "overlapping_window_images": 0,
+  "nms_entered": 3,
+  "nms_left": 3,
+  "nms_entered_person": 2,
+  "nms_left_person": 2,
+  "kept_boxes_moved": 118,
+  "cls_change_if_not_fixed_max_abs": 0.06982803344726562,
+  "target_iou": {
+   "iou_before": 0.6321483961887348,
+   "iou_isolated": 0.6365821932428283,
+   "iou_joint": 0.6365821932428283
+  },
+  "joint_vs_isolated_px": {
+   "max": 0.0,
+   "over_0_01": 0
+  },
+  "edits_by_kind": {
+   "matched": 2,
+   "borderline": 1
+  },
+  "0.5": {
+   "person_tp_before": 15,
+   "person_tp_after": 15,
+   "all_tp_before": 18,
+   "all_tp_after": 18,
+   "person_gained": 0,
+   "person_gained_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_lost": 0,
+   "person_lost_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_gained": 0,
+   "all_gained_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_lost": 0,
+   "all_lost_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_net": {
+    "total": 0.0,
+    "ci95": null
+   },
+   "all_net": {
+    "total": 0.0,
+    "ci95": null
+   },
+   "examples": []
+  },
+  "0.75": {
+   "person_tp_before": 7,
+   "person_tp_after": 7,
+   "all_tp_before": 8,
+   "all_tp_after": 8,
+   "person_gained": 0,
+   "person_gained_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_lost": 0,
+   "person_lost_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_gained": 0,
+   "all_gained_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_lost": 0,
+   "all_lost_by_cause": {
+    "box": 0,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_net": {
+    "total": 0.0,
+    "ci95": null
+   },
+   "all_net": {
+    "total": 0.0,
+    "ci95": null
+   },
+   "examples": []
+  }
+ }
+}

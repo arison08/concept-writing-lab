@@ -1,0 +1,128 @@
+/* Interior style for "How a Detector Decides" (EPUB 3, reflowable).
+   Restrained technical-book design: serif body, sans headings, navy accents matching the cover,
+   tables and code that survive a narrow phone screen. No embedded fonts. */
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "DejaVu Serif", serif;
+  line-height: 1.5;
+  color: #1b1d22;
+  margin: 0 4%;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  orphans: 2; widows: 2;
+}
+h1, h2, h3, h4, .label, .sans, th, figcaption, .tablecap, .titlepage, nav {
+  font-family: "Fira Sans", "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+}
+h1 { font-size: 1.6em; line-height: 1.2; color: #0e1f45; margin: 1.2em 0 0.3em; hyphens: none; -webkit-hyphens: none; }
+h1 .num { display: block; font-size: 0.55em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6a7ea8; margin-bottom: 0.3em; }
+h2 { font-size: 1.22em; line-height: 1.25; color: #0e1f45; margin: 1.6em 0 0.4em; padding-bottom: 0.15em; border-bottom: 1px solid #c9d2e3; page-break-after: avoid; break-after: avoid; hyphens: none; -webkit-hyphens: none; }
+h3 { font-size: 1.05em; line-height: 1.3; color: #22345e; margin: 1.3em 0 0.3em; page-break-after: avoid; break-after: avoid; }
+p { margin: 0.5em 0; }
+p.sub { color: #555c6b; font-style: italic; margin-top: 0; }
+a { color: #1f4f9a; text-decoration: none; border-bottom: 1px solid #b8c7e3; }
+strong, b { color: #101318; }
+ul, ol { margin: 0.4em 0 0.6em; padding-left: 1.4em; }
+li { margin: 0.2em 0; }
+
+/* Code, paths, and formula blocks */
+code { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.86em; background: #f2f4f8; padding: 0 0.15em; border-radius: 2px; }
+code.path { overflow-wrap: anywhere; word-break: normal; color: #2c3a55; hyphens: none; -webkit-hyphens: none; }
+pre {
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.78em; line-height: 1.4;
+  background: #f4f6fa; border-left: 3px solid #8fa3c8;
+  padding: 0.55em 0.7em; margin: 0.7em 0;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  page-break-inside: avoid; break-inside: avoid;
+  hyphens: none; -webkit-hyphens: none;
+}
+
+/* Tables: wrapped for horizontal scroll where the reader supports it; compact type otherwise. */
+div.table-wrap { overflow-x: auto; margin: 0.8em 0; max-width: 100%; }
+table { border-collapse: collapse; font-size: 0.8em; line-height: 1.3; width: 100%; }
+table.wide { font-size: 0.72em; }
+th, td { border: 1px solid #c9d2e3; padding: 0.3em 0.4em; text-align: left; vertical-align: top; overflow-wrap: break-word; hyphens: none; -webkit-hyphens: none; }
+th { background: #e9eef7; color: #0e1f45; font-weight: 600; }
+td.n, th.n { text-align: right; }
+td.n { white-space: nowrap; }
+table.wide td.n { white-space: normal; }
+p.tablecap, figcaption { font-size: 0.82em; color: #3c4658; margin: 0.9em 0 0.3em; }
+p.tablecap b, figcaption b { color: #0e1f45; }
+
+/* Figures */
+figure { margin: 1em 0; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figcaption { text-align: left; margin-top: 0.4em; }
+
+/* Recurring blocks */
+div.calc, div.qa, div.gap, div.links, div.next, div.added, div.note {
+  margin: 1em 0; padding: 0.2em 0.8em 0.5em; border-radius: 3px;
+}
+div.calc  { background: #f2f8f2; border-left: 4px solid #5e9a5e; }
+div.qa    { background: #f0f5fc; border-left: 4px solid #5d8ad0; }
+div.gap   { background: #fdf3f1; border-left: 4px solid #c9746a; }
+div.links { background: #f7f7f2; border-left: 4px solid #a3a39a; font-size: 0.9em; }
+div.next  { background: #fdf8ec; border-left: 4px solid #c9a24a; }
+div.note  { background: #f3f5f9; border-left: 4px solid #8fa3c8; font-size: 0.92em; }
+div.added { background: #f6f3fb; border-left: 4px solid #8d74b8; }
+div.added > p.addnote { font-family: "Fira Sans", Arial, sans-serif; font-size: 0.75em; letter-spacing: 0.04em; text-transform: uppercase; color: #6e5a96; margin: 0.4em 0 0.2em; }
+h3.calc  { color: #2f6b2f; }
+h3.qa    { color: #24518f; }
+h3.gap   { color: #8b2e24; }
+h3.links { color: #4d4d47; }
+h3.next  { color: #6b4a00; }
+p.key    { background: #fff6dc; padding: 0.3em 0.5em; }
+p.a      { margin-left: 1em; color: #1f3550; }
+p.q      { margin-top: 0.9em; }
+
+/* Evidence labels (same class names as the handbook). */
+.smoke, .disc, .tune, .valid, .fresh, .posthoc, .derived, .sealed {
+  font-family: "Fira Sans", Arial, "DejaVu Sans", sans-serif; font-size: 0.72em; font-weight: 700;
+  padding: 0 0.25em; border-radius: 2px; white-space: nowrap; letter-spacing: 0.02em;
+}
+.smoke   { color: #6f5f00; background: #fff3b8; }
+.disc, .tune { color: #55297d; background: #efe4f9; }
+.valid   { color: #174a6d; background: #dfecf8; }
+.fresh   { color: #1b5a1e; background: #dff2df; }
+.posthoc { color: #84380f; background: #fbe6d9; }
+.derived { color: #3f3f3f; background: #e9e9e9; }
+.sealed  { color: #ffffff; background: #8b1e1e; }
+
+/* Cover, title page, contents */
+body.cover { margin: 0; padding: 0; text-align: center; }
+body.cover div.cover-wrap { margin: 0; padding: 0; height: 100%; }
+body.cover img { max-width: 100%; max-height: 100%; height: auto; }
+div.titlepage { text-align: center; margin-top: 18%; }
+div.titlepage h1 { font-size: 2.1em; margin-bottom: 0.2em; }
+div.titlepage p.subtitle { font-size: 1.1em; color: #3c4b6c; margin: 0.2em 0 1.6em; }
+div.titlepage p.author { font-size: 1em; letter-spacing: 0.18em; text-transform: uppercase; color: #22345e; }
+div.titlepage p.edition { font-size: 0.8em; color: #5e6676; margin-top: 3em; }
+nav ol { list-style: none; padding-left: 0; }
+nav ol ol { padding-left: 1.2em; font-size: 0.92em; }
+nav li { margin: 0.25em 0; }
+nav a { border-bottom: none; }
+nav#landmarks { display: none; }
+
+/* Glossary */
+dl.glossary dt { font-family: "Fira Sans", Arial, sans-serif; font-weight: 700; color: #0e1f45; margin-top: 0.8em; }
+dl.glossary dd { margin: 0.15em 0 0 1em; }
+
+/* Narrow screens: shrink formula blocks, and turn wide tables into stacked cards.
+   build_epub.py copies each header cell's text into data-label on the cells below it. */
+@media screen and (max-width: 36em) {
+  pre { font-size: 0.7em; padding: 0.45em 0.5em; }
+  table.wide, table.wide tbody, table.wide tr, table.wide td { display: block; width: auto; }
+  table.wide tr.head { display: none; }
+  table.wide tr { border: 1px solid #c9d2e3; border-radius: 3px; margin: 0 0 0.6em; padding: 0.25em 0.45em; background: #fbfcfe; }
+  table.wide td { border: none; padding: 0.12em 0; text-align: left; white-space: normal; }
+  table.wide td.n { text-align: left; }
+  table.wide td::before { content: attr(data-label); display: block; font-family: "Fira Sans", Arial, sans-serif; font-size: 0.82em; font-weight: 600; color: #4b5a7a; }
+  table.wide td:first-child { font-weight: 600; }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Reading systems with a dark theme usually restyle text; keep blocks legible. */
+  pre, code { background: transparent; }
+}

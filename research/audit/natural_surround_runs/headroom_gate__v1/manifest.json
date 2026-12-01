@@ -1,0 +1,162 @@
+{
+ "image_ids": [
+  1993,
+  23937,
+  30675,
+  50145,
+  64718,
+  66926,
+  86755,
+  95155,
+  95843,
+  146489,
+  170670,
+  170955,
+  180135,
+  185409,
+  187513,
+  189436,
+  197528,
+  223182,
+  225757,
+  232538,
+  234757,
+  264441,
+  286507,
+  311392,
+  314182,
+  327601,
+  336309,
+  360943,
+  369503,
+  372819,
+  384670,
+  401446,
+  417632,
+  423971,
+  455937,
+  457884,
+  463618,
+  471087,
+  494759,
+  498463,
+  512648,
+  517056,
+  525083,
+  550797,
+  562561,
+  568147
+ ],
+ "provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "validation_images",
+  "exposure": "46 boundary-pilot validation images: cue validation, attenuation/dose/signed/phase-control edits, the long context sweep, and the visual pilot's evaluation, which measured these surround stimuli on them. The primary surround setting (angle 0, contrast 0.24) was selected from that evaluation report, so the setting is not independent of these images. No SE clamp, spatial trace or activation patch has been run on them. Not fresh.",
+  "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never computed and no shortlist_fresh record is read",
+  "role": "frozen patch test (disjoint from discovery)"
+ },
+ "cells": [
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   14,
+   5
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "exposure": "Boundary validation images, disjoint from control development. Block89 v1 measured and reported the identical natural arm and old shuffle. The redesigned shuffle is new on this group. Both reserved slices remain sealed. The prior pixel gate also used these images, with unscaled natural stimuli.",
+ "retry_budget": 64,
+ "tuning": "64 selected post hoc on the discovery subset; fixed before this pixel run",
+ "denominator": "all prespecified cells including natural-arm failures",
+ "detector_forwards": 0,
+ "config": {
+  "seed": 20261204,
+  "contrast": 0.12,
+  "band_px": [
+   24,
+   48
+  ],
+  "retry_budget": 16,
+  "projections": 5,
+  "projection_eps": 0.01,
+  "rms_match_steps": 4,
+  "bars": {
+   "min_native_rms": 0.03,
+   "max_clip_fraction": 0.005,
+   "rms_tolerance": 0.05,
+   "band_ratio": [
+    0.8,
+    1.25
+   ],
+   "rms_match": [
+    0.95,
+    1.05
+   ],
+   "max_coherence": 0.25,
+   "max_abs_corr": 0.25,
+   "min_pass_fraction": 0.9
+  },
+  "octaves_px": [
+   [
+    8,
+    16
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    24,
+    48
+   ],
+   [
+    32,
+    64
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "threads": 2
+ },
+ "hashes": {
+  "research/natural_surround_pixel_gate.py": "f2926ddd5078843ad585298db119b1a63ff33981fedae7666763d51003d5db90",
+  "research/natural_surround_controls.py": "41af3bc570e27b088599d3fde10c248a767ffba954530bdb27044727a0d2e680",
+  "research/spatial_trace_protocols/block89_transfer.toml": "7de6ea0a6af64fb135d929dd005547d31360fcd8c42877f710178e0cafd22f01",
+  "research/spatial_trace_protocols/input53_surround_trace.toml": "76c7599404286df6831f7a92dcb9e121dcb844a7efc420160c5c5bf101807bc8",
+  "research/block89_transfer.py": "f66a8b8b94c989a367643b63c1d714daa81924be8d8314ee79ca3be90051ae33",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/audit/natural_surround_runs/comparison__v3.md": "691360e2e8f4887a613ba9b7d38638c40be9d3e73c99a8919114ef20146f3ea6",
+  "research/natural_surround_headroom_gate.py": "1edec758e78f93532042d68757fb9f43d3f57a9f67cc8cb142c1fb1c00a385ad"
+ },
+ "min_fed_annulus_rms": 0.06,
+ "scale_safety_factor": 0.999,
+ "scale_rule": "Match unclipped surround RMS, then apply one shared RGB headroom cap over S and CS."
+}

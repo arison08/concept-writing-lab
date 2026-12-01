@@ -1,0 +1,20 @@
+{
+ "reference": "research/audit/input72_width_shortlist/eval__v2.json",
+ "reference_sha256": "9bc98053dbcc2f17a437515f43858476efe2bca45d94b8f1e7eb8c8697b11384",
+ "records": "research/audit/natural_surround_runs/headroom_width_channels__v1",
+ "results_identical": true,
+ "cells": 333,
+ "images": 46,
+ "reconstruction_max_abs": 1.8878696086410685e-06,
+ "decision_on_reference_records": {
+  "each_upper_below_zero": {
+   "shortlist-control": true,
+   "shortlist-zero": true,
+   "shortlist-constant": true
+  },
+  "pass": true
+ },
+ "scorer_sha256": "5050454c551e67854625694891ba085c5eb91190483ad7357d58cd72dc942966",
+ "script_sha256": "efe16f5e272e7d770041c65328efe68635940e2a38985150b565ac8855426bac",
+ "pass": true
+}

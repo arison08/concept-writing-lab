@@ -1,0 +1,229 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: ground truth chooses which anchors get a box replacement or a fixed +1.5 class-logit boost. Held-out scoring is pending.",
+ "smoke": true,
+ "protocol_sha256": "f3cd4b02fc71308c375e54d13fef310b9439ff1302a9317fad9dc0484697967b",
+ "script_sha256": "4393875fc0097fa84c88cb398d6c57e89de61fdacd004570466a1a264db2b4ab",
+ "census": "research/audit/rome_feasibility_tune_v1.json",
+ "census_sha256": "5f993d73e864bded6eb12873d29e6f1f6d04883b84a5ada9c2a2f9a197120149",
+ "planning_sha256": "40a9b90f5afa0555677c28c8299bf7ad2b266b842458e5d1d2152e3de7a3f098",
+ "reconciled": {
+  "counts": {
+   "fit": [
+    980,
+    738,
+    558,
+    180
+   ],
+   "check": [
+    677,
+    501,
+    391,
+    110
+   ],
+   "all": [
+    1657,
+    1239,
+    949,
+    290
+   ]
+  },
+  "usable_miss_stages": {
+   "nms_suppressed": 61,
+   "dropped_by_detection_cap": 79,
+   "dropped_by_per_class_topk": 128,
+   "in_final_output": 2,
+   "below_score_threshold": 20
+  }
+ },
+ "tuning_checks": {
+  "matches_independent_rebuild": true,
+  "size_500": true,
+  "unique": true,
+  "disjoint_from_heldout_500_1500": true,
+  "disjoint_from_reserve_1500_2500": true,
+  "person_images": 277,
+  "baseline_tune_n_images_matches": true,
+  "baseline_tune_person_images_matches": true,
+  "sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c"
+ },
+ "cohort_ids_sha256": "4daf98d7ad1b1a1478f65ab27eda8b75be53c6e36e3b1532c58067c561182b71",
+ "boost": 1.5,
+ "thresholds": [
+  0.5,
+  0.75
+ ],
+ "shared_anchor_rule": "per oracle: keep the highest decoded IoU per (image, anchor); ties to the lower annotation id",
+ "sealed": "tuning images only; final cohort read as IDs; [4000:5000] never read",
+ "images": [
+  323496,
+  479155
+ ],
+ "summary": {
+  "box": {
+   "candidates": 949,
+   "targets": 11,
+   "excluded_shared_anchor": 0,
+   "shared_anchor_groups": 37,
+   "target_images": 2,
+   "baseline_stage": {
+    "dropped_by_per_class_topk": 6,
+    "nms_suppressed": 1,
+    "in_final_output": 2,
+    "dropped_by_detection_cap": 2
+   }
+  },
+  "score": {
+   "candidates": 290,
+   "targets": 3,
+   "excluded_shared_anchor": 0,
+   "shared_anchor_groups": 2,
+   "target_images": 2,
+   "baseline_stage": {
+    "dropped_by_per_class_topk": 2,
+    "dropped_by_detection_cap": 1
+   }
+  }
+ },
+ "plan": {
+  "box": {
+   "candidates": 949,
+   "targets": [
+    {
+     "image_id": 479155,
+     "ann_id": 190767,
+     "category_id": 1,
+     "split": "fit",
+     "anchor": 839,
+     "decoded_iou": 0.31526505947113037,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 479155,
+     "ann_id": 1047236,
+     "category_id": 53,
+     "split": "fit",
+     "anchor": 988,
+     "decoded_iou": 0.29382869601249695,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 479155,
+     "ann_id": 1680533,
+     "category_id": 1,
+     "split": "fit",
+     "anchor": 99,
+     "decoded_iou": 0.40866535902023315,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 479155,
+     "ann_id": 2008007,
+     "category_id": 1,
+     "split": "fit",
+     "anchor": 118,
+     "decoded_iou": 0.4247846305370331,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 479155,
+     "ann_id": 2186456,
+     "category_id": 53,
+     "split": "fit",
+     "anchor": 761,
+     "decoded_iou": 0.1699512004852295,
+     "baseline_stage": "nms_suppressed"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 659662,
+     "category_id": 43,
+     "split": "check",
+     "anchor": 372,
+     "decoded_iou": 0.41980642080307007,
+     "baseline_stage": "in_final_output"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 1481972,
+     "category_id": 43,
+     "split": "check",
+     "anchor": 59,
+     "decoded_iou": 0.3439215421676636,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 1482351,
+     "category_id": 43,
+     "split": "check",
+     "anchor": 35,
+     "decoded_iou": 0.2084318995475769,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 1482621,
+     "category_id": 43,
+     "split": "check",
+     "anchor": 310,
+     "decoded_iou": 0.22194910049438477,
+     "baseline_stage": "dropped_by_detection_cap"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 2062100,
+     "category_id": 15,
+     "split": "check",
+     "anchor": 356,
+     "decoded_iou": 0.4559527635574341,
+     "baseline_stage": "in_final_output"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 2063189,
+     "category_id": 15,
+     "split": "check",
+     "anchor": 113,
+     "decoded_iou": 0.27897554636001587,
+     "baseline_stage": "dropped_by_detection_cap"
+    }
+   ],
+   "excluded": [],
+   "shared_anchor_groups": 37
+  },
+  "score": {
+   "candidates": 290,
+   "targets": [
+    {
+     "image_id": 479155,
+     "ann_id": 1047183,
+     "category_id": 53,
+     "split": "fit",
+     "anchor": 982,
+     "decoded_iou": 0.522491991519928,
+     "baseline_stage": "dropped_by_per_class_topk"
+    },
+    {
+     "image_id": 479155,
+     "ann_id": 1053043,
+     "category_id": 55,
+     "split": "fit",
+     "anchor": 688,
+     "decoded_iou": 0.5148334503173828,
+     "baseline_stage": "dropped_by_detection_cap"
+    },
+    {
+     "image_id": 323496,
+     "ann_id": 660040,
+     "category_id": 43,
+     "split": "check",
+     "anchor": 167,
+     "decoded_iou": 0.5548083782196045,
+     "baseline_stage": "dropped_by_per_class_topk"
+    }
+   ],
+   "excluded": [],
+   "shared_anchor_groups": 2
+  }
+ }
+}

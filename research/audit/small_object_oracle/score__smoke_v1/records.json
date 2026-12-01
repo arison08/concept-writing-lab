@@ -1,0 +1,197 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: ground truth chooses which anchors get a box replacement or a fixed +1.5 class-logit boost. Held-out scoring is pending.",
+ "images": [
+  {
+   "image_id": 323496,
+   "box": {
+    "targets": 6,
+    "0.5": {
+     "events": [
+      {
+       "ann_id": 659662,
+       "category": "target",
+       "class_id": 43,
+       "gained": true,
+       "cause": "geometry",
+       "detection": [
+        372,
+        43
+       ]
+      },
+      {
+       "ann_id": 2062100,
+       "category": "target",
+       "class_id": 15,
+       "gained": true,
+       "cause": "geometry",
+       "detection": [
+        356,
+        15
+       ]
+      }
+     ],
+     "tp_before": {
+      "non_small": 8,
+      "other_small": 1
+     },
+     "tp_after": {
+      "non_small": 8,
+      "other_small": 1,
+      "target": 2
+     },
+     "fp_before": 291,
+     "fp_after": 289,
+     "targets_matched_after": 2
+    },
+    "0.75": {
+     "events": [
+      {
+       "ann_id": 659662,
+       "category": "target",
+       "class_id": 43,
+       "gained": true,
+       "cause": "geometry",
+       "detection": [
+        372,
+        43
+       ]
+      },
+      {
+       "ann_id": 2062100,
+       "category": "target",
+       "class_id": 15,
+       "gained": true,
+       "cause": "geometry",
+       "detection": [
+        356,
+        15
+       ]
+      }
+     ],
+     "tp_before": {
+      "non_small": 5
+     },
+     "tp_after": {
+      "non_small": 5,
+      "target": 2
+     },
+     "fp_before": 295,
+     "fp_after": 293,
+     "targets_matched_after": 2
+    }
+   },
+   "score": {
+    "targets": 1,
+    "0.5": {
+     "events": [
+      {
+       "ann_id": 660040,
+       "category": "target",
+       "class_id": 43,
+       "gained": true,
+       "cause": "ranking",
+       "detection": [
+        167,
+        43
+       ]
+      }
+     ],
+     "tp_before": {
+      "non_small": 8,
+      "other_small": 1
+     },
+     "tp_after": {
+      "non_small": 8,
+      "other_small": 1,
+      "target": 1
+     },
+     "fp_before": 291,
+     "fp_after": 290,
+     "targets_matched_after": 1
+    },
+    "0.75": {
+     "events": [],
+     "tp_before": {
+      "non_small": 5
+     },
+     "tp_after": {
+      "non_small": 5
+     },
+     "fp_before": 295,
+     "fp_after": 295,
+     "targets_matched_after": 0
+    }
+   }
+  },
+  {
+   "image_id": 479155,
+   "box": {
+    "targets": 5,
+    "0.5": {
+     "events": [],
+     "tp_before": {
+      "non_small": 10
+     },
+     "tp_after": {
+      "non_small": 10
+     },
+     "fp_before": 290,
+     "fp_after": 290,
+     "targets_matched_after": 0
+    },
+    "0.75": {
+     "events": [],
+     "tp_before": {
+      "non_small": 5
+     },
+     "tp_after": {
+      "non_small": 5
+     },
+     "fp_before": 295,
+     "fp_after": 295,
+     "targets_matched_after": 0
+    }
+   },
+   "score": {
+    "targets": 2,
+    "0.5": {
+     "events": [
+      {
+       "ann_id": 1053043,
+       "category": "target",
+       "class_id": 55,
+       "gained": true,
+       "cause": "cap",
+       "detection": [
+        688,
+        55
+       ]
+      }
+     ],
+     "tp_before": {
+      "non_small": 10
+     },
+     "tp_after": {
+      "non_small": 10,
+      "target": 1
+     },
+     "fp_before": 290,
+     "fp_after": 289,
+     "targets_matched_after": 1
+    },
+    "0.75": {
+     "events": [],
+     "tp_before": {
+      "non_small": 5
+     },
+     "tp_after": {
+      "non_small": 5
+     },
+     "fp_before": 295,
+     "fp_after": 295,
+     "targets_matched_after": 0
+    }
+   }
+  }
+ ]
+}

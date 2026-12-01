@@ -1,0 +1,133 @@
+{
+ "label": "Tuning-only oracle ceiling: ground truth chooses each edit; NMS and one-to-one matching then run normally with class scores fixed. Held-out scoring is pending.",
+ "smoke": true,
+ "protocol_sha256": "5bbac4db1ea55c1617766afd4a98fa6fe993df87c2856b4ab64beba9e6af8772",
+ "script_sha256": "e23448f4c14c906a13a58b49d9de82fd292d551bcbf19a46fa4fc4e8811ca39c",
+ "census_frozen_sha256": "68226b81ad7c144ea458381eba8f7485502971b3866fad64689adb692a6d12e0",
+ "census_records_sha256": "49b067c6f4bea10b58cb0e4bb9992a5bdf285d5738f7e3cc5f182cbfb73502dc",
+ "tuning_checks": {
+  "matches_independent_rebuild": true,
+  "size_500": true,
+  "unique": true,
+  "disjoint_from_heldout_500_1500": true,
+  "disjoint_from_reserve_1500_2500": true,
+  "person_images": 277,
+  "baseline_tune_n_images_matches": true,
+  "baseline_tune_person_images_matches": true,
+  "sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c"
+ },
+ "cohort_ids_sha256": "4daf98d7ad1b1a1478f65ab27eda8b75be53c6e36e3b1532c58067c561182b71",
+ "borderline": [
+  0.4,
+  0.5
+ ],
+ "image_scope": "smoke images only",
+ "counts": {
+  "considered": 1309,
+  "matched": 109,
+  "borderline": 87,
+  "other_unmatched": 1113,
+  "no_better_option": 0,
+  "edits": 3,
+  "images": 2,
+  "edits_matched": 2,
+  "edits_borderline": 1
+ },
+ "edit_images": [
+  323496,
+  156071
+ ],
+ "edits": [
+  {
+   "index": 0,
+   "image_id": 323496,
+   "anchor": 269,
+   "rank": 2,
+   "band": "high",
+   "kind": "matched",
+   "ann_id": 519784,
+   "target_320": [
+    54.95680236816406,
+    0.16080401837825775,
+    78.70719909667969,
+    89.77688598632812
+   ],
+   "option": 7,
+   "candidate_id": "401446:S:+",
+   "bank_index": 62,
+   "sign": 1,
+   "amplitude": 0.44538124846162463,
+   "isolated_box": [
+    55.22254943847656,
+    1.1040725708007812,
+    81.60313415527344,
+    97.12400817871094
+   ],
+   "isolated_iou": [
+    0.8019237733942226,
+    0.8074548529932407
+   ]
+  },
+  {
+   "index": 15,
+   "image_id": 156071,
+   "anchor": 563,
+   "rank": 5,
+   "band": "mid",
+   "kind": "matched",
+   "ann_id": 1247026,
+   "target_320": [
+    209.8000030517578,
+    56.80666732788086,
+    229.7550048828125,
+    122.24666595458984
+   ],
+   "option": 4,
+   "candidate_id": "64718:CS:-",
+   "bank_index": 9,
+   "sign": -1,
+   "amplitude": 0.22208459050459292,
+   "isolated_box": [
+    206.73529052734375,
+    55.664031982421875,
+    227.89093017578125,
+    113.3740234375
+   ],
+   "isolated_iou": [
+    0.6781000206245361,
+    0.6806983738070933
+   ]
+  },
+  {
+   "index": 20,
+   "image_id": 156071,
+   "anchor": 539,
+   "rank": 54,
+   "band": "low",
+   "kind": "borderline",
+   "ann_id": 2021948,
+   "target_320": [
+    136.97500610351562,
+    66.42666625976562,
+    156.99000549316406,
+    111.45333099365234
+   ],
+   "option": 7,
+   "candidate_id": "197528:CS:+",
+   "bank_index": 33,
+   "sign": 1,
+   "amplitude": 0.5226230362290227,
+   "isolated_box": [
+    144.68287658691406,
+    61.386932373046875,
+    162.1745147705078,
+    107.63731384277344
+   ],
+   "isolated_iou": [
+    0.41642139454744564,
+    0.42159335292815087
+   ]
+  }
+ ],
+ "sealed": "tuning images only; final cohort read as IDs; [4000:5000] never read"
+}

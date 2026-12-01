@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About this edition</title>
+<link rel="stylesheet" href="epub.css">
+</head>
+<body>
+<h1>About this edition</h1>
+
+<p>This book collects the SSDLite research handbook into one offline volume. The five editable files in <code class="path">notes/handbook/</code> are the main text: Start Here and chapters 1–4, in order and in their original wording. Chapter 5 and the appendices add material from the concept guides (<code class="path">notes/concepts/</code>), <code class="path">notes/research_track.md</code>, and <code class="path">research/paper_notes.md</code> where it fills a gap. When the handbook already explains a topic, the book keeps the handbook's version and links to it.</p>
+
+<h2 id="about-sources">How to read the references</h2>
+<ul>
+<li><b>Links inside the book</b> are clickable: chapter cross-references, the glossary, and the exercise index.</li>
+<li><b>Papers and web pages</b> are clickable external links.</li>
+<li><b>Local scripts and results</b> appear as repository-relative paths in monospace, such as <code class="path">research/audit/shortlist_fresh_v1_summary.md</code>. The book does not contain those files. Use the path to find them in the <code>wsp-replication</code> repository.</li>
+<li>Blocks marked <span class="derived">[ADDED FOR THIS EDITION]</span> did not appear in the handbook HTML. Each one cites the saved result it was taken from.</li>
+</ul>
+
+<h2 id="about-evidence">Three kinds of evaluation</h2>
+<p>The book keeps the handbook's evidence labels. Three of them are easy to confuse:</p>
+<div class="table-wrap"><table>
+<tr><th>label</th><th>what was scored</th><th>examples in this book</th></tr>
+<tr><td><span class="disc">[DISCOVERY]</span> / <span class="tune">[TUNING]</span></td><td>The data used to choose the hypothesis, channels, cells, or constants. Read the numbers as description.</td><td>The 53+72 swap pilot; the cancellation discovery analysis; the reversal-channel nomination; every ROME edit and selector result.</td></tr>
+<tr><td><span class="valid">[FROZEN RE-SCORE]</span></td><td>An endpoint frozen on discovery, then scored once on an already-used slice: its saved records, or a replay of its saved pairs. No new images.</td><td>The cancellation comparison and the reversal-channel evaluation on [3000:3200].</td></tr>
+<tr><td><span class="fresh">[FRESH]</span></td><td>A registered slice scored once, with the manifest written before any image was read.</td><td>The corrected-shortlist test on [3000:3200]; the ROME oracle confirmation on [3200:4000].</td></tr>
+</table></div>
+<p>The Start Here legend defines the full set, including <span class="smoke">[SMOKE]</span>, <span class="valid">[VALIDATION]</span>, <span class="posthoc">[POST HOC]</span>, <span class="derived">[CHECKPOINT]</span> / <span class="derived">[RECOUNT]</span>, and <span class="sealed">[SEALED]</span> (<a href="../00-start-here.html#start-evidence-labels">Evidence labels</a>). The book uses [FROZEN RE-SCORE] for both the records-only cancellation test and the reversal-channel test, which replayed the saved [3000:3200] pairs.</p>
+
+<h2 id="about-state">State of the research</h2>
+<p>The handbook chapters describe the project up to the cancellation follow-up of 2026-11-30. Research continued in parallel while this book was assembled: reversal channels, an eight-channel shortlist, a frozen ReLU6 test, and orientation-cue experiments. The <a href="E-handoff.html#h-after">Research handoff</a> summarises them in a table, with each result's evidence type as STATUS describes it. <code class="path">notes/STATUS.md</code> remains the authoritative handoff. Read it before resuming.</p>
+
+<p>The slice [4000:5000] stays <span class="sealed">[SEALED]</span>. Nothing in this book reads it.</p>
+</body>
+</html>

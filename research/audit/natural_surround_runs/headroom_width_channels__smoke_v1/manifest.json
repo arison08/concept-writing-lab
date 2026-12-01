@@ -1,0 +1,163 @@
+{
+ "image_ids": [
+  2431,
+  3255
+ ],
+ "source": "research/audit/natural_surround_runs/headroom_width_routes__smoke_v1",
+ "source_hashes": {
+  "image_2431.json.gz": "40166ca45f1a44011001b011f60446d03a0cb482a68cd74404bf587f02ab5f59",
+  "image_3255.json.gz": "61d89b96347d16fee158ec435fb716ee561f199308795ab97f79b6ff9c0f5771"
+ },
+ "pixel_plan": {
+  "image_ids": [
+   1993,
+   23937,
+   30675,
+   50145,
+   64718,
+   66926,
+   86755,
+   95155,
+   95843,
+   146489,
+   170670,
+   170955,
+   180135,
+   185409,
+   187513,
+   189436,
+   197528,
+   223182,
+   225757,
+   232538,
+   234757,
+   264441,
+   286507,
+   311392,
+   314182,
+   327601,
+   336309,
+   360943,
+   369503,
+   372819,
+   384670,
+   401446,
+   417632,
+   423971,
+   455937,
+   457884,
+   463618,
+   471087,
+   494759,
+   498463,
+   512648,
+   517056,
+   525083,
+   550797,
+   562561,
+   568147
+  ],
+  "cells": [
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    14
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "accepted_cells": 333,
+  "pixel_result_sha256": "64ac22fa14bd8fa487952e067032ad7e375fa533674cf2bc6a4c8cb35f408280",
+  "code_sha256": {
+   "research/spatial_trace_runner/__init__.py": "54b32f1a6578c9354b0f55db165920e833e6b26e8924419a352984d33bae5644",
+   "research/spatial_trace_runner/analysis.py": "1420780fac3f57b359ffbc06b41f4fb108e3c8f0afd1c8ae3b774e1bd2417695",
+   "research/spatial_trace_runner/cli.py": "e879f776f6fa7d1b4c138e30fd6a174a759955e7d37e4a1616fe52052795a3c5",
+   "research/spatial_trace_runner/geometry.py": "b1c6eb1a8e9c4b990a6c82e4f7f940a3dfb909b453c550378785f2c5bf18ec7b",
+   "research/spatial_trace_runner/hooks.py": "d4cc02a5dfecbfd2d47a4a5df7eda337c1c650f7002f7d8c18a46fbeb7da9b1c",
+   "research/spatial_trace_runner/measure.py": "2dfdffd2bbe52ee15df20960734b7e8fdd4e9c7d37a35049a89f6318b5364fb7",
+   "research/spatial_trace_runner/report.py": "8772db655794f45774568510dda1a835d7ae1747f081fd7c56f8fa40cd3c418e",
+   "research/spatial_trace_runner/store.py": "67c593dd161c40b8cfb99b28adc4840610123caf49fb474c341bfd4da8fae9ec",
+   "research/spatial_trace_test.py": "d7a31f0d70cda78e5a8c67635d1977715ce235d2286db149e39765e47f84f10c",
+   "research/se_gain_runner/__init__.py": "250d8b06bba8326e4352eb239fd1ed1af1f0dd21b54e80a3aed086b45ec04a5e",
+   "research/se_gain_runner/analysis.py": "ce0abe9f35eec4420ad1d2b177c712a68319d42e2a5ac8a287926f137640ec1e",
+   "research/se_gain_runner/cli.py": "783b05f9c4e413d03894b6347d6ec0bdffc24ae4019384e94a1137550899e688",
+   "research/se_gain_runner/detector.py": "4518ee538ef25d58dc1eece9ad1c29601433b8b18408004c8a5df2605a9978aa",
+   "research/se_gain_runner/engine.py": "1ef4401f3c1a7863afffa8bd7418271257ecf097e26769485bb29347442ec059",
+   "research/se_gain_runner/gains.py": "97599802251a264fff48af02ed174d6c47f60456af24a6e7df8a2b3a1ed0d109",
+   "research/se_gain_runner/report.py": "8da93a2fa6b8f02e033ca3d6c2f752a9cde5c060ebab1840676d0d60049f13b6",
+   "research/se_gain_runner/store.py": "61a48530aa54f10f11bea1bc8a78b43d6e87d4d97a053ef60639c362e2403f28",
+   "research/se_gain_runner/toy.py": "ca4fb5eb45ad662f34961bd7bd2f46ac0b04805ad940fea9b0df73d581b6193d",
+   "research/se_gain_test.py": "5c02dcaeb0dab3956c8ec3a0750d0b716f443d6b814afb536edefa6aaf900be5",
+   "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+   "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+   "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+   "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+   "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+   "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+   "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+   "research/block89_transfer.py": "f66a8b8b94c989a367643b63c1d714daa81924be8d8314ee79ca3be90051ae33",
+   "research/spatial_trace_protocols/block89_transfer.toml": "7de6ea0a6af64fb135d929dd005547d31360fcd8c42877f710178e0cafd22f01",
+   "research/natural_surround_pixel_gate.py": "f2926ddd5078843ad585298db119b1a63ff33981fedae7666763d51003d5db90",
+   "research/natural_surround_controls.py": "41af3bc570e27b088599d3fde10c248a767ffba954530bdb27044727a0d2e680",
+   "research/spatial_trace_protocols/input53_surround_trace.toml": "76c7599404286df6831f7a92dcb9e121dcb844a7efc420160c5c5bf101807bc8",
+   "research/audit/natural_surround_runs/comparison__v3.md": "691360e2e8f4887a613ba9b7d38638c40be9d3e73c99a8919114ef20146f3ea6",
+   "research/natural_surround_headroom_gate.py": "1edec758e78f93532042d68757fb9f43d3f57a9f67cc8cb142c1fb1c00a385ad",
+   "research/natural_surround_headroom_detector.py": "067df1de437d9869b89537e71907df9c9dfbb28f0b2f0033bee1c162681f0770"
+  },
+  "exposure": "The original unscaled natural arm was measured and reported on these images. The redesigned shuffle and shared-headroom pair are evaluated here under a fixed pixel gate.",
+  "primary": "natural minus shuffled intact clamped x53 interaction",
+  "secondary": "intact full type-5 width, route, person margin and x72; reset contrast separately",
+  "bootstrap": {
+   "reps": 5000,
+   "seed": 20261201,
+   "unit": "image"
+  }
+ },
+ "script_sha256": "2418378f4be24021313520f588f0682241efe8a971cec05f11ce2b72c5ef1927",
+ "shortlist": [
+  229,
+  173,
+  43,
+  621,
+  255,
+  554,
+  596,
+  135
+ ],
+ "magnitude_control": [
+  229,
+  173,
+  43,
+  653,
+  484,
+  65,
+  331,
+  402
+ ],
+ "smoke": true
+}

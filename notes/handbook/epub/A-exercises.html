@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix A. Worked exercises and answers</title>
+<link rel="stylesheet" href="epub.css">
+</head>
+<body>
+<h1 data-num="Appendix A">Worked exercises and answers</h1>
+<p class="sub">Each chapter already ends with a calculation and two questions. This appendix indexes those and adds exercises from the concept guides (<code class="path">notes/concepts/08-worked-exercises.pdf</code>, <code class="path">notes/concepts/10–12</code>) and <code class="path">notes/research_track.md</code> §6, plus four new ones built from saved results. Try each one before reading the answer.</p>
+
+<h2 id="a-index">A.1 Exercises in the chapters</h2>
+<div class="table-wrap"><table>
+<tr><th>chapter</th><th>calculation by hand</th><th>questions with answers</th></tr>
+<tr><td>1. Detection</td><td><a href="../01-how-ssdlite-makes-a-detection.html#ch1-calc">Anchor 857's box and a bound on its score</a></td><td><a href="../01-how-ssdlite-makes-a-detection.html#ch1-qa">Anchor index and row; two ways to lose a usable box</a></td></tr>
+<tr><td>2. Channel 229</td><td><a href="../02-tracing-channel-229.html#ch2-calc">One discovery pair through ReLU6 and the readout</a></td><td><a href="../02-tracing-channel-229.html#ch2-qa">Exact zeros under ReLU6; which way 43 moved</a></td></tr>
+<tr><td>3. Testing</td><td><a href="../03-testing-the-explanation.html#ch3-calc">One fresh pair, three predictions</a></td><td><a href="../03-testing-the-explanation.html#ch3-qa">Image wins vs pair losses; why a fresh slice</a></td></tr>
+<tr><td>4. Oracle to repair</td><td><a href="../04-why-oracle-recovery-did-not-become-a-repair.html#ch4-calc">A +1.5 logit boost, and gross vs net</a></td><td><a href="../04-why-oracle-recovery-did-not-become-a-repair.html#ch4-qa">Oracle vs shared edit; boosts vs recall</a></td></tr>
+</table></div>
+
+<h2 id="a-gate">A.2 Gate, readout, and anchor type</h2>
+<p class="q" id="ex-a2-1"><b>Exercise 1. Gate and readout.</b> At cell A, z changes from −0.4 to −0.1. At cell B, it changes from −0.4 to +0.3. Predict the type-5 dh change with weight +0.863.</p>
+<p class="a"><b>Answer.</b> Cell A has a = 0 both times, so Δdh = 0. Cell B has Δa = 0.3, so Δdh = 0.2589. With the decoder clamp inactive, height is multiplied by exp(0.2589 / 5), about 1.053. The same 0.3 change above zero, say from 0.2 to 0.5, gives the same change for this anchor type. <i>(Concept guide 08.)</i></p>
+
+<p class="q" id="ex-a2-2"><b>Exercise 2. Compare two anchor types.</b> A patch increases the gated signal by 1. Type 5 has dw weight +1.165. Type 3 has dw weight about −0.060. What happens?</p>
+<p class="a"><b>Answer.</b> Type 5's encoded dw rises by 1.165 and type 3's falls by 0.060. The decoded widths multiply by about 1.262 and 0.988, assuming the clamp is inactive. The same signal can expand one anchor and slightly narrow another, because each uses its own weights. <i>(Concept guide 08; weights in <a href="../02-tracing-channel-229.html#s2-3">section 2.3</a>.)</i></p>
+
+<p class="q" id="ex-a2-3"><b>Exercise 3. Where does the gate open?</b> Channel 229's folded BatchNorm has scale 17.538 and shift +1.2323 (<a href="../02-tracing-channel-229.html#s2-2">section 2.2</a>). What filtered window value turns the gate on? If every value in the 3×3 window rises by the same amount u, how much does the gate rise?</p>
+<p class="a"><b>Answer.</b> The gate is positive when 17.538 × filtered + 1.2323 &gt; 0, that is, filtered &gt; −1.2323 / 17.538 = −0.0703. A uniform rise u changes the filtered value by u × (kernel sum) = 1.4535 u, so the gate rises by 17.538 × 1.4535 u = 25.49 u. <span class="derived">[CHECKPOINT]</span> arithmetic, not a saved run.</p>
+
+<p class="q" id="ex-a2-4"><b>Exercise 4. Diagnose a zero result.</b> You perturb a channel with large final readout weights, and the anchor barely moves. What should you inspect, in order?</p>
+<p class="a"><b>Answer.</b> Check that the perturbation landed at the intended channel and cell. Inspect the pre-ReLU6 change, then the post-ReLU6 change. A small pre-change can come from local kernel cancellation. A pre-change with no post-change can come from clipping. If the post-change is large, check the four readout weights for this anchor type, and verify the indexing and decoder. <i>(Concept guide 08; the in-place logging pitfall is in <a href="05-background-and-earlier-tests.html#s5-3">section 5.3</a>.)</i></p>
+
+<p class="q" id="ex-a2-5"><b>Exercise 5. Write two claims.</b> Write one claim about channel 229 you can defend now, and one stronger claim you would need to test.</p>
+<p class="a"><b>Answer.</b> <i>Defensible now:</i> in SSDLite's first regression head, a positive change in gated channel 229 strongly increases the width and height offsets of the tall, narrow anchor type 5. <i>Stronger claim to test:</i> channel 229 opens in response to a particular vertical cue, and that cue drives type-5 expansion on natural images. Testing it would mean comparing controlled cue changes and matched inactive neighbours, predicting gate opening on a fresh slice, and identifying examples where the rule fails. <i>(Concept guide 08.)</i></p>
+
+<h2 id="a-paths">A.3 Opposing paths and predictions</h2>
+<p class="q" id="ex-a3-1"><b>Exercise 6. Opposing versus reversing.</b> An anchor's contribution through 229 is +0.12 and the remainder is −0.30. What is the total? Does the remainder oppose 229? Does it reverse the final sign? What if the remainder were −0.04?</p>
+<p class="a"><b>Answer.</b> The total is −0.18. The remainder opposes 229 and is large enough to flip the sign. With −0.04 the remainder still opposes 229, but the total stays positive at +0.08. An opposing remainder is weaker evidence than a reversal, so compare the sign of the channel's part with the sign of the full change. <i>(research_track.md §6; concept guide 10.)</i></p>
+
+<p class="q" id="ex-a3-2"><b>Exercise 7. Three predictions for one pair.</b> For a validation pair, the real width change is +1.4. The shortlist predicts +0.3, the direction-only baseline +1.0, and the discovery-fitted residual constant is +0.8. Calculate the three absolute errors. Which models predict the right sign?</p>
+<p class="a"><b>Answer.</b> The raw shortlist error is 1.1 and the direction-only error is 0.4. The corrected shortlist predicts +1.1 and has error 0.3. All three get the sign right. One example shows how the metrics differ. The image-level comparison decides how well the prediction generalises. <i>(research_track.md §6; concept guide 12. The real fresh pair is in <a href="../03-testing-the-explanation.html#ch3-calc">chapter 3</a>.)</i></p>
+
+<p class="q" id="ex-a3-3"><b>Exercise 8. Bias versus individual prediction.</b> Suppose the corrected model reduces average residual bias to nearly zero, but its MAE equals the direction-only baseline. What claim about predicting individual boxes can you defend?</p>
+<p class="a"><b>Answer.</b> The correction removes systematic average bias in this sample. It shows no MAE advantage over the direction-only baseline for individual boxes. Keep the mechanistic claim about the three paths and narrow the predictive claim. On the actual fresh test the corrected model did beat direction-only, by −0.210 [−0.224, −0.198] (<a href="../03-testing-the-explanation.html#s3-6">section 3.6</a>). <i>(research_track.md §6.)</i></p>
+
+<h2 id="a-new">A.4 New exercises from saved results</h2>
+<p class="q" id="ex-a4-1"><b>Exercise 9. Boost a fresh target.</b> Fresh confirmation target in image 55167 (annotation 221742) had p_person = 0.0364 before the oracle boost <span class="fresh">[FRESH]</span>. Compute p after +1.5, and compare with the saved value in <code class="path">research/audit/rome_fresh_v1_summary.md</code>.</p>
+<p class="a"><b>Answer.</b> p′ = p e^δ / (1 − p + p e^δ). p e^1.5 = 0.0364 × 4.4817 = 0.1631. The denominator is 1 − 0.0364 + 0.1631 = 1.1267. So p′ = 0.1631 / 1.1267 = 0.145, matching the saved 0.145. It cleared the image's survival level, and the target was recovered.</p>
+
+<p class="q" id="ex-a4-2"><b>Exercise 10. Read the frozen cancellation result.</b> On [3000:3200], 302 reversals; cancellation flagged 165 and magnitude 133 of them <span class="valid">[FROZEN RE-SCORE]</span>. Compute both fractions and the difference. Why is this not a fresh-image result?</p>
+<p class="a"><b>Answer.</b> 165 / 302 = 0.546 and 133 / 302 = 0.440, a difference of +0.106, or +10.6 points. The saved interval is [+4.2, +17.1]. The rows came from a slice already scored for MAE and aggregate sign agreement, so the endpoint was new but the images were not. See <a href="../03-testing-the-explanation.html#table-3-1">Table 3.1</a>.</p>
+
+<p class="q" id="ex-a4-3"><b>Exercise 11. Cancellation ratio.</b> In the chapter 3 fresh pair, the contributions were c229 = −0.2896, c173 = +0.3035, and c43 = +0.2009. Compute S, Σ|c|, and r = |S| / Σ|c|. Would a 20% cancellation flag likely mark this pair?</p>
+<p class="a"><b>Answer.</b> S = +0.2148, Σ|c| = 0.7940, and r = 0.27. The three channels cancel heavily, so the pair is a plausible flag candidate. Whether it falls in the lowest 20% depends on the population's ranking, which the saved summary does not list per pair. Its sign was right, which shows the flag marks risk, not error.</p>
+
+<p class="q" id="ex-a4-4"><b>Exercise 12. Recovering the sign from five more channels.</b> In the frozen reversal-channel evaluation, adding the contributions of the frozen list [621, 255, 554, 596, 135] to S recovered the sign in 273 of 302 reversals. The magnitude-matched control list recovered it in 70 <span class="valid">[FROZEN RE-SCORE]</span>. Compute both fractions. What does the control rule out?</p>
+<p class="a"><b>Answer.</b> 273 / 302 = 0.904 and 70 / 302 = 0.232. The control consists of the five largest omitted channels regardless of reversal. Its low recovery rules out the idea that any large omitted channels would fix the sign. The list is reversal-specific. Source: <code class="path">research/audit/reversal_channels_eval_v1_summary.md</code>. The sign-recovery table there is labelled descriptive. The registered readout was the share of the remainder: 0.799 [0.731, 0.867].</p>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "label": "Tuning-only oracle control: ground truth chooses each edit, the chosen box replaces only its target box, class scores stay fixed, and normal NMS and matching are re-run. Held-out scoring is pending.",
+ "images": [
+  {
+   "image_id": 323496,
+   "edits": 1,
+   "nms_entered": [],
+   "nms_left": [],
+   "moved_boxes": 1,
+   "0.5": {
+    "events": [],
+    "tp_before": 6,
+    "tp_after": 6,
+    "tp_before_all": 9,
+    "tp_after_all": 9
+   },
+   "0.75": {
+    "events": [],
+    "tp_before": 4,
+    "tp_after": 4,
+    "tp_before_all": 5,
+    "tp_after_all": 5
+   }
+  },
+  {
+   "image_id": 156071,
+   "edits": 2,
+   "nms_entered": [],
+   "nms_left": [],
+   "moved_boxes": 2,
+   "0.5": {
+    "events": [],
+    "tp_before": 9,
+    "tp_after": 9,
+    "tp_before_all": 9,
+    "tp_after_all": 9
+   },
+   "0.75": {
+    "events": [],
+    "tp_before": 3,
+    "tp_after": 3,
+    "tp_before_all": 3,
+    "tp_after_all": 3
+   }
+  }
+ ]
+}

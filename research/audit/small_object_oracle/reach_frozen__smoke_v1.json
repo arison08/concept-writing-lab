@@ -1,0 +1,160 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: the dose grid's smallest recovering box-and-score correction versus what budget-matched edits of inputs 72 and 53 produce. Held-out scoring is pending.",
+ "smoke": true,
+ "protocol_sha256": "31d23db803471e2311a5fb10247b39988aa6a49273f66f96bed697543e16f4e1",
+ "script_sha256": "7af4232a9600863cc706c5189610dd6c6c616e5cfc1fc548c73db74aa2214074",
+ "dose_frozen_sha256": "e0aacd42d2eda76a05bbdf8068f270bfd205bbfbf7f2bcf207e47baaa8ad646f",
+ "dose_records_sha256": "6860a3de719a730d7f83dbbd835b61d850de51d73dcaa41dc1c2c10be5879f1f",
+ "tuning_checks": {
+  "matches_independent_rebuild": true,
+  "size_500": true,
+  "unique": true,
+  "disjoint_from_heldout_500_1500": true,
+  "disjoint_from_reserve_1500_2500": true,
+  "person_images": 277,
+  "baseline_tune_n_images_matches": true,
+  "baseline_tune_person_images_matches": true,
+  "sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c"
+ },
+ "cohort_ids_sha256": "4daf98d7ad1b1a1478f65ab27eda8b75be53c6e36e3b1532c58067c561182b71",
+ "budget_l2": 1.2240272910518066,
+ "budget_rule": "3 x 4 x quarter-strength RMS of the frozen bank: full-strength natural input-72 change over 9 positions",
+ "smallest_rule": "min alpha + delta/1.5 over settings recovering at IoU 0.50; ties to smaller alpha",
+ "arms": {
+  "input72": [
+   72
+  ],
+  "input53": [
+   53
+  ],
+  "both": [
+   72,
+   53
+  ]
+ },
+ "images": [
+  323496,
+  479155
+ ],
+ "targets": [
+  {
+   "image_id": 323496,
+   "ann_id": 660040,
+   "group": "usable_box",
+   "anchor": 167,
+   "category_id": 43,
+   "cell": [
+    1,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482621,
+   "group": "no_usable_box",
+   "anchor": 310,
+   "category_id": 43,
+   "cell": [
+    2,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 659662,
+   "group": "no_usable_box",
+   "anchor": 372,
+   "category_id": 43,
+   "cell": [
+    3,
+    2
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1053043,
+   "group": "usable_box",
+   "anchor": 688,
+   "category_id": 55,
+   "cell": [
+    5,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2186456,
+   "group": "no_usable_box",
+   "anchor": 761,
+   "category_id": 53,
+   "cell": [
+    6,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047236,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 53,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  }
+ ],
+ "n_targets": 6,
+ "setting_counts": {
+  "a0_d0": 0,
+  "a0_d0.25": 0,
+  "a0_d0.5": 1,
+  "a0_d1": 0,
+  "a0_d1.5": 1,
+  "a0.25_d0": 1,
+  "a0.25_d0.25": 0,
+  "a0.25_d0.5": 0,
+  "a0.25_d1": 0,
+  "a0.25_d1.5": 0,
+  "a0.5_d0": 0,
+  "a0.5_d0.25": 0,
+  "a0.5_d0.5": 0,
+  "a0.5_d1": 0,
+  "a0.5_d1.5": 1,
+  "a0.75_d0": 0,
+  "a0.75_d0.25": 2,
+  "a0.75_d0.5": 0,
+  "a0.75_d1": 0,
+  "a0.75_d1.5": 0,
+  "a1_d0": 0,
+  "a1_d0.25": 0,
+  "a1_d0.5": 0,
+  "a1_d1": 0,
+  "a1_d1.5": 0
+ },
+ "sealed": "tuning images only; final cohort read as IDs; [4000:5000] never read"
+}

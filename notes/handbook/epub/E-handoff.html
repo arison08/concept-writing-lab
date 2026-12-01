@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research handoff</title>
+<link rel="stylesheet" href="epub.css">
+</head>
+<body>
+<h1 data-num="Handoff">Research handoff</h1>
+<p class="sub">Where to pick up. This summarises <code class="path">notes/STATUS.md</code> as it stood when the book was built on 2026-11-30. Research continued in parallel while the book was assembled, so if STATUS says something newer, STATUS wins.</p>
+
+<h2 id="h-state">Where the project stands</h2>
+<ul>
+<li><b>Mechanism.</b> Channel 229 widens and heightens the type-5 anchor through a fixed readout (+1.1646 dw, +0.8630 dh). The joint 53+72 swap lowers 229, yet the box widens, because 173, 43, and others fall too and read out with the opposite sign (<a href="../02-tracing-channel-229.html#s2-7">§2.7</a>). A frozen test later confirmed the local ReLU6 rule under single-input swaps (below).</li>
+<li><b>Prediction.</b> Shortlist + constant beat direction-only on fresh images: −0.210 [−0.224, −0.198] <span class="fresh">[FRESH]</span> (<a href="../03-testing-the-explanation.html#s3-6">§3.6</a>). An eight-channel sum predicts far better on the same records, but that comparison is post hoc.</li>
+<li><b>Upstream cue.</b> Input 53 responds to inserted 32 px horizontal stripes across locations and backgrounds. On unmodified photos the evidence is a modest observational association, and edits to existing texture did not behave as a simple orientation-energy account predicts.</li>
+<li><b>Classification repair.</b> Recoverable under oracle targeting (28 of 29 fresh), but no deployable targeting gave a net gain on tuning. [4000:5000] stays <span class="sealed">[SEALED]</span> (<a href="../04-why-oracle-recovery-did-not-become-a-repair.html#s4-6">§4.6</a>).</li>
+</ul>
+
+<h2 id="h-after">Results after the handbook chapters</h2>
+<p>The handbook chapters stop at the cancellation follow-up (<a href="../03-testing-the-explanation.html#s3-8">§3.8</a>). The results below came later. The “evidence” column uses STATUS's own description, so the labels match the authoritative record. Every result after the reversal-channel nomination reuses images that were already exposed. None is a fresh-image test.</p>
+<div class="table-wrap"><table class="wide">
+<tr><th>result</th><th>evidence</th><th>headline</th><th>summary</th></tr>
+<tr><td>Reversal-channel nomination</td><td><span class="disc">[DISCOVERY]</span></td><td>[621, 255, 554, 596, 135] chosen in all 24 leave-one-image-out folds. Held-out share of the remainder 0.880.</td><td><code class="path">research/audit/reversal_channels_nomination_v1_summary.md</code></td></tr>
+<tr><td>Reversal-channel evaluation</td><td><span class="valid">[FROZEN RE-SCORE]</span>, replay of the saved [3000:3200] pairs</td><td>Share of the remainder 0.799 [0.731, 0.867], against −0.037 for the magnitude control. Sign recovered in 273 of 302 reversals (descriptive).</td><td><code class="path">research/audit/reversal_channels_eval_v1_summary.md</code></td></tr>
+<tr><td>Eight-channel shortlist, all pairs</td><td><span class="posthoc">[POST HOC]</span>, same records</td><td>MAE 1.105 → 0.369, sign agreement 80.0% → 95.3%. 0.421 below the corrected shortlist [−0.454, −0.388].</td><td><code class="path">research/audit/shortlist_extension_posthoc_v1_summary.md</code></td></tr>
+<tr><td>Channel-229 ReLU6 rule, 53-only and 72-only swaps</td><td>Frozen protocol on previously used images</td><td>Adding gate changes before ReLU6: MAE 0.0075 against 0.1254 for adding separate contributions. Ratio 0.060 [0.055, 0.066] met the frozen 0.15 bar.</td><td><code class="path">research/audit/channel229_hinge_v1_summary.md</code>, protocol <code class="path">research/channel229_causal_protocol.md</code></td></tr>
+<tr><td>Eight-channel single-swap transfer</td><td><span class="posthoc">[POST HOC]</span>, lists fixed from the joint swap</td><td>MAE 0.165–0.246 against 0.589–0.659 for the three channels, across four conditions.</td><td><code class="path">research/audit/shortlist_single_swap_transfer_v1_summary.md</code></td></tr>
+<tr><td>Synthetic orientation pilot</td><td>Pilot: discovery phases, then interleaved check phases</td><td>Input 53 prefers 32 px horizontal stripes (+0.499 against −0.302). Input 72 weakly prefers vertical stripes.</td><td><code class="path">research/audit/upstream_visual_tuning_v1_summary.md</code></td></tr>
+<tr><td>Orientation transfer</td><td>New gray locations; reused discovery backgrounds</td><td>Input 53's preference held at 4 of 4 locations and on 45 of 46 backgrounds: +0.394 [0.340, 0.448]. Input 72's natural-context difference was −0.006.</td><td><code class="path">research/audit/upstream_visual_transfer_v1_summary.md</code></td></tr>
+<tr><td>Natural orientation cue</td><td>Fit on discovery; <span class="valid">[VALIDATION]</span> on 46 previously used images. Observational.</td><td>Horizontal-vs-vertical spectral balance improved prediction of input 53 modestly: −0.0203 [−0.0352, −0.0050].</td><td><code class="path">research/audit/natural_orientation_cue_v1_summary.md</code></td></tr>
+<tr><td>Texture attenuation, then dose sweep and signed doses</td><td>Interventions on reused validation images. Selected subset for the doses.</td><td>No horizontal-specific drop at matched RMS. At the largest dose the contrast went opposite the removal hypothesis (+0.0334 [0.0067, 0.0620]).</td><td><code class="path">research/audit/natural_orientation_attenuation_v1_summary.md</code>, <code class="path">research/audit/natural_orientation_dose_v1_summary.md</code>, <code class="path">research/audit/natural_orientation_signed_v1_summary.md</code></td></tr>
+<tr><td>Multi-head readouts, phase control, classification trace</td><td>Exploratory, pointwise intervals</td><td>No vertical phase-specific suppression detected (−0.0002 [−0.0082, +0.0083]). The pooled phase finding did not hold in a 19/19 split.</td><td><code class="path">research/audit/natural_orientation_multihead_v1_summary.md</code>, <code class="path">research/audit/natural_orientation_phase_control_v1_summary.md</code>, <code class="path">research/audit/natural_phase_classification_trace_v1_summary.md</code></td></tr>
+</table></div>
+<p>STATUS reads the reversal-channel result this way: <i>“These five channels are recurring contributors to the omitted remainder rather than reversal-only channels; reversals occur when their usual push outweighs a small shortlist prediction. ‘Reversal-specific’ in the frozen verdict means only that the list beats the magnitude control.”</i></p>
+
+<h2 id="h-open">Open questions</h2>
+<ul>
+<li>Does the eight-channel prediction hold on images it has never seen? Every eight-channel result so far is post hoc on [3000:3200].</li>
+<li>Whether naturally occurring horizontal structure drives input 53. The inserted-stimulus response is robust, but the natural association is modest and texture edits did not follow it.</li>
+<li>Why the reversal-channel list explains narrowing-predicted reversals (0.909) better than widening-predicted ones (0.658).</li>
+<li>Whether any of these head-level effects change final detections or AP. No decoding, matching, or AP was computed for the orientation work.</li>
+<li>Whether any edit-targeting signal beats person score in net small-person recall. The selector records should first split lost matches by object size.</li>
+</ul>
+
+<h2 id="h-next">Candidate next steps</h2>
+<p class="key">STATUS names no next experiment as of this build. These candidates come from the open questions above and the experiment order in <code class="path">research/paper_notes.md</code>. Choose one and write it into STATUS before running anything.</p>
+<ol>
+<li><b>A truly fresh test of the eight-channel prediction.</b> Freeze the list, the constants if any, and one endpoint. Then score once on images outside every saved manifest. val2017 is used up (<a href="C-ledger.html#c-ledger">Appendix C</a>), so choose and scan another source first.</li>
+<li><b>A detection-level readout</b> for an intervention already characterised at the head. Decode, match, and count whether type-5 width changes alter final boxes.</li>
+<li><b>A redesigned natural-cue test</b> that changes existing directional texture without the common RGB headroom compression noted in STATUS (<a href="05-background-and-earlier-tests.html#s5-7">§5.7</a> has the design checklist).</li>
+</ol>
+
+<h2 id="h-rules">Working rules</h2>
+<ul>
+<li>Aryan normally launches experiments. Give exact commands, and interpret the saved artifacts.</li>
+<li>Commands intended for fish contain executable lines only. Run them from the repository root with <code>.venv/bin/python</code>.</li>
+<li>Inspect existing jobs and outputs before suggesting a rerun. Preserve history with fresh tags, since each tag can be written once.</li>
+<li>Choose hypotheses and thresholds on discovery. Freeze them in a manifest before scoring held-out or fresh data. Report image counts and resample whole images.</li>
+<li>Update <code class="path">notes/STATUS.md</code> with a run link, sample and split, effect size, and what the evidence supports whenever a result changes the interpretation.</li>
+<li>Never read [4000:5000] for fitting, tuning, or target selection.</li>
+</ul>
+
+<h2 id="h-commands">Reproduce the key results</h2>
+<p>From <code class="path">notes/REPRODUCIBILITY.md</code>. Run the discovery smoke for the fresh shortlist test first. It reads no fresh image.</p>
+<pre>
+cd ~/Repos/wsp-replication
+.venv/bin/python research/shortlist_fresh_test.py --discovery-smoke --tag discovery_smoke 2>&amp;1 | tee research/audit/shortlist_fresh_discovery_smoke_log.txt
+</pre>
+<pre>
+cd ~/Repos/wsp-replication
+systemd-inhibit --what=sleep:idle:handle-lid-switch --why="shortlist fresh test" .venv/bin/python research/shortlist_fresh_test.py --manifest research/audit/shortlist_fresh_manifest_v1.json --tag v1 2>&amp;1 | tee research/audit/shortlist_fresh_v1_log.txt
+</pre>
+<p>The tag <code>v1</code> already exists, so a rerun needs a new tag to preserve the original. The other tests list their step order in REPRODUCIBILITY and their options in each script's docstring:</p>
+<ul>
+<li><code class="path">research/cancellation_frozen_test.py</code>: <code>--discovery-check</code>, <code>--write-manifest</code>, <code>--manifest</code></li>
+<li><code class="path">research/reversal_channels.py</code>: <code>--extract-discovery</code>, <code>--nominate</code>, <code>--write-manifest</code>, <code>--manifest</code></li>
+<li><code class="path">research/channel229_hinge_fresh.py</code>, <code class="path">research/upstream_visual_tuning.py</code>, <code class="path">research/upstream_visual_transfer.py</code>: smoke tag first, then <code>v1</code></li>
+</ul>
+
+<h2 id="h-before">Before any new experiment</h2>
+<ol>
+<li>Read STATUS and check for running jobs and existing outputs with the same tag.</li>
+<li>Write the question, competing explanations, and the decision rule (<a href="05-background-and-earlier-tests.html#s5-7">§5.7</a>).</li>
+<li>Run a smoke test with its own tag. Check reconstruction errors (around 10⁻⁵ or better) and identity swaps.</li>
+<li>Pick the evaluation data, scan it against saved manifests, record its prior exposure, and freeze the manifest.</li>
+<li>Score once. Label the result <span class="disc">[DISCOVERY]</span>, <span class="valid">[FROZEN RE-SCORE]</span>, or <span class="fresh">[FRESH]</span> accordingly, and update STATUS.</li>
+</ol>
+</body>
+</html>

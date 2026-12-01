@@ -1,0 +1,2429 @@
+{
+ "protocol_path": "research/phase_protocols/two_grating_phase_grid.toml",
+ "protocol_sha256": "c389ad5cefa3cf9a54048ef634efa2852d365f98f5d41deb6e5644f8ed6a730c",
+ "protocol_id": "two_grating_phase_grid",
+ "frozen_utc": "2026-12-01T13:46:26+00:00",
+ "analyzer_code_sha256": {
+  "research/phase_tagging/__init__.py": "5dfb50f0fce2fa717d74c2725aa9bb9f6d667d46a9da36a5482d22c89a9f611a",
+  "research/phase_tagging/cli.py": "99071e96af96e0b30c1e7d9e256af192c98e1ea8c6a1b42c858332f56442f881",
+  "research/phase_tagging/grid.py": "563aeaf586a099ba7fb2823fd8d44422009b53a0befdc676cde6c8c8f92d2aaa",
+  "research/phase_tagging/proposal.py": "1c045abf3ec2dd897aba233a95630535d2f88006b731b412665518036363e15a",
+  "research/phase_tagging/protocol.py": "1581cd0760e69fbdba44eae5d33c2c3f431a846977c5cd3d03f9f3bc0ed380ae",
+  "research/phase_tagging/report.py": "1e18969ffb079b38ea0871f60c9bc96e1a924a0589fa9cc2db8ce81a3c51b2d5",
+  "research/phase_tagging/runs.py": "306a43ef07dc4ef6364d214fcb2cd016403a9750c0f4be14cb3c21e2075ef493",
+  "research/phase_tagging/stimulus.py": "6e8766716f683e468dd6e7590b4a9b98ab6765e37e8c5004633120620d5ee9a7",
+  "research/phase_tagging/toys.py": "926426d4c2e33fd16cdc4fb83a0de3051b2a357835770e953f055a81121f4fac",
+  "research/phase_tag.py": "12f511c9b48126f2b1bf473fc2ddb2c4dd197aa1710c6f971a4f2d80e264639f",
+  "research/phase_engine/stimuli.py": "ad4d87a2792b8ac46a20bbd076ae947aed41607c34b45ff784d55b09d1dc297c",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1"
+ },
+ "required_execution_device": "cuda",
+ "split": "discovery",
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "discovery_images",
+  "exposure": "46 boundary-pilot discovery images; two-grating stimuli shown at integer-eighth phases by two_grating_phase (smoke v1 and the frozen unseen evaluation). The A phases of this grid are never integer eighths, so every joint stimulus is new.",
+  "sealed": "[4000:5000] never computed or read"
+ },
+ "image_ids": [
+  2431,
+  3255,
+  30504,
+  41990,
+  42102,
+  45070,
+  55072,
+  60449,
+  67616,
+  76731,
+  109827,
+  109916,
+  128658,
+  133645,
+  136334,
+  136355,
+  168619,
+  173799,
+  181542,
+  187734,
+  214753,
+  233238,
+  263796,
+  263966,
+  289229,
+  290163,
+  311950,
+  325031,
+  331817,
+  347693,
+  357567,
+  367386,
+  426795,
+  459634,
+  474028,
+  476770,
+  499266,
+  512476,
+  519338,
+  523100,
+  545007,
+  545594,
+  551794,
+  560911,
+  579655,
+  581615
+ ],
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "contrasts": [
+  0.06,
+  0.12
+ ],
+ "pairs": [
+  {
+   "name": "sf",
+   "a": {
+    "angle": 90,
+    "period": 32
+   },
+   "b": {
+    "angle": 90,
+    "period": 16
+   }
+  },
+  {
+   "name": "ori",
+   "a": {
+    "angle": 90,
+    "period": 32
+   },
+   "b": {
+    "angle": 0,
+    "period": 32
+   }
+  }
+ ],
+ "phases": {
+  "phase_a8": [
+   0.3,
+   1.9,
+   3.5,
+   5.1,
+   6.7
+  ],
+  "rel8": [
+   0.0,
+   1.6,
+   3.2,
+   4.8,
+   6.4
+  ]
+ },
+ "expected_units_per_group": 184,
+ "grids": {
+  "sf | 0.06": {
+   "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 27.0\u00b0 every 72.0\u00b0; Cartesian",
+   "support": {
+    "dft_ok": true,
+    "families": {
+     "mean": {
+      "bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -5,
+        0
+       ],
+       [
+        0,
+        -5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "A first harmonic": {
+      "bins": [
+       [
+        1,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        -4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        -6,
+        0
+       ],
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        5
+       ],
+       [
+        1,
+        -5
+       ]
+      ]
+     },
+     "B first harmonic": {
+      "bins": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        0,
+        -4
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        -5,
+        -1
+       ],
+       [
+        -5,
+        1
+       ],
+       [
+        0,
+        -6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "A second harmonic": {
+      "bins": [
+       [
+        2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "B second harmonic": {
+      "bins": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        0,
+        -3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b11): second order": {
+      "bins": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -4,
+        -1
+       ],
+       [
+        -4,
+        1
+       ],
+       [
+        -1,
+        -4
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        1,
+        -4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+      "bins": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        -2,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        -1
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -2,
+        -4
+       ],
+       [
+        -2,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b12): third order": {
+      "bins": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -4,
+        -2
+       ],
+       [
+        -4,
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "toys": {
+    "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 27.0\u00b0 every 72.0\u00b0; Cartesian",
+    "alias_formula_max_abs": 1.0696389916286725e-14,
+    "affine": {
+     "energy": {
+      "total": 3.106139814307734e-32,
+      "mean": 2.1476738144642049e-32,
+      "A_only": 3.273772756667194e-33,
+      "B_only": 3.273772756667197e-33,
+      "mixed": 3.037114485100898e-33,
+      "mixed_pm1": 5.464479709059962e-34,
+      "mixed_other": 2.4906665141949018e-33
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        1.2257211334934303e-17,
+        1.1089849220965814e-17,
+        1.1089849220965814e-17,
+        1.2257211334934303e-17
+       ],
+       "family_only_abs": [
+        2.0243227097081318e-19,
+        2.392504057190209e-19,
+        2.39250405719021e-19,
+        2.02432270970813e-19
+       ],
+       "leakage_max_abs": 1.2437586625688993e-17,
+       "leakage_relative": null
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.7894132615162144e-17,
+        1.1991885638313477e-17,
+        1.1991885638313477e-17,
+        1.7894132615162144e-17
+       ],
+       "family_only_abs": [
+        1.4993598154537105e-19,
+        1.6930897002418003e-19,
+        1.6930897002417993e-19,
+        1.4993598154537108e-19
+       ],
+       "leakage_max_abs": 1.7764448356157487e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "hardswish": {
+     "energy": {
+      "total": 0.0025000000000000014,
+      "mean": 5.207714569623086e-35,
+      "A_only": 4.568305828086524e-34,
+      "B_only": 1.7592407077005208e-34,
+      "mixed": 0.0025000000000000014,
+      "mixed_pm1": 0.0025000000000000014,
+      "mixed_other": 0.0
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.02500000000000001,
+        0.025000000000000005,
+        0.025000000000000005,
+        0.02500000000000001
+       ],
+       "family_only_abs": [
+        0.025,
+        0.025,
+        0.025,
+        0.025
+       ],
+       "leakage_max_abs": 7.578665303397209e-18,
+       "leakage_relative": 3.0314661213588836e-16
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        4.1004107616799284e-18,
+        4.236704743275018e-18,
+        4.236704743275018e-18,
+        4.1004107616799284e-18
+       ],
+       "family_only_abs": [
+        6.673675390374937e-20,
+        3.683144608233808e-19,
+        1.3562686382664872e-19,
+        3.1140397714514622e-19
+       ],
+       "leakage_max_abs": 4.1509529665076934e-18,
+       "leakage_relative": null
+      }
+     }
+    },
+    "relu": {
+     "energy": {
+      "total": 0.026281030348575707,
+      "mean": 0.003353856893237803,
+      "A_only": 0.002329742712993085,
+      "B_only": 0.001417171295385231,
+      "mixed": 0.01918025944695959,
+      "mixed_pm1": 0.017698587256411272,
+      "mixed_other": 0.0014816721905483166
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.06712449385489638,
+        0.06590596295427004,
+        0.06590596295427004,
+        0.06712449385489638
+       ],
+       "family_only_abs": [
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616
+       ],
+       "leakage_max_abs": 0.0017225185124601352,
+       "leakage_relative": 0.025485364161909132
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        0.00912939001447259,
+        0.011251040997301372,
+        0.011251040997301372,
+        0.00912939001447259
+       ],
+       "family_only_abs": [
+        0.011838488074176482,
+        0.01183848807417648,
+        0.011838488074176482,
+        0.01183848807417648
+       ],
+       "leakage_max_abs": 0.009662928067338023,
+       "leakage_relative": 0.8162299110150688
+      }
+     }
+    }
+   }
+  },
+  "sf | 0.12": {
+   "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 27.0\u00b0 every 72.0\u00b0; Cartesian",
+   "support": {
+    "dft_ok": true,
+    "families": {
+     "mean": {
+      "bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -5,
+        0
+       ],
+       [
+        0,
+        -5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "A first harmonic": {
+      "bins": [
+       [
+        1,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        -4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        -6,
+        0
+       ],
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        5
+       ],
+       [
+        1,
+        -5
+       ]
+      ]
+     },
+     "B first harmonic": {
+      "bins": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        0,
+        -4
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        -5,
+        -1
+       ],
+       [
+        -5,
+        1
+       ],
+       [
+        0,
+        -6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "A second harmonic": {
+      "bins": [
+       [
+        2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "B second harmonic": {
+      "bins": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        0,
+        -3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b11): second order": {
+      "bins": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -4,
+        -1
+       ],
+       [
+        -4,
+        1
+       ],
+       [
+        -1,
+        -4
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        1,
+        -4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+      "bins": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        -2,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        -1
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -2,
+        -4
+       ],
+       [
+        -2,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b12): third order": {
+      "bins": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -4,
+        -2
+       ],
+       [
+        -4,
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "toys": {
+    "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 27.0\u00b0 every 72.0\u00b0; Cartesian",
+    "alias_formula_max_abs": 1.0696389916286725e-14,
+    "affine": {
+     "energy": {
+      "total": 3.106139814307734e-32,
+      "mean": 2.1476738144642049e-32,
+      "A_only": 3.273772756667194e-33,
+      "B_only": 3.273772756667197e-33,
+      "mixed": 3.037114485100898e-33,
+      "mixed_pm1": 5.464479709059962e-34,
+      "mixed_other": 2.4906665141949018e-33
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        1.2257211334934303e-17,
+        1.1089849220965814e-17,
+        1.1089849220965814e-17,
+        1.2257211334934303e-17
+       ],
+       "family_only_abs": [
+        2.0243227097081318e-19,
+        2.392504057190209e-19,
+        2.39250405719021e-19,
+        2.02432270970813e-19
+       ],
+       "leakage_max_abs": 1.2437586625688993e-17,
+       "leakage_relative": null
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.7894132615162144e-17,
+        1.1991885638313477e-17,
+        1.1991885638313477e-17,
+        1.7894132615162144e-17
+       ],
+       "family_only_abs": [
+        1.4993598154537105e-19,
+        1.6930897002418003e-19,
+        1.6930897002417993e-19,
+        1.4993598154537108e-19
+       ],
+       "leakage_max_abs": 1.7764448356157487e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "hardswish": {
+     "energy": {
+      "total": 0.0025000000000000014,
+      "mean": 5.207714569623086e-35,
+      "A_only": 4.568305828086524e-34,
+      "B_only": 1.7592407077005208e-34,
+      "mixed": 0.0025000000000000014,
+      "mixed_pm1": 0.0025000000000000014,
+      "mixed_other": 0.0
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.02500000000000001,
+        0.025000000000000005,
+        0.025000000000000005,
+        0.02500000000000001
+       ],
+       "family_only_abs": [
+        0.025,
+        0.025,
+        0.025,
+        0.025
+       ],
+       "leakage_max_abs": 7.578665303397209e-18,
+       "leakage_relative": 3.0314661213588836e-16
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        4.1004107616799284e-18,
+        4.236704743275018e-18,
+        4.236704743275018e-18,
+        4.1004107616799284e-18
+       ],
+       "family_only_abs": [
+        6.673675390374937e-20,
+        3.683144608233808e-19,
+        1.3562686382664872e-19,
+        3.1140397714514622e-19
+       ],
+       "leakage_max_abs": 4.1509529665076934e-18,
+       "leakage_relative": null
+      }
+     }
+    },
+    "relu": {
+     "energy": {
+      "total": 0.026281030348575707,
+      "mean": 0.003353856893237803,
+      "A_only": 0.002329742712993085,
+      "B_only": 0.001417171295385231,
+      "mixed": 0.01918025944695959,
+      "mixed_pm1": 0.017698587256411272,
+      "mixed_other": 0.0014816721905483166
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.06712449385489638,
+        0.06590596295427004,
+        0.06590596295427004,
+        0.06712449385489638
+       ],
+       "family_only_abs": [
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616
+       ],
+       "leakage_max_abs": 0.0017225185124601352,
+       "leakage_relative": 0.025485364161909132
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        0.00912939001447259,
+        0.011251040997301372,
+        0.011251040997301372,
+        0.00912939001447259
+       ],
+       "family_only_abs": [
+        0.011838488074176482,
+        0.01183848807417648,
+        0.011838488074176482,
+        0.01183848807417648
+       ],
+       "leakage_max_abs": 0.009662928067338023,
+       "leakage_relative": 0.8162299110150688
+      }
+     }
+    }
+   }
+  },
+  "ori | 0.06": {
+   "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 13.5\u00b0 every 72.0\u00b0; Cartesian",
+   "support": {
+    "dft_ok": true,
+    "families": {
+     "mean": {
+      "bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -5,
+        0
+       ],
+       [
+        0,
+        -5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "A first harmonic": {
+      "bins": [
+       [
+        1,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        -4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        -6,
+        0
+       ],
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        5
+       ],
+       [
+        1,
+        -5
+       ]
+      ]
+     },
+     "B first harmonic": {
+      "bins": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        0,
+        -4
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        -5,
+        -1
+       ],
+       [
+        -5,
+        1
+       ],
+       [
+        0,
+        -6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "A second harmonic": {
+      "bins": [
+       [
+        2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "B second harmonic": {
+      "bins": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        0,
+        -3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b11): second order": {
+      "bins": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -4,
+        -1
+       ],
+       [
+        -4,
+        1
+       ],
+       [
+        -1,
+        -4
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        1,
+        -4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+      "bins": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        -2,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        -1
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -2,
+        -4
+       ],
+       [
+        -2,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b12): third order": {
+      "bins": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -4,
+        -2
+       ],
+       [
+        -4,
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "toys": {
+    "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 13.5\u00b0 every 72.0\u00b0; Cartesian",
+    "alias_formula_max_abs": 1.553677691793345e-14,
+    "affine": {
+     "energy": {
+      "total": 1.0353799381025778e-32,
+      "mean": 1.7749370367472765e-34,
+      "A_only": 3.1554436208840474e-34,
+      "B_only": 3.0765575303619466e-33,
+      "mixed": 6.7842037849007e-33,
+      "mixed_pm1": 9.022749722353844e-34,
+      "mixed_other": 5.881928812665316e-33
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        5.898086579599021e-18,
+        2.0404657821616273e-17,
+        2.0404657821616273e-17,
+        5.898086579599021e-18
+       ],
+       "family_only_abs": [
+        2.0243227097081318e-19,
+        2.392504057190209e-19,
+        2.39250405719021e-19,
+        2.02432270970813e-19
+       ],
+       "leakage_max_abs": 2.0557464200113422e-17,
+       "leakage_relative": null
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.1991885638313462e-17,
+        6.537596930476315e-18,
+        6.537596930476315e-18,
+        1.1991885638313462e-17
+       ],
+       "family_only_abs": [
+        1.4993598154537105e-19,
+        1.6930897002418003e-19,
+        1.6930897002417993e-19,
+        1.4993598154537108e-19
+       ],
+       "leakage_max_abs": 1.2101438096148798e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "hardswish": {
+     "energy": {
+      "total": 0.002500000000000005,
+      "mean": 1.1124171358780674e-34,
+      "A_only": 1.9148558472070094e-34,
+      "B_only": 8.693479250093849e-34,
+      "mixed": 0.002500000000000005,
+      "mixed_pm1": 0.002500000000000005,
+      "mixed_other": 0.0
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.025000000000000026,
+        0.02500000000000002,
+        0.02500000000000002,
+        0.025000000000000026
+       ],
+       "family_only_abs": [
+        0.025,
+        0.025,
+        0.025,
+        0.025
+       ],
+       "leakage_max_abs": 2.6434032875318066e-17,
+       "leakage_relative": 1.0573613150127226e-15
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.2257315977066442e-17,
+        3.886400080904808e-18,
+        3.886400080904808e-18,
+        1.2257315977066442e-17
+       ],
+       "family_only_abs": [
+        6.673675390374937e-20,
+        3.683144608233808e-19,
+        1.3562686382664872e-19,
+        3.1140397714514622e-19
+       ],
+       "leakage_max_abs": 1.2323138005946526e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "relu": {
+     "energy": {
+      "total": 0.027802711606536065,
+      "mean": 0.0023325141583533542,
+      "A_only": 0.0023466840469876207,
+      "B_only": 0.003444832764702559,
+      "mixed": 0.01967868063649253,
+      "mixed_pm1": 0.018069900419514263,
+      "mixed_other": 0.0016087802169782658
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.06862424061632763,
+        0.06576977884704722,
+        0.06576977884704722,
+        0.06862424061632763
+       ],
+       "family_only_abs": [
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616
+       ],
+       "leakage_max_abs": 0.0018276472304602474,
+       "leakage_relative": 0.027040786436170187
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        0.010261628284979923,
+        0.013002417603324363,
+        0.013002417603324363,
+        0.010261628284979923
+       ],
+       "family_only_abs": [
+        0.011838488074176482,
+        0.01183848807417648,
+        0.011838488074176482,
+        0.01183848807417648
+       ],
+       "leakage_max_abs": 0.00845413944439275,
+       "leakage_relative": 0.7141232386620319
+      }
+     }
+    }
+   }
+  },
+  "ori | 0.12": {
+   "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 13.5\u00b0 every 72.0\u00b0; Cartesian",
+   "support": {
+    "dft_ok": true,
+    "families": {
+     "mean": {
+      "bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -5,
+        0
+       ],
+       [
+        0,
+        -5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "A first harmonic": {
+      "bins": [
+       [
+        1,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        -4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        -6,
+        0
+       ],
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        5
+       ],
+       [
+        1,
+        -5
+       ]
+      ]
+     },
+     "B first harmonic": {
+      "bins": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4",
+      "lowest_intruders": [
+       [
+        0,
+        -4
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        -5,
+        -1
+       ],
+       [
+        -5,
+        1
+       ],
+       [
+        0,
+        -6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "A second harmonic": {
+      "bins": [
+       [
+        2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "B second harmonic": {
+      "bins": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        0,
+        -2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 3 (adjacent)",
+      "lowest_intruders": [
+       [
+        0,
+        -3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b11): second order": {
+      "bins": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -1
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        1,
+        -1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 5",
+      "lowest_intruders": [
+       [
+        -4,
+        -1
+       ],
+       [
+        -4,
+        1
+       ],
+       [
+        -1,
+        -4
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        1,
+        -4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+      "bins": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        -2,
+        -1
+       ]
+      ],
+      "grid_bins": [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -3,
+        -1
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -2,
+        -4
+       ],
+       [
+        -2,
+        4
+       ]
+      ]
+     },
+     "mixed (\u00b11, \u00b12): third order": {
+      "bins": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        -2
+       ]
+      ],
+      "grid_bins": [
+       [
+        -1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "status": "resolved; nearest alias order 4 (adjacent)",
+      "lowest_intruders": [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -4,
+        -2
+       ],
+       [
+        -4,
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "toys": {
+    "grid": "A: 5 settings from 13.5\u00b0 every 72.0\u00b0; B: 5 settings from 13.5\u00b0 every 72.0\u00b0; Cartesian",
+    "alias_formula_max_abs": 1.553677691793345e-14,
+    "affine": {
+     "energy": {
+      "total": 1.0353799381025778e-32,
+      "mean": 1.7749370367472765e-34,
+      "A_only": 3.1554436208840474e-34,
+      "B_only": 3.0765575303619466e-33,
+      "mixed": 6.7842037849007e-33,
+      "mixed_pm1": 9.022749722353844e-34,
+      "mixed_other": 5.881928812665316e-33
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        5.898086579599021e-18,
+        2.0404657821616273e-17,
+        2.0404657821616273e-17,
+        5.898086579599021e-18
+       ],
+       "family_only_abs": [
+        2.0243227097081318e-19,
+        2.392504057190209e-19,
+        2.39250405719021e-19,
+        2.02432270970813e-19
+       ],
+       "leakage_max_abs": 2.0557464200113422e-17,
+       "leakage_relative": null
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.1991885638313462e-17,
+        6.537596930476315e-18,
+        6.537596930476315e-18,
+        1.1991885638313462e-17
+       ],
+       "family_only_abs": [
+        1.4993598154537105e-19,
+        1.6930897002418003e-19,
+        1.6930897002417993e-19,
+        1.4993598154537108e-19
+       ],
+       "leakage_max_abs": 1.2101438096148798e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "hardswish": {
+     "energy": {
+      "total": 0.002500000000000005,
+      "mean": 1.1124171358780674e-34,
+      "A_only": 1.9148558472070094e-34,
+      "B_only": 8.693479250093849e-34,
+      "mixed": 0.002500000000000005,
+      "mixed_pm1": 0.002500000000000005,
+      "mixed_other": 0.0
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.025000000000000026,
+        0.02500000000000002,
+        0.02500000000000002,
+        0.025000000000000026
+       ],
+       "family_only_abs": [
+        0.025,
+        0.025,
+        0.025,
+        0.025
+       ],
+       "leakage_max_abs": 2.6434032875318066e-17,
+       "leakage_relative": 1.0573613150127226e-15
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        1.2257315977066442e-17,
+        3.886400080904808e-18,
+        3.886400080904808e-18,
+        1.2257315977066442e-17
+       ],
+       "family_only_abs": [
+        6.673675390374937e-20,
+        3.683144608233808e-19,
+        1.3562686382664872e-19,
+        3.1140397714514622e-19
+       ],
+       "leakage_max_abs": 1.2323138005946526e-17,
+       "leakage_relative": null
+      }
+     }
+    },
+    "relu": {
+     "energy": {
+      "total": 0.027802711606536065,
+      "mean": 0.0023325141583533542,
+      "A_only": 0.0023466840469876207,
+      "B_only": 0.003444832764702559,
+      "mixed": 0.01967868063649253,
+      "mixed_pm1": 0.018069900419514263,
+      "mixed_other": 0.0016087802169782658
+     },
+     "families": {
+      "mixed (\u00b11, \u00b11): second order": {
+       "status": "resolved; nearest alias order 5",
+       "estimate_abs": [
+        0.06862424061632763,
+        0.06576977884704722,
+        0.06576977884704722,
+        0.06862424061632763
+       ],
+       "family_only_abs": [
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616,
+        0.06758853832799616
+       ],
+       "leakage_max_abs": 0.0018276472304602474,
+       "leakage_relative": 0.027040786436170187
+      },
+      "mixed (\u00b12, \u22131), (\u00b12, \u00b11): third order": {
+       "status": "resolved; nearest alias order 4 (adjacent)",
+       "estimate_abs": [
+        0.010261628284979923,
+        0.013002417603324363,
+        0.013002417603324363,
+        0.010261628284979923
+       ],
+       "family_only_abs": [
+        0.011838488074176482,
+        0.01183848807417648,
+        0.011838488074176482,
+        0.01183848807417648
+       ],
+       "leakage_max_abs": 0.00845413944439275,
+       "leakage_relative": 0.7141232386620319
+      }
+     }
+    }
+   }
+  }
+ },
+ "predictions": {
+  "P0": "every engine check passes; no unit excluded; shards cover exactly the frozen images",
+  "P1": "g229_post :: mixed (\u00b11, \u00b11): second order: engine explained share has 95% lower bound > 0 and point estimate < 0.8",
+  "P2": "f229_center :: mixed (\u00b11, \u00b11): second order: transmission explains >= 0.8 and transmission - engine has 95% lower bound > 0",
+  "P3": "z229_center :: mixed (\u00b11, \u00b11): second order: engine RMS <= 1e-3 x measured RMS",
+  "P4": "z229_center and f229_center :: mixed (\u00b11, \u00b11): second order: measured RMS ratio (0.06 / 0.12) within [0.15, 0.40] for each pair"
+ },
+ "bootstrap": {
+  "reps": 5000,
+  "seed": 20261202
+ },
+ "prior_exposure": [
+  {
+   "run": "research/audit/phase_runs/phase_block2__smoke_v1",
+   "phase_a8": [
+    0.0,
+    4.0
+   ],
+   "rel8": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "via_source": "research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1"
+  },
+  {
+   "run": "research/audit/phase_runs/phase_block2__v1",
+   "phase_a8": [
+    0.0,
+    4.0
+   ],
+   "rel8": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "via_source": "research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1"
+  },
+  {
+   "run": "research/audit/phase_runs/two_grating_phase__discovery__discovery_cuda_smoke_v1",
+   "phase_a8": [
+    0.0
+   ],
+   "rel8": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "via_source": null
+  },
+  {
+   "run": "research/audit/phase_runs/two_grating_phase__discovery__discovery_v1",
+   "phase_a8": [
+    0.0
+   ],
+   "rel8": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "via_source": null
+  },
+  {
+   "run": "research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1",
+   "phase_a8": [
+    0.0,
+    4.0
+   ],
+   "rel8": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "via_source": null
+  },
+  {
+   "run": "research/audit/phase_runs/two_grating_phase__discovery__unseen_v1",
+   "phase_a8": [
+    0.0,
+    4.0
+   ],
+   "rel8": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "via_source": null
+  }
+ ],
+ "note_checks": {
+  "affine_at_floor": true,
+  "hardswish_equals_ab_over_3": true,
+  "hardswish_mixed_0.025": true,
+  "hardswish_nothing_else": true,
+  "relu_rms_outside_0.0999": true
+ },
+ "gpu_evidence": {
+  "path": "research/audit/phase_tagging/gpu_equivalence__v1.json",
+  "sha256": "3898d1504d4bf4308fc1639feef7d4f40f99a3768794d433b6e09dd9a2573fd3"
+ },
+ "disclosure": "Written after the analyzer was run on the two-image CPU smoke of two_grating_phase (1 x 4 grid: mean and B-harmonic families only, no mixed harmonic observable). There the filter's interaction was >= 99.8% transmitted from z229 and the engine explained under 4%. P2 and P1 use that observation; the mixed harmonics themselves were never observed. A CUDA replay of the 2 x 4 unseen evaluation (two_grating_phase__discovery__unseen_cuda_v1) had been scored by then; its results were not read before this freeze."
+}

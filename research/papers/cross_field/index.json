@@ -1,0 +1,269 @@
+{
+ "papers": {
+  "path_features_lakshminarayanan2020": {
+   "title": "Neural Path Features and Neural Path Kernel: the role of gates",
+   "file": "path_features_lakshminarayanan2020.pdf",
+   "url": "https://arxiv.org/pdf/2006.10529",
+   "bytes": 1686753
+  },
+  "relu_duality_lakshminarayanan2021": {
+   "title": "Disentangling deep neural networks with rectified linear units using duality",
+   "file": "relu_duality_lakshminarayanan2021.pdf",
+   "url": "https://arxiv.org/pdf/2110.03403",
+   "bytes": 309974
+  },
+  "tropical_geometry_zhang2018": {
+   "title": "Tropical Geometry of Deep Neural Networks (Zhang, Naitzat, Lim)",
+   "file": "tropical_geometry_zhang2018.pdf",
+   "url": "https://arxiv.org/pdf/1805.07091",
+   "bytes": 1137936
+  },
+  "tropical_approach_charisopoulos2018": {
+   "title": "A Tropical Approach to Neural Networks with Piecewise Linear Activations",
+   "file": "tropical_approach_charisopoulos2018.pdf",
+   "url": "https://arxiv.org/pdf/1805.08749",
+   "bytes": 262327
+  },
+  "gated_linear_networks_saxe2022": {
+   "title": "The Neural Race Reduction: Dynamics of Abstraction in Gated Networks",
+   "file": "gated_linear_networks_saxe2022.pdf",
+   "url": "https://arxiv.org/pdf/2207.10430",
+   "bytes": 3530512
+  },
+  "high_order_epistasis_sailer2017": {
+   "title": "Detecting High-Order Epistasis in Nonlinear Genotype-Phenotype Maps (Sailer & Harms, Genetics 2017)",
+   "file": "high_order_epistasis_sailer2017.pdf",
+   "url": "https://www.biorxiv.org/content/10.1101/072256v1.full.pdf",
+   "bytes": 4180184
+  },
+  "global_epistasis_model_2018": {
+   "title": "Inferring the shape of global epistasis (Otwinowski, McCandlish, Plotkin, PNAS 2018)",
+   "file": "global_epistasis_model_2018.pdf",
+   "url": "https://www.biorxiv.org/content/10.1101/278630v1.full.pdf",
+   "bytes": 2535515
+  },
+  "global_specific_epistasis_2023": {
+   "title": "The simplicity of protein sequence-function relationships (bioRxiv 2023)",
+   "file": "global_specific_epistasis_2023.pdf",
+   "url": "https://www.biorxiv.org/content/10.1101/2023.09.02.556057v1.full.pdf",
+   "bytes": 3907912
+  },
+  "deep_coupling_scanning_elife34300": {
+   "title": "Coevolution-based inference of amino acid interactions underlying protein function (eLife 2018; double-mutant cycles)",
+   "file": "deep_coupling_scanning_elife34300.pdf",
+   "url": "https://cdn.elifesciences.org/articles/34300/elife-34300-v2.pdf",
+   "bytes": 13265646
+  },
+  "bicoherence_gravitational_waves_2024": {
+   "title": "Identifying noise transients from nonlinear couplings (bicoherence)",
+   "file": "bicoherence_gravitational_waves_2024.pdf",
+   "url": "https://arxiv.org/pdf/2401.17495",
+   "bytes": 1336294
+  },
+  "cross_bicoherence_neuro_2024": {
+   "title": "Detection of quadratic phase coupling by cross-bicoherence and spectral Granger causality (Sci Rep 2024)",
+   "file": "cross_bicoherence_neuro_2024.pdf",
+   "url": "https://www.nature.com/articles/s41598-024-59004-8.pdf",
+   "bytes": 5249133
+  },
+  "turbulence_triads_bispectrum": {
+   "title": "Identification of triadic phase coupling in wall-bounded turbulence",
+   "file": "turbulence_triads_bispectrum.pdf",
+   "url": "https://arxiv.org/pdf/2511.13566",
+   "bytes": 3236753
+  },
+  "controllability_metrics_pasqualetti2014": {
+   "title": "Controllability Metrics, Limitations and Algorithms for Complex Networks",
+   "file": "controllability_metrics_pasqualetti2014.pdf",
+   "url": "https://arxiv.org/pdf/1308.1201",
+   "bytes": 1110631
+  },
+  "actuator_placement_2019": {
+   "title": "Actuator Placement for Optimizing Network Performance under Controllability Constraints",
+   "file": "actuator_placement_2019.pdf",
+   "url": "https://arxiv.org/pdf/1903.08120",
+   "bytes": 612378
+  },
+  "nonlinear_min_energy_control_2026": {
+   "title": "Minimum-energy control of nonlinear control-affine systems",
+   "file": "nonlinear_min_energy_control_2026.pdf",
+   "url": "https://arxiv.org/pdf/2603.17933",
+   "bytes": 351883
+  },
+  "hybrid_zonotope_cnn_reachability_2025": {
+   "title": "Efficient Reachability Analysis for CNNs Using Hybrid Zonotopes",
+   "file": "hybrid_zonotope_cnn_reachability_2025.pdf",
+   "url": "https://arxiv.org/pdf/2503.10840",
+   "bytes": 558169
+  },
+  "polynomial_zonotopes_kochdumper2022": {
+   "title": "Open- and Closed-Loop NN Verification using Polynomial Zonotopes",
+   "file": "polynomial_zonotopes_kochdumper2022.pdf",
+   "url": "https://arxiv.org/pdf/2207.02715",
+   "bytes": 398087
+  },
+  "drug_synergy_reference_models_2019": {
+   "title": "Additive Dose Response Models: Defining Synergy (Frontiers in Pharmacology 2019)",
+   "file": "drug_synergy_reference_models_2019.pdf",
+   "url": "https://www.frontiersin.org/articles/10.3389/fphar.2019.01384/pdf",
+   "bytes": 6382204
+  },
+  "spex_sparse_interactions_2025": {
+   "title": "SPEX: Scaling Feature Interaction Explanations for LLMs",
+   "file": "spex_sparse_interactions_2025.pdf",
+   "url": "https://arxiv.org/pdf/2502.13870",
+   "bytes": 2598189
+  },
+  "epistatic_net_2021": {
+   "title": "Epistatic Net: spectral regularization with sparse epistasis (Nature Communications 2021)",
+   "file": "epistatic_net_2021.pdf",
+   "url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC8410946&blobtype=pdf",
+   "bytes": 15081573
+  },
+  "compressed_sensing_epistasis_2021": {
+   "title": "On the sparsity of fitness functions and implications for learning (Brookes, Aghazadeh, Listgarten, PNAS 2022)",
+   "file": "compressed_sensing_epistasis_2021.pdf",
+   "url": "https://escholarship.org/content/qt60c7m5gv/qt60c7m5gv.pdf",
+   "bytes": 1582081
+  },
+  "global_epistasis_dense_spectra_2023": {
+   "title": "Contrastive losses as generalized models of global epistasis",
+   "file": "global_epistasis_dense_spectra_2023.pdf",
+   "url": "https://arxiv.org/pdf/2305.03136",
+   "bytes": 2996726
+  },
+  "phase_harmonics_mallat2018": {
+   "title": "Phase Harmonic Correlations and Convolutional Neural Networks",
+   "file": "phase_harmonics_mallat2018.pdf",
+   "url": "https://arxiv.org/pdf/1810.12136",
+   "bytes": 1902027
+  },
+  "phase_collapse_guth2021": {
+   "title": "Phase Collapse in Neural Networks",
+   "file": "phase_collapse_guth2021.pdf",
+   "url": "https://arxiv.org/pdf/2110.05283",
+   "bytes": 1521081
+  },
+  "subunit_model_vintch2015": {
+   "title": "A Convolutional Subunit Model for Neuronal Responses in Macaque V1",
+   "file": "subunit_model_vintch2015.pdf",
+   "url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC4635132&blobtype=pdf",
+   "bytes": 1118751
+  },
+  "describing_functions_gelb_ch5": {
+   "title": "Gelb, Applied Optimal Estimation / describing functions, ch. 5 (MIT OCW)",
+   "file": "describing_functions_gelb_ch5.pdf",
+   "url": "https://ocw.mit.edu/courses/16-30-estimation-and-control-of-aerospace-systems-spring-2004/31381c04afcbfed96604672917330cf5_gelb_ch5_ocr.pdf",
+   "bytes": 1951262
+  },
+  "volterra_oscillators_berkeley1981": {
+   "title": "Volterra-series analysis of oscillators (Berkeley ERL M81/21)",
+   "file": "volterra_oscillators_berkeley1981.pdf",
+   "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1981/ERL-m-81-21.pdf",
+   "bytes": 2380560
+  },
+  "volterra_cnn_li2022": {
+   "title": "Toward Understanding CNNs from Volterra Convolution Perspective",
+   "file": "volterra_cnn_li2022.pdf",
+   "url": "https://arxiv.org/pdf/2110.09902",
+   "bytes": 4992983
+  },
+  "volterra_neural_networks_2019": {
+   "title": "Volterra Neural Networks (VNNs)",
+   "file": "volterra_neural_networks_2019.pdf",
+   "url": "https://arxiv.org/pdf/1910.09616",
+   "bytes": 4860241
+  },
+  "mean_dimension_nn_2022": {
+   "title": "The Mean Dimension of Neural Networks: what causes the interaction effects?",
+   "file": "mean_dimension_nn_2022.pdf",
+   "url": "https://arxiv.org/pdf/2207.04890",
+   "bytes": 1027197
+  },
+  "sobol_tensor_trains_2017": {
+   "title": "Sobol Tensor Trains for Global Sensitivity Analysis",
+   "file": "sobol_tensor_trains_2017.pdf",
+   "url": "https://arxiv.org/pdf/1712.00233",
+   "bytes": 1182941
+  },
+  "shapley_taylor_2020": {
+   "title": "The Shapley Taylor Interaction Index",
+   "file": "shapley_taylor_2020.pdf",
+   "url": "https://arxiv.org/pdf/1902.05622",
+   "bytes": 408047
+  },
+  "faith_shap_2022": {
+   "title": "Faith-Shap: The Faithful Shapley Interaction Index",
+   "file": "faith_shap_2022.pdf",
+   "url": "https://arxiv.org/pdf/2203.00870",
+   "bytes": 2312988
+  },
+  "pid_synergy_proca2022": {
+   "title": "Synergistic information supports modality integration and flexible learning",
+   "file": "pid_synergy_proca2022.pdf",
+   "url": "https://arxiv.org/pdf/2210.02996",
+   "bytes": 3134228
+  },
+  "distributed_alignment_search_2023": {
+   "title": "Finding Alignments Between Interpretable Causal Variables and Distributed Representations",
+   "file": "distributed_alignment_search_2023.pdf",
+   "url": "https://arxiv.org/pdf/2303.02536",
+   "bytes": 3209675
+  },
+  "nonlinear_representation_dilemma_2025": {
+   "title": "The Non-Linear Representation Dilemma",
+   "file": "nonlinear_representation_dilemma_2025.pdf",
+   "url": "https://arxiv.org/pdf/2507.08802",
+   "bytes": 2224904
+  },
+  "iou_net_2018": {
+   "title": "Acquisition of Localization Confidence for Accurate Object Detection (IoU-Net)",
+   "file": "iou_net_2018.pdf",
+   "url": "https://arxiv.org/pdf/1807.11590",
+   "bytes": 1622646
+  },
+  "nwd_tiny_objects_2021": {
+   "title": "A Normalized Gaussian Wasserstein Distance for Tiny Object Detection",
+   "file": "nwd_tiny_objects_2021.pdf",
+   "url": "https://arxiv.org/pdf/2110.13389",
+   "bytes": 8373479
+  },
+  "atss_2020": {
+   "title": "Bridging the Gap Between Anchor-based and Anchor-free Detection (ATSS)",
+   "file": "atss_2020.pdf",
+   "url": "https://arxiv.org/pdf/1912.02424",
+   "bytes": 1279408
+  },
+  "sahi_2022": {
+   "title": "Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection",
+   "file": "sahi_2022.pdf",
+   "url": "https://arxiv.org/pdf/2202.06934",
+   "bytes": 2183784
+  },
+  "editing_classifier_santurkar2021": {
+   "title": "Editing a classifier by rewriting its prediction rules",
+   "file": "editing_classifier_santurkar2021.pdf",
+   "url": "https://arxiv.org/pdf/2112.01008",
+   "bytes": 12082448
+  },
+  "unadversarial_examples_2021": {
+   "title": "Unadversarial Examples: Designing Objects for Robust Vision",
+   "file": "unadversarial_examples_2021.pdf",
+   "url": "https://arxiv.org/pdf/2012.12235",
+   "bytes": 4695972
+  },
+  "controversial_stimuli_2020": {
+   "title": "Controversial stimuli: pitting neural networks against each other",
+   "file": "controversial_stimuli_2020.pdf",
+   "url": "https://arxiv.org/pdf/1911.09288",
+   "bytes": 25895839
+  },
+  "deep_learning_theory_roberts_yaida": {
+   "title": "The Principles of Deep Learning Theory (book)",
+   "file": "deep_learning_theory_roberts_yaida.pdf",
+   "url": "https://arxiv.org/pdf/2106.10165",
+   "bytes": 4786010
+  }
+ },
+ "failed": []
+}

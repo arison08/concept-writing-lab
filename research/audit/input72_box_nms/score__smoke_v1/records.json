@@ -1,0 +1,111 @@
+{
+ "label": "Tuning-only oracle ceiling: ground truth chooses each edit; NMS and one-to-one matching then run normally with class scores fixed. Held-out scoring is pending.",
+ "images": [
+  {
+   "image_id": 323496,
+   "edits": 1,
+   "overlapping_windows": false,
+   "cls_change_if_not_fixed_max_abs": 0.06982803344726562,
+   "nms_entered": [
+    [
+     263,
+     1
+    ],
+    [
+     783,
+     43
+    ]
+   ],
+   "nms_left": [
+    [
+     155,
+     1
+    ],
+    [
+     390,
+     1
+    ]
+   ],
+   "moved_boxes": 79,
+   "0.5": {
+    "events": [],
+    "tp_before": 6,
+    "tp_after": 6,
+    "tp_before_all": 9,
+    "tp_after_all": 9
+   },
+   "0.75": {
+    "events": [],
+    "tp_before": 4,
+    "tp_after": 4,
+    "tp_before_all": 5,
+    "tp_after_all": 5
+   }
+  },
+  {
+   "image_id": 156071,
+   "edits": 2,
+   "overlapping_windows": false,
+   "cls_change_if_not_fixed_max_abs": 0.04367494583129883,
+   "nms_entered": [
+    [
+     642,
+     1
+    ]
+   ],
+   "nms_left": [
+    [
+     213,
+     62
+    ]
+   ],
+   "moved_boxes": 39,
+   "0.5": {
+    "events": [],
+    "tp_before": 9,
+    "tp_after": 9,
+    "tp_before_all": 9,
+    "tp_after_all": 9
+   },
+   "0.75": {
+    "events": [],
+    "tp_before": 3,
+    "tp_after": 3,
+    "tp_before_all": 3,
+    "tp_after_all": 3
+   }
+  }
+ ],
+ "edits": [
+  {
+   "image_id": 323496,
+   "anchor": 269,
+   "kind": "matched",
+   "band": "high",
+   "joint_vs_isolated_px": 0.0,
+   "iou_before": 0.8019237733942226,
+   "iou_isolated": 0.8074548529932407,
+   "iou_joint": 0.8074548529932407
+  },
+  {
+   "image_id": 156071,
+   "anchor": 563,
+   "kind": "matched",
+   "band": "mid",
+   "joint_vs_isolated_px": 0.0,
+   "iou_before": 0.6781000206245361,
+   "iou_isolated": 0.6806983738070933,
+   "iou_joint": 0.6806983738070933
+  },
+  {
+   "image_id": 156071,
+   "anchor": 539,
+   "kind": "borderline",
+   "band": "low",
+   "joint_vs_isolated_px": 0.0,
+   "iou_before": 0.41642139454744564,
+   "iou_isolated": 0.42159335292815087,
+   "iou_joint": 0.42159335292815087
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Insert: Table 3.1</title><link rel="stylesheet" href="epub.css"></head>
+<body>
+<!-- Inserted by build_epub.py after the bullet list in section 3.8. -->
+<div class="added">
+<p class="addnote">Added for this edition</p>
+<p class="tablecap" id="table-3-1"><b>Table 3.1.</b> Cancellation versus magnitude as a sign-error flag, into_active dw, 20% of pairs flagged. Sources: <code class="path">research/audit/cancellation_sign_errors_v1_summary.md</code> and <code class="path">research/audit/cancellation_frozen_v1_summary.md</code>.</p>
+<div class="table-wrap"><table class="wide">
+<tr><th>stage</th><th>population</th><th>errors counted</th><th class="n">caught by |S|</th><th class="n">caught by |S| / Σ|c|</th><th class="n">cancellation − magnitude</th></tr>
+<tr><td><span class="disc">[DISCOVERY]</span></td><td>all 1,762 pairs, 46 images</td><td>340 sign disagreements</td><td class="n">269 (79.1%)</td><td class="n">207 (60.9%)</td><td class="n">−18.2 pts [−24.5, −12.6]</td></tr>
+<tr><td><span class="disc">[DISCOVERY]</span> <span class="posthoc">[POST HOC]</span></td><td>1,477 nonzero predictions (|S| ≥ 0.05)</td><td>67 opposite-sign reversals</td><td class="n">32 (47.8%)</td><td class="n">43 (64.2%)</td><td class="n">+16.4 pts [−7.1, +32.2]</td></tr>
+<tr><td><span class="valid">[FROZEN RE-SCORE]</span></td><td>6,153 nonzero predictions, 193 images of [3000:3200]</td><td>302 reversals in 99 images</td><td class="n">133 (44.0%)</td><td class="n">165 (54.6%)</td><td class="n"><b>+10.6 pts [+4.2, +17.1]</b></td></tr>
+<tr><td><span class="valid">[FROZEN RE-SCORE]</span>, descriptive</td><td>all pairs</td><td>all sign errors</td><td class="n">80.0%</td><td class="n">56.8%</td><td class="n">not tested</td></tr>
+</table></div>
+<p>Intervals are 95% paired image bootstraps. The frozen row is the registered endpoint (<code class="path">research/audit/cancellation_frozen_manifest_v1.json</code>). The discovery nonzero subset was chosen post hoc, which is why the endpoint was frozen and re-scored. Magnitude wins on all sign errors because most of them are near-zero predictions where the head moved, and those have small |S| by construction.</p>
+</div>
+</body>
+</html>
