@@ -1,0 +1,1031 @@
+{
+ "protocol": "research/phase_protocols/phase_early_channels.toml",
+ "protocol_sha256": "27d79b2e2a2e6bc4200ae0075f886177db00220c63c990ad30b690dd6b5ee58f",
+ "script_sha256": "c3f4da43a8e837bfa65cec698bb1e915c258e5938d18c2e8d6875cc7ac030b0a",
+ "superpose_sha256": "d6eced0149e7125798c0fe1d3774beb995a444e24ae7cdd53fcde69050ffd244",
+ "code_sha256": {
+  "research/phase_engine/__init__.py": "e6253d7eb4aa729a3a431965d5fe849562088f5e3f3237e02c9d234deeae4a41",
+  "research/phase_engine/cli.py": "7b676ed5b1df03f17ed4407c17f052e8d5a4ff94db7bd80165461a23bc5afd6e",
+  "research/phase_engine/device.py": "de43355a816c94e1e9226bc428093d742db15c2d42fc32b9438a73f505d469db",
+  "research/phase_engine/engine.py": "5a5404ab12c89850343f6d87530115a70b313fabdbb9d311206d9cd47c69cd17",
+  "research/phase_engine/replay.py": "78a98e84a474de70d0e6f013e741702fecf2f1b1dc83d6db1b695283806528ea",
+  "research/phase_engine/runner.py": "a881def9349b629432a54757819a79097cd8a6dde75f0c6607d47c2dbd4b8a5b",
+  "research/phase_engine/score.py": "99a02c4ad4f0dceea81d0269cfa253c6b74fc493ebeb6482a9b1e92ebb629455",
+  "research/phase_engine/stimuli.py": "ad4d87a2792b8ac46a20bbd076ae947aed41607c34b45ff784d55b09d1dc297c",
+  "research/phase_engine/store.py": "0f49ee1c71b6cef1a303a3852752ba05ad4c23497865b42235ce1f5df8df8aae",
+  "research/phase_engine/taps.py": "beac14b7c62f9e35c55a21ff6d24f12b27bcd02323d2671cda9491e839708c15",
+  "research/phase_test.py": "9d211c40fe4c905c272a8ef1a33beb9841badcd05eea8b36945cb079fd145396",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+  "research/shared_exec/hooks.py": "0832d7af3fe1147247c178a7189dee2a234df8bbd922f265e1866d2a1c51f7be",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+  "research/upstream_visual_tuning.py": "7fc1e346793b38f89adb6cb8fffb954ce943587e41c005e9c720bc8e0e90b713"
+ },
+ "search_sha256": "69632fe583de875a6e2c88f8f7ad8529e038b11a683800b7a74291f3fe9f6b3b",
+ "frozen": "research/audit/phase_runs/phase_early_channels__frozen__v1.json",
+ "frozen_sha256": "9e09ec93fef26c14013ca54591980049d19696d8bb0c3e426ab844092600bc22",
+ "stage": "measure_new",
+ "selection_sha256": "3354d78b8696cbd62b370b07aec68e550d0e144969d3a223d76ce11547a80e30",
+ "source": "research/audit/phase_runs/phase_early_channels__validation__new_v1",
+ "source_manifest_sha256": "85b529b96a6b84448dc0eecc9cd3658f07a69ff6301d65f2a45299b1353a6d34",
+ "source_digest": "edd20fb0af27e5cac8f15d662d04b68dbf34077075552a19860bb199e3248aaf",
+ "labels": {
+  "stem": {
+   "empty": [],
+   "full": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "single_00": [
+    0
+   ],
+   "single_01": [
+    1
+   ],
+   "single_02": [
+    2
+   ],
+   "single_03": [
+    3
+   ],
+   "single_04": [
+    4
+   ],
+   "single_05": [
+    5
+   ],
+   "single_06": [
+    6
+   ],
+   "single_07": [
+    7
+   ],
+   "single_08": [
+    8
+   ],
+   "single_09": [
+    9
+   ],
+   "single_10": [
+    10
+   ],
+   "single_11": [
+    11
+   ],
+   "single_12": [
+    12
+   ],
+   "single_13": [
+    13
+   ],
+   "single_14": [
+    14
+   ],
+   "single_15": [
+    15
+   ],
+   "random_2_00": [
+    0,
+    15
+   ],
+   "random_2_01": [
+    1,
+    11
+   ],
+   "random_2_02": [
+    14,
+    15
+   ],
+   "random_2_03": [
+    0,
+    12
+   ],
+   "random_2_04": [
+    2,
+    14
+   ],
+   "random_2_05": [
+    3,
+    4
+   ],
+   "random_2_06": [
+    6,
+    15
+   ],
+   "random_2_07": [
+    3,
+    15
+   ],
+   "random_2_08": [
+    12,
+    15
+   ],
+   "random_2_09": [
+    2,
+    6
+   ],
+   "random_2_10": [
+    4,
+    15
+   ],
+   "random_2_11": [
+    9,
+    10
+   ],
+   "random_2_12": [
+    4,
+    9
+   ],
+   "random_2_13": [
+    4,
+    11
+   ],
+   "random_2_14": [
+    5,
+    8
+   ],
+   "random_2_15": [
+    3,
+    8
+   ],
+   "random_4_00": [
+    1,
+    4,
+    9,
+    12
+   ],
+   "random_4_01": [
+    1,
+    3,
+    4,
+    13
+   ],
+   "random_4_02": [
+    9,
+    12,
+    13,
+    15
+   ],
+   "random_4_03": [
+    8,
+    9,
+    12,
+    15
+   ],
+   "random_4_04": [
+    2,
+    5,
+    9,
+    10
+   ],
+   "random_4_05": [
+    3,
+    6,
+    9,
+    14
+   ],
+   "random_4_06": [
+    1,
+    2,
+    3,
+    13
+   ],
+   "random_4_07": [
+    1,
+    4,
+    6,
+    10
+   ],
+   "random_4_08": [
+    4,
+    5,
+    8,
+    12
+   ],
+   "random_4_09": [
+    4,
+    9,
+    12,
+    14
+   ],
+   "random_4_10": [
+    0,
+    2,
+    4,
+    14
+   ],
+   "random_4_11": [
+    1,
+    3,
+    5,
+    12
+   ],
+   "random_4_12": [
+    1,
+    4,
+    8,
+    10
+   ],
+   "random_4_13": [
+    2,
+    3,
+    12,
+    15
+   ],
+   "random_4_14": [
+    2,
+    6,
+    7,
+    15
+   ],
+   "random_4_15": [
+    0,
+    6,
+    7,
+    8
+   ],
+   "random_8_00": [
+    3,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "random_8_01": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    12,
+    13,
+    14
+   ],
+   "random_8_02": [
+    0,
+    1,
+    3,
+    8,
+    10,
+    11,
+    12,
+    14
+   ],
+   "random_8_03": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    9,
+    11,
+    15
+   ],
+   "random_8_04": [
+    0,
+    4,
+    6,
+    8,
+    9,
+    11,
+    13,
+    14
+   ],
+   "random_8_05": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    8,
+    11,
+    15
+   ],
+   "random_8_06": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14
+   ],
+   "random_8_07": [
+    0,
+    1,
+    2,
+    5,
+    8,
+    10,
+    14,
+    15
+   ],
+   "random_8_08": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    11,
+    13
+   ],
+   "random_8_09": [
+    1,
+    6,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15
+   ],
+   "random_8_10": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10
+   ],
+   "random_8_11": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    10,
+    12,
+    15
+   ],
+   "random_8_12": [
+    0,
+    4,
+    7,
+    8,
+    10,
+    13,
+    14,
+    15
+   ],
+   "random_8_13": [
+    0,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    14
+   ],
+   "random_8_14": [
+    0,
+    1,
+    2,
+    6,
+    10,
+    12,
+    13,
+    15
+   ],
+   "random_8_15": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+   ],
+   "ranked_1": [
+    15
+   ],
+   "magnitude_1": [
+    15
+   ],
+   "ranked_2": [
+    3,
+    15
+   ],
+   "magnitude_2": [
+    5,
+    15
+   ],
+   "ranked_4": [
+    1,
+    3,
+    14,
+    15
+   ],
+   "magnitude_4": [
+    1,
+    5,
+    14,
+    15
+   ],
+   "ranked_8": [
+    1,
+    3,
+    7,
+    8,
+    12,
+    13,
+    14,
+    15
+   ],
+   "magnitude_8": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    9,
+    14,
+    15
+   ],
+   "pruned_8": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    9,
+    14,
+    15
+   ],
+   "pruned_4": [
+    5,
+    6,
+    14,
+    15
+   ],
+   "pruned_2": [
+    14,
+    15
+   ],
+   "pruned_1": [
+    15
+   ]
+  },
+  "block1": {
+   "empty": [],
+   "full": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "single_00": [
+    0
+   ],
+   "single_01": [
+    1
+   ],
+   "single_02": [
+    2
+   ],
+   "single_03": [
+    3
+   ],
+   "single_04": [
+    4
+   ],
+   "single_05": [
+    5
+   ],
+   "single_06": [
+    6
+   ],
+   "single_07": [
+    7
+   ],
+   "single_08": [
+    8
+   ],
+   "single_09": [
+    9
+   ],
+   "single_10": [
+    10
+   ],
+   "single_11": [
+    11
+   ],
+   "single_12": [
+    12
+   ],
+   "single_13": [
+    13
+   ],
+   "single_14": [
+    14
+   ],
+   "single_15": [
+    15
+   ],
+   "random_2_00": [
+    0,
+    12
+   ],
+   "random_2_01": [
+    8,
+    11
+   ],
+   "random_2_02": [
+    11,
+    14
+   ],
+   "random_2_03": [
+    0,
+    4
+   ],
+   "random_2_04": [
+    3,
+    6
+   ],
+   "random_2_05": [
+    4,
+    11
+   ],
+   "random_2_06": [
+    3,
+    15
+   ],
+   "random_2_07": [
+    11,
+    13
+   ],
+   "random_2_08": [
+    1,
+    6
+   ],
+   "random_2_09": [
+    1,
+    13
+   ],
+   "random_2_10": [
+    2,
+    5
+   ],
+   "random_2_11": [
+    4,
+    14
+   ],
+   "random_2_12": [
+    7,
+    8
+   ],
+   "random_2_13": [
+    2,
+    11
+   ],
+   "random_2_14": [
+    6,
+    12
+   ],
+   "random_2_15": [
+    7,
+    10
+   ],
+   "random_4_00": [
+    3,
+    4,
+    14,
+    15
+   ],
+   "random_4_01": [
+    2,
+    4,
+    5,
+    15
+   ],
+   "random_4_02": [
+    2,
+    4,
+    7,
+    15
+   ],
+   "random_4_03": [
+    1,
+    2,
+    11,
+    14
+   ],
+   "random_4_04": [
+    2,
+    7,
+    8,
+    14
+   ],
+   "random_4_05": [
+    0,
+    1,
+    10,
+    12
+   ],
+   "random_4_06": [
+    2,
+    5,
+    10,
+    14
+   ],
+   "random_4_07": [
+    0,
+    2,
+    8,
+    12
+   ],
+   "random_4_08": [
+    1,
+    4,
+    6,
+    8
+   ],
+   "random_4_09": [
+    1,
+    4,
+    6,
+    12
+   ],
+   "random_4_10": [
+    0,
+    5,
+    6,
+    9
+   ],
+   "random_4_11": [
+    4,
+    5,
+    11,
+    13
+   ],
+   "random_4_12": [
+    5,
+    8,
+    11,
+    15
+   ],
+   "random_4_13": [
+    2,
+    3,
+    5,
+    10
+   ],
+   "random_4_14": [
+    5,
+    10,
+    11,
+    13
+   ],
+   "random_4_15": [
+    4,
+    8,
+    13,
+    15
+   ],
+   "random_8_00": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    12,
+    14,
+    15
+   ],
+   "random_8_01": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    13
+   ],
+   "random_8_02": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    11,
+    13
+   ],
+   "random_8_03": [
+    1,
+    2,
+    4,
+    5,
+    9,
+    10,
+    11,
+    13
+   ],
+   "random_8_04": [
+    0,
+    2,
+    5,
+    6,
+    9,
+    10,
+    11,
+    15
+   ],
+   "random_8_05": [
+    1,
+    4,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "random_8_06": [
+    0,
+    2,
+    4,
+    8,
+    10,
+    13,
+    14,
+    15
+   ],
+   "random_8_07": [
+    1,
+    2,
+    3,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "random_8_08": [
+    2,
+    3,
+    4,
+    6,
+    10,
+    13,
+    14,
+    15
+   ],
+   "random_8_09": [
+    0,
+    1,
+    2,
+    6,
+    9,
+    10,
+    12,
+    13
+   ],
+   "random_8_10": [
+    0,
+    2,
+    4,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "random_8_11": [
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15
+   ],
+   "random_8_12": [
+    2,
+    5,
+    6,
+    8,
+    9,
+    11,
+    13,
+    15
+   ],
+   "random_8_13": [
+    3,
+    5,
+    6,
+    8,
+    11,
+    12,
+    13,
+    14
+   ],
+   "random_8_14": [
+    0,
+    4,
+    5,
+    9,
+    10,
+    12,
+    14,
+    15
+   ],
+   "random_8_15": [
+    0,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12,
+    15
+   ],
+   "ranked_1": [
+    15
+   ],
+   "magnitude_1": [
+    15
+   ],
+   "ranked_2": [
+    6,
+    15
+   ],
+   "magnitude_2": [
+    3,
+    15
+   ],
+   "ranked_4": [
+    5,
+    6,
+    13,
+    15
+   ],
+   "magnitude_4": [
+    1,
+    3,
+    7,
+    15
+   ],
+   "ranked_8": [
+    1,
+    5,
+    6,
+    9,
+    11,
+    13,
+    14,
+    15
+   ],
+   "magnitude_8": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    11,
+    13,
+    15
+   ],
+   "pruned_8": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    14,
+    15
+   ],
+   "pruned_4": [
+    3,
+    6,
+    7,
+    15
+   ],
+   "pruned_2": [
+    3,
+    15
+   ],
+   "pruned_1": [
+    15
+   ]
+  }
+ },
+ "execution": {
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "cudnn": 90100,
+  "tf32": false,
+  "deterministic_convolution": true,
+  "state_batch": 10,
+  "image_batch": 8
+ },
+ "images": [
+  1993,
+  23937,
+  30675,
+  50145,
+  64718,
+  66926,
+  86755,
+  95155,
+  95843,
+  146489,
+  170670,
+  170955,
+  180135,
+  185409,
+  187513,
+  189436,
+  197528,
+  223182,
+  225757,
+  232538,
+  234757,
+  264441,
+  286507,
+  311392,
+  314182,
+  327601,
+  336309,
+  360943,
+  369503,
+  372819,
+  384670,
+  401446,
+  417632,
+  423971,
+  455937,
+  457884,
+  463618,
+  471087,
+  494759,
+  498463,
+  512648,
+  517056,
+  525083,
+  550797,
+  562561,
+  568147
+ ],
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ]
+}
