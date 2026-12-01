@@ -21,3 +21,13 @@ lm_understand-logs/
 /research/audit/*crops/
 /comparison/results/*.npz
 /tracking/results/dets_*.json
+
+# Keep document exports and reading materials local.
+*.[pP][dD][fF]
+*.[eE][pP][uU][bB]
+*.[mM][oO][bB][iI]
+*.[aA][zZ][wW]3
+*.[dD][jJ][vV][uU]
+/notes/Study-Library/**/*
+!/notes/Study-Library/**/
+!/notes/Study-Library/**/*.[mM][dD]
