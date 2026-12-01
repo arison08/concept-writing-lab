@@ -1,0 +1,164 @@
+{
+ "mode": "independent",
+ "out_dir": "research/audit/shared_exec_runs/surround_first_study__bench__bench_v1/independent_r1",
+ "images": [
+  2431,
+  3255
+ ],
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "setup_s": 0.6301349369969103,
+ "measure_s": 50.370476157004305,
+ "wall_s": 51.02585181299946,
+ "peak_rss_mb": 1510.234375,
+ "full_forwards": 1064,
+ "partial_forwards": 260,
+ "components": {
+  "visual": {
+   "wall_s": 5.798458571000083,
+   "pixel_feature_s": 0.32380965101037873,
+   "full_forwards": 56,
+   "partial_forwards": 260,
+   "readout_keys": [
+    "x53",
+    "x53_center",
+    "x72",
+    "x72_center",
+    "g229_pre",
+    "g229_post",
+    "route229_dx",
+    "route229_dy",
+    "route229_dw",
+    "route229_dh",
+    "L0t0:dx",
+    "L0t0:dy",
+    "L0t0:dw",
+    "L0t0:dh",
+    "L0t0:person_margin",
+    "L0t0:top_fg_margin",
+    "L0t1:dx",
+    "L0t1:dy",
+    "L0t1:dw",
+    "L0t1:dh",
+    "L0t1:person_margin",
+    "L0t1:top_fg_margin",
+    "L0t2:dx",
+    "L0t2:dy",
+    "L0t2:dw",
+    "L0t2:dh",
+    "L0t2:person_margin",
+    "L0t2:top_fg_margin",
+    "L0t3:dx",
+    "L0t3:dy",
+    "L0t3:dw",
+    "L0t3:dh",
+    "L0t3:person_margin",
+    "L0t3:top_fg_margin",
+    "L0t4:dx",
+    "L0t4:dy",
+    "L0t4:dw",
+    "L0t4:dh",
+    "L0t4:person_margin",
+    "L0t4:top_fg_margin",
+    "L0t5:dx",
+    "L0t5:dy",
+    "L0t5:dw",
+    "L0t5:dh",
+    "L0t5:person_margin",
+    "L0t5:top_fg_margin",
+    "L1t5:dx",
+    "L1t5:dy",
+    "L1t5:dw",
+    "L1t5:dh",
+    "L1t5:person_margin",
+    "L1t5:top_fg_margin",
+    "L2t5:dx",
+    "L2t5:dy",
+    "L2t5:dw",
+    "L2t5:dh",
+    "L2t5:person_margin",
+    "L2t5:top_fg_margin",
+    "L3t5:dx",
+    "L3t5:dy",
+    "L3t5:dw",
+    "L3t5:dh",
+    "L3t5:person_margin",
+    "L3t5:top_fg_margin",
+    "L4t5:dx",
+    "L4t5:dy",
+    "L4t5:dw",
+    "L4t5:dh",
+    "L4t5:person_margin",
+    "L4t5:top_fg_margin",
+    "L5t5:dx",
+    "L5t5:dy",
+    "L5t5:dw",
+    "L5t5:dh",
+    "L5t5:person_margin",
+    "L5t5:top_fg_margin"
+   ]
+  },
+  "se_gain": {
+   "wall_s": 39.10676813200553,
+   "full_forwards": 920,
+   "partial_forwards": 0,
+   "sets": [
+    [
+     "se4",
+     [
+      "4.block.2"
+     ]
+    ],
+    [
+     "se5",
+     [
+      "5.block.2"
+     ]
+    ],
+    [
+     "se6",
+     [
+      "6.block.2"
+     ]
+    ],
+    [
+     "se11",
+     [
+      "11.block.2"
+     ]
+    ],
+    [
+     "se12",
+     [
+      "12.block.2"
+     ]
+    ],
+    [
+     "all5",
+     [
+      "4.block.2",
+      "5.block.2",
+      "6.block.2",
+      "11.block.2",
+      "12.block.2"
+     ]
+    ]
+   ],
+   "checks_pass": true
+  },
+  "stage_trace": {
+   "wall_s": 5.465249453998695,
+   "full_forwards": 88,
+   "partial_forwards": 0
+  }
+ },
+ "storage_bytes": 753346
+}

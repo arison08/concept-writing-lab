@@ -1,0 +1,201 @@
+{
+ "protocol_path": "research/visual_protocols/input53_pixel_hypotheses.toml",
+ "protocol_sha256": "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c",
+ "code_sha256": {
+  "research/visual_runner/__init__.py": "ea3adda844dd49a6c8d3dfdeee2fb3b1bc5b6df76559da4a1c0dbaf3508b52dc",
+  "research/visual_runner/cli.py": "a64f59c0df97da0c1be36cf0e54bac3ce019cd4cb093d5b4c02a3a4c733dba15",
+  "research/visual_runner/evaluate.py": "86b94124857dfb2c0483c70b6d1ec31b1cd37e647a99cdfdc430884216183da1",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/features.py": "ab80aa7a3cc9efd9379179034a7f04e994473a1ee483c158c0d1af75a1c2ab50",
+  "research/visual_runner/heads.py": "e07355a35366de0730b00d8816334bd64c2f02a0bfcf4e8b01fadac9662fcf57",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/runner.py": "7ac42d045789f0da7355e9d9419d7438ea6193101110b4e2fbf2ccdb0e34a505",
+  "research/visual_runner/store.py": "7e24e8f79ef38e0f1f2a5957394aefd40a39dd2a17d783a3eee120bc96ea5100",
+  "research/visual_test.py": "320d9216b556376c3d3b99263e4d4effd81a614de6e1b74ec71dabdcac7db1b9",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+  "research/natural_orientation_attenuation.py": "de0bb3a8595e05902bb6c44e82c156aecb79952904e0ba8ee849d4db828c3db5",
+  "research/upstream_visual_tuning.py": "7fc1e346793b38f89adb6cb8fffb954ce943587e41c005e9c720bc8e0e90b713"
+ },
+ "split": "validation",
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "validation_images",
+  "exposure": "previously used images (cue validation, attenuation/dose/signed/phase-control edits, context sweep); held out from fitting here, not fresh",
+  "sealed": "[4000:5000] never computed or read"
+ },
+ "image_ids": [
+  0,
+  1993
+ ],
+ "smoke": true,
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "cells": [
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   14,
+   5
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "seed": 20261211,
+ "families": [
+  "grating_full",
+  "natural_signed_texture",
+  "phase_shuffle",
+  "aperture_grating",
+  "surround"
+ ],
+ "readout_keys": [
+  "x53",
+  "x53_center",
+  "x72",
+  "x72_center",
+  "g229_pre",
+  "g229_post",
+  "route229_dx",
+  "route229_dy",
+  "route229_dw",
+  "route229_dh",
+  "L0t0:dx",
+  "L0t0:dy",
+  "L0t0:dw",
+  "L0t0:dh",
+  "L0t0:person_margin",
+  "L0t0:top_fg_margin",
+  "L0t1:dx",
+  "L0t1:dy",
+  "L0t1:dw",
+  "L0t1:dh",
+  "L0t1:person_margin",
+  "L0t1:top_fg_margin",
+  "L0t2:dx",
+  "L0t2:dy",
+  "L0t2:dw",
+  "L0t2:dh",
+  "L0t2:person_margin",
+  "L0t2:top_fg_margin",
+  "L0t3:dx",
+  "L0t3:dy",
+  "L0t3:dw",
+  "L0t3:dh",
+  "L0t3:person_margin",
+  "L0t3:top_fg_margin",
+  "L0t4:dx",
+  "L0t4:dy",
+  "L0t4:dw",
+  "L0t4:dh",
+  "L0t4:person_margin",
+  "L0t4:top_fg_margin",
+  "L0t5:dx",
+  "L0t5:dy",
+  "L0t5:dw",
+  "L0t5:dh",
+  "L0t5:person_margin",
+  "L0t5:top_fg_margin",
+  "L1t5:dx",
+  "L1t5:dy",
+  "L1t5:dw",
+  "L1t5:dh",
+  "L1t5:person_margin",
+  "L1t5:top_fg_margin",
+  "L2t5:dx",
+  "L2t5:dy",
+  "L2t5:dw",
+  "L2t5:dh",
+  "L2t5:person_margin",
+  "L2t5:top_fg_margin",
+  "L3t5:dx",
+  "L3t5:dy",
+  "L3t5:dw",
+  "L3t5:dh",
+  "L3t5:person_margin",
+  "L3t5:top_fg_margin",
+  "L4t5:dx",
+  "L4t5:dy",
+  "L4t5:dw",
+  "L4t5:dh",
+  "L4t5:person_margin",
+  "L4t5:top_fg_margin",
+  "L5t5:dx",
+  "L5t5:dy",
+  "L5t5:dw",
+  "L5t5:dh",
+  "L5t5:person_margin",
+  "L5t5:top_fg_margin"
+ ]
+}

@@ -1,0 +1,70 @@
+# Do MobileNetV3's squeeze-and-excitation gains carry the centre-by-surround interaction in input 53?
+# Reading guide and commands: surround_se_gains.md (same folder). Nothing here is a claim about final detections.
+
+[protocol]
+id = "surround_se_gains"
+version = 2
+seed = 20261201
+question = """With the centre grating fixed and the surround changed, how much of input 53's signed centre-by-surround
+interaction  I = R(CS) - R(S) - R(C) + R(ctrl)  survives when the five upstream SE gain vectors are held at the matched
+control's values (one block at a time and jointly), and how much is recreated by transplanting only the gains between
+centre-only and centre+surround (centre present) and between control and surround-only (centre absent), both
+directions?"""
+status = "smoke only; the full run and its primary contrast wait for the pilot's surround result"
+
+[stimulus]
+# The pilot's surround family, used unchanged (read-only). The runner refuses if these bytes change.
+source_protocol = "research/visual_protocols/input53_pixel_hypotheses.toml"
+source_sha256 = "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c"
+pilot_discovery_run = "research/audit/visual_runs/input53_pixel_hypotheses__discovery__pilot_v1"
+replay_tolerance = 1e-4               # natural arms must reproduce the pilot's saved surround rows
+
+[se]
+# Sliced-backbone paths inside backbone.features[0]; verified structurally and causally on every run.
+paths = ["4.block.2", "5.block.2", "6.block.2", "11.block.2", "12.block.2"]
+clamp_reference = "control"           # clamp arms give all four conditions the matched control's gains
+[se.sets]
+se4 = ["4.block.2"]
+se5 = ["5.block.2"]
+se6 = ["6.block.2"]
+se11 = ["11.block.2"]
+se12 = ["12.block.2"]
+all5 = ["4.block.2", "5.block.2", "6.block.2", "11.block.2", "12.block.2"]
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]   # the pilot's cells
+smoke_cells = [[8, 8], [11, 11]]
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"
+exposure = "46 boundary-pilot discovery images, previously used for gate and cue discovery and measured with these surround stimuli by the visual pilot (pilot_v1); not fresh"
+
+[measure]
+threads = 2
+batch = 16
+tolerance = 1e-5                      # identity replacement, capture-hook and sentinel forwards (full outputs)
+
+[readouts]
+primary = "x53"                       # input 53, 3x3 mean at the cell
+secondary = ["x53_center", "x72", "g229_pre", "route229_dw", "L0t5:dw", "L0t5:person_margin"]
+
+[reading]
+# Provisional bars, written before any detector measurement. Freeze them with the primary contrast.
+reduced_max = 0.5                     # retained = I_clamp / I at or below this: clamping reduces the interaction
+intact_min = 0.8                      # retained at or above this: largely intact
+recreated_min = 0.5                   # G / I at or above this in a direction: the swap recreates it
+
+[decision]
+# Chosen from the six held-out pilot settings before full SE measurement.
+# This was the largest measured negative interaction and largest shortfall of model C.
+primary_contrast = { surround_angle = 0, surround_contrast = 0.24 }
+pilot_evidence = "research/audit/visual_runs/input53_pixel_hypotheses__evaluation__pilot_v1/report.md"
+
+[smoke]
+images = 2                            # first two discovery images (sorted ids)
+surround = { surround_angles = [90], surround_contrasts = [0.24] }   # the pilot's smoke setting (iso, 0.24)
+
+[score]
+bootstrap_reps = 5000
+bootstrap_seed = 20261201

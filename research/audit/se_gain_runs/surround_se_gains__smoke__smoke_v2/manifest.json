@@ -1,0 +1,113 @@
+{
+ "protocol_path": "research/se_gain_protocols/surround_se_gains.toml",
+ "protocol_sha256": "c33c0bfc29b74048b416d8e14c682604103a86b7479258d507b33b953cdaed41",
+ "protocol_version": 1,
+ "stimulus_source": "research/visual_protocols/input53_pixel_hypotheses.toml",
+ "stimulus_sha256": "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c",
+ "surround_cfg": {
+  "name": "surround",
+  "center": {
+   "angle": 90,
+   "period": 32,
+   "contrast": 0.24
+  },
+  "radius_center": 20,
+  "radius_in": 24,
+  "radius_out": 64,
+  "edge": 4,
+  "fill": 1.0,
+  "surround_angles": [
+   90
+  ],
+  "surround_contrasts": [
+   0.24
+  ]
+ },
+ "code_sha256": {
+  "research/se_gain_runner/__init__.py": "250d8b06bba8326e4352eb239fd1ed1af1f0dd21b54e80a3aed086b45ec04a5e",
+  "research/se_gain_runner/analysis.py": "ce0abe9f35eec4420ad1d2b177c712a68319d42e2a5ac8a287926f137640ec1e",
+  "research/se_gain_runner/cli.py": "783b05f9c4e413d03894b6347d6ec0bdffc24ae4019384e94a1137550899e688",
+  "research/se_gain_runner/detector.py": "4518ee538ef25d58dc1eece9ad1c29601433b8b18408004c8a5df2605a9978aa",
+  "research/se_gain_runner/engine.py": "1ef4401f3c1a7863afffa8bd7418271257ecf097e26769485bb29347442ec059",
+  "research/se_gain_runner/gains.py": "97599802251a264fff48af02ed174d6c47f60456af24a6e7df8a2b3a1ed0d109",
+  "research/se_gain_runner/report.py": "71db46c963891f539a8aaa34858ca7b2ac48a327ec3b5133c1adeeef1caccada",
+  "research/se_gain_runner/store.py": "61a48530aa54f10f11bea1bc8a78b43d6e87d4d97a053ef60639c362e2403f28",
+  "research/se_gain_runner/toy.py": "ca4fb5eb45ad662f34961bd7bd2f46ac0b04805ad940fea9b0df73d581b6193d",
+  "research/se_gain_test.py": "5c02dcaeb0dab3956c8ec3a0750d0b716f443d6b814afb536edefa6aaf900be5",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff"
+ },
+ "split": "discovery",
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "discovery_images",
+  "exposure": "46 boundary-pilot discovery images, previously used for gate and cue discovery and measured with these surround stimuli by the visual pilot (pilot_v1); not fresh",
+  "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never computed and no shortlist_fresh record is read"
+ },
+ "image_ids": [
+  2431,
+  3255
+ ],
+ "smoke": true,
+ "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never computed and no shortlist_fresh record is read",
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "settings": [
+  [
+   90,
+   0.24
+  ]
+ ],
+ "se_paths": [
+  "4.block.2",
+  "5.block.2",
+  "6.block.2",
+  "11.block.2",
+  "12.block.2"
+ ],
+ "se_sets": {
+  "se4": [
+   "4.block.2"
+  ],
+  "se5": [
+   "5.block.2"
+  ],
+  "se6": [
+   "6.block.2"
+  ],
+  "se11": [
+   "11.block.2"
+  ],
+  "se12": [
+   "12.block.2"
+  ],
+  "all5": [
+   "4.block.2",
+   "5.block.2",
+   "6.block.2",
+   "11.block.2",
+   "12.block.2"
+  ]
+ },
+ "clamp_reference": "control",
+ "decision": {
+  "primary_contrast": "pending",
+  "pilot_evidence": "pending"
+ },
+ "batch": 16,
+ "threads": 2
+}

@@ -281,6 +281,61 @@ cd ~/Repos/wsp-replication
 
 Use fresh tags for reruns. [Summary](../research/audit/orientation_width_shortlist_v1_summary.md) · [Records](../research/audit/orientation_width_shortlist_v1.json)
 
+## Visual-hypothesis runner
+
+`research/visual_test.py` is resumable and multi-head; its reference is `research/visual_runner/README.md`. The first protocol, `research/visual_protocols/input53_pixel_hypotheses.toml`, compares nested explicit pixel features on how well they predict input 53 (with input 72 secondary) under controlled edits: A is the existing cue predictor, B adds quadrature oriented energy, C adds surround-normalized energy, and L adds signed cosine and sine responses. Ridge regularization is chosen within the 46 boundary discovery images by image, and the coefficients are frozen. The model is then scored on the 46 previously used validation images. The same rows also record channel 229's gate and route and both heads at every level, for full edits and for 53-only, 72-only, joint, complement, and whole-window patches.
+
+Pilot fitting and evaluation require exact coverage of the declared run manifest and matching protocol, code, and split metadata. Only the explicit smoke chain uses the smaller smoke manifest. The pre-fix pilot manifest remains compatible when the exact predecessor wrapper hashes and every measurement input match. Ridge scales are fitted on each fold's training images during regularization selection and on all discovery images for the final fit. The pilot measures all six anchor types at level 0 and type 5 only at levels 1–5. The phase control uses one deterministic shuffle per image, cell, and orientation. Read C versus B on signed natural edits as the primary predictive comparison and the center-by-surround interaction as the normalization diagnostic.
+
+`replay` must reproduce the saved gratings, the natural signed edits, and the context-sweep smoke before measurements count. The edit families are full-field gratings, natural texture removal and addition with exact opposites, aperture gratings across orientation, period, phase, and contrast, seeded phase-shuffled controls matched in final in-band power, and a centre-with-surround normalization test. Each arm records pixel RMS, in-band power, clipping, aperture, and position. `[4000:5000]` is never computed.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/visual_test.py smoke research/visual_protocols/input53_pixel_hypotheses.toml --tag v1
+```
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/visual_test.py measure research/visual_protocols/input53_pixel_hypotheses.toml --split discovery --tag pilot_v1 --hours 4
+.venv/bin/python research/visual_test.py fit research/visual_protocols/input53_pixel_hypotheses.toml --run research/audit/visual_runs/input53_pixel_hypotheses__discovery__pilot_v1 --tag pilot_v1
+.venv/bin/python research/visual_test.py measure research/visual_protocols/input53_pixel_hypotheses.toml --split validation --tag pilot_v1 --hours 4
+.venv/bin/python research/visual_test.py evaluate research/visual_protocols/input53_pixel_hypotheses.toml --frozen research/audit/visual_runs/input53_pixel_hypotheses__frozen__pilot_v1.json --run research/audit/visual_runs/input53_pixel_hypotheses__validation__pilot_v1 --tag pilot_v1
+```
+
+Rerun a `measure` line unchanged to resume it. Fit only after the discovery measurement has finished; the frozen file records the hash of the discovery shards.
+
+## SE gain swaps for the visual surround test
+
+The standalone [SE protocol note](../research/se_gain_protocols/surround_se_gains.md) documents the checks and launch commands. The `smoke_v3` run passed on two discovery images using the pilot's unchanged stimuli. Protocol v2 uses the pilot's cross-oriented surround at contrast 0.24 as the primary setting. This setting was selected after reading the visual pilot and before the full gain intervention. A clamp tests the effect of holding gain vectors fixed in the tested contexts. Reciprocal transplants test how much of the effect those vectors can carry across the matched contexts. Retention after clamping leaves the identity of the remaining pathway open. [Smoke report](../research/audit/se_gain_runs/surround_se_gains__smoke__smoke_v3/report.md)
+
+## Spatial trace and reciprocal patching under the SE clamp
+
+`research/spatial_trace_test.py` asks which local spatial computation carries input 53's surround suppression when all five upstream SE gains are fixed. It uses a separate package, `research/spatial_trace_runner/`, and imports the frozen SE runner read-only. Every command checks the SE protocol, the run artifacts and the runner code against pinned hashes.
+
+Every arm uses the matched control's gains at all five blocks. One clamped forward per cell taps the transformed image and the 13 block boundaries, and records the local interaction in geometry-mapped core and receptive-field windows. The discovery trace nominates a tap and window by the registered rule. `freeze` records the nomination, the reading bars and the evaluation exposure. `evaluate` then runs identity, removal, recreation and off-centre patches once on the 46 boundary validation images.
+
+Those images are disjoint from discovery but previously used. The visual pilot measured these surround stimuli on them, and the primary setting was chosen from that evaluation. The smoke on discovery images 2431 and 3255 is `smoke_v1`. Commands, design and bars are in the [protocol note](../research/spatial_trace_protocols/input53_surround_trace.md).
+
+## Block 3 depthwise ReLU intervention
+
+`research/block3_activation_interaction.py` uses the complete discovery fine trace and its saved control gain vectors. It compares the intact response with two post-ReLU patches inside the nominated core-plus-two-ring window. If `z` denotes pre-ReLU activation, the first patch subtracts `ReLU(z_C + z_S - z_ctrl) - ReLU(z_C) - ReLU(z_S) + ReLU(z_ctrl)` from the combined arm. The second sets the combined arm so its interaction is zero inside the window. Both leave the other three arms and the area outside the window intact. The first contrast isolates interaction generated from additive inputs under this choice of reference. Both patches are synthetic activation interventions. The discovery analysis uses the previously selected surround setting and neither evaluates natural-image transfer nor scores final detections.
+
+```fish
+.venv/bin/python research/block3_activation_interaction.py --smoke --tag smoke_v2
+.venv/bin/python research/block3_activation_interaction.py --tag discovery_v2
+```
+
+## Downstream regeneration from block 3 main effects
+
+`research/block3_downstream_regeneration.py` replays the discovery fine trace with its saved control gains. At the block 3 output it constructs the additive combined activation `C + S - ctrl`. It compares a local combined-arm patch in the original image context with factorial patches into a common control context. The common-context patches use the nominated core plus two rings or the full block 3 receptive field for the input-53 3×3 readout. Transplanting the four original receptive-field windows reproduces the input-53 readouts and verifies this spatial coverage. Secondary head readouts are descriptive because the receptive field is defined for input 53.
+
+```fish
+.venv/bin/python research/block3_downstream_regeneration.py --smoke --tag smoke_v3
+.venv/bin/python research/block3_downstream_regeneration.py --tag discovery_v2
+```
+
+To trace the same full receptive-field additive arm through the internal stages of blocks 4–12, add `--trace-downstream` and use fresh tags, such as `trace_smoke_v2` and `trace_discovery_v2`. The JSON stores per-cell core interaction RMS and main-effect-normalized RMS at each tap. The traced block 12 channel-53 interaction must agree with the head runner's input-53 readout.
+
 ## Reproduce the completed upstream contribution diagnostic
 
 The upstream contribution diagnostic has completed. These commands reproduce it. Use fresh tags for reruns that should preserve the original artifacts. The next experiment is described in [Research status](STATUS.md).

@@ -1,0 +1,310 @@
+{
+ "plan_id": "surround_first_study",
+ "plan_version": 1,
+ "spec_path": "research/shared_exec_specs/surround_first_study.toml",
+ "spec_sha256": "0a6ec6bbc8d4eb427ed585a6a0b5c19e21f7b72eb0e4f79de1607aed089f2147",
+ "schema": {
+  "experiments": {
+   "visual_surround": {
+    "kind": "visual_surround",
+    "readouts": [
+     "L0t0:dh",
+     "L0t0:dw",
+     "L0t0:dx",
+     "L0t0:dy",
+     "L0t0:person_margin",
+     "L0t1:dh",
+     "L0t1:dw",
+     "L0t1:dx",
+     "L0t1:dy",
+     "L0t1:person_margin",
+     "L0t2:dh",
+     "L0t2:dw",
+     "L0t2:dx",
+     "L0t2:dy",
+     "L0t2:person_margin",
+     "L0t3:dh",
+     "L0t3:dw",
+     "L0t3:dx",
+     "L0t3:dy",
+     "L0t3:person_margin",
+     "L0t4:dh",
+     "L0t4:dw",
+     "L0t4:dx",
+     "L0t4:dy",
+     "L0t4:person_margin",
+     "L0t5:dh",
+     "L0t5:dw",
+     "L0t5:dx",
+     "L0t5:dy",
+     "L0t5:person_margin",
+     "L1t5:dh",
+     "L1t5:dw",
+     "L1t5:dx",
+     "L1t5:dy",
+     "L1t5:person_margin",
+     "L2t5:dh",
+     "L2t5:dw",
+     "L2t5:dx",
+     "L2t5:dy",
+     "L2t5:person_margin",
+     "L3t5:dh",
+     "L3t5:dw",
+     "L3t5:dx",
+     "L3t5:dy",
+     "L3t5:person_margin",
+     "L4t5:dh",
+     "L4t5:dw",
+     "L4t5:dx",
+     "L4t5:dy",
+     "L4t5:person_margin",
+     "L5t5:dh",
+     "L5t5:dw",
+     "L5t5:dx",
+     "L5t5:dy",
+     "L5t5:person_margin",
+     "g229_post",
+     "g229_pre",
+     "route229_dh",
+     "route229_dw",
+     "route229_dx",
+     "route229_dy",
+     "x53",
+     "x53_center",
+     "x72",
+     "x72_center"
+    ],
+    "taps": [],
+    "natural_taps": [],
+    "patch_routes": {
+     "p53": [
+      53
+     ],
+     "p72": [
+      72
+     ],
+     "p53_72": [
+      53,
+      72
+     ],
+     "comp": "complement:53,72",
+     "window": "all"
+    }
+   },
+   "se_gain_surround": {
+    "kind": "se_gain",
+    "readouts": [
+     "L0t5:dh",
+     "L0t5:dw",
+     "L0t5:dx",
+     "L0t5:dy",
+     "L0t5:person_margin",
+     "g229_post",
+     "g229_pre",
+     "route229_dh",
+     "route229_dw",
+     "route229_dx",
+     "route229_dy",
+     "x53",
+     "x53_center",
+     "x72",
+     "x72_center"
+    ],
+    "taps": [],
+    "natural_taps": [
+     "se_gain"
+    ],
+    "patch_routes": {}
+   },
+   "stage_trace": {
+    "kind": "stage_trace",
+    "readouts": [
+     "L0t5:dw",
+     "L0t5:person_margin",
+     "g229_post",
+     "g229_pre",
+     "route229_dw",
+     "x53",
+     "x72"
+    ],
+    "taps": [
+     "b12_53_72",
+     "b11_all",
+     "feat0_229"
+    ],
+    "natural_taps": [],
+    "patch_routes": {}
+   }
+  },
+  "taps": {
+   "se_gain": {
+    "name": "se_gain",
+    "site": "se_gain",
+    "channels": "all",
+    "size": 3,
+    "reduce": "mean"
+   },
+   "b12_53_72": {
+    "name": "b12_53_72",
+    "site": "backbone:12",
+    "channels": [
+     53,
+     72
+    ],
+    "size": 3,
+    "reduce": "mean"
+   },
+   "b11_all": {
+    "name": "b11_all",
+    "site": "backbone:11",
+    "channels": "all",
+    "size": 3,
+    "reduce": "mean"
+   },
+   "feat0_229": {
+    "name": "feat0_229",
+    "site": "feat0",
+    "channels": [
+     229
+    ],
+    "size": 3,
+    "reduce": "values"
+   }
+  },
+  "se_sets": [
+   [
+    "se4",
+    [
+     "4.block.2"
+    ]
+   ],
+   [
+    "se5",
+    [
+     "5.block.2"
+    ]
+   ],
+   [
+    "se6",
+    [
+     "6.block.2"
+    ]
+   ],
+   [
+    "se11",
+    [
+     "11.block.2"
+    ]
+   ],
+   [
+    "se12",
+    [
+     "12.block.2"
+    ]
+   ],
+   [
+    "all5",
+    [
+     "4.block.2",
+     "5.block.2",
+     "6.block.2",
+     "11.block.2",
+     "12.block.2"
+    ]
+   ]
+  ],
+  "readout_formulas": "shared_exec.readouts v1",
+  "shard_format": 1
+ },
+ "schema_sha256": "8ec94c07eb640e58d0cc7869d9cd10eddf3e8f71ecd0711fbd6439c62c394ce4",
+ "code_sha256": {
+  "research/shared_exec/__init__.py": "0432403f176266e89407ffcb2c8bfae635d969b1f474a7f825bda9a678a82e13",
+  "research/shared_exec/analysis.py": "93a98ff19aeef63a64421f2d92466745f19df08a1fe50da1b05fe257d427141e",
+  "research/shared_exec/bench.py": "9b3bd051cbc4a4c2e3c1d33a847aa1bd721d726d497e02245cbaf33a88ad9cdd",
+  "research/shared_exec/bench_report.py": "df1671d6ae01043bdfa09f64cb6e9b4178ee32b746b238e2530475537fb9f9da",
+  "research/shared_exec/cli.py": "00377c98a95832fcd3e18b6384833406fc29588099e31d132232bb40b14adb78",
+  "research/shared_exec/execute.py": "76c0a2d149f5c9f7090006b1276eaddf86a5e5dcd0b032409c78be23eed9afe9",
+  "research/shared_exec/hooks.py": "0832d7af3fe1147247c178a7189dee2a234df8bbd922f265e1866d2a1c51f7be",
+  "research/shared_exec/ids.py": "1cf79150c6b459748ed385ab462765d586b86ce5537ba80482e72bdb9d1e4b49",
+  "research/shared_exec/plan.py": "c5dcaaa9f48252aab87e7450caf4dc33111b71765664e06f754d0f360130371e",
+  "research/shared_exec/readouts.py": "63e03efa86b1c60cbcc1a8a6dfda476a7aef4298618d0514e8cdd95741ea7a38",
+  "research/shared_exec/report.py": "f1f3efe10e127bc4749746408153468b106f1fc86ad15097c10ea31e9a407ee2",
+  "research/shared_exec/runner.py": "3f1cd493aa38d254aa138eb00a9b8bce0f1caf5361c3a2cc80c94f3b4e6b5bff",
+  "research/shared_exec/store.py": "a8a741f81d68cc8df18b70e458177cbb640ec8b6bbc7834a60e7cc4520cabb4a",
+  "research/shared_exec_test.py": "c632990d40112700d67fa94a7e8d498ae1f843934b75a65878c156444bdb7307",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff"
+ },
+ "checkpoint": {
+  "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+  "file": "ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+  "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
+ },
+ "preprocess": {
+  "photo_loader": "far_background_cues.image_tensor: read RGB /255, model.transform, de-normalize, clamp [0,1]",
+  "stimulus_clamp": [
+   0.0,
+   1.0
+  ],
+  "transform": {
+   "class": "GeneralizedRCNNTransform",
+   "min_size": [
+    320
+   ],
+   "max_size": 320,
+   "fixed_size": [
+    320,
+    320
+   ],
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size_divisible": 1
+  }
+ },
+ "stimulus": {
+  "source": "research/visual_protocols/input53_pixel_hypotheses.toml",
+  "sha256": "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c",
+  "surround_cfg_sha256": "d4cd23cbdfce248aa59fe859e047c7ca2f220751b52686e520e54cb7871f1756"
+ },
+ "split": "discovery",
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "discovery_images",
+  "exposure": "46 boundary-pilot discovery images; used for gate and cue discovery, measured with these surround stimuli by the visual pilot and the SE-gain smoke and v1 run; not fresh",
+  "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never formed and no shortlist_fresh record is read"
+ },
+ "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never formed and no shortlist_fresh record is read",
+ "image_ids": [
+  2431,
+  3255
+ ],
+ "cells": [
+  [
+   8,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "image_plan_sha256": {
+  "2431": "cf1c1a9d06a1af167e8e7cde9943ad83f9c4131b6f870e4aa5516dfaec546146",
+  "3255": "70d237fada55590d207ffc46bd0df4839de47670f8b76f11cdb29784aae8405c"
+ },
+ "manifest_sha256": "90340883438ea1fde184a7a9ba38adb337d562567d6887442d4729a3991a91f2"
+}
