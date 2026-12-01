@@ -1,0 +1,46 @@
+{
+ "source": "research/audit/phase_runs/phase_combined_replay__v1",
+ "source_digest": "1b34c1c8ca9d23c3a9851b5459f906fb9b1e249b9780a26209213c968326f953",
+ "images": 46,
+ "arms": 9200,
+ "interval": 0.975,
+ "stem_channels": [
+  1,
+  3,
+  14,
+  15
+ ],
+ "block1_channels": [
+  3,
+  15
+ ],
+ "separate_effects_mse": {
+  "mean": 0.0006668205742181813,
+  "ci": [
+   0.0004735833774148492,
+   0.0009396849686203433
+  ]
+ },
+ "combined_mse": {
+  "mean": 0.00014096724673034417,
+  "ci": [
+   0.00010352335825981929,
+   0.00019057752424209425
+  ]
+ },
+ "mse_reduction_from_interaction": {
+  "mean": 0.0005258533274878371,
+  "ci": [
+   0.0003675382604103856,
+   0.0007506618935994708
+  ]
+ },
+ "phase_centered_interaction_rms": {
+  "value": 0.023705366444706517,
+  "ci": [
+   0.019980949078788526,
+   0.028111112981912486
+  ]
+ },
+ "mse_fraction_removed": 0.788597934465921
+}

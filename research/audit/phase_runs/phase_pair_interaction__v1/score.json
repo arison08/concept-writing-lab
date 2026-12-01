@@ -1,0 +1,1056 @@
+[
+  {
+    "source": "research/audit/phase_runs/phase_early_channels__validation__prior_v1",
+    "periods_px": [
+      32,
+      16
+    ],
+    "images": 46,
+    "arms": 9200,
+    "interval": 0.975,
+    "interaction": {
+      "rms": 0.02396296799124145,
+      "ci": [
+        0.021178928830137694,
+        0.027298567629420418
+      ]
+    },
+    "phase_centered_interaction": {
+      "rms": 0.018834283255327405,
+      "ci": [
+        0.016395875740286437,
+        0.02166515604211194
+      ]
+    },
+    "phase_centered_pair_change": {
+      "rms": 0.06909148830054183,
+      "ci": [
+        0.06000850107332798,
+        0.07863136206186494
+      ]
+    },
+    "phase_mse": {
+      "empty": {
+        "mean": 0.004426392712904649,
+        "ci": [
+          0.0033598501352538985,
+          0.005807582138841377
+        ]
+      },
+      "only_3": {
+        "mean": 0.004810281479398544,
+        "ci": [
+          0.0036445041249209675,
+          0.0061928909405970425
+        ]
+      },
+      "only_15": {
+        "mean": 0.003221158859731788,
+        "ci": [
+          0.0025231191052551174,
+          0.004143401006501084
+        ]
+      },
+      "pair": {
+        "mean": 0.0016357775992286916,
+        "ci": [
+          0.001307891276380483,
+          0.0020552544879834786
+        ]
+      },
+      "additive_singletons": {
+        "mean": 0.0021091124824798514,
+        "ci": [
+          0.0016753089500735063,
+          0.002677245624114928
+        ]
+      }
+    },
+    "mse_reduction_from_interaction": {
+      "mean": 0.0004733348832511601,
+      "ci": [
+        0.00033809881435371196,
+        0.000683240932811329
+      ]
+    },
+    "phase_profile": [
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.00037890947445651734,
+        "mean_centered_interaction": -0.0005361756247608574,
+        "centered_interaction_rms": 0.0047517204622811605
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": 0.0007048979059782638,
+        "mean_centered_interaction": 0.000547631755673924,
+        "centered_interaction_rms": 0.004907437669019285
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0011015975116847585,
+        "mean_centered_interaction": 0.0009443313613804186,
+        "centered_interaction_rms": 0.005373771032043142
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 1.1476147608668606e-05,
+        "mean_centered_interaction": -0.00014579000269567143,
+        "centered_interaction_rms": 0.00529913706931119
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0006527313392934738,
+        "mean_centered_interaction": -0.0008099974895978138,
+        "centered_interaction_rms": 0.007354824112465259
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 0.00013659605565219998,
+        "mean_centered_interaction": 1.4471760282635074e-05,
+        "centered_interaction_rms": 0.00520870590191113
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0003160546423913243,
+        "mean_centered_interaction": -0.00043817893776088924,
+        "centered_interaction_rms": 0.005802463508221124
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.000429748461413038,
+        "mean_centered_interaction": 0.000307624166043473,
+        "centered_interaction_rms": 0.004349023077401086
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.00044393983967392075,
+        "mean_centered_interaction": 0.0003218155443043558,
+        "centered_interaction_rms": 0.005078028950184492
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -8.360823750000944e-05,
+        "mean_centered_interaction": -0.00020573253286957442,
+        "centered_interaction_rms": 0.006130004452532887
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -4.79480445652097e-05,
+        "mean_centered_interaction": 0.0002842557326956504,
+        "centered_interaction_rms": 0.005085868036955129
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0012366973646738995,
+        "mean_centered_interaction": -0.0009044935874130392,
+        "centered_interaction_rms": 0.005338731733514672
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0006149069864130395,
+        "mean_centered_interaction": 0.0009471107636738995,
+        "centered_interaction_rms": 0.004682591172610949
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.00021438060163044253,
+        "mean_centered_interaction": 0.0005465843788913027,
+        "centered_interaction_rms": 0.004143781485624714
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0012056610651086735,
+        "mean_centered_interaction": -0.0008734572878478131,
+        "centered_interaction_rms": 0.006372826570511454
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 0.00016753771086954546,
+        "mean_centered_interaction": 0.00023328738585868958,
+        "centered_interaction_rms": 0.005205348681436686
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0001678852782608787,
+        "mean_centered_interaction": -0.00010213560327173446,
+        "centered_interaction_rms": 0.005771795386678364
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0007399001005434448,
+        "mean_centered_interaction": 0.000805649775532589,
+        "centered_interaction_rms": 0.004675484836676726
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.000477042266793467,
+        "mean_centered_interaction": -0.00041129259180432273,
+        "centered_interaction_rms": 0.00621971656070671
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.000591258641304366,
+        "mean_centered_interaction": -0.0005255089663152214,
+        "centered_interaction_rms": 0.007978786754975467
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.0002966758673913022,
+        "mean_centered_interaction": -0.0006354112356739064,
+        "centered_interaction_rms": 0.006437409575190375
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": 0.0009240443070652151,
+        "mean_centered_interaction": 0.000585308938782611,
+        "centered_interaction_rms": 0.005313276903220136
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0005997817098913016,
+        "mean_centered_interaction": 0.00026104634160869746,
+        "centered_interaction_rms": 0.005301474684835727
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.0007589691065217417,
+        "mean_centered_interaction": 0.0004202337382391374,
+        "centered_interaction_rms": 0.005191662175068547
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0002924424146739355,
+        "mean_centered_interaction": -0.0006311777829565397,
+        "centered_interaction_rms": 0.009536068754497458
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.004256123295108698,
+        "mean_centered_interaction": 0.0012237480535652202,
+        "centered_interaction_rms": 0.020772447615044477
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.00565077509673914,
+        "mean_centered_interaction": -0.0001709037480652212,
+        "centered_interaction_rms": 0.025706324252832927
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.00018196775706520683,
+        "mean_centered_interaction": 0.005661839105739126,
+        "centered_interaction_rms": 0.024891483775722652
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.003193698210217388,
+        "mean_centered_interaction": 0.002286173138456531,
+        "centered_interaction_rms": 0.022035399477735883
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.014480727898369574,
+        "mean_centered_interaction": -0.009000856549695655,
+        "centered_interaction_rms": 0.03609746627500039
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 1.653397499999503e-05,
+        "mean_centered_interaction": 0.0057059652042499975,
+        "centered_interaction_rms": 0.025266433509944893
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.007806572857065226,
+        "mean_centered_interaction": -0.002117141627815223,
+        "centered_interaction_rms": 0.0245309497613437
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -0.0035295347285869898,
+        "mean_centered_interaction": 0.002159896500663013,
+        "centered_interaction_rms": 0.021229301223154022
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.00878300961793477,
+        "mean_centered_interaction": -0.003093578388684768,
+        "centered_interaction_rms": 0.02356886712046679
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.00834457291766302,
+        "mean_centered_interaction": -0.0026551416884130186,
+        "centered_interaction_rms": 0.03228179762390257
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.0025321759694021885,
+        "mean_centered_interaction": 0.001044897017326073,
+        "centered_interaction_rms": 0.022225204150921687
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0050603439463043545,
+        "mean_centered_interaction": -0.0014832709595760925,
+        "centered_interaction_rms": 0.02380254096080868
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -0.003282625060869567,
+        "mean_centered_interaction": 0.0002944479258586947,
+        "centered_interaction_rms": 0.017743017080031315
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.0038512438277173776,
+        "mean_centered_interaction": -0.0002741708409891162,
+        "centered_interaction_rms": 0.020317665705457386
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0031589761293478215,
+        "mean_centered_interaction": 0.0004180968573804407,
+        "centered_interaction_rms": 0.03189389270837679
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 9.905167391306793e-05,
+        "mean_centered_interaction": 0.004961724404184809,
+        "centered_interaction_rms": 0.024413522765977507
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.006136207523097831,
+        "mean_centered_interaction": -0.001273534792826091,
+        "centered_interaction_rms": 0.026037722371415207
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -0.004573385176086961,
+        "mean_centered_interaction": 0.0002892875541847787,
+        "centered_interaction_rms": 0.025506027820822764
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.0023234036815217513,
+        "mean_centered_interaction": 0.0025392690487499895,
+        "centered_interaction_rms": 0.02196415749817818
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.011379418944565223,
+        "mean_centered_interaction": -0.006516746214293484,
+        "centered_interaction_rms": 0.03981212068186439
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.001760843612554345,
+        "mean_centered_interaction": 0.0011704283936847845,
+        "centered_interaction_rms": 0.022727634379169553
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0022060727891304254,
+        "mean_centered_interaction": 0.0007251992171087049,
+        "centered_interaction_rms": 0.026170467713429745
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -0.001247348526630428,
+        "mean_centered_interaction": 0.0016839234796087016,
+        "centered_interaction_rms": 0.019004242681961117
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.004069649122282616,
+        "mean_centered_interaction": -0.0011383771160434863,
+        "centered_interaction_rms": 0.01885311589552007
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.005372445980597834,
+        "mean_centered_interaction": -0.002441173974358704,
+        "centered_interaction_rms": 0.03737722215669623
+      }
+    ]
+  },
+  {
+    "source": "research/audit/phase_runs/phase_early_channels__validation__new_v1",
+    "periods_px": [
+      48,
+      24
+    ],
+    "images": 46,
+    "arms": 9200,
+    "interval": 0.975,
+    "interaction": {
+      "rms": 0.01170957790428624,
+      "ci": [
+        0.010449435210309506,
+        0.01303869097815453
+      ]
+    },
+    "phase_centered_interaction": {
+      "rms": 0.009614604586920757,
+      "ci": [
+        0.008592422898004671,
+        0.01073763512904648
+      ]
+    },
+    "phase_centered_pair_change": {
+      "rms": 0.048264459951267005,
+      "ci": [
+        0.043407430076931784,
+        0.0534349086450325
+      ]
+    },
+    "phase_mse": {
+      "empty": {
+        "mean": 0.0026610745788646366,
+        "ci": [
+          0.0020042420000477906,
+          0.0035462592443292157
+        ]
+      },
+      "only_3": {
+        "mean": 0.0025018263982685128,
+        "ci": [
+          0.0019563307400162835,
+          0.003230340403450865
+        ]
+      },
+      "only_15": {
+        "mean": 0.001321963560217782,
+        "ci": [
+          0.0009542796074861043,
+          0.0018405482176580086
+        ]
+      },
+      "pair": {
+        "mean": 0.0006666990373147746,
+        "ci": [
+          0.0004644343055920028,
+          0.0009486761685736353
+        ]
+      },
+      "additive_singletons": {
+        "mean": 0.0007585075055813887,
+        "ci": [
+          0.0005481653826207342,
+          0.00103825073978768
+        ]
+      }
+    },
+    "mse_reduction_from_interaction": {
+      "mean": 9.180846826661414e-05,
+      "ci": [
+        6.349743761109418e-05,
+        0.00012279148835669446
+      ]
+    },
+    "phase_profile": [
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.00034106268369565,
+        "mean_centered_interaction": -0.00035582531332608826,
+        "centered_interaction_rms": 0.0015303103619354773
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": 6.673061249998257e-05,
+        "mean_centered_interaction": 5.196798286954435e-05,
+        "centered_interaction_rms": 0.0016236367990958055
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 7.156568891305202e-05,
+        "mean_centered_interaction": 5.6803059282613796e-05,
+        "centered_interaction_rms": 0.0017315194603430295
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.0003722695168478303,
+        "mean_centered_interaction": 0.0003575068872173921,
+        "centered_interaction_rms": 0.0018093023371379073
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 0.3,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -9.568998641302378e-05,
+        "mean_centered_interaction": -0.00011045261604346203,
+        "centered_interaction_rms": 0.0015640840790702793
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -8.944173929348267e-05,
+        "mean_centered_interaction": -0.00010077658501086522,
+        "centered_interaction_rms": 0.0019398654092745032
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.00015984326086957242,
+        "mean_centered_interaction": -0.00017117810658695494,
+        "centered_interaction_rms": 0.001771544326524916
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.00015764613695653373,
+        "mean_centered_interaction": 0.0001463112912391512,
+        "centered_interaction_rms": 0.0016065879817307497
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 6.492344999996902e-05,
+        "mean_centered_interaction": 5.3588604282586523e-05,
+        "centered_interaction_rms": 0.0014780485009708798
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 1.9,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": 8.338964179346494e-05,
+        "mean_centered_interaction": 7.20547960760824e-05,
+        "centered_interaction_rms": 0.0016677906897106206
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -1.008871668478466e-05,
+        "mean_centered_interaction": 8.57250378913068e-05,
+        "centered_interaction_rms": 0.0018334336502233205
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.00019207305293478594,
+        "mean_centered_interaction": -9.625929835869444e-05,
+        "centered_interaction_rms": 0.0015728263251783415
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -7.990421195653747e-05,
+        "mean_centered_interaction": 1.590954261955402e-05,
+        "centered_interaction_rms": 0.0015827918715908354
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.00029565352119566627,
+        "mean_centered_interaction": -0.00019983976661957478,
+        "centered_interaction_rms": 0.0018019454736216416
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 3.5,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": 9.865072989131693e-05,
+        "mean_centered_interaction": 0.0001944644844674084,
+        "centered_interaction_rms": 0.0022081888650693276
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.00025613317663043984,
+        "mean_centered_interaction": -0.00022274280701086447,
+        "centered_interaction_rms": 0.0018583208711527809
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -2.1162095923930835e-05,
+        "mean_centered_interaction": 1.222827369564459e-05,
+        "centered_interaction_rms": 0.0015363872834670467
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -4.0808021739126395e-05,
+        "mean_centered_interaction": -7.417652119550958e-06,
+        "centered_interaction_rms": 0.0013526553061685303
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 7.856456521713228e-06,
+        "mean_centered_interaction": 4.124682614128867e-05,
+        "centered_interaction_rms": 0.0017379985138677562
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 5.1,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": 0.00014329498967390668,
+        "mean_centered_interaction": 0.00017668535929348214,
+        "centered_interaction_rms": 0.002180057059525483
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.00011783321913044108,
+        "mean_centered_interaction": -0.0001848646554021858,
+        "centered_interaction_rms": 0.0018348544025946398
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": 6.007261358696111e-05,
+        "mean_centered_interaction": -6.958822684783554e-06,
+        "centered_interaction_rms": 0.001463923876821241
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.00012068448532606074,
+        "mean_centered_interaction": 5.3653049054316045e-05,
+        "centered_interaction_rms": 0.001368076445474691
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.00010964011168481179,
+        "mean_centered_interaction": 4.260867541306709e-05,
+        "centered_interaction_rms": 0.0019196879192256474
+      },
+      {
+        "contrast": 0.06,
+        "phase_a8": 6.7,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": 0.00016259318989133098,
+        "mean_centered_interaction": 9.556175361958632e-05,
+        "centered_interaction_rms": 0.002327789928096673
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 0.00040182600907608877,
+        "mean_centered_interaction": 0.00013103258076087098,
+        "centered_interaction_rms": 0.009607286495077255
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": 0.0020150471429348006,
+        "mean_centered_interaction": 0.0017442537146195823,
+        "centered_interaction_rms": 0.015504740214689903
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.00034099950456521874,
+        "mean_centered_interaction": 7.020607625000085e-05,
+        "centered_interaction_rms": 0.011627724958281764
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": 0.00024148565054345637,
+        "mean_centered_interaction": -2.9307777771761515e-05,
+        "centered_interaction_rms": 0.012072246272927719
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 0.3,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0016453911655434736,
+        "mean_centered_interaction": -0.0019161845938586919,
+        "centered_interaction_rms": 0.014101293215746985
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.0008339977527173985,
+        "mean_centered_interaction": 0.0007219226367554284,
+        "centered_interaction_rms": 0.011009617570675949
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0035020970626902155,
+        "mean_centered_interaction": -0.0019461766732173887,
+        "centered_interaction_rms": 0.017531309784715496
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.00010707337826087306,
+        "mean_centered_interaction": 0.0016629937677337,
+        "centered_interaction_rms": 0.010530974606248862
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.0011389113445652048,
+        "mean_centered_interaction": 0.0004170090449076225,
+        "centered_interaction_rms": 0.010656243386137293
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 1.9,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.002411669165652189,
+        "mean_centered_interaction": -0.0008557487761793615,
+        "centered_interaction_rms": 0.011472799190556016
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": 0.0003609455391304417,
+        "mean_centered_interaction": 0.0015585717303478288,
+        "centered_interaction_rms": 0.014487789811008787
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0022266809538043324,
+        "mean_centered_interaction": -0.0010290547625869451,
+        "centered_interaction_rms": 0.014689516419723355
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": -0.0008136559934782729,
+        "mean_centered_interaction": 0.0003839701977391143,
+        "centered_interaction_rms": 0.009956338659117379
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.0010057742664130447,
+        "mean_centered_interaction": 0.0001918519248043423,
+        "centered_interaction_rms": 0.010254030748468847
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 3.5,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.002302965281521726,
+        "mean_centered_interaction": -0.0011053390903043394,
+        "centered_interaction_rms": 0.017517508831081652
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -0.0016483194264130367,
+        "mean_centered_interaction": -0.001992729133032603,
+        "centered_interaction_rms": 0.012452282871606758
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0008806514634782685,
+        "mean_centered_interaction": -0.0012250611700978349,
+        "centered_interaction_rms": 0.011280975399885065
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0002569928586956714,
+        "mean_centered_interaction": -8.741684792389515e-05,
+        "centered_interaction_rms": 0.011490198290517954
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.00014453729929345783,
+        "mean_centered_interaction": -0.0004889470059130244,
+        "centered_interaction_rms": 0.010568836076529522
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 5.1,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": 0.004138563863586924,
+        "mean_centered_interaction": 0.0037941541569673576,
+        "centered_interaction_rms": 0.02028678677184833
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 0.0,
+        "arms": 184,
+        "mean_interaction": -2.3457259239120712e-05,
+        "mean_centered_interaction": 0.0004125187664174075,
+        "centered_interaction_rms": 0.012924101023580622
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 1.6,
+        "arms": 184,
+        "mean_interaction": -0.0006546730663532839,
+        "mean_centered_interaction": -0.0002186970406967554,
+        "centered_interaction_rms": 0.011909996320243123
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 3.2,
+        "arms": 184,
+        "mean_interaction": 0.0014626517766304485,
+        "mean_centered_interaction": 0.0018986278022869766,
+        "centered_interaction_rms": 0.010527444015309997
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 4.8,
+        "arms": 184,
+        "mean_interaction": -0.0007122649668478435,
+        "mean_centered_interaction": -0.00027628894119131507,
+        "centered_interaction_rms": 0.01161362441944114
+      },
+      {
+        "contrast": 0.12,
+        "phase_a8": 6.7,
+        "rel8": 6.4,
+        "arms": 184,
+        "mean_interaction": -0.0022521366124728416,
+        "mean_centered_interaction": -0.0018161605868163132,
+        "centered_interaction_rms": 0.02279027093354213
+      }
+    ]
+  }
+]

@@ -860,3 +860,142 @@ The early-layer replay moves the summation point across block 1's depthwise ReLU
 ```fish
 .venv/bin/python research/phase_early_replay.py --source research/audit/phase_runs/phase_block2_image_transfer__validation__unseen_v1 --tag v2
 ```
+
+### Early channel restoration for the spatial-frequency phase interaction
+
+`research/phase_early_channels.py` tests whether a few early channels carry the two-grating phase interaction into channel 229's pre-ReLU6 gate. It lives outside the hash-frozen `research/phase_engine/` and imports its stimulus generation, CUDA detector, taps, store and scoring helpers unchanged. Protocol: [phase_early_channels.toml](../research/phase_protocols/phase_early_channels.toml). Decision rule: [phase_early_channels_rule.toml](../research/phase_protocols/phase_early_channels_rule.toml).
+
+**Sites.** Each site starts from the superposition of isolated responses (A + B − C) and runs the real detector downstream to the fixed-cell gate.
+
+- **Stem:** start from the sum of the isolated post-Hardswish stem maps. The selected channels take Hardswish of the summed pre-activation instead.
+- **Block 1:** the stem stays additive. Start from the sum of the isolated depthwise outputs. The selected channels take the exact depthwise ReLU of the summed stem state. Then apply the pointwise projection and add the residual.
+
+The empty set equals additivity at the site. All 16 channels reproduce [the early replay](../research/audit/phase_runs/phase_early_replay__v1/report.md). Predictions use the control and isolated arms only. The joint arm is used only as a target.
+
+**Sets.** Every arm evaluates, at each site:
+
+- the empty set, the full set and all 16 single channels
+- 16 fixed random sets of sizes 2, 4 and 8, seeded by the protocol
+- after ranking, the nested top 1, 2, 4 and 8 by solo gain, and the same sizes by correction magnitude
+
+Solo gain is the image-weighted reduction in phase-centered gate MSE on discovery images. Correction magnitude is the image-weighted mean squared correction and uses no targets. Size-1 random sets are the 16 single channels.
+
+**Data roles.**
+
+- **Ranking:** 46 discovery images, 32/16 px rows of `two_grating_phase_grid__discovery__unseen_v2`, against saved joint gates.
+- **Descriptive replay:** the previously scored 32/16 px records on the 46 boundary-validation images. These are checked against the saved tap predictions and the early replay rows.
+- **Prospective test:** a new 24/48 px pair on the same validation images, with the same 5 × 5 grid, four cells and contrasts 0.06/0.12.
+
+These validation images were reused in earlier studies. The orientation context sweep showed single 24 and 48 px gratings on them, but no two-grating 24/48 px stimulus has been measured. `freeze` scans all phase-run manifests and refuses if one has. The smoke measured 24/48 px only on discovery image 2431. Reserved slices are not read.
+
+**Endpoint.** The primary endpoint is image-weighted phase-centered MSE of the pre-ReLU6 gate. The runner also reports:
+
+- phase-profile R²
+- the fraction of the full-restoration MSE gain that each set recovers
+- the ranked-minus-random and ranked-minus-magnitude differences
+
+All intervals are paired image bootstraps. A site is flagged when full restoration removes less than 10% of the additive MSE or its interval touches zero.
+
+**Frozen rule** (written from discovery data before any validation computation):
+
+- Primary size is 4. Each site gets its own verdict, with 97.5% intervals.
+- A site passes when full restoration is informative and the ranked top-4 gain has a lower bound above zero.
+- The recovered-fraction lower bound must also be at least 0.80, and the set must beat the mean of the 16 equal-size random sets.
+- Other sizes and the magnitude sets are descriptive.
+
+**Execution.** CUDA float32 with TF32 disabled and deterministic convolutions. Downstream continuations run in batches of 50, one cell's full grid. Measured on the RTX 3050 Laptop GPU:
+
+- about 12.5 s per cell for 142 sets, so about 40 min per 46-image stage
+- 1.5 GB peak GPU memory
+
+Every stage resumes by image: rerun the same command. New-pair predictions for each cell are sealed to disk before any joint arm is rendered.
+
+**Smoke and nomination (completed).**
+
+- The smoke checks that the empty set reproduces additivity at both sites (≤ 2.1e−6) and that all channels reproduce the exact replays (0.0).
+- It checks that unselected channels are unchanged and selected channels exact (both 0.0), and that the gate-only continuation equals the full detector (0.0).
+- Predictions are byte-identical with the joint targets hidden. Resume skips completed images, and the full 24/48 px path runs.
+- The discovery nomination matched the saved isolated gates and `tap:stem_bn` predictions exactly. It matched the joint gates within 5.9e−6.
+
+```fish
+.venv/bin/python research/phase_early_channels.py smoke --tag smoke_v1
+.venv/bin/python research/phase_early_channels.py nominate --tag v1
+```
+
+**Validation commands.** The freeze and both measurements are complete for `v1`. The 24/48 px score carries the frozen verdict. The descriptive 32/16 px replay is also scored for `v1`.
+
+```fish
+.venv/bin/python research/phase_early_channels.py freeze --nomination research/audit/phase_runs/phase_early_channels__nominate__v1 --rule research/phase_protocols/phase_early_channels_rule.toml --tag v1
+systemd-inhibit --what=sleep:idle --why="early channels prior replay" .venv/bin/python research/phase_early_channels.py measure --frozen research/audit/phase_runs/phase_early_channels__frozen__v1.json --stimulus prior --tag v1
+.venv/bin/python research/phase_early_channels.py score --run research/audit/phase_runs/phase_early_channels__validation__prior_v1 --label v1
+systemd-inhibit --what=sleep:idle --why="early channels 24/48 measurement" .venv/bin/python research/phase_early_channels.py measure --frozen research/audit/phase_runs/phase_early_channels__frozen__v1.json --stimulus new --tag v1
+.venv/bin/python research/phase_early_channels.py score --run research/audit/phase_runs/phase_early_channels__validation__new_v1 --label v1
+```
+
+Outputs:
+
+- `phase_early_channels__nominate__v1/`: `nomination.json`, `discovery_score.json`, `report.md`, per-arm `rows.json.gz`, and `pass1/`/`pass2/` shards with predictions, targets and correction magnitudes
+- `phase_early_channels__frozen__v1.json`: the frozen file
+- `phase_early_channels__validation__{prior,new}_v1/`: `shards/`, sealed `predictions/` (new pair only), and `score__v1.json`, `report__v1.md` and `rows__v1.json.gz` after scoring
+
+All paths are under `research/audit/phase_runs/`.
+
+### Greedy circuit search against the frozen channel sets
+
+`research/phase_circuit_search.py` adapts [ACDC](https://arxiv.org/abs/2304.14997)
+to pruning channel corrections. It starts at full restoration at each of the two
+early sites. Each round tries removing every remaining channel and keeps the set
+with the lowest discovery image-weighted phase MSE. Ties prefer the
+lexicographically first set. Stem Hardswish and block 1 depthwise ReLU are
+searched separately. A channel correction is the unit of intervention.
+
+The comparison uses sizes 1, 2, 4 and 8 and includes solo-gain ranks,
+correction-magnitude ranks, matched random draws and empty/full restoration.
+Discovery uses the registered discovery images and 32/16 px pair. Evaluation
+reuses saved joint targets and baseline predictions from the original
+measurements and replays only new sets plus a full-stem invariant check. The
+24/48 px stimuli have been started under the original protocol, so this is a
+retrospective method comparison on those measurements. It leaves the original
+frozen analysis and reserved fitted-edit split intact.
+
+Run from the repository root. Discovery is resumable by image and pruning round
+under the same tag. The GPU discovery run evaluates 15 pruning rounds and logs
+seconds per image. The search runner defaults to 10 downstream arms and 8 isolated
+images per batch to reduce GPU memory use. Run it after the original 24/48 px
+measurement finishes on a shared GPU. If either batch size changes, use a fresh
+tag for discovery to keep the batch settings consistent with the checkpoint.
+
+```fish
+.venv/bin/python research/phase_circuit_search.py discover --tag acdc_v2
+and .venv/bin/python research/phase_circuit_search.py evaluate --tag acdc_v2 --source research/audit/phase_runs/phase_early_channels__validation__prior_v1 --source research/audit/phase_runs/phase_early_channels__validation__new_v1
+```
+
+The output under `research/audit/phase_runs/phase_circuit_search__acdc_v2/`
+includes the discovery selection and candidate losses, resumable evaluation
+shards and a Markdown report plus JSON metrics per stimulus pair. Positive
+paired MSE reduction in the JSON favors pruning.
+
+### Spatial-frequency boundary transfer
+
+`research/phase_frequency_boundary.py` uses the registered phase grid and
+aperture, with 48 px and 24 px horizontal gratings assigned to the left and
+right sides of an 8 px cosine crossfade. Both mixed orders and both
+same-frequency controls share the left and right carrier phases. The
+compact prediction uses the fixed stem four and block 1 pair from the
+combined replay. Predictions are sealed before the corresponding joint
+images are rendered. Full stem restoration must reproduce those joint gates
+within the original tolerance.
+
+The primary readout is the matched coarse-left minus fine-left gate
+contrast. The score compares compact prediction MSE against predicting
+zero and reports paired image-bootstrap intervals. Order energy and the
+signed mixed-minus-same-frequency contrast are descriptive. This uses new
+spatial layouts on the reused boundary-validation images.
+
+```fish
+.venv/bin/python research/phase_frequency_boundary.py --smoke --device cpu --tag smoke_cpu_v1
+.venv/bin/python research/phase_frequency_boundary.py --tag v1
+```
+
+The CUDA measurement resumes by image with the same tag. Its score is
+`research/audit/phase_runs/phase_frequency_boundary__v1/score.json`.
