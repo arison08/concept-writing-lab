@@ -336,6 +336,24 @@ Those images are disjoint from discovery but previously used. The visual pilot m
 
 To trace the same full receptive-field additive arm through the internal stages of blocks 4–12, add `--trace-downstream` and use fresh tags, such as `trace_smoke_v2` and `trace_discovery_v2`. The JSON stores per-cell core interaction RMS and main-effect-normalized RMS at each tap. The traced block 12 channel-53 interaction must agree with the head runner's input-53 readout.
 
+## Block 4 ReLU intervention during additive block 3 replay
+
+`research/block4_relu_interaction.py` first reproduces the full receptive-field additive block 3 arm. In the combined arm, it subtracts the interaction produced by applying each ReLU to additive pre-activation inside the input-53 receptive field. The expansion-only and depthwise-only tests use the unmodified replay as their reference. The joint test recomputes the depthwise subtraction after the expansion intervention. All arms use the saved control SE gains. The script checks patch geometry, exact identity and preservation of the other three arms and saves per-arm readouts and paired image intervals.
+
+```fish
+.venv/bin/python research/block4_relu_interaction.py --smoke --tag smoke_v2
+.venv/bin/python research/block4_relu_interaction.py --tag discovery_v2
+```
+
+## Independent backbone boundary resets
+
+`research/block_boundary_reset.py` starts every condition from the same full-receptive-field additive block 3 replay with fixed SE gains. It independently resets the combined arm to `C + S - ctrl` at each block output from 4 through 12, within input 53’s receptive field at that boundary. Each test keeps the other three arms and the area outside the patch intact. The tests are independent, so differences between adjacent resets do not decompose the final output into additive block contributions. The terminal reset must zero the interaction at input 53. Head readouts use the same forwards and are descriptive.
+
+```fish
+.venv/bin/python research/block_boundary_reset.py --smoke --tag smoke_v2
+.venv/bin/python research/block_boundary_reset.py --tag discovery_v2
+```
+
 ## Reproduce the completed upstream contribution diagnostic
 
 The upstream contribution diagnostic has completed. These commands reproduce it. Use fresh tags for reruns that should preserve the original artifacts. The next experiment is described in [Research status](STATUS.md).
