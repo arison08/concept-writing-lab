@@ -1,0 +1,126 @@
+# Which pixel computations predict input 53's response to controlled edits, and how do the same edits propagate
+# through channel 229's route and both first-level heads (and deeper levels)?
+# Field reference: research/visual_runner/README.md. Nothing here is a claim about final detections.
+
+[protocol]
+id = "input53_pixel_hypotheses"
+version = 1
+seed = 20261211
+question = """Do explicit pixel features (A: location, luminance, RMS, band energy, directional balance; B: + local
+quadrature oriented energy; C: + oriented energy normalized by surround contrast), fitted on discovery images, predict
+input 53's mean 3x3 response (and input 72's) to controlled edits on held-out images, and which edit family separates
+B from C? Alongside: how do the same edits move channel 229's gate and route and the box and class outputs?"""
+status = "first study; fitting split discovery, evaluation split previously used"
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"            # 46 boundary-pilot discovery images; fitting only
+exposure = "discovery images of the boundary pilot; used before for gate and cue discovery"
+
+[split.validation]
+ids_from = "far_background_cues_pilot"
+group = "validation_images"           # 46 disjoint images; held out from fitting
+exposure = "previously used images (cue validation, attenuation/dose/signed/phase-control edits, context sweep); held out from fitting here, not fresh"
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]
+smoke_cells = [[8, 8], [11, 11]]
+
+[measure]
+threads = 2
+batch = 16
+upstream_channels = [53, 72]
+photos = true                         # unedited photo cells (separate evaluation group)
+capture = []                          # opt-in: "full_logits" (level-0 6 x 91 at the cell), "channel_vectors" (112 inputs, 672 feat0)
+anchors = [{ levels = [0], types = "all" }, { levels = [1, 2, 3, 4, 5], types = [5] }]
+
+[measure.patch_routes]                # projection-input windows copied from the edit into the matched control
+p53 = [53]
+p72 = [72]
+p53_72 = [53, 72]
+comp = "complement:53,72"             # the other 110 inputs
+window = "all"                        # all 112: equals the full edit for level-0 outputs at the cell
+
+[[family]]
+name = "grating_full"                 # gray canvas, cell (10, 10): reproduces upstream_visual_tuning
+cells = [[10, 10]]
+angles = [0, 90]
+periods = [32]
+contrasts = [0.24]
+phases = [0, 1, 2, 3, 4, 5, 6, 7]
+patch_routes = ["p53", "p72", "p53_72", "comp", "window"]
+smoke = { phases = [0, 2] }
+
+[[family]]
+name = "natural_signed_texture"       # attenuation / dose / signed: removal and the exact opposite addition
+arms = ["horizontal", "vertical"]
+signs = ["remove", "add"]
+doses = [1.0, 2.0]
+patch_routes = ["p53", "p72", "p53_72", "comp", "window"]
+smoke = { doses = [1.0] }
+
+[[family]]
+name = "phase_shuffle"                # aligned vs seeded phase-shuffled band texture, same RMS, both signs
+arms = ["horizontal", "vertical"]
+signs = ["+", "-"]
+dose = 1.0
+match = "band_power"                  # equalize final in-band power after tapering ("rms" = equal RMS); residuals of both reported
+patch_routes = ["p53", "p72", "p53_72", "comp", "window"]
+smoke = { arms = ["horizontal"] }
+
+[[family]]
+name = "aperture_grating"             # orientation x period x phase x contrast in a gray-filled aperture
+angles = [0, 45, 90, 135]             # stripe normal: 90 = horizontal stripes, 0 = vertical
+periods = [16, 32, 64]
+contrasts = [0.08, 0.24]
+phases = [0, 1, 2, 3]
+radius = 64
+fill = 0.75
+patch_routes = ["p53", "p72", "p53_72", "comp", "window"]
+patch_where = { period = [32], contrast = [0.24] }   # patches at the context sweep's setting; full edits for all 96
+smoke = { angles = [0, 90], periods = [32], contrasts = [0.24], phases = [0, 1] }
+
+[[family]]
+name = "surround"                     # normalization test: centre fixed, surround contrast varied
+center = { angle = 90, period = 32, contrast = 0.24 }
+radius_center = 20
+radius_in = 24
+radius_out = 64
+edge = 4
+fill = 1.0
+surround_angles = [90, 0]             # iso- and cross-oriented surround
+surround_contrasts = [0, 0.06, 0.12, 0.24]
+patch_routes = ["p53", "p72", "p53_72", "comp", "window"]
+smoke = { surround_angles = [90], surround_contrasts = [0, 0.24] }
+
+[features]
+# A uses natural_orientation_cue.cues on its radius-80 tapered patch (24-48 px band).
+[features.oriented]                   # B: quadrature Gabor energy pooled at the cell centre
+orientations = [0, 45, 90, 135]
+periods = [16, 32, 64]
+sigma_cycles = 0.5                    # envelope sigma = 0.5 * period
+pool_sigma = 12                       # Gaussian pooling of energy around the cell centre, px
+[features.normalization]              # C: energy / (c50^2 + surround luminance variance)
+surround_in = 32
+surround_out = 72
+c50 = 0.02
+
+[evaluate]
+targets = ["x53", "x72"]              # primary input 53, secondary input 72 (mean 3x3 window)
+lambdas = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
+fit_phases = [0, 2]                   # aperture gratings at phases 1 and 3 are never fitted: a held-out-phase group
+folds = 5                             # grouped by image, discovery only
+fold_seed = 20261211
+bootstrap_reps = 5000
+bootstrap_seed = 20261130
+
+[replay]
+tolerance = 1e-4
+grating_rows = [24, 25, 26, 27, 28, 29, 30, 31, 408, 409, 410, 411, 412, 413, 414, 415]   # 32 px, 0.24: vertical and horizontal, 8 phases
+natural_image = 1993                  # first attenuation/dose/signed validation image
+context_sweep_dir = "orientation_context_sweep_smoke_v1"
+
+[smoke]
+images_discovery = 2
+images_validation = 1
+bootstrap_reps = 200

@@ -1,0 +1,96 @@
+# Shared execution of three experiments on the visual pilot's surround stimuli: the visual pilot's surround arms
+# (full edits and projection-input patch routes), the SE-gain clamp/transplant design, and a multi-stage trace.
+# Field reference: research/shared_exec/README.md. Nothing here is a claim about final detections.
+
+[plan]
+id = "surround_first_study"
+version = 1
+question = """For input 53's centre-by-surround response: how much suppression survives the SE clamp at input 53, how
+much of that response reaches type-5 width through channel 229, and do the full regression and classification
+readouts at the same anchor follow the same pattern?"""
+status = "prototype; bench on two previously used discovery images; pilot pending"
+
+[stimulus]
+source_protocol = "research/visual_protocols/input53_pixel_hypotheses.toml"     # read-only; surround family unchanged
+source_sha256 = "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c"
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"
+exposure = "46 boundary-pilot discovery images; used for gate and cue discovery, measured with these surround stimuli by the visual pilot and the SE-gain smoke and v1 run; not fresh"
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]
+bench_cells = [[8, 8], [11, 11]]
+bench_images = 2                      # 2431 and 3255, the first two sorted discovery ids
+
+[execute]
+threads = 2
+batch = 16
+tolerance = 1e-5                      # identity, capture and sentinel checks (full outputs)
+parity_tolerance = 1e-4               # shared versus independent runners (different batch composition)
+
+[se]
+paths = ["4.block.2", "5.block.2", "6.block.2", "11.block.2", "12.block.2"]
+[se.sets]                             # identical to research/se_gain_protocols/surround_se_gains.toml
+se4 = ["4.block.2"]
+se5 = ["5.block.2"]
+se6 = ["6.block.2"]
+se11 = ["11.block.2"]
+se12 = ["12.block.2"]
+all5 = ["4.block.2", "5.block.2", "6.block.2", "11.block.2", "12.block.2"]
+
+# Stage taps: selected channels in a window around the cell, never whole maps.
+[[tap]]
+name = "se_gain"                      # the five applied gain vectors (72, 120, 120, 480, 672 values)
+site = "se_gain"
+[[tap]]
+name = "b12_53_72"                    # output of features[0][12] = the projection inputs; must equal x53 / x72
+site = "backbone:12"
+channels = [53, 72]
+size = 3
+reduce = "mean"
+[[tap]]
+name = "b11_all"                      # block 11 output (112 channels), 3x3 mean: one stage upstream of input 53
+site = "backbone:11"
+channels = "all"
+size = 3
+reduce = "mean"
+[[tap]]
+name = "feat0_229"                    # feat0 channel 229 (Hardswish output feeding the gate), 3x3 values
+site = "feat0"
+channels = [229]
+size = 3
+reduce = "values"
+
+[[experiment]]
+name = "visual_surround"              # the visual pilot's surround arms: full edits and patch routes into the control
+kind = "visual_surround"
+readouts = ["x53", "x53_center", "x72", "x72_center", "g229_pre", "g229_post",
+            "route229_dx", "route229_dy", "route229_dw", "route229_dh"]
+anchors = [{ levels = [0], types = [0, 1, 2, 3, 4, 5] }, { levels = [1, 2, 3, 4, 5], types = [5] }]
+[experiment.patch_routes]
+p53 = [53]
+p72 = [72]
+p53_72 = [53, 72]
+comp = "complement:53,72"
+window = "all"
+
+[[experiment]]
+name = "se_gain_surround"             # the SE-gain design: natural, identity, clamp to control, both swaps, per set
+kind = "se_gain"
+readouts = ["x53", "x53_center", "x72", "x72_center", "g229_pre", "g229_post",
+            "route229_dx", "route229_dy", "route229_dw", "route229_dh"]
+anchors = [{ levels = [0], types = [5] }]
+natural_taps = ["se_gain"]
+
+[[experiment]]
+name = "stage_trace"                  # the first study's multi-stage capture on the four intact conditions
+kind = "stage_trace"
+readouts = ["x53", "x72", "x72_center", "g229_pre", "g229_post", "route229_dw", "L0t5:dw", "L0t5:person_margin"]
+taps = ["b12_53_72", "b11_all", "feat0_229"]
+
+[analysis]
+# Chosen in the SE protocol v2 from the visual pilot's held-out surround result, before SE measurement.
+primary_setting = { surround_angle = 0, surround_contrast = 0.24 }
+primary_source = "research/se_gain_protocols/surround_se_gains.toml [decision]"

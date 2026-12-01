@@ -1,0 +1,26 @@
+{
+ "images": 2,
+ "requested_by_experiment": {
+  "visual_surround": 316,
+  "se_gain_surround": 1056,
+  "stage_trace": 96
+ },
+ "unique_within_experiment": {
+  "visual_surround": 316,
+  "se_gain_surround": 856,
+  "stage_trace": 56
+ },
+ "requested_total": 1468,
+ "independent_total": 1228,
+ "unique_total": 1116,
+ "unique_full_forwards": 856,
+ "unique_partial_forwards": 260,
+ "unique_by_kind": {
+  "intact": 56,
+  "x_patch": 260,
+  "gain_identity": 56,
+  "gain_replace": 744
+ },
+ "forwards_shared_across_experiments": 56,
+ "readout_values_stored": 32540
+}

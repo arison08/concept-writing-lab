@@ -1,0 +1,92 @@
+# Which local spatial computation carries input 53's centre-by-surround suppression when all five upstream SE gains
+# are fixed? Reading guide and commands: input53_surround_trace.md (same folder). Nothing here is a claim about final
+# detections.
+
+[protocol]
+id = "input53_surround_trace"
+version = 1
+seed = 20261202
+question = """With all five upstream SE gain vectors fixed to the matched control's values, at the registered
+cross-oriented surround (angle 0, contrast 0.24), where along features[0] does input 53's interaction
+I = R(CS) - R(S) - R(C) + R(ctrl) arise at the target footprint, and does a frozen layer x window carry it:
+removing the surround's effect there (CS <- C window, S <- ctrl window) removes it, and implanting it
+(C <- CS window, ctrl <- S window) recreates it?"""
+status = "smoke only; the discovery trace, nomination, freeze and evaluation have not been run"
+
+[source]
+# Read-only inputs. The runner refuses if any of these bytes change.
+se_protocol = "research/se_gain_protocols/surround_se_gains.toml"
+se_run = "research/audit/se_gain_runs/surround_se_gains__discovery__v1"
+[source.pilot_runs]
+discovery = "research/audit/visual_runs/input53_pixel_hypotheses__discovery__pilot_v1"
+evaluation = "research/audit/visual_runs/input53_pixel_hypotheses__validation__pilot_v1"
+[source.pins]
+"research/se_gain_protocols/surround_se_gains.toml" = "e327046606a93097e4aa0a433b9d2c972bfc2c1bdd837db791f90357d9ebe51c"
+"research/se_gain_protocols/surround_se_gains.md" = "fdf7546ac62f076c699f4c6d9eda637a3b171fdab6abadc6f29974a08c2d4e99"
+"research/audit/se_gain_runs/surround_se_gains__discovery__v1/manifest.json" = "391f7bd988cd1455db4a5b9202937065ab534cbe80ca55ee4d9b96b60be3f738"
+"research/audit/se_gain_runs/surround_se_gains__discovery__v1/score.json" = "4b4c9ef93db62778092f19f5d26c716463fee8dbfc5dd28694061ae2f6e1b419"
+"research/audit/se_gain_runs/surround_se_gains__discovery__v1/report.md" = "74ea67ef6c006aaec19919cc7846d18bcba3e3df7ce01f95fa5641960a6b3c1f"
+"research/audit/se_gain_runs/surround_se_gains__discovery__v1/followup_saved_arms.md" = "463047f12af4d027098d6467ccbea965a96ca2b4d73d7fd3af18ffb279d88535"
+"research/visual_protocols/input53_pixel_hypotheses.toml" = "fa44d813b42756d06c2c039d0af60d36260e19a7547134743aee4c26d4d3a23c"
+"research/audit/visual_runs/input53_pixel_hypotheses__discovery__pilot_v1/manifest.json" = "ebd2bbd86204b3f547ad84a45d3122380d9976bd3c64728df1d9f97b4c6ca4e9"
+"research/audit/visual_runs/input53_pixel_hypotheses__validation__pilot_v1/manifest.json" = "0fefaae733080163b505e86abb5a74eeb659eb0b83e4a68acf50ecf0c55f2147"
+"research/audit/visual_runs/input53_pixel_hypotheses__evaluation__pilot_v1/report.md" = "5a805f30fc7e0b483b0e8e31080f7ecfa9731410eb10fe51a8bf7aae88da2051"
+
+[stimulus]
+# The SE run's four arms, rendered by the pilot's surround family unchanged; only the registered primary setting.
+primary = { surround_angle = 0, surround_contrast = 0.24 }
+
+[clamp]
+# The saved clamp rule: every arm (ctrl included) gets the matched control's natural gain vectors at all five blocks.
+set = "all5"
+blocks = ["4.block.2", "5.block.2", "6.block.2", "11.block.2", "12.block.2"]
+reference = "control"
+gain_source = "the matched control's natural forward in the same run (batch [ctrl, C, S, CS]); compared with the SE run's saved vectors on discovery"
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]   # the SE run's cells
+
+[trace]
+# Block boundaries upstream of x (b12 output is x itself). Fine taps for a block are added with --fine-block.
+taps = ["input", "b0", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12"]
+
+[nomination]
+# Registered before any trace. Applied to the discovery trace by `nominate`; `freeze` records it (or a documented override).
+statistic = "rho_jump"        # largest image-weighted increase of rho_core = RMS(I) / (RMS(dC) + RMS(dS)) at the core
+window_energy = 0.8           # window = core + smallest k rings holding this fraction of the tap's rf interaction energy
+channels = "all"
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"
+role = "trace and nomination"
+exposure = "46 boundary-pilot discovery images: gate and cue discovery, visual pilot fitting (surround stimuli measured), SE gain run surround_se_gains__discovery__v1 (these exact arms and the all-five clamp); not fresh"
+
+[split.evaluation]
+ids_from = "far_background_cues_pilot"
+group = "validation_images"
+role = "frozen patch test (disjoint from discovery)"
+exposure = "46 boundary-pilot validation images: cue validation, attenuation/dose/signed/phase-control edits, the long context sweep, and the visual pilot's evaluation, which measured these surround stimuli on them. The primary surround setting (angle 0, contrast 0.24) was selected from that evaluation report, so the setting is not independent of these images. No SE clamp, spatial trace or activation patch has been run on them. Not fresh."
+
+[measure]
+threads = 2
+tolerance = 1e-5              # clamped ctrl vs natural ctrl and b12 tap vs readout; hook and patch parity checks are exact (0)
+replay_tolerance = 1e-4       # natural and clamped readouts, gains and saved interactions vs the SE run and the pilot
+
+[readouts]
+primary = "x53"
+secondary = ["x72", "g229_pre", "g229_post", "route229_dw", "L0t5:dw", "L0t5:person_margin"]
+
+[reading]
+# Registered before any trace; frozen with the candidate. Applies to the primary readout on the evaluation split.
+separation = 2.0              # ratios only if the 95% interval of I excludes 0 and |mean I| >= 2 x half-width
+removal_min = 0.5             # removed share  -d_rem / I: lower 95% bound at or above this -> the window is needed
+recreation_min = 0.5          # recreated share G_rec / I: lower 95% bound at or above this -> the window suffices
+
+[smoke]
+images = [2431, 3255]         # the first two discovery images, as in the SE smoke
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]
+
+[score]
+bootstrap_reps = 5000
+bootstrap_seed = 20261202

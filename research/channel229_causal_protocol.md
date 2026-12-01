@@ -241,6 +241,7 @@ A second case to check yourself, into an active cell: image 3255, recipient (1, 
 4. Informative pairs are selected from the baseline and single-swap predictions only, then scored against the joint outcome.
 5. Total width is reported as both mean signed and mean absolute interaction, and stays secondary.
 6. `[3000:3200]` is described as previously exposed for joint swaps, with new single-swap measurements. The protocol is frozen before those measurements. `[4000:5000]` stays sealed.
+7. The verdict uses D = MAE_combined_then_ReLU6 − MAE_plain_addition. An interval touching or straddling zero is inconclusive. An interval entirely above zero means plain addition performed better. An interval entirely below zero is judged against Q ≤ 0.15. The gate tolerance is reported as a separate pass or fail.
 
 ## Appendix: records-only discovery calculation
 
