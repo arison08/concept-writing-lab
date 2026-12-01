@@ -87,6 +87,234 @@ These five channels are recurring contributors to the omitted remainder rather t
 
 **Independent boundary resets completed:** On 46 discovery images and 368 cells, the baseline additive block 3 replay was −1.160 and matched previous readouts exactly. With fixed SE gains, resetting the interaction independently at each block output left 46% of baseline suppression at block 6, 84% at block 7, and 46% at block 8. Resets at blocks 9–11 reversed the sign, with block 10 yielding +0.750 [0.694, 0.806]. The block 12 reset zeroed input 53 to within 3.9e−7. The paired block 9 minus block 8 difference was +0.789 [0.748, 0.830]. This nominates the block 8–9 transition for a stimulus-transfer test. These distinct interventions do not decompose the final effect into per-block shares. [Sweep report](../research/audit/spatial_trace_runs/block_boundary_reset__discovery_v1.md)
 
+**Frozen block 8–9 grating transfer passed:** Across six new surrounds on 46 disjoint, previously used validation images and 368 cells, the pooled input-53 interaction was −0.430 [−0.486, −0.368] after the block 8 reset and +0.104 [+0.057, +0.155] after block 9. The paired difference was +0.534 [+0.500, +0.566]. All six conditions shifted positively, with four showing the full sign flip at pointwise confidence. The 45° surround remained suppressive after block 9, and the 135° interval included zero. Natural-texture controls passed 206/368 cells (56%), below the 90% inclusion bar. The result supports the pooled controlled-stimulus prediction and motivates testing orientation dependence. [Frozen report](../research/audit/spatial_trace_runs/block89_transfer__evaluation__v1/report.md)
+
+**Frozen nine-grating predictor evaluation completed:** On 3,312 cells across 46 reused images, the orientation/period/phase model reduced block-9 interaction MAE from 0.2074 to 0.1767 (paired difference −0.0307, 97.5% interval [−0.0395, −0.0203]). Sign agreement rose from 52.5% to 63.0%. The pixel-feature model improved MAE by only 0.00059 with unchanged sign agreement. Previously fitted same-cell offsets improved the descriptive results further, with parameter model plus offsets reaching 0.0982 MAE. Replay matched exactly. This evaluates transfer to new stimuli on the same images, with new-image transfer still open. [Frozen scores](../research/audit/spatial_trace_runs/b9_flip_grid__evaluation__v1/score.json)
+
+**Frozen natural-surround pixel gate missed:** The redesigned 64-draw shuffle passed 309/368 prespecified cells (84.0%) on 46 boundary validation images, below the frozen 90% bar. It passed 309/338 (91.4%) among cells whose natural arm was eligible. The failed cells were largely natural-arm headroom failures or residual correlation with the natural texture. The original natural arm had already been reported on these images in block89 v1. This gate measured pixels only and the detector comparison remains pending. [Manifest](../research/audit/natural_surround_runs/pixel_gate__v1/manifest.json) · [Pixel records](../research/audit/natural_surround_runs/pixel_gate__v1/result.json)
+
+**Shared-headroom natural-surround pixel gate passed:** The new run froze the 64-draw budget, all-cell 90% bar, and minimum fed annulus RMS of 0.06 before loading the 46 boundary validation images. One shared RGB headroom scale across both textures and both surround arms yielded 333/368 passing cells (90.5%), with zero clipping among accepted cells. Median scale was 1.0, with 10th percentile 0.798. Of 35 rejected cells, 28 exhausted their shuffle budget, six lacked headroom above the RMS floor, and one failed the native RMS bar. This is a pixel-only result on previously exposed images. The scaled natural-versus-shuffle detector contrast is pending. [Frozen manifest](../research/audit/natural_surround_runs/headroom_gate__v1/manifest.json) · [Pixel records](../research/audit/natural_surround_runs/headroom_gate__v1/result.json)
+
+**Shared-headroom natural-surround detector test completed:** All 46 previously used validation images and 333 pixel-eligible cells passed. With fixed SE gains, input 53’s intact suppression was −0.825 with natural texture and −0.824 with its matched shuffle. The primary paired difference was −0.0009 [−0.0338, +0.0295]. The secondary full type-5 width interaction differed by +0.220 [+0.064, +0.382] encoded units, while the separate block 9 minus block 8 reset contrast at input 53 was +0.418 for natural and +0.720 for shuffle (paired difference −0.302 [−0.331, −0.272]). This establishes a difference under the reset intervention amid similar intact mean input-53 effects. The separate width difference does not identify its causal route. [Report](../research/audit/natural_surround_runs/headroom_detector__v1/report.md)
+
+**Matched natural surround width-route replay completed:** On the same 333 scored cells and 46 images, reciprocal input-53-only swaps changed full type-5 width by +0.029 [−0.027, +0.090] in the natural-minus-shuffle orientation. Input 72 alone gave +0.119 [+0.073, +0.164], joint 53/72 +0.161 [+0.080, +0.247], and all inputs +0.220 [+0.064, +0.382]. Channel 229’s full-window term was −0.090 [−0.164, −0.023], opposed by +0.310 [+0.145, +0.480] from the other regression channels. The input-53-only patch similarly opposed its channel-229 route. The joint partition interaction changed sign with donor direction by construction, so the directional estimates matter. All baselines replayed exactly. This is a post hoc fixed-anchor attribution. [Report](../research/audit/natural_surround_runs/headroom_width_routes__v1/report.md)
+
+**Input 72 width-channel decomposition completed:** In the 333 matched-texture cells, the input-72-only reciprocal width effect was +0.119 [+0.073, +0.164]. The fixed eight-channel list summed to +0.109 [+0.072, +0.146], versus +0.078 [+0.050, +0.108] for the magnitude control. The paired difference was +0.031 [+0.015, +0.047]. Channel 229 was near zero (−0.005 [−0.017, +0.007]). Channels 173, 484, 43 and 596 had the largest positive mean contributions. These remain post hoc signed averages, with maximum reconstruction and replay error 1.89e−6. [Decomposition report](../research/audit/natural_surround_runs/headroom_width_channels__v1/report.md)
+
+**Input 72 per-cell shortlist accounting completed:** On 333 previously scored cells across 46 images, the fixed eight-channel sum achieved image-weighted MAE 0.070 versus 0.109 for the magnitude control, 0.255 for zero, and 0.253 for the leave-one-image-out constant. The paired difference versus the magnitude control was −0.040 [−0.065, −0.020]. Sign agreement was 81.9% versus 80.8%, with an interval crossing zero for the difference. The largest width effects were often underestimated. This is exploratory accounting from measured activations, with a new-image transfer test proposed. [Records-only report](../research/audit/input72_width_shortlist/eval__v2.md)
+
+**Frozen input 72 new-image shortlist test passed:** The shared-headroom pixel gate accepted 723/800 cells (90.375%) on all 100 audited images from the original detector test slice, previously exposed through aggregate AP. The fixed eight-channel sum gave image-weighted MAE 0.0706 against 0.1277 for the magnitude control, 0.2654 for zero, and 0.2634 for the leave-one-image-out constant. All three paired 95% intervals cleared the frozen rule. The difference versus the magnitude control was −0.0571 [−0.0759, −0.0398]. Sign agreement was 81.1% versus 78.7%, with the paired interval crossing zero. Full reconstruction error was at most 1.41e−6. This establishes transfer of width accounting from measured activations under the input 72 swap. A forecast from pixels and a detection improvement remain open. [Image audit](../research/audit/input72_newimage/audit__v2.md) · [Frozen score](../research/audit/input72_newimage/score__v1.json)
+
+**Input 72 pixel-only development completed:** Five image-held-out folds on 333 reused cells gave activation-window MAE 0.406 for pixel ridge versus 0.331 for the fold constant. Direct width MAE was 0.380 versus 0.253. Wider regularization and a smaller spectral feature set shrank the models toward the constant and yielded no consistent advantage. Given the measured recipient state, passing a constant input-72 change through the fixed head achieved width MAE 0.231, versus 0.292 with pixel-predicted changes. Measured window replay error was at most 3.28e−7. No new evaluation images were opened. [Development report](../research/audit/natural_surround_runs/input72_pixel_width/development_v1/report.md)
+
+**Input 72 pixel-to-width transfer check completed:** With all models fitted on 46 boundary images, the direct pixel models were compared on 723 saved width labels from the previously scored 100-image sibling cohort. Constant MAE was 0.263, original ridge 0.356, strongly regularized ridge 0.277, and spectral ridge 0.275. The best pixel model’s paired difference versus constant was +0.0126 [+0.0053, +0.0201]. The final proposed cohort remains unopened. [Transfer report](../research/audit/natural_surround_runs/input72_pixel_width/transfer__v1/report.md)
+
+**Input 72 recipient-state comparison completed:** On 333 development cells, a fixed fold-median input-72 change through the measured recipient yielded width MAE 0.231, versus 0.253 for a fold-median width constant (paired difference −0.022 [−0.039, −0.003]). A fold-mean recipient with the actual change gave 0.278, and fixing both gave 0.258. Freezing the recipient’s ReLU6 regime and linearizing Hardswish gave 0.233 when using the same fixed input-72 change. The local head replay reconstructed the measured labels within 2.08e−6. This exploratory comparison uses measured activations. The proposed final image group remains unopened. [Report](../research/audit/natural_surround_runs/input72_pixel_width/recipient_state__v1/report.md)
+
+**Recipient-conditioned eight-channel test completed:** On the 333 development cells, the fixed input-72 change with measured recipient state yielded MAE 0.2324 through the eight-channel shortlist, versus 0.2309 full, 0.2348 magnitude control, and 0.2528 constant width. Shortlist minus full was +0.0015 [−0.0025, +0.0052], within the selected 0.01 margin. Shortlist minus control was −0.0025 [−0.0096, +0.0057]. This preserves the conditional accuracy on development data while still using measured upstream activations. [Report](../research/audit/natural_surround_runs/input72_pixel_width/recipient_shortlist__v1/report.md)
+
+**Local box-head sensitivity evaluator verified:** On 333 development cells, the float64 engine reproduced exact input-72 swap widths to within 2.07e−6 and verified local derivatives for inputs 53/72 and all four type-5 offsets by finite differences away from activation boundaries. It exposes starting ReLU6 regimes and Hardswish slopes at each input position. The local approximation differed from the exact width response by 0.015 MAE for the fold-median change and by 0.096 for the actual swaps. Use the derivatives for small perturbations and retain exact responses for larger changes. [Verification and saved targets](../research/audit/natural_surround_runs/input72_pixel_width/sensitivity__v2/report.md)
+
+**Crossed recipient and perturbation test completed:** On saved development windows with both recipient and donor images held out by fold, eight measured starting ReLU6 gates with training-average Hardswish slopes reduced width MAE from 0.0600 (average sensitivity) to 0.0226 for quarter-strength changes. Eight measured sensitivity maps yielded 0.0204, three spatial components 0.0301, and full local sensitivity 0.0080. At actual scale, gate-only and full local MAE rose to 0.1176 and 0.0867, and at double scale to 0.3091 and 0.2806. This isolates starting gate states as useful for small changes, while large changes require more than a local approximation. The spatial model compresses measured sensitivities. No images were opened. [Report](../research/audit/natural_surround_runs/input72_pixel_width/crossed_sensitivity__v1/report.md)
+
+**Pixel-to-gate development completed:** On 333 saved cells, pixel models modestly reduced gate Brier loss (0.1344 training prior, 0.1334 full features, 0.1323 spectral/RMS). Quarter-strength width MAE was 0.0597 with gate frequencies, 0.0593 with the best pixel gates, 0.0588 for zero, and 0.0226 with measured gates. The tested pixel features did not recover the measured-gate width advantage. The final cohort remains unopened. [Report](../research/audit/natural_surround_runs/input72_pixel_width/pixel_gates__v1/report.md)
+
+**Input-72 intervention choice (development) completed:** The test offered 7,992 frozen pairs of equal-RMS, quarter-strength input-72 patterns from held-out donors, over 1,332 recipient windows in the 333 development cells. Full measured local sensitivity picked the better candidate for the fixed type-5 width with regret 0.0003 [0.0002, 0.0003]. Random choice gave 0.0267, training-average sensitivity 0.0029, and the eight measured gates 0.0030 (gates minus average +0.0001 [−0.0004, +0.0005]). With two candidates and linear predictors, regret is the same for widening and narrowing. Full sensitivity's choice widened width in 56.8% of pairs (better candidate 57.3%) and narrowed it in 84.8% (85.3%). Neither candidate widened in 42.7% of pairs. In 12.8% of those failures, all twelve of the window's candidates narrowed width. With a no-edit option, the gate model moved width the wrong way in 4.4% (widening) and 2.2% (narrowing) of pairs, versus 20.6% and 17.8% for average sensitivity. It did this mostly by declining when all eight gates were closed (41.7% of pairs). The crossed bank replayed exactly. This is development evidence for choosing a fixed-anchor width edit; end-to-end detection evaluation is pending. [Report](../research/audit/natural_surround_runs/input72_pixel_width/intervention_choice/run__v1/report.md) · [Frozen pairs](../research/audit/natural_surround_runs/input72_pixel_width/intervention_choice/frozen__v1.json)
+
+**Input-72 box edits on tuning images (oracle-guided fixed-anchor test) completed:**
+- **Targets:** the 500 already-used tuning images gave 516 small, non-crowd objects in 180 images (214 to widen, 302 to narrow). Each had a level-0 type-5 anchor with decoded IoU ≥ 0.30 and a measurable width error.
+- **Design:** every method received the same 12 frozen quarter-strength candidates plus no edit, and ground truth supplied the width direction.
+- **Primary result:** choosing by predicted width change raised decoded IoU versus no edit. Full local sensitivity gained +0.0050 [+0.0024, +0.0076] and training-average sensitivity +0.0046 [+0.0019, +0.0073], against −0.0012 for a random candidate. Full sensitivity did not beat the average (+0.0004 [−0.0004, +0.0012]). The oracle ceiling among the same options was +0.0190 [+0.0172, +0.0210], from a mean unedited IoU of 0.463.
+- **Width moved but IoU fell:** full sensitivity's chosen edit moved width the intended way for 99.6% of targets. Yet IoU fell for 37.5% of those (target-weighted), because the edits also moved height and position. Only 60% of targets improved.
+- **Direction split:** gains were larger for narrowing (+0.0071) than widening (+0.0040, interval reaching +0.0005).
+- **Verification:** the zero edit was bit-identical. The local head agreed with every patched full forward within 1.4e−5. No input other than input 72 inside the window changed.
+
+These edits shift boxes by about 0.2 px. The main limit is that width-only choice ignores the coupled height and position changes. This is an oracle-guided fixed-anchor test on tuning images. Final detection, NMS and held-out scoring are pending. [Report](../research/audit/input72_box_edit/score__v1/report.md) · [Protocol](../research/input72_box_edit_protocol.md) · [Frozen candidates](../research/audit/input72_box_edit/frozen__v1.json)
+
+**Whole-box re-score of input-72 edits completed:** On the same 516 scored tuning targets, selecting by decoded IoU predicted from all four local offset sensitivities yielded +0.0188 IoU [0.0169, 0.0208], close to the exact candidate ceiling of +0.0190. The width-only local chooser gave +0.0050, a paired difference of +0.0138 [0.0113, 0.0165]. Whole-box choice with leave-one-image-out average sensitivities gave +0.0134. The re-score reused the frozen candidates, included no edit, and exactly reproduced saved decoded IoUs. Ground truth guides selection and scoring, so this is fixed-anchor feasibility on tuning images. [Scores](../research/audit/input72_box_edit/whole_box__v1/score.json)
+
+**Choosing a whole-box input-72 edit without ground truth (tuning evidence) completed:**
+- **Sample:** eligibility was defined from unedited outputs only: person, score ≥ 0.30, interior level-0 type-5 source anchor, original-frame area ≤ 96². This left just 51 detections in 33 of the 500 tuning images. Of these, 36 in 27 images were later matched to a person, and 15 were unmatched.
+- **Little room to improve:** matched detections started at IoU 0.746. The best exact candidate gained only +0.0040 [+0.0029, +0.0052], against +0.0190 for the ground-truth-selected small-object targets.
+- **Learned chooser:** a fold-fitted ridge chooser using only unedited features and candidate boxes gained +0.0013 [+0.0000, +0.0027], about a third of that ceiling. It improved 41% of matched detections, worsened 24%, and left 35% alone.
+- **Neighbor agreement:** agreement with nearby same-class pre-NMS boxes did not clear zero, either with margin 0 (+0.0004 [−0.0010, +0.0021]) or with the fitted margin (+0.0008 [−0.0006, +0.0024]). A random candidate gave +0.0000.
+- **No selectivity on false positives:** the choosers edited 71–100% of unmatched detections.
+- **Abstention:** on the IoU-versus-edit-rate curve, abstention bought no extra gain for either chooser in this sample. The learned chooser's pooled gain rose steadily to +0.0015 when it edited every detection.
+- **Verification:** the `score__v1` responses reproduced exactly. Every option matched a patched full forward within 6.2e−6. The zero edit was bit-identical. Withholding or permuting held-out ground truth left fits and choices identical.
+
+This is tuning evidence with a small, underpowered sample. End-to-end detection and held-out runs are pending. [Report](../research/audit/input72_box_choice/score__v1/report.md) · [Protocol](../research/input72_box_choice_protocol.md) · [Curve](../research/audit/input72_box_choice/score__v1/curve.svg)
+
+**Oracle census of input-72 box edits by score band (tuning only) completed:**
+- **Design:** the `input72_box_choice` eligibility rules were kept, with the score floor lowered to 0.10. Membership came from unedited outputs, and ground-truth matching came after.
+- **Coverage:** most low-score detections are unmatched.
+
+  | Band | Eligible (images) | Matched (images) | Unmatched |
+  |---|---:|---:|---:|
+  | [0.10, 0.20) | 1,216 (98) | 58 (34) | 95% |
+  | [0.20, 0.30) | 42 (25) | 15 (15) | 64% |
+  | ≥ 0.30 | 51 (33) | 36 (27) | 29% |
+
+- **Opportunity on matched detections:** grows as score falls.
+
+  | Band | Baseline IoU | Best-candidate gain | Gain ≥ 0.01 |
+  |---|---:|---:|---:|
+  | [0.10, 0.20) | 0.597 | +0.0199 [+0.0157, +0.0247] | 76% |
+  | [0.20, 0.30) | 0.670 | +0.0120 [+0.0079, +0.0173] | 33% |
+  | ≥ 0.30 | 0.751 | +0.0040 [+0.0029, +0.0051] | 4% |
+
+  The low band's gain exceeds the ≥ 0.30 band's by +0.0160 [+0.0115, +0.0209].
+- **Verification:** the ≥ 0.30 band reproduced the earlier pilot exactly (51 detections; boxes, match flags and IoUs). The `input72_box_edit` `score__v1` responses reproduced exactly. The zero edit was bit-identical, and every option matched a patched full forward within 1.3e−5 in offsets.
+
+Lower-score detections have the most to gain, but an edit policy aimed there would act mostly on unmatched detections: about 20 per matched detection in the lowest band. Chooser training, NMS and held-out detection scoring are pending. [Report](../research/audit/input72_box_census/score__v1/report.md) · [Protocol](../research/input72_box_census_protocol.md) · [Frozen candidates](../research/audit/input72_box_census/frozen__v1.json)
+
+**Oracle input-72 edits through NMS and matching (tuning only) completed:**
+- **Edits:** ground truth chose 196 census candidates, for 109 matched detections and 87 borderline unmatched ones (IoU 0.40–0.50 with a person). They were applied jointly in 65 of the 500 tuning images. Regression came from the patched forward and class logits were fixed; normal NMS and one-to-one matching were then re-run.
+- **IoU 0.50:** person matches rose from 759 to 764 (+5 [+0, +11]). The 7 gains were all borderline boxes pushed past 0.50; the 2 losses came from NMS.
+- **IoU 0.75:** person matches were unchanged at 379 (+0 [−5, +5]). There were 3 gains from moved boxes, and 3 losses (one from a moved box, two from NMS).
+- **NMS, counted separately:** 110 detections entered and 110 left the kept set (persons 64 and 81).
+- **Edits are not local in the full detector:** they also moved 5,883 other kept boxes slightly, through neighbouring anchors and later feature levels. Joint boxes at target anchors differed from the isolated local-head boxes by up to 2.5 px. The mean target IoU still rose from 0.565 to 0.580.
+- **Verification:** the unedited postprocess and matcher were reproduced exactly. The zero edit was bit-identical. Single-edit images matched the isolated census boxes within 1.5e−5 px.
+
+Even with a ground-truth oracle, the end-to-end gain is a handful of matches near the 0.50 threshold, partly offset by NMS losses. Held-out scoring is pending. [Report](../research/audit/input72_box_nms/score__v1/report.md) · [Protocol](../research/input72_box_nms_protocol.md) · [Plan](../research/audit/input72_box_nms/plan__v1.json)
+
+**Direct box-edit control (tuning only) completed:**
+- **Design:** the same 196 oracle-chosen boxes replaced only their target decoded boxes. Every other box and all class logits stayed at baseline, and NMS and matching were re-run on the 500 tuning images.
+- **IoU 0.50:** person matches rose from 759 to 763 (+4 [+0, +9]), with 5 gains from moved boxes and 1 NMS loss.
+- **IoU 0.75:** net 0, with one gain and one NMS loss.
+- **Compared with the activation-patch run:** every direct gain and loss also occurred there. The patch run added 2 gains and 1 loss at 0.50, and 2 gains and 2 losses at 0.75. Direct minus patch was −1 [−5, +2] at 0.50 and +0 [−4, +4] at 0.75.
+- **Side effects:** the direct control moved only target boxes (194 kept) and produced 32 NMS entries and 32 exits. The activation patch moved 5,883 kept boxes and produced 110 entries and 110 exits.
+- **Verification:** the baseline postprocess was reproduced exactly. Only the planned anchors changed, each equal to its planned box. Baseline match counts equalled the activation-patch run's.
+
+The side effects and interacting edits roughly tripled NMS turnover but changed net matches by at most a few. The small oracle gain comes from the targeted boxes themselves. Held-out scoring is pending. [Report](../research/audit/input72_box_nms/direct__v1/report.md) · [Protocol](../research/input72_box_direct_protocol.md)
+
+**Small-object box oracle versus score oracle (ground-truth-guided diagnostics, tuning only) completed:**
+- **Census:** the saved census reconciled exactly with the planning counts: 1,657 small objects, 1,239 misses, 949 without a usable box and 290 with one.
+- **Shared anchors:** the rule excluded 41 box targets and 2 score targets before editing.
+- **Box oracle:** replacing the selected anchor's decoded box with ground truth (scores fixed) across 908 targets in 205 images gave +301 small-object matches at IoU 0.50 ([+244, +362]; +0.331 per edited target) and +304 at 0.75.
+- **Score oracle:** a fixed +1.5 target-class logit (boxes fixed) across 288 targets in 147 images gave +198 at 0.50 ([+159, +241]; +0.688 per target), but only +16 at 0.75 (+0.056 per target). The usable boxes mostly sit between IoU 0.50 and 0.75.
+- **Different causes:**
+  - **Box oracle:** gains came only from geometry (256) and NMS (47), i.e. from targets whose correct-class candidate already reached NMS or the output. The 568 targets lost before NMS, to top-k, the cap or the score threshold, could not gain with scores fixed.
+  - **Score oracle:** gains came from ranking (84), cap (62) and NMS (53).
+- **Collateral damage:** at most 5 small-object losses at 0.50 for either oracle, and outside the target group the net change was −3 (box) and −1 (score).
+- **False positives:** they fell by exactly the match gains. The 300-detection cap is almost always binding, so this is not an independent measure.
+- **Verification:** baseline parity with `model([image])` and the census held anchor by anchor. Both identity edits reproduced the baseline. Each oracle changed only its planned rows or entries.
+
+These are ground-truth-guided diagnostics. Held-out scoring is pending. [Report](../research/audit/small_object_oracle/score__tune_v1/report.md) · [Protocol](../research/small_object_oracle_protocol.md) · [Frozen targets](../research/audit/small_object_oracle/frozen__tune_v1.json)
+
+**Box correction × score promotion on missed small objects (ground-truth-guided diagnostics, tuning only) completed:**
+- **Design:** one frozen set of 1,188 missed small objects in 229 images (900 without a usable box, 288 with one), after a cross-group shared-anchor rule removed 8. Four conditions ran jointly per image through normal postprocessing: baseline, box-only (decoded box := ground truth), score-only (+1.5) and both.
+- **Per-target recovery at IoU 0.50:**
+
+  | Recovered by | Targets |
+  |---|---:|
+  | box alone only | 302 |
+  | score alone only | 163 |
+  | each single edit | 36 |
+  | only both | 364 |
+  | not even both | 323 |
+
+  No target recovered by a single edit was lost under both. At 0.75, 513 targets were recovered only by both, and score alone recovered just 16.
+- **Interaction:** the two edits act superadditively. Net matches at 0.50 were +333 [+272, +398] (box), +199 [+159, +241] (score) and +859 [+727, +998] (both), against a sum of +532. At 0.75 they were +340, +14 and +868.
+- **Small-object AP (COCO, maxDets 100, 500 images):** 1.85 at baseline, 3.63 box, 4.04 score, 35.52 both. AP50 small went 5.82 → 8.20 / 14.74 / 41.16.
+- **Caveat:** the both condition places ground-truth boxes, so its AP is an oracle ceiling, not a model estimate.
+- **Verification:** baseline parity and the census reproduced. Identity edits reproduced the baseline. Each condition changed only its intended entries. Baseline match counts equalled the earlier oracle run in 704 image–threshold comparisons.
+
+The joint intervention recovered 865 of 1,188 targets at each threshold. Of those recoveries, 364 (42%) at IoU 0.50 and 513 (59%) at IoU 0.75 required both edits under this oracle design. At both thresholds, 323 targets remained missed. Held-out scoring is pending. [Report](../research/audit/small_object_oracle/factorial__tune_v1/report.md) · [Protocol](../research/small_object_factorial_protocol.md)
+
+**How much correction is enough? (dose grid, ground-truth-guided diagnostics, tuning only) completed:**
+- **Design:** the same 1,188 targets and anchors. Box correction moved the encoded offsets a fraction α ∈ {0, 0.25, 0.5, 0.75, 1} of the way to ground truth, crossed with target-class boosts δ ∈ {0, 0.25, 0.5, 1, 1.5}. All 25 settings ran through normal postprocessing.
+- **Box-only arm:** recovered 97, 207, 317 and 338 targets at IoU 0.50 for α = 0.25, 0.5, 0.75 and 1. The median recovered target needed α = 0.5: a 2.05 px centre shift in the 320 frame, |Δ log w| 0.18, and an IoU gain of 0.23 to reach 0.60. At IoU 0.75, recovery needed α ≥ 0.75 (median 3.5 px, |Δ log w| 0.35).
+- **Score-only arm:** recovered 59, 103, 164 and 199 targets for δ = 0.25, 0.5, 1 and 1.5. The median recovered target gained only 0.029 in target-class probability. Score promotion alone recovered at most 16 targets at IoU 0.75.
+- **Partial edits combine strongly:**
+  - α = 0.5 with δ = 0.5 recovered 405 targets, more than either full single edit (338 box, 199 score).
+  - Its small-object AP of 4.97 exceeded both full single edits (3.63 and 4.04; baseline 1.85).
+  - α = 0.75 with δ = 1 gave 694 recoveries and AP small 14.37. The full oracle gave 865 and 35.52.
+- **AP75 needs nearly full boxes:** AP75 small stayed below 1.5 until α = 0.5, and the main gains came at α ≥ 0.75.
+- **Losses stayed small:** gross losses were at most 9 matches at 0.50 and 2 at 0.75 in any setting.
+- **Verification:** the factorial corners replayed exactly (0 recovery mismatches, identical AP). Identity, parity and intended-input checks passed.
+
+Moderate fixes on both box and score recover more than a perfect fix of either alone. Held-out scoring is pending. [Report](../research/audit/small_object_oracle/dose__tune_v1/report.md) · [Protocol](../research/small_object_dose_protocol.md)
+
+**Can inputs 72 and 53 produce the required corrections? (ground-truth-guided diagnostics, tuning only) completed:**
+- **Design:**
+  - **Targets:** 689 dose-recovered missed small objects with interior level-0 anchors, in 186 images.
+  - **Required correction:** each target's smallest recovering dose setting (by α + δ/1.5): four encoded box offsets plus the target-class logit.
+  - **Edits:** designed by budget-limited least squares from the exact local Jacobian, with one L2 budget (the full-strength natural input-72 change, 1.224) for input 72, input 53 and both.
+- **Reach:** the edits produced only a fraction of the required correction. The median fractions achieved were 0.209 (72), 0.151 (53) and 0.274 (both). Reaching the full correction linearly would take 14.1×, 17.8× and 6.8× the budget, and only 0.1–1.3% of targets were within budget.
+- **What moved:**
+  - **Box:** width and height moved best (both: 40% and 43% of the required dw and dh), position least (19–21%).
+  - **Score:** the target-class logit rose by 18% of the requirement, yet target-class probability did not rise (median −0.0004), because the edits also raised competing logits.
+- **Postprocessing, "both" arm (all boxes and scores from the patched forward):**
+  - at IoU 0.50: 69 of 689 targets recovered, +76 / −18 gross, +57 [+37, +79] net small-object matches;
+  - at IoU 0.75: 1 target, +1 [−6, +7] net;
+  - small-object AP: unchanged at 1.85 (AP50 small 5.82 → 6.03).
+- **Required reference:** writing the required correction directly recovered 683 of 689 and gave AP small 4.87.
+- **Verification:** the engine matched the detector within 4.4e−6 and the patched forward within 2.2e−5. Finite differences matched the Jacobian within 1.8e−8. The zero edit was bit-identical. No input outside 53/72 in the window changed.
+
+At natural edit sizes, inputs 72 and 53 reach roughly a quarter of the needed correction, and almost none of the needed score gain. Held-out scoring is pending. [Report](../research/audit/small_object_oracle/reach__tune_v1/report.md) · [Protocol](../research/small_object_reach_protocol.md)
+
+**Matched-anchor repairability test completed on tuning records:** With identical input-72 edits applied to each pair, local sensitivity predicted the between-recipient IoU response gap with MAE 0.0017 versus 0.0143 for training-average sensitivity on 25 geometry-and-score-matched pairs. The paired difference was −0.0126 [−0.0152, −0.0101]. The local model ranked best achievable gains correctly in all 25 pairs versus 56% for the average. A 45-pair geometry-only check showed the same pattern. These are ground-truth-scored, fixed-anchor comparisons on previously used tuning records. [Report](../research/audit/input72_box_edit/matched_repair__v1/report.md)
+
+**Sensitivity-designed box edits tested:** On 516 saved tuning targets, an L2-constrained edit designed from the recipient's four-offset sensitivity reached +0.0203 exact decoded IoU at the frozen bank’s RMS cap. A design using leave-one-image-out average sensitivity reached +0.0126; the paired gain was +0.0076 [0.0059, 0.0098]. The exact frozen-bank oracle reached +0.0190 with abstention, and local design minus bank was +0.0012 [−0.0007, +0.0029]. The designed edit worsened 11.9% of targets. The constrained design reduced the predicted normalized coordinate error norm by 6.9%. This used ground truth and saved fixed-anchor windows, with no new images or postprocessing. [Report](../research/audit/input72_box_edit/control_geometry__v1/report.md)
+
+**Shared edit directions tested on saved tuning windows:** On 516 targets in image-held-out folds, input 53 alone gave +0.0163 IoU, input 72 alone +0.0203, and the two inputs jointly +0.0256 under the same total L2 cap. Four shared directions learned from training-image sensitivities gave +0.0229 versus +0.0122 for four random directions and retained 89% of squared normalized box sensitivity. The shared basis is learned without the target corrections, while the held-out edit coefficients use the measured recipient sensitivity and ground-truth box. This is a fixed-anchor geometry test. [Report](../research/audit/input72_box_edit/active_subspace__v1/report.md)
+
+**Joint box and score control tested:** On 516 previously scored tuning windows, four joint-trained directions gave +0.0214 IoU and +0.0230 target logit, versus +0.0215 IoU and +0.0210 logit for four box-trained directions under the same L2 cap. The unrestricted 53/72 design gave +0.0239 IoU and +0.0256 logit. None reached the +0.5 reference, and mean target-probability changes were near zero. This uses a joint constrained objective with ground truth on the earlier width-error cohort. The result measures the proposed edits at one budget, with no end-to-end claim. [Report](../research/audit/input72_box_edit/joint_control__v1/report.md)
+
+**Depth-gate development completed:** On 333 cells across 46 reused images, quarter-strength width MAE was 0.05965 using training gate frequencies, 0.05711 at b6, 0.05484 at b10, 0.04377 at b12 and 0.02257 using measured gates. b6 and b10 recovered 6.9% and 13.0% of the measured-gate advantage over frequencies, respectively. Wider regularization did not change b6, b10 or b12. b12 consumes about 310M full-map MACs; directly measuring its eight gates adds about 0.7M in the report's cost model. These are fixed-SE development results. [Depth report](../research/audit/natural_surround_runs/input72_pixel_width/depth_gates/score__v1/report.md)
+
+**Early spatial-frequency phase residual traced to block 1 and the stem:** A post hoc CUDA replay on the same 46 validation images and 9,200 saved joint targets restored block 1's depthwise ReLU and raised pre-ReLU6 gate phase-profile R² from 0.765 to 0.919 (phase MSE change −0.00289 [−0.00379, −0.00217]). Moving superposition before the stem Hardswish eliminated the remaining error to numerical precision, as expected from the preceding affine stem. Block 1 accounted for 65% of the phase MSE reduction in that order. No joint image was forwarded in the replay. [Report](../research/audit/phase_runs/phase_early_replay__v1/report.md)
+
+**Block 2 spatial-frequency mechanism replicated on separate images, with the full bar missed:** On 46 boundary-validation images disjoint from development and 9,200 joint grating stimuli, exact depthwise and expansion ReLUs reduced phase MSE by 0.00688 [0.00535, 0.00875] and 0.00378 [0.00280, 0.00516], respectively. Phase-profile R² rose from 0.199 to 0.565 to 0.765. Both improvement criteria passed and the 0.80 R² criterion failed. The measured joint block 1 replay reproduced the gate exactly, locating the residual at or before block 1. All checks passed. [Report](../research/audit/phase_runs/phase_block2__transfer_v1/report.md)
+
+**Block 2 result transferred to the independent phase grid:** A CUDA replay of all 18,400 joint arms raised pre-ReLU6 gate phase-profile R² from 0.673 for additive block 2 output to 0.804 with the exact depthwise ReLU and 0.898 with both ReLUs exact. The depthwise step contributed 58% of that error reduction in this order. With both ReLUs exact, the spatial-frequency pair remained harder (0.811 versus 0.986 for orientation). Replaying the measured joint block 1 state reproduced the gate exactly, locating the residual in the approximation at or before block 1. [Report](../research/audit/phase_runs/phase_block2__grid_v3/report.md)
+
+**Independent 5 × 5 phase grid scored on CUDA:** All checks passed on 46 reused discovery images and 18,400 joint arms. The frozen frequency analysis supported P0, P2 and P3. Measured upstream interaction transmitted through Hardswish explained 99.6% of the filter's mixed second-order energy. The additive b12 predictor explained −5.1% [−8.9%, −2.1%] of post-ReLU6 gate mixed energy (P1 failed). Halving both contrasts retained 63–68% of the measured mixed amplitude, above the frozen 15–40% band (P4 failed). The engine's ordinary MAE improved over the power baseline for the filter, with an inconclusive gate comparison. Pre-ReLU6 phase-profile R² was 0.495 against 0.8. The records-only tap audit finds most of the measured increase in phase error before b3. The measurements use new phase combinations on reused images. [Engine score](../research/audit/phase_runs/two_grating_phase_grid__discovery__unseen_v2/report__v2.md) · [Frequency analysis](../research/audit/phase_tagging/two_grating_phase_grid__discovery__unseen_v2__analysis__v2/report.md) · [Tap audit](../research/audit/phase_runs/two_grating_phase_grid__discovery__unseen_v2/stage_audit__v1.md)
+
+**Frequency-tagging analysis of the scored 2 × 4 grid; independent 5 × 5 follow-up frozen:** A standalone analyzer computes the four-arm interaction R(A+B) − R(A) − R(B) + R(0) and its DFT over the experimental phase settings, scoring only the component families the grid can resolve. The spatial FFT of the rendered input is used separately, as a stimulus check.
+
+- **Verified on toys:** affine interaction at the float floor; Hardswish = ab/3 within 1.9e−16, with four mixed coefficients of 0.025; ReLU RMS outside them 0.0999. The alias bookkeeping is exact to 1.6e−14.
+- **What the 2 × 4 grid supports:** with A ∈ {0, π}, only the cosine part of the mixed (±1, ±1) bins is visible, as an A-polarity contrast against B's first harmonic. Terms in sin φ_A are invisible.
+- **Origin of the mixed component:** on the scored CUDA replay (46 images, 736 units, nothing clipped, all prediction hashes verified), the visible mixed component already exists at input 53 (RMS 0.021) and at z229 before the filter's Hardswish (0.0075). Superposing at b12 predicts essentially none there (RMS ~1e−8).
+- **Filter 229:** the measured z229 interaction times the Hardswish slope explains 0.995 [0.993, 0.997] of the filter's mixed energy, against 0.0007 [−0.003, 0.004] for the engine.
+- **Gate:** at the gate after ReLU6, the engine's mixed prediction is worse than zero (−0.126 [−0.190, −0.075]); transmission explains 0.642 [0.493, 0.750].
+
+On these stimuli, the relative-phase mixing that reaches channel 229 arises upstream of the projection inputs rather than in its own activations.
+
+The follow-up is a 5 × 5 grid over both phases at contrasts 0.06 and 0.12 on all 46 discovery images, run on CUDA. On it, every mixed second-order bin is resolved, with the nearest alias at order 5. Its stimulus checks passed on 18,400 conditions: no clipping, pixel four-arm residual 8.9e−8 and 1.8e−7 after preprocessing, and the aperture identically 7.5 px off every stride lattice.
+
+The predictions P0–P4 were frozen before these 2 × 4 results were read; P1 expects a positive but non-compact engine share at the gate. The 2 × 4 result points against P1 and supports P2/P3. [Analysis](../research/audit/phase_tagging/two_grating_phase__discovery__unseen_cuda_v1__analysis__v1/report.md) · [Follow-up and predictions](../research/phase_protocols/two_grating_phase_grid.md) · [Toys and grid support](../research/audit/phase_tagging/toys__v1.md) · [Stimulus checks](../research/audit/phase_tagging/stimulus__two_grating_phase_grid__unseen__v1.md)
+
+**Two-grating phase grid scored on CUDA:** All checks passed on 46 discovery images and 5,888 joint arms. Superposing the isolated grating responses at b12 and running the saved downstream weights beat the phase-blind power baseline at both frozen endpoints. The image-weighted MAE differences were −0.0208 [−0.0405, −0.0014] for channel 229 after ReLU6 on informative arms and −0.0003 [−0.0004, −0.0001] for the upstream feature mean. The pre-ReLU6 phase-profile R² was 0.364 against the frozen 0.8 bar. The CUDA run follows the original freeze, including phases partially measured in the earlier CPU run. [Report](../research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1/report__cuda_v1.md)
+
+**Block 2 ReLU replay completed:** On the same 46 discovery images and 5,888 joint grating arms used to nominate block 2, channel 229 phase-profile R² rose from 0.576 for additive block 2 output to 0.758 with the exact depthwise ReLU, and to 0.852 with both block 2 ReLUs exact. The image-weighted phase MSE fell by 0.00434 [0.00354, 0.00524] and a further 0.00222 [0.00167, 0.00280], respectively. The depthwise step accounts for two-thirds of the error reduction in this order. The remaining error is larger for the spatial-frequency pair (R² 0.721) than for the orientation pair (0.977). This is a mechanistic replay on the exposed grid. [Report](../research/audit/phase_runs/phase_block2__v1/report.md)
+
+**Phase error localized to an early block boundary:** A post hoc audit of the 5,888 saved CUDA arms found the largest adjacent increase in phase-centered gate error between b1 and b2. Phase-profile R² fell from 0.852 to 0.576 and image-weighted MSE rose by 0.00657 [0.00559, 0.00766], using a pointwise paired image interval. Superposition at the normalized input and stem BatchNorm reproduced the measured phase profile to numerical precision. The b1-to-b2 change nominates block 2 for an intervention that restores only the interaction generated within that block. It measures where imposing additivity becomes costly. [Audit](../research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1/stage_audit__v1.md)
+
+**Two-grating phase engine built; smoke passed:** A new engine renders, in the visual pilot's tapered aperture, the control, each grating alone, and both together. A horizontal 32 px grating is paired with horizontal 16 px (spatial frequency) or vertical 32 px (orientation), across relative phases. Before forwarding each joint arm, it seals three predictions from the isolated arms:
+
+- the isolated full maps superposed at the projection inputs and propagated through the saved detector
+- a phase-specific additive sum
+- a phase-blind power-only baseline
+
+The smoke covered discovery images 2431 and 3255, two cells and 64 joint arms. Every check passed:
+
+- pixel-affine additivity held within 8.6e−6 on unclipped arms
+- input-tap propagation matched the real joint forward within 1.0e−5
+- no hooks remained, including after a raised exception
+- single gratings replayed the visual pilot's saved rows within 6.4e−7
+
+At 0.12 contrast nothing clipped, and tapering changed total power by at most 0.1%. At 0.24, 31 of 32 joint arms clipped and lost up to 2.2% of power.
+
+Descriptively, on the 33 unclipped joints:
+
+- **Gate:** the engine's MAE for channel 229's gate after ReLU6 was 0.099, against 0.187 for power-only and 0.182 additive. Its relative-phase profile R² was 0.761. Power-only has none by construction.
+- **Filter:** the projection filter differed little (MAE 0.0092 versus 0.0095).
+- **Pre-ReLU6 gate:** the phase-profile R² was 0.557, below the frozen 0.8 bar.
+- **Earlier superposition:** superposing at earlier taps lowered gate error (0.015 at block 0), so in this sample most non-additivity arises before the projection inputs.
+
+Two images give no usable intervals. The frozen evaluation scores relative phases {1, 3, 5, 7}/8 on all 46 discovery images. A scratch code-path test measured those phases at one cell of image 2431, which the sensitivity analysis excludes. [Smoke report](../research/audit/phase_runs/two_grating_phase__discovery__discovery_v1/report__v1.md) · [Protocol](../research/phase_protocols/two_grating_phase.md) · [Engine](../research/phase_engine/README.md)
+
 **Upstream swap smoke test:** On 21 discovery pairs from one image, swapping 53 and 72 jointly moved channel 229’s gate toward the donor in both directions. The contribution through 229 enlarged type 5 when the donor was active and shrank it when the donor was inactive. The full-network changes in width and height had the opposite signs because the upstream swap also changed other projected channels. The pilot should report the 229 contribution, the remainder, and the full effect separately. Smoke controls differed in projection-weight magnitude. [Smoke results](../research/audit/upstream_swap_smoke.json)
 
 **Upstream swap pilot:** In 1,762 discovery pairs from 46 images, the joint 53/72 swap changed gate pre-activation by +0.255 into inactive recipients and −0.374 into active recipients. Channel 229 contributed +0.060 and −0.223 to type-5 height offsets, while the full head changed −1.038 and +1.501. Comparing total with 229 directly gave opposite signs in 403/407 and 1,653/1,762 nonzero cases, respectively. These are pooled counts. The published reversal column instead measures the sign of the remainder. The target projection weights exceeded the controls'. [Pilot summary](../research/audit/upstream_swap_pilot_summary.md)

@@ -1,0 +1,135 @@
+# Stimulus transfer of the block 8-9 sign flip in input 53's regenerated interaction.
+# Reading guide, exposure and commands: block89_transfer.md (same folder). Script: research/block89_transfer.py.
+# Everything below the [prediction] line was written before any evaluation image was measured with these stimuli.
+
+[protocol]
+id = "block89_transfer"
+version = 1
+seed = 20261203
+question = """Starting from the full-receptive-field additive block 3 patch (C + S - ctrl in a common control
+context) with all five upstream SE gains fixed to the matched control's values within each four-arm comparison,
+does an independent reset of the combined arm to additivity at the block 8 output leave a negative input-53
+interaction, an independent reset at the block 9 output leave a positive one, and is the paired block 9 minus
+block 8 difference positive, for surround gratings at orientations, periods and phases never used in this design?"""
+status = "protocol written; discovery smoke only; the evaluation run is pending"
+
+[source]
+# Read-only. The script refuses if any of these bytes change.
+trace_protocol = "research/spatial_trace_protocols/input53_surround_trace.toml"
+discovery_gains = "research/audit/spatial_trace_runs/input53_surround_trace__trace_discovery__fine3_v1"
+discovery_reset = "research/audit/spatial_trace_runs/block_boundary_reset__discovery_v1.json"
+reset_script = "research/block_boundary_reset.py"
+[source.pins]
+"research/spatial_trace_protocols/input53_surround_trace.toml" = "76c7599404286df6831f7a92dcb9e121dcb844a7efc420160c5c5bf101807bc8"
+"research/audit/spatial_trace_runs/block_boundary_reset__discovery_v1.json" = "c2e1dbc5f864e4e5ed9a0c77c50383cc3c339a67681295f507a2e429e331fa97"
+"research/audit/spatial_trace_runs/input53_surround_trace__trace_discovery__fine3_v1/manifest.json" = "e0b187d776cb25784c40e1f2e336c7b7cd5ae7c3da3d3b6603f8a8d8ad4bf333"
+"research/block_boundary_reset.py" = "98e44dbbaf4fbb5691ec46d6fc6885785c934d8905797c6c1883e37faa368dcf"
+"research/block3_downstream_regeneration.py" = "4ece513244b348b3ec5b55d172411562fac8653facf5af9e8c8bdbdcdacc2831"
+"research/block4_relu_interaction.py" = "04425327167e06f306677e1d05bc89b7b58d7bd00ace02b4eadf14b6fdaade2a"
+"research/block3_activation_interaction.py" = "c6db2c8787df8f994bb71aa8873d3d71b11773dcfb60116b4b195b6728c5fcec"
+
+[intervention]
+start = "b3"                  # full input-53 receptive field at the block 3 output, arms [ctrl, C, S, C+S-ctrl], common ctrl image
+resets = ["b8", "b9"]         # independent; each replaces only the combined arm inside input 53's rf at that boundary
+terminal = "b12"              # check: a b12 reset must zero the input-53 interaction (|I| < 1e-5)
+clamp = "all five SE gain vectors = the matched control's natural vectors, identical for all four arms"
+
+[stimulus]
+# The surround family of the visual pilot, unchanged: centre angle 90, period 32, RMS contrast 0.24, radius 20;
+# surround annulus 24-64 px, cosine edge 4, gray-filled aperture. Only the surround grating changes below.
+replay = { angle = 0, period = 32, phase = 0, contrast = 0.24 }   # the nominating grating; positive replay control
+
+# Previously untested surround gratings, one factor changed at a time from the replay grating, contrast fixed.
+# Angles: no surround other than 0 or 90 deg was ever rendered. Periods: every surround used the centre's 32 px.
+# Phases: every surround used phase 0 (cosine peak at the cell centre).
+[[stimulus.grid]]
+name = "a45"
+angle = 45
+period = 32
+phase = 0
+contrast = 0.24
+[[stimulus.grid]]
+name = "a135"
+angle = 135
+period = 32
+phase = 0
+contrast = 0.24
+[[stimulus.grid]]
+name = "p16"
+angle = 0
+period = 16
+phase = 0
+contrast = 0.24
+[[stimulus.grid]]
+name = "p48"
+angle = 0
+period = 48
+phase = 0
+contrast = 0.24
+[[stimulus.grid]]
+name = "ph90"
+angle = 0
+period = 32
+phase = 90
+contrast = 0.24
+[[stimulus.grid]]
+name = "ph180"
+angle = 0
+period = 32
+phase = 180
+contrast = 0.24
+
+[stimulus.natural]
+# The photo's own luminance texture inside the surround annulus (the pixels the gray fill replaced), centred and
+# scaled with the grating's masked normalisation to the RMS below, added to all three channels. Matched control:
+# the same centred texture with seeded Fourier phase randomisation over the 128 px square, then the same masking,
+# centring and scaling. Lower contrast than the gratings to leave clipping headroom for heavy-tailed photos.
+contrast = 0.12
+band_px = [24, 48]
+[stimulus.natural.controls]
+# Per unit, both the natural and the shuffled arms (S and CS) must pass all four. The condition is reported only if
+# at least `min_pass_fraction` of evaluation units pass; it is then scored on the passing units. It never enters the
+# primary verdict.
+min_native_rms = 0.03         # texture present: masked RMS of the photo's centred luminance before scaling
+max_clip_fraction = 0.005     # fraction of channel values outside [0, 1] in the 128 px square, every arm
+rms_tolerance = 0.05          # fed (clipped) annulus RMS within 5% of the unclipped construction, every surround arm
+band_ratio = [0.8, 1.25]      # shuffled / natural fraction of delta power in band_px, S arm
+min_pass_fraction = 0.9
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]
+
+[split.discovery]
+group = "discovery_images"
+role = "smoke only (replay, identity, geometry); no prediction is scored on discovery"
+exposure = "46 boundary-pilot discovery images; the block boundary reset that nominated b8-b9 ran on them with the replay grating."
+
+[split.evaluation]
+group = "validation_images"
+role = "frozen transfer test (disjoint from discovery)"
+exposure = """46 boundary-pilot validation images, previously used: far-background cue validation, natural texture
+attenuation, dose, signed and phase-control edits, the long orientation context sweep, the visual pilot's evaluation
+(which rendered the replay surround and an iso-oriented surround at contrasts 0.06-0.24, and from which the replay
+setting was selected), and the frozen block 3 window patch test under the same SE clamp. No additive block 3 replay,
+no boundary reset at any block, and none of the six grid surrounds or the natural surround has been run on them.
+Not fresh."""
+
+[measure]
+threads = 2
+tolerance = 1e-5              # terminal reset, clamped ctrl vs natural ctrl
+replay_tolerance = 1e-6       # discovery smoke: saved reset readouts and saved control gains
+
+# ------------------------------------------------------------------------------------------------ frozen prediction
+[prediction]
+readout = "x53"               # input 53, 3x3 mean, interaction I = CS - S - C + ctrl
+statistics = ["I_b8", "I_b9", "D"]   # D = I_b9 - I_b8, paired within unit
+primary = "pooled grid"       # per unit, the mean over the six grid conditions; image-weighted; 95% image bootstrap
+signs = { I_b8 = "negative", I_b9 = "positive", D = "positive" }
+rule = """The transfer holds if, for the pooled grid, the upper 95% bound of I_b8 is below 0, the lower 95% bound of
+I_b9 is above 0, and the lower 95% bound of D is above 0. It fails in a statistic whose interval lies entirely on the
+predicted-opposite side, and is inconclusive otherwise. Per-condition intervals use the same rule pointwise and are
+reported as a count of grid conditions meeting all three, with no multiplicity correction. The replay grating on the
+evaluation images is a positive control and is not part of the verdict. A condition whose additive baseline interval
+includes zero is flagged as having no separable baseline suppression; it still counts in the pooled primary."""
+bootstrap_reps = 5000
+bootstrap_seed = 20261203

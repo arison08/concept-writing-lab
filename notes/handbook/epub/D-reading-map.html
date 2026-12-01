@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix D. Reading map</title>
+<link rel="stylesheet" href="epub.css">
+</head>
+<body>
+<h1 data-num="Appendix D">Reading map</h1>
+<p class="sub">What to read next, depending on the question. Paper summaries come from <code class="path">research/paper_notes.md</code> (“Reading map for the detector mechanism work”).</p>
+
+<h2 id="d-local">D.1 In the repository</h2>
+<div class="table-wrap"><table>
+<tr><th>if you want…</th><th>read</th></tr>
+<tr><td>the current state and every completed result</td><td><code class="path">notes/STATUS.md</code></td></tr>
+<tr><td>splits, environment, and exact commands</td><td><code class="path">notes/REPRODUCIBILITY.md</code></td></tr>
+<tr><td>the working rules</td><td><code class="path">AGENTS.md</code>, <code class="path">skills/wsp-detector-research/SKILL.md</code></td></tr>
+<tr><td>the concepts with page-style figures</td><td><code class="path">notes/Understanding-Our-Detector-Study-Guide-Updated.pdf</code>, <code class="path">notes/concepts/</code></td></tr>
+<tr><td>the circuit lesson and the edit designs</td><td><code class="path">notes/research_track.md</code> §6–11</td></tr>
+<tr><td>the code path for any new frozen test</td><td><code class="path">research/shortlist_fresh_test.py</code>, <code class="path">research/reversal_channels.py</code></td></tr>
+<tr><td>this book's sources</td><td><code class="path">notes/handbook/</code> (chapters) and <code class="path">notes/handbook/epub/</code> (book-only material)</td></tr>
+</table></div>
+
+<h2 id="d-now">D.2 Papers for the current mechanism questions</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1705.08500"><b>Selective Classification for Deep Neural Networks</b></a> (Geifman and El-Yaniv). The coverage–risk framing behind the cancellation flag: at 80% retained coverage, compare the sign error rate among retained pairs.</li>
+<li><a href="https://arxiv.org/abs/2106.02997"><b>Causal Abstractions of Neural Networks</b></a> (Geiger et al.). Specify donor, recipient, site, anchor, and output before testing. Compare 53-only, 72-only, and joint swaps to measure interaction through the nonlinearities.</li>
+<li><a href="https://distill.pub/2020/circuits/curve-detectors/"><b>Curve Detectors</b></a> and <a href="https://arxiv.org/abs/1704.05796"><b>Network Dissection</b></a>. Use controlled stimuli that vary one image property at a time, and measure both the upstream response and the downstream gate.</li>
+<li><a href="https://arxiv.org/abs/2309.16042"><b>Towards Best Practices of Activation Patching</b></a> (Zhang and Nanda). Metrics and corruption choices change localisation results, so match the metric to the claim.</li>
+<li><a href="https://arxiv.org/abs/2301.05062"><b>Tracr</b></a>. Known-mechanism models, which motivate the toy head (<a href="05-background-and-earlier-tests.html#s5-4">§5.4</a>).</li>
+</ul>
+
+<h2 id="d-later">D.3 When the question changes</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2209.10652">Toy Models of Superposition</a> and <a href="https://arxiv.org/abs/2309.08600">Sparse Autoencoders Find Highly Interpretable Features</a>. Our cancellation is compatible with an ordinary linear sum and by itself is no evidence of superposition.</li>
+<li><a href="https://arxiv.org/abs/1512.02325">SSD</a> and <a href="https://arxiv.org/abs/2008.08115">TIDE</a>. Architecture background, and error oracles to situate the census.</li>
+<li><a href="https://arxiv.org/abs/2202.05262">ROME</a> and <a href="https://arxiv.org/abs/2301.04213">Does Localization Inform Editing?</a> If the edit branch reopens.</li>
+<li><a href="https://arxiv.org/abs/1609.09106">HyperNetworks</a> and the <a href="https://arxiv.org/abs/2306.06955v3">hypernetwork review</a>. Only after evidence of a useful conditioning signal.</li>
+<li><a href="https://arxiv.org/abs/2611.22055">Weight-Space Programming Doesn't Need Transformers</a>. Ideas for transparent synthetic models.</li>
+<li>Detector editing: <a href="https://arxiv.org/abs/2611.29882">Wang</a>, <a href="https://arxiv.org/abs/2611.26408">Ropinski et al.</a>, and <a href="https://arxiv.org/abs/2611.17789">Salem</a>. Summaries in <a href="05-background-and-earlier-tests.html#s5-9">§5.9</a>.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix C. Split ledger and kinds of evidence</title>
+<link rel="stylesheet" href="epub.css">
+</head>
+<body>
+<h1 data-num="Appendix C">Split ledger and kinds of evidence</h1>
+<p class="sub">COCO val2017 has 5,000 images. Sort the IDs, shuffle with <code>random.Random(0)</code>, and slice zero-based. The authoritative table is in <code class="path">notes/REPRODUCIBILITY.md</code>.</p>
+
+<h2 id="c-ledger">C.1 Slices</h2>
+<p>This table is copied at build time from <a href="../00-start-here.html#start-split-ledger">Start Here</a>.</p>
+<!-- build_epub.py replaces the next element with the Start Here ledger table -->
+<div id="ledger-from-start-here"></div>
+<p>The [4000:5000] bounds and SHA-256 <code class="path">5f92751f0c4d8d415ee3c71530bae9e34c72fe6f97683632beea502011d2e518</code> are recorded in <code class="path">research/audit/rome_fresh_manifest_v1.json</code>. The IDs are deliberately not listed. No unused val2017 images remain outside the sealed slice.</p>
+
+<h2 id="c-sub">C.2 Sub-splits inside used slices</h2>
+<div class="table-wrap"><table class="wide">
+<tr><th>inside</th><th>sub-split</th><th>rule</th><th>record</th></tr>
+<tr><td>[0:500]</td><td>250 fit / 250 check images</td><td>by image, <code>random.Random(20261130)</code></td><td><code class="path">research/audit/rome_feasibility_split.json</code></td></tr>
+<tr><td>[0:500]</td><td>5 image folds of 100</td><td>anchor-selector cross-validation</td><td><code class="path">research/audit/rome_anchor_selector_tune_v1.json</code></td></tr>
+<tr><td>[2900:3000]</td><td>46 discovery images (1,762 pairs) / 46 validation images (1,883 pairs)</td><td>far-background images (d ≤ −24 px, no mask), split by seed 0, matched within image</td><td><code class="path">research/audit/far_background_cues_pilot_summary.md</code></td></tr>
+<tr><td>[3000:3200]</td><td>193 of 200 images, 7,669 pairs</td><td>all eligible images scored once. Later re-scored for two frozen endpoints.</td><td><code class="path">research/audit/shortlist_fresh_manifest_v1.json</code></td></tr>
+<tr><td>[3200:4000]</td><td>29 targets in 27 images</td><td>registered ROME target definition</td><td><code class="path">research/audit/rome_fresh_manifest_v1.json</code></td></tr>
+</table></div>
+
+<h2 id="c-kinds">C.3 Each result by kind of evidence</h2>
+<div class="table-wrap"><table class="wide">
+<tr><th>result</th><th>kind</th><th>data</th><th>headline</th></tr>
+<tr><td>Upstream swap and contributor pilots</td><td><span class="disc">[DISCOVERY]</span></td><td>46 images, 1,762 pairs</td><td>229 narrows, 671 others widen: −0.301 + 1.513 = +1.212 dw (<a href="../02-tracing-channel-229.html#s2-6">§2.6</a>)</td></tr>
+<tr><td>Frozen shortlist 229+173+43</td><td><span class="valid">[VALIDATION]</span></td><td>46 images, 1,883 pairs</td><td>Beat zero and 229 alone in 4/4 conditions (<a href="../03-testing-the-explanation.html#s3-3">§3.3</a>)</td></tr>
+<tr><td>Direction-only comparison</td><td><span class="posthoc">[POST HOC]</span></td><td>validation pairs</td><td>Raw shortlist lost active dw by +0.093 [0.035, 0.153] (<a href="../03-testing-the-explanation.html#s3-4">§3.4</a>)</td></tr>
+<tr><td>Corrected shortlist</td><td><span class="fresh">[FRESH]</span></td><td>[3000:3200]</td><td>−0.210 [−0.224, −0.198] vs direction-only (<a href="../03-testing-the-explanation.html#s3-6">§3.6</a>)</td></tr>
+<tr><td>Cancellation as a flag</td><td><span class="disc">[DISCOVERY]</span> then <span class="valid">[FROZEN RE-SCORE]</span></td><td>discovery, then [3000:3200] records</td><td>+10.6 pts [+4.2, +17.1] on reversals (<a href="../03-testing-the-explanation.html#table-3-1">Table 3.1</a>)</td></tr>
+<tr><td>Reversal channels [621, 255, 554, 596, 135]</td><td><span class="disc">[DISCOVERY]</span> then <span class="valid">[FROZEN RE-SCORE]</span></td><td>discovery, then a replay of the [3000:3200] pairs</td><td>Share of the remainder 0.799 [0.731, 0.867]; control −0.037 (<a href="E-handoff.html#h-after">Handoff</a>)</td></tr>
+<tr><td>Eight-channel shortlist, ReLU6 rule, orientation cue</td><td>post hoc, frozen, and exploratory, as STATUS labels each</td><td>reused [3000:3200], discovery, and validation images</td><td>No fresh-image test yet (<a href="E-handoff.html#h-after">Handoff table</a>)</td></tr>
+<tr><td>ROME census, oracle, edits, shrinkage, selector</td><td><span class="tune">[TUNING]</span> <span class="posthoc">[POST HOC]</span> cell</td><td>[0:500]</td><td>No net small-person gain at a matched budget (<a href="../04-why-oracle-recovery-did-not-become-a-repair.html#s4-6">§4.6</a>)</td></tr>
+<tr><td>ROME oracle confirmation</td><td><span class="fresh">[FRESH]</span></td><td>[3200:4000]</td><td>28 of 29 recovered at +1.5 (<a href="../04-why-oracle-recovery-did-not-become-a-repair.html#s4-2">§4.2</a>)</td></tr>
+<tr><td>Fitted rank-one edit evaluation</td><td><span class="sealed">[SEALED]</span></td><td>[4000:5000]</td><td>Not run. It needs a candidate with a tuning gain first.</td></tr>
+</table></div>
+</body>
+</html>

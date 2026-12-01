@@ -1,0 +1,308 @@
+{
+ "protocol_path": "research/phase_protocols/two_grating_phase.toml",
+ "protocol_sha256": "d039b446ab5dd0fa3ce81b18c854c7c79eb508ce11df44633fb437117d5384bc",
+ "code_sha256": {
+  "research/phase_engine/__init__.py": "e6253d7eb4aa729a3a431965d5fe849562088f5e3f3237e02c9d234deeae4a41",
+  "research/phase_engine/cli.py": "a036321805ad873468b1dfbe35a53dee5577dcd76b8c56c80c08d28dc8a6ebbe",
+  "research/phase_engine/engine.py": "1f0f9b423c775323b9ab01638234aee4baa2b82eb6d2bdecb0d314e90d063fdb",
+  "research/phase_engine/replay.py": "78a98e84a474de70d0e6f013e741702fecf2f1b1dc83d6db1b695283806528ea",
+  "research/phase_engine/runner.py": "f924d0ff30fa1ca23a49d3d35e80428230cb3ba2b0169aeb0dd6a0d97a3d45c0",
+  "research/phase_engine/score.py": "6b3cfe2ae3d33577c7264d159ae959cc09d7865ef7c106b7543142c2d407284c",
+  "research/phase_engine/stimuli.py": "ad4d87a2792b8ac46a20bbd076ae947aed41607c34b45ff784d55b09d1dc297c",
+  "research/phase_engine/store.py": "0f49ee1c71b6cef1a303a3852752ba05ad4c23497865b42235ce1f5df8df8aae",
+  "research/phase_engine/taps.py": "beac14b7c62f9e35c55a21ff6d24f12b27bcd02323d2671cda9491e839708c15",
+  "research/phase_test.py": "9d211c40fe4c905c272a8ef1a33beb9841badcd05eea8b36945cb079fd145396",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+  "research/shared_exec/hooks.py": "0832d7af3fe1147247c178a7189dee2a234df8bbd922f265e1866d2a1c51f7be",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+  "research/upstream_visual_tuning.py": "7fc1e346793b38f89adb6cb8fffb954ce943587e41c005e9c720bc8e0e90b713"
+ },
+ "split": "discovery",
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "discovery_images",
+  "exposure": "46 boundary-pilot discovery images; used before for gate and cue discovery, the visual pilot's fit, the SE-gain and spatial traces; two-grating stimuli never shown before this protocol",
+  "sealed": "[4000:5000] never computed or read"
+ },
+ "image_ids": [
+  2431,
+  3255,
+  30504,
+  41990,
+  42102,
+  45070,
+  55072,
+  60449,
+  67616,
+  76731,
+  109827,
+  109916,
+  128658,
+  133645,
+  136334,
+  136355,
+  168619,
+  173799,
+  181542,
+  187734,
+  214753,
+  233238,
+  263796,
+  263966,
+  289229,
+  290163,
+  311950,
+  325031,
+  331817,
+  347693,
+  357567,
+  367386,
+  426795,
+  459634,
+  474028,
+  476770,
+  499266,
+  512476,
+  519338,
+  523100,
+  545007,
+  545594,
+  551794,
+  560911,
+  579655,
+  581615
+ ],
+ "smoke": false,
+ "cells": [
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   14,
+   5
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "phase_set": "unseen",
+ "phases": {
+  "phase_a8": [
+   0,
+   4
+  ],
+  "rel8": [
+   1,
+   3,
+   5,
+   7
+  ]
+ },
+ "stimulus": {
+  "radius": 64,
+  "fill": 0.75,
+  "contrasts": [
+   0.12
+  ],
+  "pairs": [
+   {
+    "name": "sf",
+    "a": {
+     "angle": 90,
+     "period": 32
+    },
+    "b": {
+     "angle": 90,
+     "period": 16
+    }
+   },
+   {
+    "name": "ori",
+    "a": {
+     "angle": 90,
+     "period": 32
+    },
+    "b": {
+     "angle": 0,
+     "period": 32
+    }
+   }
+  ]
+ },
+ "conditions_per_cell": 16,
+ "taps": [
+  "input",
+  "stem_bn",
+  "b0",
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7",
+  "b8",
+  "b9",
+  "b10",
+  "b11",
+  "b12",
+  "proj_bn"
+ ],
+ "primary_tap": "b12",
+ "readout_keys": [
+  "x53",
+  "x53_center",
+  "x72",
+  "x72_center",
+  "g229_pre",
+  "g229_post",
+  "route229_dx",
+  "route229_dy",
+  "route229_dw",
+  "route229_dh",
+  "L0t0:dx",
+  "L0t0:dy",
+  "L0t0:dw",
+  "L0t0:dh",
+  "L0t0:person_margin",
+  "L0t0:top_fg_margin",
+  "L0t1:dx",
+  "L0t1:dy",
+  "L0t1:dw",
+  "L0t1:dh",
+  "L0t1:person_margin",
+  "L0t1:top_fg_margin",
+  "L0t2:dx",
+  "L0t2:dy",
+  "L0t2:dw",
+  "L0t2:dh",
+  "L0t2:person_margin",
+  "L0t2:top_fg_margin",
+  "L0t3:dx",
+  "L0t3:dy",
+  "L0t3:dw",
+  "L0t3:dh",
+  "L0t3:person_margin",
+  "L0t3:top_fg_margin",
+  "L0t4:dx",
+  "L0t4:dy",
+  "L0t4:dw",
+  "L0t4:dh",
+  "L0t4:person_margin",
+  "L0t4:top_fg_margin",
+  "L0t5:dx",
+  "L0t5:dy",
+  "L0t5:dw",
+  "L0t5:dh",
+  "L0t5:person_margin",
+  "L0t5:top_fg_margin",
+  "L1t5:dx",
+  "L1t5:dy",
+  "L1t5:dw",
+  "L1t5:dh",
+  "L1t5:person_margin",
+  "L1t5:top_fg_margin",
+  "L2t5:dx",
+  "L2t5:dy",
+  "L2t5:dw",
+  "L2t5:dh",
+  "L2t5:person_margin",
+  "L2t5:top_fg_margin",
+  "L3t5:dx",
+  "L3t5:dy",
+  "L3t5:dw",
+  "L3t5:dh",
+  "L3t5:person_margin",
+  "L3t5:top_fg_margin",
+  "L4t5:dx",
+  "L4t5:dy",
+  "L4t5:dw",
+  "L4t5:dh",
+  "L4t5:person_margin",
+  "L4t5:top_fg_margin",
+  "L5t5:dx",
+  "L5t5:dy",
+  "L5t5:dw",
+  "L5t5:dh",
+  "L5t5:person_margin",
+  "L5t5:top_fg_margin",
+  "z229_center",
+  "f229_center",
+  "f229_mean3"
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "frozen_sha256": "0a3a799c0362adb7806d55f7ef77fe7ac6fc853fde331e5745809df41604af35"
+}

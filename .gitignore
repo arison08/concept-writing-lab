@@ -21,3 +21,13 @@ lm_understand-logs/
 /research/audit/*crops/
 /comparison/results/*.npz
 /tracking/results/dets_*.json
+
+# Downloaded reference papers (rebuild with research/papers/fetch_cross_field.py)
+/research/papers/cross_field/*.pdf
+
+# Generated documents (commit their sources: .docx, handbook HTML and build_epub.py)
+/notes/**/*.pdf
+/notes/**/*.epub
+
+# Run lock files
+.lock

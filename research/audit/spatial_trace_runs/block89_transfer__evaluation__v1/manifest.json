@@ -1,0 +1,234 @@
+{
+ "protocol_sha256": "7de6ea0a6af64fb135d929dd005547d31360fcd8c42877f710178e0cafd22f01",
+ "split": "evaluation",
+ "image_ids": [
+  1993,
+  23937,
+  30675,
+  50145,
+  64718,
+  66926,
+  86755,
+  95155,
+  95843,
+  146489,
+  170670,
+  170955,
+  180135,
+  185409,
+  187513,
+  189436,
+  197528,
+  223182,
+  225757,
+  232538,
+  234757,
+  264441,
+  286507,
+  311392,
+  314182,
+  327601,
+  336309,
+  360943,
+  369503,
+  372819,
+  384670,
+  401446,
+  417632,
+  423971,
+  455937,
+  457884,
+  463618,
+  471087,
+  494759,
+  498463,
+  512648,
+  517056,
+  525083,
+  550797,
+  562561,
+  568147
+ ],
+ "split_provenance": {
+  "source": "research/audit/far_background_cues_pilot.json",
+  "sha256": "bf0ce7a5caaec6f4d61c0af3de592a9e3cc96c95cb496d24fd93099842b0aa7d",
+  "group": "validation_images",
+  "exposure": "46 boundary-pilot validation images: cue validation, attenuation/dose/signed/phase-control edits, the long context sweep, and the visual pilot's evaluation, which measured these surround stimuli on them. The primary surround setting (angle 0, contrast 0.24) was selected from that evaluation report, so the setting is not independent of these images. No SE clamp, spatial trace or activation patch has been run on them. Not fresh.",
+  "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never computed and no shortlist_fresh record is read",
+  "role": "frozen patch test (disjoint from discovery)"
+ },
+ "exposure": "46 boundary-pilot validation images, previously used: far-background cue validation, natural texture attenuation, dose, signed and phase-control edits, the long orientation context sweep, the visual pilot's evaluation (which rendered the replay surround and an iso-oriented surround at contrasts 0.06-0.24, and from which the replay setting was selected), and the frozen block 3 window patch test under the same SE clamp. No additive block 3 replay, no boundary reset at any block, and none of the six grid surrounds or the natural surround has been run on them. Not fresh.",
+ "cells": [
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   14,
+   5
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   11,
+   11
+  ]
+ ],
+ "conditions": {
+  "replay": {
+   "kind": "grating",
+   "angle": 0,
+   "period": 32,
+   "phase": 0,
+   "contrast": 0.24,
+   "band": [
+    25.6,
+    40.0
+   ]
+  },
+  "a45": {
+   "kind": "grating",
+   "angle": 45,
+   "period": 32,
+   "phase": 0,
+   "contrast": 0.24,
+   "band": [
+    25.6,
+    40.0
+   ]
+  },
+  "a135": {
+   "kind": "grating",
+   "angle": 135,
+   "period": 32,
+   "phase": 0,
+   "contrast": 0.24,
+   "band": [
+    25.6,
+    40.0
+   ]
+  },
+  "p16": {
+   "kind": "grating",
+   "angle": 0,
+   "period": 16,
+   "phase": 0,
+   "contrast": 0.24,
+   "band": [
+    12.8,
+    20.0
+   ]
+  },
+  "p48": {
+   "kind": "grating",
+   "angle": 0,
+   "period": 48,
+   "phase": 0,
+   "contrast": 0.24,
+   "band": [
+    38.4,
+    60.0
+   ]
+  },
+  "ph90": {
+   "kind": "grating",
+   "angle": 0,
+   "period": 32,
+   "phase": 90,
+   "contrast": 0.24,
+   "band": [
+    25.6,
+    40.0
+   ]
+  },
+  "ph180": {
+   "kind": "grating",
+   "angle": 0,
+   "period": 32,
+   "phase": 180,
+   "contrast": 0.24,
+   "band": [
+    25.6,
+    40.0
+   ]
+  },
+  "nat": {
+   "kind": "nat",
+   "contrast": 0.12,
+   "band": [
+    24,
+    48
+   ]
+  },
+  "shuf": {
+   "kind": "shuf",
+   "contrast": 0.12,
+   "band": [
+    24,
+    48
+   ]
+  }
+ },
+ "threads": 2,
+ "code_sha256": {
+  "research/spatial_trace_runner/__init__.py": "54b32f1a6578c9354b0f55db165920e833e6b26e8924419a352984d33bae5644",
+  "research/spatial_trace_runner/analysis.py": "1420780fac3f57b359ffbc06b41f4fb108e3c8f0afd1c8ae3b774e1bd2417695",
+  "research/spatial_trace_runner/cli.py": "e879f776f6fa7d1b4c138e30fd6a174a759955e7d37e4a1616fe52052795a3c5",
+  "research/spatial_trace_runner/geometry.py": "b1c6eb1a8e9c4b990a6c82e4f7f940a3dfb909b453c550378785f2c5bf18ec7b",
+  "research/spatial_trace_runner/hooks.py": "d4cc02a5dfecbfd2d47a4a5df7eda337c1c650f7002f7d8c18a46fbeb7da9b1c",
+  "research/spatial_trace_runner/measure.py": "2dfdffd2bbe52ee15df20960734b7e8fdd4e9c7d37a35049a89f6318b5364fb7",
+  "research/spatial_trace_runner/report.py": "8772db655794f45774568510dda1a835d7ae1747f081fd7c56f8fa40cd3c418e",
+  "research/spatial_trace_runner/store.py": "67c593dd161c40b8cfb99b28adc4840610123caf49fb474c341bfd4da8fae9ec",
+  "research/spatial_trace_test.py": "d7a31f0d70cda78e5a8c67635d1977715ce235d2286db149e39765e47f84f10c",
+  "research/se_gain_runner/__init__.py": "250d8b06bba8326e4352eb239fd1ed1af1f0dd21b54e80a3aed086b45ec04a5e",
+  "research/se_gain_runner/analysis.py": "ce0abe9f35eec4420ad1d2b177c712a68319d42e2a5ac8a287926f137640ec1e",
+  "research/se_gain_runner/cli.py": "783b05f9c4e413d03894b6347d6ec0bdffc24ae4019384e94a1137550899e688",
+  "research/se_gain_runner/detector.py": "4518ee538ef25d58dc1eece9ad1c29601433b8b18408004c8a5df2605a9978aa",
+  "research/se_gain_runner/engine.py": "1ef4401f3c1a7863afffa8bd7418271257ecf097e26769485bb29347442ec059",
+  "research/se_gain_runner/gains.py": "97599802251a264fff48af02ed174d6c47f60456af24a6e7df8a2b3a1ed0d109",
+  "research/se_gain_runner/report.py": "8da93a2fa6b8f02e033ca3d6c2f752a9cde5c060ebab1840676d0d60049f13b6",
+  "research/se_gain_runner/store.py": "61a48530aa54f10f11bea1bc8a78b43d6e87d4d97a053ef60639c362e2403f28",
+  "research/se_gain_runner/toy.py": "ca4fb5eb45ad662f34961bd7bd2f46ac0b04805ad940fea9b0df73d581b6193d",
+  "research/se_gain_test.py": "5c02dcaeb0dab3956c8ec3a0750d0b716f443d6b814afb536edefa6aaf900be5",
+  "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+  "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+  "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+  "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+  "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+  "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+  "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+  "research/block89_transfer.py": "f66a8b8b94c989a367643b63c1d714daa81924be8d8314ee79ca3be90051ae33",
+  "research/spatial_trace_protocols/block89_transfer.toml": "7de6ea0a6af64fb135d929dd005547d31360fcd8c42877f710178e0cafd22f01"
+ },
+ "pins": {
+  "research/spatial_trace_protocols/input53_surround_trace.toml": "76c7599404286df6831f7a92dcb9e121dcb844a7efc420160c5c5bf101807bc8",
+  "research/audit/spatial_trace_runs/block_boundary_reset__discovery_v1.json": "c2e1dbc5f864e4e5ed9a0c77c50383cc3c339a67681295f507a2e429e331fa97",
+  "research/audit/spatial_trace_runs/input53_surround_trace__trace_discovery__fine3_v1/manifest.json": "e0b187d776cb25784c40e1f2e336c7b7cd5ae7c3da3d3b6603f8a8d8ad4bf333",
+  "research/block_boundary_reset.py": "98e44dbbaf4fbb5691ec46d6fc6885785c934d8905797c6c1883e37faa368dcf",
+  "research/block3_downstream_regeneration.py": "4ece513244b348b3ec5b55d172411562fac8653facf5af9e8c8bdbdcdacc2831",
+  "research/block4_relu_interaction.py": "04425327167e06f306677e1d05bc89b7b58d7bd00ace02b4eadf14b6fdaade2a",
+  "research/block3_activation_interaction.py": "c6db2c8787df8f994bb71aa8873d3d71b11773dcfb60116b4b195b6728c5fcec"
+ },
+ "sealed": "[4000:5000] and [3000:3200] sealed: image ids come only from the saved 46/46 boundary split (far_background_cues_pilot.json); the val2017 shuffle is never computed and no shortlist_fresh record is read",
+ "stage": "run",
+ "frozen": "research/audit/spatial_trace_runs/block89_transfer__frozen__v1.json",
+ "frozen_sha256": "e5be42403bcb96cf1c8552b5276a267efcfd3ca01436eb48deb56a0790db80e7"
+}

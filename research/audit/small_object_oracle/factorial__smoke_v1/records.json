@@ -1,0 +1,355 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: box correction, score promotion (+1.5) and both, on one frozen set of missed small objects and anchors. Held-out scoring is pending.",
+ "images": [
+  {
+   "image_id": 323496,
+   "targets": 7,
+   "0.5": {
+    "baseline": {
+     "all": 9,
+     "small": 1,
+     "fp": 291
+    },
+    "box": {
+     "all": 11,
+     "small": 3,
+     "fp": 289
+    },
+    "score": {
+     "all": 10,
+     "small": 2,
+     "fp": 290
+    },
+    "both": {
+     "all": 16,
+     "small": 8,
+     "fp": 284
+    }
+   },
+   "0.75": {
+    "baseline": {
+     "all": 5,
+     "small": 0,
+     "fp": 295
+    },
+    "box": {
+     "all": 7,
+     "small": 2,
+     "fp": 293
+    },
+    "score": {
+     "all": 5,
+     "small": 0,
+     "fp": 295
+    },
+    "both": {
+     "all": 12,
+     "small": 7,
+     "fp": 288
+    }
+   }
+  },
+  {
+   "image_id": 479155,
+   "targets": 7,
+   "0.5": {
+    "baseline": {
+     "all": 10,
+     "small": 0,
+     "fp": 290
+    },
+    "box": {
+     "all": 10,
+     "small": 0,
+     "fp": 290
+    },
+    "score": {
+     "all": 11,
+     "small": 1,
+     "fp": 289
+    },
+    "both": {
+     "all": 16,
+     "small": 6,
+     "fp": 284
+    }
+   },
+   "0.75": {
+    "baseline": {
+     "all": 5,
+     "small": 0,
+     "fp": 295
+    },
+    "box": {
+     "all": 5,
+     "small": 0,
+     "fp": 295
+    },
+    "score": {
+     "all": 5,
+     "small": 0,
+     "fp": 295
+    },
+    "both": {
+     "all": 11,
+     "small": 6,
+     "fp": 289
+    }
+   }
+  }
+ ],
+ "targets": [
+  {
+   "image_id": 323496,
+   "ann_id": 1482351,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1481972,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2063189,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 660040,
+   "group": "usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": true,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482621,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2062100,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": true,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 659662,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": true,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482351,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1481972,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2063189,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 660040,
+   "group": "usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482621,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2062100,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": true,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 659662,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": true,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1680533,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2008007,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1053043,
+   "group": "usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": true,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2186456,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 190767,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047183,
+   "group": "usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": false
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047236,
+   "group": "no_usable_box",
+   "threshold": 0.5,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1680533,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2008007,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1053043,
+   "group": "usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2186456,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 190767,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047183,
+   "group": "usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": false
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047236,
+   "group": "no_usable_box",
+   "threshold": 0.75,
+   "box": false,
+   "score": false,
+   "both": true
+  }
+ ]
+}

@@ -1,0 +1,10589 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: the dose grid's smallest recovering box-and-score correction versus what budget-matched edits of inputs 72 and 53 produce. Held-out scoring is pending.",
+ "smoke": false,
+ "protocol_sha256": "31d23db803471e2311a5fb10247b39988aa6a49273f66f96bed697543e16f4e1",
+ "script_sha256": "7af4232a9600863cc706c5189610dd6c6c616e5cfc1fc548c73db74aa2214074",
+ "dose_frozen_sha256": "e0aacd42d2eda76a05bbdf8068f270bfd205bbfbf7f2bcf207e47baaa8ad646f",
+ "dose_records_sha256": "6860a3de719a730d7f83dbbd835b61d850de51d73dcaa41dc1c2c10be5879f1f",
+ "tuning_checks": {
+  "matches_independent_rebuild": true,
+  "size_500": true,
+  "unique": true,
+  "disjoint_from_heldout_500_1500": true,
+  "disjoint_from_reserve_1500_2500": true,
+  "person_images": 277,
+  "baseline_tune_n_images_matches": true,
+  "baseline_tune_person_images_matches": true,
+  "sha256": "6eda3341cf9404bc062bb0358b4b4537602fd89cf12a2a106a64d7e61a24e12c"
+ },
+ "cohort_ids_sha256": "4daf98d7ad1b1a1478f65ab27eda8b75be53c6e36e3b1532c58067c561182b71",
+ "budget_l2": 1.2240272910518066,
+ "budget_rule": "3 x 4 x quarter-strength RMS of the frozen bank: full-strength natural input-72 change over 9 positions",
+ "smallest_rule": "min alpha + delta/1.5 over settings recovering at IoU 0.50; ties to smaller alpha",
+ "arms": {
+  "input72": [
+   72
+  ],
+  "input53": [
+   53
+  ],
+  "both": [
+   72,
+   53
+  ]
+ },
+ "images": [
+  323496,
+  479155,
+  156071,
+  555050,
+  382111,
+  111207,
+  140583,
+  98392,
+  531135,
+  60507,
+  485844,
+  546823,
+  91500,
+  397133,
+  98853,
+  212800,
+  229311,
+  55150,
+  133969,
+  567197,
+  356248,
+  107851,
+  411530,
+  154431,
+  82085,
+  76468,
+  254016,
+  106757,
+  397303,
+  73153,
+  15338,
+  273715,
+  309655,
+  383842,
+  542856,
+  177213,
+  177935,
+  179487,
+  326082,
+  39477,
+  417249,
+  356612,
+  38048,
+  305695,
+  329219,
+  146831,
+  23230,
+  293324,
+  430961,
+  383606,
+  414673,
+  305609,
+  230166,
+  350679,
+  384661,
+  516708,
+  5037,
+  156278,
+  502336,
+  266768,
+  326542,
+  224664,
+  159977,
+  292082,
+  74646,
+  25394,
+  482319,
+  292446,
+  377635,
+  112298,
+  442480,
+  531134,
+  492758,
+  369771,
+  79969,
+  69213,
+  343496,
+  253835,
+  292908,
+  504000,
+  25181,
+  437898,
+  314251,
+  420069,
+  434459,
+  281687,
+  565853,
+  5586,
+  226984,
+  357888,
+  336232,
+  117197,
+  183709,
+  129054,
+  493772,
+  174482,
+  263594,
+  177714,
+  438774,
+  185250,
+  303499,
+  453841,
+  308430,
+  397681,
+  520324,
+  348216,
+  415716,
+  572620,
+  555005,
+  225532,
+  569030,
+  559099,
+  540932,
+  104424,
+  93154,
+  451435,
+  177489,
+  289415,
+  133819,
+  273420,
+  494869,
+  334006,
+  475484,
+  397279,
+  566282,
+  491497,
+  217400,
+  61268,
+  204329,
+  216419,
+  342128,
+  94944,
+  296284,
+  275198,
+  459272,
+  8277,
+  389566,
+  255917,
+  463542,
+  105912,
+  328238,
+  236599,
+  565563,
+  425226,
+  266892,
+  20571,
+  153797,
+  414795,
+  402720,
+  16228,
+  465129,
+  453166,
+  541123,
+  13348,
+  284764,
+  288430,
+  295809,
+  151000,
+  308799,
+  540280,
+  292997,
+  428867,
+  367095,
+  392722,
+  254814,
+  342397,
+  502136,
+  51938,
+  335529,
+  33104,
+  326248,
+  436617,
+  210520,
+  328286,
+  125778,
+  464689,
+  498747,
+  162858,
+  185890,
+  93437,
+  238410,
+  304812,
+  261036,
+  47112,
+  31118,
+  473219
+ ],
+ "targets": [
+  {
+   "image_id": 323496,
+   "ann_id": 660040,
+   "group": "usable_box",
+   "anchor": 167,
+   "category_id": 43,
+   "cell": [
+    1,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482621,
+   "group": "no_usable_box",
+   "anchor": 310,
+   "category_id": 43,
+   "cell": [
+    2,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 659662,
+   "group": "no_usable_box",
+   "anchor": 372,
+   "category_id": 43,
+   "cell": [
+    3,
+    2
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1053043,
+   "group": "usable_box",
+   "anchor": 688,
+   "category_id": 55,
+   "cell": [
+    5,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2186456,
+   "group": "no_usable_box",
+   "anchor": 761,
+   "category_id": 53,
+   "cell": [
+    6,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047236,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 53,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156071,
+   "ann_id": 2157401,
+   "group": "no_usable_box",
+   "anchor": 179,
+   "category_id": 1,
+   "cell": [
+    1,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156071,
+   "ann_id": 1692969,
+   "group": "no_usable_box",
+   "anchor": 284,
+   "category_id": 1,
+   "cell": [
+    2,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156071,
+   "ann_id": 2018032,
+   "group": "usable_box",
+   "anchor": 317,
+   "category_id": 1,
+   "cell": [
+    2,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 555050,
+   "ann_id": 145358,
+   "group": "usable_box",
+   "anchor": 969,
+   "category_id": 3,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 555050,
+   "ann_id": 184327,
+   "group": "usable_box",
+   "anchor": 1589,
+   "category_id": 1,
+   "cell": [
+    13,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 382111,
+   "ann_id": 2170018,
+   "group": "no_usable_box",
+   "anchor": 299,
+   "category_id": 3,
+   "cell": [
+    2,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 382111,
+   "ann_id": 147514,
+   "group": "no_usable_box",
+   "anchor": 491,
+   "category_id": 3,
+   "cell": [
+    4,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 111207,
+   "ann_id": 1473183,
+   "group": "usable_box",
+   "anchor": 1006,
+   "category_id": 41,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 394964,
+   "group": "usable_box",
+   "anchor": 1115,
+   "category_id": 8,
+   "cell": [
+    9,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 2069295,
+   "group": "no_usable_box",
+   "anchor": 1163,
+   "category_id": 21,
+   "cell": [
+    9,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 1820864,
+   "group": "usable_box",
+   "anchor": 1278,
+   "category_id": 21,
+   "cell": [
+    10,
+    13
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 222558,
+   "group": "no_usable_box",
+   "anchor": 1370,
+   "category_id": 1,
+   "cell": [
+    11,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 369069,
+   "group": "no_usable_box",
+   "anchor": 1385,
+   "category_id": 20,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 275469,
+   "group": "no_usable_box",
+   "anchor": 1520,
+   "category_id": 20,
+   "cell": [
+    12,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 276337,
+   "group": "no_usable_box",
+   "anchor": 1612,
+   "category_id": 20,
+   "cell": [
+    13,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 68041,
+   "group": "usable_box",
+   "anchor": 1616,
+   "category_id": 20,
+   "cell": [
+    13,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 68136,
+   "group": "no_usable_box",
+   "anchor": 1634,
+   "category_id": 20,
+   "cell": [
+    13,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 275539,
+   "group": "no_usable_box",
+   "anchor": 1646,
+   "category_id": 20,
+   "cell": [
+    13,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 140583,
+   "ann_id": 1820797,
+   "group": "usable_box",
+   "anchor": 1769,
+   "category_id": 21,
+   "cell": [
+    14,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 98392,
+   "ann_id": 1691001,
+   "group": "no_usable_box",
+   "anchor": 2003,
+   "category_id": 1,
+   "cell": [
+    16,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1285784,
+   "group": "no_usable_box",
+   "anchor": 863,
+   "category_id": 1,
+   "cell": [
+    7,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1715527,
+   "group": "no_usable_box",
+   "anchor": 935,
+   "category_id": 1,
+   "cell": [
+    7,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 2022368,
+   "group": "no_usable_box",
+   "anchor": 945,
+   "category_id": 1,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1859094,
+   "group": "no_usable_box",
+   "anchor": 1031,
+   "category_id": 40,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1286829,
+   "group": "no_usable_box",
+   "anchor": 1065,
+   "category_id": 1,
+   "cell": [
+    8,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 2032459,
+   "group": "no_usable_box",
+   "anchor": 1072,
+   "category_id": 1,
+   "cell": [
+    8,
+    18
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1704971,
+   "group": "no_usable_box",
+   "anchor": 1128,
+   "category_id": 1,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 0,
+   "alpha": 1.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 2166914,
+   "group": "no_usable_box",
+   "anchor": 1191,
+   "category_id": 1,
+   "cell": [
+    9,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 2180905,
+   "group": "no_usable_box",
+   "anchor": 1216,
+   "category_id": 40,
+   "cell": [
+    10,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 631621,
+   "group": "no_usable_box",
+   "anchor": 1275,
+   "category_id": 39,
+   "cell": [
+    10,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531135,
+   "ann_id": 1690338,
+   "group": "usable_box",
+   "anchor": 1652,
+   "category_id": 1,
+   "cell": [
+    13,
+    15
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 60507,
+   "ann_id": 2120336,
+   "group": "no_usable_box",
+   "anchor": 502,
+   "category_id": 62,
+   "cell": [
+    4,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 60507,
+   "ann_id": 637512,
+   "group": "no_usable_box",
+   "anchor": 1004,
+   "category_id": 40,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 60507,
+   "ann_id": 301365,
+   "group": "no_usable_box",
+   "anchor": 1210,
+   "category_id": 37,
+   "cell": [
+    10,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 485844,
+   "ann_id": 2140685,
+   "group": "no_usable_box",
+   "anchor": 1424,
+   "category_id": 81,
+   "cell": [
+    11,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 485844,
+   "ann_id": 1892258,
+   "group": "no_usable_box",
+   "anchor": 1850,
+   "category_id": 49,
+   "cell": [
+    15,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 485844,
+   "ann_id": 696266,
+   "group": "no_usable_box",
+   "anchor": 1858,
+   "category_id": 49,
+   "cell": [
+    15,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1428134,
+   "group": "no_usable_box",
+   "anchor": 1166,
+   "category_id": 28,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1428860,
+   "group": "no_usable_box",
+   "anchor": 1168,
+   "category_id": 28,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1427822,
+   "group": "usable_box",
+   "anchor": 1208,
+   "category_id": 28,
+   "cell": [
+    10,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1428458,
+   "group": "no_usable_box",
+   "anchor": 1210,
+   "category_id": 28,
+   "cell": [
+    10,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1313349,
+   "group": "no_usable_box",
+   "anchor": 1228,
+   "category_id": 1,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1322837,
+   "group": "no_usable_box",
+   "anchor": 1282,
+   "category_id": 1,
+   "cell": [
+    10,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1318119,
+   "group": "no_usable_box",
+   "anchor": 1390,
+   "category_id": 1,
+   "cell": [
+    11,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 1242689,
+   "group": "no_usable_box",
+   "anchor": 1461,
+   "category_id": 1,
+   "cell": [
+    12,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 2029593,
+   "group": "no_usable_box",
+   "anchor": 1468,
+   "category_id": 1,
+   "cell": [
+    12,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 546823,
+   "ann_id": 2166188,
+   "group": "usable_box",
+   "anchor": 1526,
+   "category_id": 1,
+   "cell": [
+    12,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 91500,
+   "ann_id": 2230794,
+   "group": "no_usable_box",
+   "anchor": 678,
+   "category_id": 44,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 91500,
+   "ann_id": 2124663,
+   "group": "usable_box",
+   "anchor": 2172,
+   "category_id": 62,
+   "cell": [
+    18,
+    2
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397133,
+   "ann_id": 1902971,
+   "group": "no_usable_box",
+   "anchor": 628,
+   "category_id": 51,
+   "cell": [
+    5,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397133,
+   "ann_id": 1902250,
+   "group": "no_usable_box",
+   "anchor": 982,
+   "category_id": 51,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397133,
+   "ann_id": 2105658,
+   "group": "no_usable_box",
+   "anchor": 1466,
+   "category_id": 50,
+   "cell": [
+    12,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 98853,
+   "ann_id": 1597763,
+   "group": "no_usable_box",
+   "anchor": 464,
+   "category_id": 62,
+   "cell": [
+    3,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 98853,
+   "ann_id": 386275,
+   "group": "no_usable_box",
+   "anchor": 1281,
+   "category_id": 62,
+   "cell": [
+    10,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 212800,
+   "ann_id": 1429754,
+   "group": "usable_box",
+   "anchor": 401,
+   "category_id": 28,
+   "cell": [
+    3,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 212800,
+   "ann_id": 1429785,
+   "group": "no_usable_box",
+   "anchor": 648,
+   "category_id": 28,
+   "cell": [
+    5,
+    8
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 212800,
+   "ann_id": 263982,
+   "group": "usable_box",
+   "anchor": 1088,
+   "category_id": 1,
+   "cell": [
+    9,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 212800,
+   "ann_id": 258310,
+   "group": "no_usable_box",
+   "anchor": 1160,
+   "category_id": 1,
+   "cell": [
+    9,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 229311,
+   "ann_id": 1151420,
+   "group": "no_usable_box",
+   "anchor": 1012,
+   "category_id": 86,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 229311,
+   "ann_id": 2214914,
+   "group": "usable_box",
+   "anchor": 1132,
+   "category_id": 47,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 55150,
+   "ann_id": 1348760,
+   "group": "no_usable_box",
+   "anchor": 880,
+   "category_id": 3,
+   "cell": [
+    7,
+    6
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 55150,
+   "ann_id": 1349007,
+   "group": "no_usable_box",
+   "anchor": 893,
+   "category_id": 3,
+   "cell": [
+    7,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133969,
+   "ann_id": 628922,
+   "group": "no_usable_box",
+   "anchor": 671,
+   "category_id": 39,
+   "cell": [
+    5,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133969,
+   "ann_id": 1331636,
+   "group": "no_usable_box",
+   "anchor": 790,
+   "category_id": 1,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133969,
+   "ann_id": 2061202,
+   "group": "no_usable_box",
+   "anchor": 1492,
+   "category_id": 15,
+   "cell": [
+    12,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 567197,
+   "ann_id": 1243723,
+   "group": "usable_box",
+   "anchor": 1250,
+   "category_id": 1,
+   "cell": [
+    10,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 567197,
+   "ann_id": 2018715,
+   "group": "no_usable_box",
+   "anchor": 1622,
+   "category_id": 1,
+   "cell": [
+    13,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356248,
+   "ann_id": 705098,
+   "group": "no_usable_box",
+   "anchor": 1103,
+   "category_id": 50,
+   "cell": [
+    9,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 107851,
+   "ann_id": 1754406,
+   "group": "no_usable_box",
+   "anchor": 887,
+   "category_id": 1,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 107851,
+   "ann_id": 2033734,
+   "group": "no_usable_box",
+   "anchor": 1124,
+   "category_id": 1,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 107851,
+   "ann_id": 1216587,
+   "group": "no_usable_box",
+   "anchor": 1130,
+   "category_id": 1,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 107851,
+   "ann_id": 486079,
+   "group": "no_usable_box",
+   "anchor": 1160,
+   "category_id": 1,
+   "cell": [
+    9,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 411530,
+   "ann_id": 2014511,
+   "group": "no_usable_box",
+   "anchor": 1096,
+   "category_id": 1,
+   "cell": [
+    9,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 411530,
+   "ann_id": 535368,
+   "group": "no_usable_box",
+   "anchor": 1413,
+   "category_id": 1,
+   "cell": [
+    11,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 411530,
+   "ann_id": 1848207,
+   "group": "no_usable_box",
+   "anchor": 1616,
+   "category_id": 35,
+   "cell": [
+    13,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 411530,
+   "ann_id": 2157550,
+   "group": "no_usable_box",
+   "anchor": 1664,
+   "category_id": 1,
+   "cell": [
+    13,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 411530,
+   "ann_id": 2203490,
+   "group": "no_usable_box",
+   "anchor": 1989,
+   "category_id": 35,
+   "cell": [
+    16,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 154431,
+   "ann_id": 1632063,
+   "group": "usable_box",
+   "anchor": 1239,
+   "category_id": 75,
+   "cell": [
+    10,
+    6
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 154431,
+   "ann_id": 1658122,
+   "group": "no_usable_box",
+   "anchor": 1448,
+   "category_id": 84,
+   "cell": [
+    12,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 154431,
+   "ann_id": 1660218,
+   "group": "no_usable_box",
+   "anchor": 1568,
+   "category_id": 84,
+   "cell": [
+    13,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 154431,
+   "ann_id": 1658561,
+   "group": "no_usable_box",
+   "anchor": 1964,
+   "category_id": 84,
+   "cell": [
+    16,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 2025036,
+   "group": "usable_box",
+   "anchor": 712,
+   "category_id": 1,
+   "cell": [
+    5,
+    18
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 1747014,
+   "group": "no_usable_box",
+   "anchor": 881,
+   "category_id": 1,
+   "cell": [
+    7,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 266167,
+   "group": "no_usable_box",
+   "anchor": 1005,
+   "category_id": 1,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 224252,
+   "group": "usable_box",
+   "anchor": 1047,
+   "category_id": 1,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 2018018,
+   "group": "no_usable_box",
+   "anchor": 1125,
+   "category_id": 1,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 199384,
+   "group": "no_usable_box",
+   "anchor": 1336,
+   "category_id": 1,
+   "cell": [
+    11,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 82085,
+   "ann_id": 1755548,
+   "group": "no_usable_box",
+   "anchor": 1383,
+   "category_id": 1,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1692349,
+   "group": "no_usable_box",
+   "anchor": 203,
+   "category_id": 1,
+   "cell": [
+    1,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1308282,
+   "group": "usable_box",
+   "anchor": 207,
+   "category_id": 1,
+   "cell": [
+    1,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2193061,
+   "group": "no_usable_box",
+   "anchor": 257,
+   "category_id": 62,
+   "cell": [
+    2,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2192569,
+   "group": "usable_box",
+   "anchor": 305,
+   "category_id": 62,
+   "cell": [
+    2,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2192859,
+   "group": "no_usable_box",
+   "anchor": 381,
+   "category_id": 62,
+   "cell": [
+    3,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2192888,
+   "group": "no_usable_box",
+   "anchor": 389,
+   "category_id": 62,
+   "cell": [
+    3,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2192618,
+   "group": "no_usable_box",
+   "anchor": 417,
+   "category_id": 62,
+   "cell": [
+    3,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2193072,
+   "group": "no_usable_box",
+   "anchor": 436,
+   "category_id": 62,
+   "cell": [
+    3,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2192800,
+   "group": "no_usable_box",
+   "anchor": 510,
+   "category_id": 62,
+   "cell": [
+    4,
+    5
+   ],
+   "anchor_type": 0,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1249833,
+   "group": "no_usable_box",
+   "anchor": 557,
+   "category_id": 1,
+   "cell": [
+    4,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1302369,
+   "group": "usable_box",
+   "anchor": 670,
+   "category_id": 1,
+   "cell": [
+    5,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1712851,
+   "group": "usable_box",
+   "anchor": 862,
+   "category_id": 1,
+   "cell": [
+    7,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1278555,
+   "group": "usable_box",
+   "anchor": 866,
+   "category_id": 1,
+   "cell": [
+    7,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 2191857,
+   "group": "no_usable_box",
+   "anchor": 1030,
+   "category_id": 62,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1297424,
+   "group": "no_usable_box",
+   "anchor": 1053,
+   "category_id": 1,
+   "cell": [
+    8,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 1481945,
+   "group": "usable_box",
+   "anchor": 1269,
+   "category_id": 43,
+   "cell": [
+    10,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 76468,
+   "ann_id": 657106,
+   "group": "no_usable_box",
+   "anchor": 1493,
+   "category_id": 43,
+   "cell": [
+    12,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254016,
+   "ann_id": 1081621,
+   "group": "no_usable_box",
+   "anchor": 556,
+   "category_id": 60,
+   "cell": [
+    4,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254016,
+   "ann_id": 1082095,
+   "group": "usable_box",
+   "anchor": 566,
+   "category_id": 60,
+   "cell": [
+    4,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254016,
+   "ann_id": 1082922,
+   "group": "usable_box",
+   "anchor": 581,
+   "category_id": 60,
+   "cell": [
+    4,
+    16
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254016,
+   "ann_id": 1079315,
+   "group": "no_usable_box",
+   "anchor": 676,
+   "category_id": 60,
+   "cell": [
+    5,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254016,
+   "ann_id": 1083148,
+   "group": "no_usable_box",
+   "anchor": 788,
+   "category_id": 60,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 106757,
+   "ann_id": 2150578,
+   "group": "no_usable_box",
+   "anchor": 437,
+   "category_id": 1,
+   "cell": [
+    3,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 1247252,
+   "group": "no_usable_box",
+   "anchor": 197,
+   "category_id": 1,
+   "cell": [
+    1,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 550120,
+   "group": "no_usable_box",
+   "anchor": 377,
+   "category_id": 1,
+   "cell": [
+    3,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 542998,
+   "group": "no_usable_box",
+   "anchor": 490,
+   "category_id": 1,
+   "cell": [
+    4,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 1932433,
+   "group": "usable_box",
+   "anchor": 635,
+   "category_id": 62,
+   "cell": [
+    5,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 1601658,
+   "group": "no_usable_box",
+   "anchor": 653,
+   "category_id": 62,
+   "cell": [
+    5,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 2004563,
+   "group": "no_usable_box",
+   "anchor": 885,
+   "category_id": 1,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397303,
+   "ann_id": 1937015,
+   "group": "no_usable_box",
+   "anchor": 1091,
+   "category_id": 62,
+   "cell": [
+    9,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 73153,
+   "ann_id": 328091,
+   "group": "no_usable_box",
+   "anchor": 464,
+   "category_id": 77,
+   "cell": [
+    3,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 15338,
+   "ann_id": 133117,
+   "group": "no_usable_box",
+   "anchor": 1115,
+   "category_id": 3,
+   "cell": [
+    9,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 273715,
+   "ann_id": 1451961,
+   "group": "no_usable_box",
+   "anchor": 1863,
+   "category_id": 35,
+   "cell": [
+    15,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 2016645,
+   "group": "no_usable_box",
+   "anchor": 1091,
+   "category_id": 1,
+   "cell": [
+    9,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 1302040,
+   "group": "no_usable_box",
+   "anchor": 1149,
+   "category_id": 1,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 1290169,
+   "group": "usable_box",
+   "anchor": 1268,
+   "category_id": 1,
+   "cell": [
+    10,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 1454460,
+   "group": "no_usable_box",
+   "anchor": 1336,
+   "category_id": 35,
+   "cell": [
+    11,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 2199207,
+   "group": "no_usable_box",
+   "anchor": 1384,
+   "category_id": 35,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 309655,
+   "ann_id": 1454343,
+   "group": "no_usable_box",
+   "anchor": 1522,
+   "category_id": 35,
+   "cell": [
+    12,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383842,
+   "ann_id": 1234851,
+   "group": "usable_box",
+   "anchor": 309,
+   "category_id": 1,
+   "cell": [
+    2,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383842,
+   "ann_id": 1756392,
+   "group": "no_usable_box",
+   "anchor": 534,
+   "category_id": 1,
+   "cell": [
+    4,
+    9
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383842,
+   "ann_id": 1750914,
+   "group": "usable_box",
+   "anchor": 647,
+   "category_id": 1,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383842,
+   "ann_id": 569380,
+   "group": "no_usable_box",
+   "anchor": 663,
+   "category_id": 1,
+   "cell": [
+    5,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383842,
+   "ann_id": 1442098,
+   "group": "no_usable_box",
+   "anchor": 1030,
+   "category_id": 32,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 542856,
+   "ann_id": 2015226,
+   "group": "no_usable_box",
+   "anchor": 1532,
+   "category_id": 1,
+   "cell": [
+    12,
+    15
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177213,
+   "ann_id": 697527,
+   "group": "no_usable_box",
+   "anchor": 683,
+   "category_id": 49,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177935,
+   "ann_id": 2217023,
+   "group": "no_usable_box",
+   "anchor": 251,
+   "category_id": 50,
+   "cell": [
+    2,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177935,
+   "ann_id": 2184621,
+   "group": "usable_box",
+   "anchor": 742,
+   "category_id": 49,
+   "cell": [
+    6,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177935,
+   "ann_id": 1524666,
+   "group": "no_usable_box",
+   "anchor": 861,
+   "category_id": 49,
+   "cell": [
+    7,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177935,
+   "ann_id": 2104942,
+   "group": "no_usable_box",
+   "anchor": 981,
+   "category_id": 49,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 179487,
+   "ann_id": 565996,
+   "group": "no_usable_box",
+   "anchor": 405,
+   "category_id": 1,
+   "cell": [
+    3,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 179487,
+   "ann_id": 2030355,
+   "group": "no_usable_box",
+   "anchor": 425,
+   "category_id": 1,
+   "cell": [
+    3,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 179487,
+   "ann_id": 306300,
+   "group": "no_usable_box",
+   "anchor": 928,
+   "category_id": 37,
+   "cell": [
+    7,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 326082,
+   "ann_id": 109591,
+   "group": "usable_box",
+   "anchor": 1304,
+   "category_id": 62,
+   "cell": [
+    10,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 326082,
+   "ann_id": 1595900,
+   "group": "no_usable_box",
+   "anchor": 1402,
+   "category_id": 62,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 326082,
+   "ann_id": 1109035,
+   "group": "no_usable_box",
+   "anchor": 1487,
+   "category_id": 75,
+   "cell": [
+    12,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 39477,
+   "ann_id": 1953667,
+   "group": "no_usable_box",
+   "anchor": 1373,
+   "category_id": 64,
+   "cell": [
+    11,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 39477,
+   "ann_id": 1669601,
+   "group": "usable_box",
+   "anchor": 1598,
+   "category_id": 86,
+   "cell": [
+    13,
+    6
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 417249,
+   "ann_id": 526050,
+   "group": "usable_box",
+   "anchor": 767,
+   "category_id": 1,
+   "cell": [
+    6,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 417249,
+   "ann_id": 1435128,
+   "group": "usable_box",
+   "anchor": 1157,
+   "category_id": 31,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 1700246,
+   "group": "no_usable_box",
+   "anchor": 611,
+   "category_id": 1,
+   "cell": [
+    5,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 2028931,
+   "group": "usable_box",
+   "anchor": 924,
+   "category_id": 1,
+   "cell": [
+    7,
+    14
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 140728,
+   "group": "usable_box",
+   "anchor": 1017,
+   "category_id": 3,
+   "cell": [
+    8,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 2000284,
+   "group": "no_usable_box",
+   "anchor": 1028,
+   "category_id": 1,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 1820920,
+   "group": "usable_box",
+   "anchor": 1097,
+   "category_id": 21,
+   "cell": [
+    9,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 356612,
+   "ann_id": 1820873,
+   "group": "no_usable_box",
+   "anchor": 1114,
+   "category_id": 21,
+   "cell": [
+    9,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 38048,
+   "ann_id": 1356106,
+   "group": "no_usable_box",
+   "anchor": 868,
+   "category_id": 3,
+   "cell": [
+    7,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 305695,
+   "ann_id": 2040582,
+   "group": "usable_box",
+   "anchor": 861,
+   "category_id": 3,
+   "cell": [
+    7,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 305695,
+   "ann_id": 593285,
+   "group": "usable_box",
+   "anchor": 1401,
+   "category_id": 24,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 305695,
+   "ann_id": 593249,
+   "group": "usable_box",
+   "anchor": 1535,
+   "category_id": 24,
+   "cell": [
+    12,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 329219,
+   "ann_id": 2183575,
+   "group": "no_usable_box",
+   "anchor": 904,
+   "category_id": 47,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 329219,
+   "ann_id": 2213709,
+   "group": "no_usable_box",
+   "anchor": 1023,
+   "category_id": 47,
+   "cell": [
+    8,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 146831,
+   "ann_id": 1342160,
+   "group": "no_usable_box",
+   "anchor": 886,
+   "category_id": 3,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 23230,
+   "ann_id": 38035,
+   "group": "usable_box",
+   "anchor": 1256,
+   "category_id": 16,
+   "cell": [
+    10,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 23230,
+   "ann_id": 271713,
+   "group": "no_usable_box",
+   "anchor": 1400,
+   "category_id": 16,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 293324,
+   "ann_id": 1793502,
+   "group": "usable_box",
+   "anchor": 1331,
+   "category_id": 5,
+   "cell": [
+    11,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 293324,
+   "ann_id": 1798643,
+   "group": "no_usable_box",
+   "anchor": 2097,
+   "category_id": 8,
+   "cell": [
+    17,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 430961,
+   "ann_id": 303169,
+   "group": "no_usable_box",
+   "anchor": 515,
+   "category_id": 37,
+   "cell": [
+    4,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 383606,
+   "ann_id": 1512715,
+   "group": "no_usable_box",
+   "anchor": 1502,
+   "category_id": 47,
+   "cell": [
+    12,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414673,
+   "ann_id": 550971,
+   "group": "usable_box",
+   "anchor": 744,
+   "category_id": 1,
+   "cell": [
+    6,
+    4
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414673,
+   "ann_id": 2193145,
+   "group": "usable_box",
+   "anchor": 848,
+   "category_id": 62,
+   "cell": [
+    7,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414673,
+   "ann_id": 536488,
+   "group": "usable_box",
+   "anchor": 944,
+   "category_id": 1,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414673,
+   "ann_id": 534572,
+   "group": "usable_box",
+   "anchor": 1235,
+   "category_id": 1,
+   "cell": [
+    10,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414673,
+   "ann_id": 1459526,
+   "group": "no_usable_box",
+   "anchor": 1623,
+   "category_id": 37,
+   "cell": [
+    13,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 305609,
+   "ann_id": 705761,
+   "group": "no_usable_box",
+   "anchor": 317,
+   "category_id": 50,
+   "cell": [
+    2,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 230166,
+   "ann_id": 1405474,
+   "group": "usable_box",
+   "anchor": 971,
+   "category_id": 20,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 230166,
+   "ann_id": 2068424,
+   "group": "no_usable_box",
+   "anchor": 1030,
+   "category_id": 20,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 350679,
+   "ann_id": 1442386,
+   "group": "no_usable_box",
+   "anchor": 896,
+   "category_id": 32,
+   "cell": [
+    7,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 350679,
+   "ann_id": 693391,
+   "group": "no_usable_box",
+   "anchor": 1858,
+   "category_id": 49,
+   "cell": [
+    15,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 384661,
+   "ann_id": 1528127,
+   "group": "usable_box",
+   "anchor": 209,
+   "category_id": 50,
+   "cell": [
+    1,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 384661,
+   "ann_id": 84799,
+   "group": "no_usable_box",
+   "anchor": 824,
+   "category_id": 44,
+   "cell": [
+    6,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 516708,
+   "ann_id": 1381864,
+   "group": "no_usable_box",
+   "anchor": 1952,
+   "category_id": 10,
+   "cell": [
+    16,
+    5
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5037,
+   "ann_id": 1299547,
+   "group": "no_usable_box",
+   "anchor": 971,
+   "category_id": 1,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 1894240,
+   "group": "no_usable_box",
+   "anchor": 902,
+   "category_id": 49,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 2104451,
+   "group": "no_usable_box",
+   "anchor": 1028,
+   "category_id": 49,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 1894122,
+   "group": "no_usable_box",
+   "anchor": 1059,
+   "category_id": 49,
+   "cell": [
+    8,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 1893065,
+   "group": "no_usable_box",
+   "anchor": 1065,
+   "category_id": 49,
+   "cell": [
+    8,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 1894063,
+   "group": "no_usable_box",
+   "anchor": 1072,
+   "category_id": 49,
+   "cell": [
+    8,
+    18
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 697777,
+   "group": "no_usable_box",
+   "anchor": 1184,
+   "category_id": 49,
+   "cell": [
+    9,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 156278,
+   "ann_id": 1902634,
+   "group": "usable_box",
+   "anchor": 1982,
+   "category_id": 51,
+   "cell": [
+    16,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 502336,
+   "ann_id": 2078914,
+   "group": "no_usable_box",
+   "anchor": 1709,
+   "category_id": 31,
+   "cell": [
+    14,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 502336,
+   "ann_id": 1833324,
+   "group": "usable_box",
+   "anchor": 1856,
+   "category_id": 31,
+   "cell": [
+    15,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 502336,
+   "ann_id": 1180949,
+   "group": "usable_box",
+   "anchor": 1862,
+   "category_id": 31,
+   "cell": [
+    15,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 502336,
+   "ann_id": 2077990,
+   "group": "no_usable_box",
+   "anchor": 1946,
+   "category_id": 31,
+   "cell": [
+    16,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266768,
+   "ann_id": 541699,
+   "group": "no_usable_box",
+   "anchor": 870,
+   "category_id": 1,
+   "cell": [
+    7,
+    5
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266768,
+   "ann_id": 1711558,
+   "group": "usable_box",
+   "anchor": 892,
+   "category_id": 1,
+   "cell": [
+    7,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266768,
+   "ann_id": 1511896,
+   "group": "no_usable_box",
+   "anchor": 1474,
+   "category_id": 47,
+   "cell": [
+    12,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266768,
+   "ann_id": 1510768,
+   "group": "no_usable_box",
+   "anchor": 1492,
+   "category_id": 47,
+   "cell": [
+    12,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 326542,
+   "ann_id": 1714084,
+   "group": "no_usable_box",
+   "anchor": 1246,
+   "category_id": 1,
+   "cell": [
+    10,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 625617,
+   "group": "usable_box",
+   "anchor": 660,
+   "category_id": 38,
+   "cell": [
+    5,
+    10
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 1463617,
+   "group": "no_usable_box",
+   "anchor": 666,
+   "category_id": 38,
+   "cell": [
+    5,
+    11
+   ],
+   "anchor_type": 0,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 1467399,
+   "group": "no_usable_box",
+   "anchor": 756,
+   "category_id": 38,
+   "cell": [
+    6,
+    6
+   ],
+   "anchor_type": 0,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 1855926,
+   "group": "no_usable_box",
+   "anchor": 768,
+   "category_id": 38,
+   "cell": [
+    6,
+    8
+   ],
+   "anchor_type": 0,
+   "alpha": 1.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 1465955,
+   "group": "no_usable_box",
+   "anchor": 885,
+   "category_id": 38,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 494466,
+   "group": "no_usable_box",
+   "anchor": 1008,
+   "category_id": 1,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 0,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 1694160,
+   "group": "no_usable_box",
+   "anchor": 1235,
+   "category_id": 1,
+   "cell": [
+    10,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 515168,
+   "group": "usable_box",
+   "anchor": 1258,
+   "category_id": 1,
+   "cell": [
+    10,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 446757,
+   "group": "usable_box",
+   "anchor": 1276,
+   "category_id": 1,
+   "cell": [
+    10,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 224664,
+   "ann_id": 2207233,
+   "group": "no_usable_box",
+   "anchor": 1359,
+   "category_id": 1,
+   "cell": [
+    11,
+    6
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 159977,
+   "ann_id": 1815375,
+   "group": "no_usable_box",
+   "anchor": 525,
+   "category_id": 16,
+   "cell": [
+    4,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 159977,
+   "ann_id": 1401326,
+   "group": "no_usable_box",
+   "anchor": 526,
+   "category_id": 16,
+   "cell": [
+    4,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 292082,
+   "ann_id": 1840967,
+   "group": "no_usable_box",
+   "anchor": 1258,
+   "category_id": 32,
+   "cell": [
+    10,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 74646,
+   "ann_id": 1188747,
+   "group": "no_usable_box",
+   "anchor": 1457,
+   "category_id": 1,
+   "cell": [
+    12,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 74646,
+   "ann_id": 558143,
+   "group": "no_usable_box",
+   "anchor": 1784,
+   "category_id": 1,
+   "cell": [
+    14,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25394,
+   "ann_id": 1494849,
+   "group": "no_usable_box",
+   "anchor": 377,
+   "category_id": 44,
+   "cell": [
+    3,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25394,
+   "ann_id": 1494545,
+   "group": "usable_box",
+   "anchor": 432,
+   "category_id": 44,
+   "cell": [
+    3,
+    12
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25394,
+   "ann_id": 1498409,
+   "group": "no_usable_box",
+   "anchor": 1047,
+   "category_id": 46,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25394,
+   "ann_id": 1497349,
+   "group": "no_usable_box",
+   "anchor": 1055,
+   "category_id": 46,
+   "cell": [
+    8,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 482319,
+   "ann_id": 1984838,
+   "group": "no_usable_box",
+   "anchor": 389,
+   "category_id": 84,
+   "cell": [
+    3,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 482319,
+   "ann_id": 1648977,
+   "group": "no_usable_box",
+   "anchor": 490,
+   "category_id": 84,
+   "cell": [
+    4,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 482319,
+   "ann_id": 342125,
+   "group": "usable_box",
+   "anchor": 1275,
+   "category_id": 90,
+   "cell": [
+    10,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 292446,
+   "ann_id": 217132,
+   "group": "no_usable_box",
+   "anchor": 171,
+   "category_id": 1,
+   "cell": [
+    1,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 377635,
+   "ann_id": 638192,
+   "group": "usable_box",
+   "anchor": 1010,
+   "category_id": 41,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 377635,
+   "ann_id": 1238243,
+   "group": "no_usable_box",
+   "anchor": 1124,
+   "category_id": 1,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 377635,
+   "ann_id": 1246027,
+   "group": "no_usable_box",
+   "anchor": 1253,
+   "category_id": 1,
+   "cell": [
+    10,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 112298,
+   "ann_id": 83427,
+   "group": "usable_box",
+   "anchor": 647,
+   "category_id": 44,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 112298,
+   "ann_id": 89815,
+   "group": "usable_box",
+   "anchor": 898,
+   "category_id": 44,
+   "cell": [
+    7,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 442480,
+   "ann_id": 1236248,
+   "group": "no_usable_box",
+   "anchor": 1365,
+   "category_id": 1,
+   "cell": [
+    11,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 442480,
+   "ann_id": 2008179,
+   "group": "no_usable_box",
+   "anchor": 1382,
+   "category_id": 1,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531134,
+   "ann_id": 1263442,
+   "group": "no_usable_box",
+   "anchor": 1415,
+   "category_id": 1,
+   "cell": [
+    11,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531134,
+   "ann_id": 1181760,
+   "group": "no_usable_box",
+   "anchor": 1826,
+   "category_id": 31,
+   "cell": [
+    15,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 531134,
+   "ann_id": 1181462,
+   "group": "no_usable_box",
+   "anchor": 1994,
+   "category_id": 31,
+   "cell": [
+    16,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 492758,
+   "ann_id": 1955768,
+   "group": "no_usable_box",
+   "anchor": 899,
+   "category_id": 64,
+   "cell": [
+    7,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 492758,
+   "ann_id": 313919,
+   "group": "no_usable_box",
+   "anchor": 905,
+   "category_id": 64,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 492758,
+   "ann_id": 1151191,
+   "group": "no_usable_box",
+   "anchor": 982,
+   "category_id": 86,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 369771,
+   "ann_id": 1916339,
+   "group": "no_usable_box",
+   "anchor": 1706,
+   "category_id": 56,
+   "cell": [
+    14,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 369771,
+   "ann_id": 1916084,
+   "group": "no_usable_box",
+   "anchor": 1727,
+   "category_id": 56,
+   "cell": [
+    14,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 2010926,
+   "group": "no_usable_box",
+   "anchor": 165,
+   "category_id": 1,
+   "cell": [
+    1,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 2008882,
+   "group": "usable_box",
+   "anchor": 311,
+   "category_id": 1,
+   "cell": [
+    2,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 1333000,
+   "group": "usable_box",
+   "anchor": 412,
+   "category_id": 1,
+   "cell": [
+    3,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 1331788,
+   "group": "no_usable_box",
+   "anchor": 440,
+   "category_id": 1,
+   "cell": [
+    3,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 1326498,
+   "group": "no_usable_box",
+   "anchor": 581,
+   "category_id": 1,
+   "cell": [
+    4,
+    16
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 1316958,
+   "group": "no_usable_box",
+   "anchor": 705,
+   "category_id": 1,
+   "cell": [
+    5,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 1594195,
+   "group": "usable_box",
+   "anchor": 1168,
+   "category_id": 62,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 79969,
+   "ann_id": 2125201,
+   "group": "no_usable_box",
+   "anchor": 1390,
+   "category_id": 62,
+   "cell": [
+    11,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 69213,
+   "ann_id": 1732869,
+   "group": "no_usable_box",
+   "anchor": 448,
+   "category_id": 1,
+   "cell": [
+    3,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 343496,
+   "ann_id": 416765,
+   "group": "usable_box",
+   "anchor": 1509,
+   "category_id": 11,
+   "cell": [
+    12,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 253835,
+   "ann_id": 404055,
+   "group": "no_usable_box",
+   "anchor": 802,
+   "category_id": 10,
+   "cell": [
+    6,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 253835,
+   "ann_id": 402978,
+   "group": "no_usable_box",
+   "anchor": 1030,
+   "category_id": 10,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 292908,
+   "ann_id": 649817,
+   "group": "usable_box",
+   "anchor": 788,
+   "category_id": 42,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 226861,
+   "group": "no_usable_box",
+   "anchor": 1065,
+   "category_id": 1,
+   "cell": [
+    8,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 2152192,
+   "group": "no_usable_box",
+   "anchor": 1168,
+   "category_id": 1,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 2205780,
+   "group": "no_usable_box",
+   "anchor": 1179,
+   "category_id": 1,
+   "cell": [
+    9,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 1241582,
+   "group": "no_usable_box",
+   "anchor": 1185,
+   "category_id": 1,
+   "cell": [
+    9,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 186890,
+   "group": "no_usable_box",
+   "anchor": 1427,
+   "category_id": 1,
+   "cell": [
+    11,
+    17
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 504000,
+   "ann_id": 239578,
+   "group": "no_usable_box",
+   "anchor": 1539,
+   "category_id": 1,
+   "cell": [
+    12,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25181,
+   "ann_id": 575994,
+   "group": "no_usable_box",
+   "anchor": 1346,
+   "category_id": 15,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 25181,
+   "ann_id": 2064128,
+   "group": "no_usable_box",
+   "anchor": 1354,
+   "category_id": 15,
+   "cell": [
+    11,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 1521646,
+   "group": "no_usable_box",
+   "anchor": 917,
+   "category_id": 49,
+   "cell": [
+    7,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 2185009,
+   "group": "no_usable_box",
+   "anchor": 1042,
+   "category_id": 49,
+   "cell": [
+    8,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 1524118,
+   "group": "no_usable_box",
+   "anchor": 1156,
+   "category_id": 49,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 1895855,
+   "group": "no_usable_box",
+   "anchor": 1179,
+   "category_id": 50,
+   "cell": [
+    9,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 2105144,
+   "group": "no_usable_box",
+   "anchor": 1270,
+   "category_id": 49,
+   "cell": [
+    10,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 437898,
+   "ann_id": 1512504,
+   "group": "no_usable_box",
+   "anchor": 1346,
+   "category_id": 47,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 2169280,
+   "group": "no_usable_box",
+   "anchor": 1127,
+   "category_id": 3,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1697376,
+   "group": "usable_box",
+   "anchor": 1239,
+   "category_id": 1,
+   "cell": [
+    10,
+    6
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1271615,
+   "group": "no_usable_box",
+   "anchor": 1349,
+   "category_id": 1,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1677111,
+   "group": "no_usable_box",
+   "anchor": 1361,
+   "category_id": 1,
+   "cell": [
+    11,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1704679,
+   "group": "no_usable_box",
+   "anchor": 1377,
+   "category_id": 1,
+   "cell": [
+    11,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1683807,
+   "group": "no_usable_box",
+   "anchor": 1462,
+   "category_id": 1,
+   "cell": [
+    12,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 1696247,
+   "group": "no_usable_box",
+   "anchor": 1496,
+   "category_id": 1,
+   "cell": [
+    12,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 2048367,
+   "group": "no_usable_box",
+   "anchor": 1586,
+   "category_id": 4,
+   "cell": [
+    13,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 155498,
+   "group": "usable_box",
+   "anchor": 1703,
+   "category_id": 4,
+   "cell": [
+    14,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 314251,
+   "ann_id": 246434,
+   "group": "no_usable_box",
+   "anchor": 1724,
+   "category_id": 4,
+   "cell": [
+    14,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 420069,
+   "ann_id": 1310245,
+   "group": "no_usable_box",
+   "anchor": 947,
+   "category_id": 1,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 420069,
+   "ann_id": 1321412,
+   "group": "usable_box",
+   "anchor": 968,
+   "category_id": 1,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 420069,
+   "ann_id": 1475670,
+   "group": "no_usable_box",
+   "anchor": 1328,
+   "category_id": 39,
+   "cell": [
+    11,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 2030149,
+   "group": "usable_box",
+   "anchor": 281,
+   "category_id": 1,
+   "cell": [
+    2,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 2030786,
+   "group": "no_usable_box",
+   "anchor": 521,
+   "category_id": 1,
+   "cell": [
+    4,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 1944841,
+   "group": "no_usable_box",
+   "anchor": 545,
+   "category_id": 62,
+   "cell": [
+    4,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 2222821,
+   "group": "no_usable_box",
+   "anchor": 903,
+   "category_id": 62,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 1596980,
+   "group": "no_usable_box",
+   "anchor": 915,
+   "category_id": 62,
+   "cell": [
+    7,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 1595219,
+   "group": "no_usable_box",
+   "anchor": 1043,
+   "category_id": 62,
+   "cell": [
+    8,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 434459,
+   "ann_id": 700749,
+   "group": "no_usable_box",
+   "anchor": 1126,
+   "category_id": 49,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 2196014,
+   "group": "usable_box",
+   "anchor": 856,
+   "category_id": 77,
+   "cell": [
+    7,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 326308,
+   "group": "no_usable_box",
+   "anchor": 1166,
+   "category_id": 77,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 2036311,
+   "group": "no_usable_box",
+   "anchor": 1361,
+   "category_id": 3,
+   "cell": [
+    11,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 1232186,
+   "group": "no_usable_box",
+   "anchor": 1497,
+   "category_id": 1,
+   "cell": [
+    12,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 521152,
+   "group": "usable_box",
+   "anchor": 1630,
+   "category_id": 1,
+   "cell": [
+    13,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 281687,
+   "ann_id": 2149012,
+   "group": "usable_box",
+   "anchor": 1736,
+   "category_id": 1,
+   "cell": [
+    14,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565853,
+   "ann_id": 87565,
+   "group": "usable_box",
+   "anchor": 2249,
+   "category_id": 44,
+   "cell": [
+    18,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 2032884,
+   "group": "no_usable_box",
+   "anchor": 167,
+   "category_id": 1,
+   "cell": [
+    1,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 1282514,
+   "group": "no_usable_box",
+   "anchor": 191,
+   "category_id": 1,
+   "cell": [
+    1,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 1236650,
+   "group": "no_usable_box",
+   "anchor": 380,
+   "category_id": 1,
+   "cell": [
+    3,
+    3
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 1240536,
+   "group": "no_usable_box",
+   "anchor": 416,
+   "category_id": 1,
+   "cell": [
+    3,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 1269178,
+   "group": "no_usable_box",
+   "anchor": 422,
+   "category_id": 1,
+   "cell": [
+    3,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 1281601,
+   "group": "no_usable_box",
+   "anchor": 430,
+   "category_id": 1,
+   "cell": [
+    3,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 2015718,
+   "group": "no_usable_box",
+   "anchor": 831,
+   "category_id": 1,
+   "cell": [
+    6,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 5586,
+   "ann_id": 658731,
+   "group": "usable_box",
+   "anchor": 1004,
+   "category_id": 43,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 1891237,
+   "group": "no_usable_box",
+   "anchor": 868,
+   "category_id": 49,
+   "cell": [
+    7,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 2104228,
+   "group": "no_usable_box",
+   "anchor": 976,
+   "category_id": 49,
+   "cell": [
+    8,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 699545,
+   "group": "no_usable_box",
+   "anchor": 982,
+   "category_id": 49,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 1865620,
+   "group": "no_usable_box",
+   "anchor": 983,
+   "category_id": 44,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 695699,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 49,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 1524105,
+   "group": "no_usable_box",
+   "anchor": 1096,
+   "category_id": 49,
+   "cell": [
+    9,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 2213333,
+   "group": "no_usable_box",
+   "anchor": 1287,
+   "category_id": 44,
+   "cell": [
+    10,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 226984,
+   "ann_id": 1135602,
+   "group": "no_usable_box",
+   "anchor": 1352,
+   "category_id": 81,
+   "cell": [
+    11,
+    5
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1886727,
+   "group": "no_usable_box",
+   "anchor": 944,
+   "category_id": 47,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1869322,
+   "group": "no_usable_box",
+   "anchor": 1946,
+   "category_id": 44,
+   "cell": [
+    16,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 2096624,
+   "group": "no_usable_box",
+   "anchor": 2066,
+   "category_id": 44,
+   "cell": [
+    17,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1869730,
+   "group": "no_usable_box",
+   "anchor": 2075,
+   "category_id": 44,
+   "cell": [
+    17,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1868850,
+   "group": "no_usable_box",
+   "anchor": 2090,
+   "category_id": 44,
+   "cell": [
+    17,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1492901,
+   "group": "no_usable_box",
+   "anchor": 2091,
+   "category_id": 44,
+   "cell": [
+    17,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1493272,
+   "group": "no_usable_box",
+   "anchor": 2096,
+   "category_id": 44,
+   "cell": [
+    17,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 357888,
+   "ann_id": 1486912,
+   "group": "no_usable_box",
+   "anchor": 2210,
+   "category_id": 44,
+   "cell": [
+    18,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 336232,
+   "ann_id": 1374141,
+   "group": "usable_box",
+   "anchor": 450,
+   "category_id": 8,
+   "cell": [
+    3,
+    15
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 117197,
+   "ann_id": 326203,
+   "group": "no_usable_box",
+   "anchor": 569,
+   "category_id": 77,
+   "cell": [
+    4,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1384589,
+   "group": "no_usable_box",
+   "anchor": 533,
+   "category_id": 10,
+   "cell": [
+    4,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1386116,
+   "group": "no_usable_box",
+   "anchor": 567,
+   "category_id": 10,
+   "cell": [
+    4,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1782268,
+   "group": "no_usable_box",
+   "anchor": 635,
+   "category_id": 3,
+   "cell": [
+    5,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1385904,
+   "group": "no_usable_box",
+   "anchor": 642,
+   "category_id": 10,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 0,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 571146,
+   "group": "usable_box",
+   "anchor": 783,
+   "category_id": 1,
+   "cell": [
+    6,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1679648,
+   "group": "no_usable_box",
+   "anchor": 1151,
+   "category_id": 1,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 183709,
+   "ann_id": 1244805,
+   "group": "no_usable_box",
+   "anchor": 1155,
+   "category_id": 1,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 129054,
+   "ann_id": 2070491,
+   "group": "no_usable_box",
+   "anchor": 1348,
+   "category_id": 24,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 129054,
+   "ann_id": 1413127,
+   "group": "usable_box",
+   "anchor": 1392,
+   "category_id": 24,
+   "cell": [
+    11,
+    12
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 129054,
+   "ann_id": 1823056,
+   "group": "no_usable_box",
+   "anchor": 1487,
+   "category_id": 24,
+   "cell": [
+    12,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 493772,
+   "ann_id": 282538,
+   "group": "usable_box",
+   "anchor": 777,
+   "category_id": 28,
+   "cell": [
+    6,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 174482,
+   "ann_id": 1804403,
+   "group": "no_usable_box",
+   "anchor": 129,
+   "category_id": 10,
+   "cell": [
+    1,
+    1
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 174482,
+   "ann_id": 411346,
+   "group": "no_usable_box",
+   "anchor": 141,
+   "category_id": 10,
+   "cell": [
+    1,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 174482,
+   "ann_id": 1349666,
+   "group": "no_usable_box",
+   "anchor": 374,
+   "category_id": 3,
+   "cell": [
+    3,
+    2
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 174482,
+   "ann_id": 1344072,
+   "group": "no_usable_box",
+   "anchor": 549,
+   "category_id": 3,
+   "cell": [
+    4,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 263594,
+   "ann_id": 2043094,
+   "group": "no_usable_box",
+   "anchor": 875,
+   "category_id": 3,
+   "cell": [
+    7,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 263594,
+   "ann_id": 2041181,
+   "group": "no_usable_box",
+   "anchor": 1229,
+   "category_id": 3,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177714,
+   "ann_id": 2115721,
+   "group": "usable_box",
+   "anchor": 527,
+   "category_id": 57,
+   "cell": [
+    4,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 438774,
+   "ann_id": 1129155,
+   "group": "no_usable_box",
+   "anchor": 968,
+   "category_id": 81,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 438774,
+   "ann_id": 1498037,
+   "group": "no_usable_box",
+   "anchor": 1011,
+   "category_id": 46,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 438774,
+   "ann_id": 661997,
+   "group": "no_usable_box",
+   "anchor": 1131,
+   "category_id": 46,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 185250,
+   "ann_id": 2082162,
+   "group": "no_usable_box",
+   "anchor": 1468,
+   "category_id": 34,
+   "cell": [
+    12,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 303499,
+   "ann_id": 1404454,
+   "group": "usable_box",
+   "anchor": 1526,
+   "category_id": 19,
+   "cell": [
+    12,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 410666,
+   "group": "usable_box",
+   "anchor": 795,
+   "category_id": 10,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 1383384,
+   "group": "no_usable_box",
+   "anchor": 801,
+   "category_id": 10,
+   "cell": [
+    6,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 1384183,
+   "group": "no_usable_box",
+   "anchor": 939,
+   "category_id": 10,
+   "cell": [
+    7,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 2037220,
+   "group": "no_usable_box",
+   "anchor": 1287,
+   "category_id": 3,
+   "cell": [
+    10,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 1787974,
+   "group": "no_usable_box",
+   "anchor": 1354,
+   "category_id": 3,
+   "cell": [
+    11,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 1244720,
+   "group": "usable_box",
+   "anchor": 1384,
+   "category_id": 1,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453841,
+   "ann_id": 1787187,
+   "group": "no_usable_box",
+   "anchor": 1490,
+   "category_id": 3,
+   "cell": [
+    12,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 2115428,
+   "group": "no_usable_box",
+   "anchor": 633,
+   "category_id": 57,
+   "cell": [
+    5,
+    5
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1920288,
+   "group": "no_usable_box",
+   "anchor": 646,
+   "category_id": 57,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1919838,
+   "group": "no_usable_box",
+   "anchor": 803,
+   "category_id": 57,
+   "cell": [
+    6,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1920454,
+   "group": "usable_box",
+   "anchor": 1034,
+   "category_id": 57,
+   "cell": [
+    8,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1920532,
+   "group": "no_usable_box",
+   "anchor": 1289,
+   "category_id": 57,
+   "cell": [
+    10,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1919788,
+   "group": "no_usable_box",
+   "anchor": 1646,
+   "category_id": 57,
+   "cell": [
+    13,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1920639,
+   "group": "no_usable_box",
+   "anchor": 1781,
+   "category_id": 57,
+   "cell": [
+    14,
+    16
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308430,
+   "ann_id": 1919548,
+   "group": "no_usable_box",
+   "anchor": 1868,
+   "category_id": 57,
+   "cell": [
+    15,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397681,
+   "ann_id": 1567437,
+   "group": "no_usable_box",
+   "anchor": 443,
+   "category_id": 57,
+   "cell": [
+    3,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397681,
+   "ann_id": 2115371,
+   "group": "no_usable_box",
+   "anchor": 1277,
+   "category_id": 57,
+   "cell": [
+    10,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397681,
+   "ann_id": 1913878,
+   "group": "no_usable_box",
+   "anchor": 1605,
+   "category_id": 55,
+   "cell": [
+    13,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397681,
+   "ann_id": 1913459,
+   "group": "no_usable_box",
+   "anchor": 1828,
+   "category_id": 55,
+   "cell": [
+    15,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 520324,
+   "ann_id": 1723559,
+   "group": "no_usable_box",
+   "anchor": 1226,
+   "category_id": 1,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 348216,
+   "ann_id": 2194794,
+   "group": "no_usable_box",
+   "anchor": 790,
+   "category_id": 70,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 348216,
+   "ann_id": 2133733,
+   "group": "usable_box",
+   "anchor": 922,
+   "category_id": 70,
+   "cell": [
+    7,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 415716,
+   "ann_id": 337405,
+   "group": "usable_box",
+   "anchor": 268,
+   "category_id": 85,
+   "cell": [
+    2,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 572620,
+   "ann_id": 2167339,
+   "group": "no_usable_box",
+   "anchor": 1456,
+   "category_id": 1,
+   "cell": [
+    12,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 572620,
+   "ann_id": 1860779,
+   "group": "no_usable_box",
+   "anchor": 1610,
+   "category_id": 41,
+   "cell": [
+    13,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 572620,
+   "ann_id": 2010769,
+   "group": "no_usable_box",
+   "anchor": 1697,
+   "category_id": 1,
+   "cell": [
+    14,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 572620,
+   "ann_id": 1330602,
+   "group": "usable_box",
+   "anchor": 1706,
+   "category_id": 1,
+   "cell": [
+    14,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 555005,
+   "ann_id": 1658266,
+   "group": "no_usable_box",
+   "anchor": 317,
+   "category_id": 84,
+   "cell": [
+    2,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 225532,
+   "ann_id": 2044159,
+   "group": "no_usable_box",
+   "anchor": 1263,
+   "category_id": 3,
+   "cell": [
+    10,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 225532,
+   "ann_id": 2041422,
+   "group": "no_usable_box",
+   "anchor": 1407,
+   "category_id": 3,
+   "cell": [
+    11,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 225532,
+   "ann_id": 1352974,
+   "group": "no_usable_box",
+   "anchor": 1502,
+   "category_id": 3,
+   "cell": [
+    12,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 225532,
+   "ann_id": 1339814,
+   "group": "no_usable_box",
+   "anchor": 1510,
+   "category_id": 3,
+   "cell": [
+    12,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 225532,
+   "ann_id": 1358599,
+   "group": "no_usable_box",
+   "anchor": 1604,
+   "category_id": 3,
+   "cell": [
+    13,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1198990,
+   "group": "no_usable_box",
+   "anchor": 422,
+   "category_id": 10,
+   "cell": [
+    3,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1691701,
+   "group": "usable_box",
+   "anchor": 471,
+   "category_id": 1,
+   "cell": [
+    3,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1773593,
+   "group": "no_usable_box",
+   "anchor": 635,
+   "category_id": 3,
+   "cell": [
+    5,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1684539,
+   "group": "no_usable_box",
+   "anchor": 682,
+   "category_id": 1,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 2003285,
+   "group": "usable_box",
+   "anchor": 791,
+   "category_id": 1,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1714941,
+   "group": "no_usable_box",
+   "anchor": 1019,
+   "category_id": 1,
+   "cell": [
+    8,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 569030,
+   "ann_id": 1263557,
+   "group": "no_usable_box",
+   "anchor": 1029,
+   "category_id": 1,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 1408466,
+   "group": "no_usable_box",
+   "anchor": 791,
+   "category_id": 21,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 278542,
+   "group": "no_usable_box",
+   "anchor": 795,
+   "category_id": 21,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 77029,
+   "group": "no_usable_box",
+   "anchor": 869,
+   "category_id": 21,
+   "cell": [
+    7,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 76529,
+   "group": "no_usable_box",
+   "anchor": 947,
+   "category_id": 21,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 76004,
+   "group": "usable_box",
+   "anchor": 966,
+   "category_id": 21,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 278600,
+   "group": "no_usable_box",
+   "anchor": 1043,
+   "category_id": 21,
+   "cell": [
+    8,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 370079,
+   "group": "usable_box",
+   "anchor": 1055,
+   "category_id": 21,
+   "cell": [
+    8,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 370046,
+   "group": "no_usable_box",
+   "anchor": 1101,
+   "category_id": 21,
+   "cell": [
+    9,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 76068,
+   "group": "usable_box",
+   "anchor": 1149,
+   "category_id": 21,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 559099,
+   "ann_id": 370064,
+   "group": "no_usable_box",
+   "anchor": 1156,
+   "category_id": 21,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 1282960,
+   "group": "no_usable_box",
+   "anchor": 383,
+   "category_id": 1,
+   "cell": [
+    3,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 1862646,
+   "group": "usable_box",
+   "anchor": 857,
+   "category_id": 42,
+   "cell": [
+    7,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 652789,
+   "group": "usable_box",
+   "anchor": 1110,
+   "category_id": 42,
+   "cell": [
+    9,
+    5
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 1863266,
+   "group": "no_usable_box",
+   "anchor": 1156,
+   "category_id": 42,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 650366,
+   "group": "no_usable_box",
+   "anchor": 1252,
+   "category_id": 42,
+   "cell": [
+    10,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540932,
+   "ann_id": 1277821,
+   "group": "no_usable_box",
+   "anchor": 1355,
+   "category_id": 1,
+   "cell": [
+    11,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 104424,
+   "ann_id": 307372,
+   "group": "no_usable_box",
+   "anchor": 785,
+   "category_id": 37,
+   "cell": [
+    6,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 104424,
+   "ann_id": 303962,
+   "group": "no_usable_box",
+   "anchor": 1226,
+   "category_id": 37,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1386394,
+   "group": "no_usable_box",
+   "anchor": 569,
+   "category_id": 10,
+   "cell": [
+    4,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1386716,
+   "group": "no_usable_box",
+   "anchor": 575,
+   "category_id": 10,
+   "cell": [
+    4,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1357755,
+   "group": "no_usable_box",
+   "anchor": 693,
+   "category_id": 3,
+   "cell": [
+    5,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1386637,
+   "group": "no_usable_box",
+   "anchor": 796,
+   "category_id": 10,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 2057501,
+   "group": "no_usable_box",
+   "anchor": 800,
+   "category_id": 10,
+   "cell": [
+    6,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1337801,
+   "group": "no_usable_box",
+   "anchor": 803,
+   "category_id": 3,
+   "cell": [
+    6,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 2172510,
+   "group": "no_usable_box",
+   "anchor": 824,
+   "category_id": 10,
+   "cell": [
+    6,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1777254,
+   "group": "usable_box",
+   "anchor": 869,
+   "category_id": 3,
+   "cell": [
+    7,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1777799,
+   "group": "no_usable_box",
+   "anchor": 922,
+   "category_id": 3,
+   "cell": [
+    7,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 1192200,
+   "group": "no_usable_box",
+   "anchor": 934,
+   "category_id": 3,
+   "cell": [
+    7,
+    15
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93154,
+   "ann_id": 2038114,
+   "group": "no_usable_box",
+   "anchor": 1059,
+   "category_id": 3,
+   "cell": [
+    8,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 451435,
+   "ann_id": 305346,
+   "group": "no_usable_box",
+   "anchor": 983,
+   "category_id": 37,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177489,
+   "ann_id": 666815,
+   "group": "no_usable_box",
+   "anchor": 911,
+   "category_id": 46,
+   "cell": [
+    7,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177489,
+   "ann_id": 1483599,
+   "group": "no_usable_box",
+   "anchor": 921,
+   "category_id": 44,
+   "cell": [
+    7,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 177489,
+   "ann_id": 667428,
+   "group": "usable_box",
+   "anchor": 1001,
+   "category_id": 46,
+   "cell": [
+    8,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 289415,
+   "ann_id": 1571841,
+   "group": "no_usable_box",
+   "anchor": 527,
+   "category_id": 59,
+   "cell": [
+    4,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 289415,
+   "ann_id": 1571576,
+   "group": "no_usable_box",
+   "anchor": 875,
+   "category_id": 59,
+   "cell": [
+    7,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133819,
+   "ann_id": 262235,
+   "group": "no_usable_box",
+   "anchor": 977,
+   "category_id": 1,
+   "cell": [
+    8,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133819,
+   "ann_id": 263039,
+   "group": "no_usable_box",
+   "anchor": 1226,
+   "category_id": 1,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133819,
+   "ann_id": 265236,
+   "group": "no_usable_box",
+   "anchor": 1413,
+   "category_id": 1,
+   "cell": [
+    11,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 133819,
+   "ann_id": 1179444,
+   "group": "no_usable_box",
+   "anchor": 1466,
+   "category_id": 31,
+   "cell": [
+    12,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 273420,
+   "ann_id": 1638934,
+   "group": "no_usable_box",
+   "anchor": 764,
+   "category_id": 77,
+   "cell": [
+    6,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 273420,
+   "ann_id": 1501989,
+   "group": "usable_box",
+   "anchor": 1736,
+   "category_id": 47,
+   "cell": [
+    14,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 494869,
+   "ann_id": 1532593,
+   "group": "no_usable_box",
+   "anchor": 531,
+   "category_id": 51,
+   "cell": [
+    4,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 494869,
+   "ann_id": 718486,
+   "group": "usable_box",
+   "anchor": 1173,
+   "category_id": 51,
+   "cell": [
+    9,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 494869,
+   "ann_id": 1038827,
+   "group": "no_usable_box",
+   "anchor": 1179,
+   "category_id": 51,
+   "cell": [
+    9,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 334006,
+   "ann_id": 1228150,
+   "group": "no_usable_box",
+   "anchor": 1547,
+   "category_id": 1,
+   "cell": [
+    12,
+    17
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 475484,
+   "ann_id": 1741110,
+   "group": "no_usable_box",
+   "anchor": 1097,
+   "category_id": 1,
+   "cell": [
+    9,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 397279,
+   "ann_id": 660604,
+   "group": "no_usable_box",
+   "anchor": 1132,
+   "category_id": 43,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 566282,
+   "ann_id": 300053,
+   "group": "usable_box",
+   "anchor": 555,
+   "category_id": 32,
+   "cell": [
+    4,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 566282,
+   "ann_id": 1713296,
+   "group": "no_usable_box",
+   "anchor": 1053,
+   "category_id": 1,
+   "cell": [
+    8,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 491497,
+   "ann_id": 1144931,
+   "group": "usable_box",
+   "anchor": 713,
+   "category_id": 84,
+   "cell": [
+    5,
+    18
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 491497,
+   "ann_id": 1149403,
+   "group": "usable_box",
+   "anchor": 1427,
+   "category_id": 84,
+   "cell": [
+    11,
+    17
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 491497,
+   "ann_id": 1150721,
+   "group": "no_usable_box",
+   "anchor": 1431,
+   "category_id": 84,
+   "cell": [
+    11,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 217400,
+   "ann_id": 1676441,
+   "group": "no_usable_box",
+   "anchor": 1221,
+   "category_id": 1,
+   "cell": [
+    10,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 61268,
+   "ann_id": 1386651,
+   "group": "usable_box",
+   "anchor": 563,
+   "category_id": 10,
+   "cell": [
+    4,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 61268,
+   "ann_id": 2058521,
+   "group": "usable_box",
+   "anchor": 790,
+   "category_id": 10,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 61268,
+   "ann_id": 1385164,
+   "group": "usable_box",
+   "anchor": 1299,
+   "category_id": 10,
+   "cell": [
+    10,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 61268,
+   "ann_id": 1386917,
+   "group": "no_usable_box",
+   "anchor": 1348,
+   "category_id": 10,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 61268,
+   "ann_id": 205534,
+   "group": "usable_box",
+   "anchor": 1451,
+   "category_id": 1,
+   "cell": [
+    12,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 204329,
+   "ann_id": 1684051,
+   "group": "no_usable_box",
+   "anchor": 940,
+   "category_id": 1,
+   "cell": [
+    7,
+    16
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 204329,
+   "ann_id": 1720631,
+   "group": "no_usable_box",
+   "anchor": 946,
+   "category_id": 1,
+   "cell": [
+    7,
+    17
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 204329,
+   "ann_id": 1249204,
+   "group": "usable_box",
+   "anchor": 1088,
+   "category_id": 1,
+   "cell": [
+    9,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 204329,
+   "ann_id": 255647,
+   "group": "no_usable_box",
+   "anchor": 1271,
+   "category_id": 1,
+   "cell": [
+    10,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 216419,
+   "ann_id": 404009,
+   "group": "no_usable_box",
+   "anchor": 1912,
+   "category_id": 10,
+   "cell": [
+    15,
+    18
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 342128,
+   "ann_id": 2017117,
+   "group": "no_usable_box",
+   "anchor": 137,
+   "category_id": 1,
+   "cell": [
+    1,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 342128,
+   "ann_id": 1293270,
+   "group": "usable_box",
+   "anchor": 909,
+   "category_id": 1,
+   "cell": [
+    7,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 94944,
+   "ann_id": 1167308,
+   "group": "usable_box",
+   "anchor": 1108,
+   "category_id": 27,
+   "cell": [
+    9,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 94944,
+   "ann_id": 1452928,
+   "group": "no_usable_box",
+   "anchor": 1486,
+   "category_id": 35,
+   "cell": [
+    12,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 94944,
+   "ann_id": 616560,
+   "group": "no_usable_box",
+   "anchor": 1544,
+   "category_id": 36,
+   "cell": [
+    12,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 296284,
+   "ann_id": 1574316,
+   "group": "usable_box",
+   "anchor": 521,
+   "category_id": 60,
+   "cell": [
+    4,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 296284,
+   "ann_id": 1080354,
+   "group": "usable_box",
+   "anchor": 646,
+   "category_id": 60,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 296284,
+   "ann_id": 1574180,
+   "group": "usable_box",
+   "anchor": 663,
+   "category_id": 60,
+   "cell": [
+    5,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 275198,
+   "ann_id": 2099816,
+   "group": "no_usable_box",
+   "anchor": 1037,
+   "category_id": 47,
+   "cell": [
+    8,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 275198,
+   "ann_id": 671229,
+   "group": "usable_box",
+   "anchor": 1144,
+   "category_id": 47,
+   "cell": [
+    9,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 275198,
+   "ann_id": 85322,
+   "group": "usable_box",
+   "anchor": 1275,
+   "category_id": 44,
+   "cell": [
+    10,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 275198,
+   "ann_id": 1509157,
+   "group": "no_usable_box",
+   "anchor": 1366,
+   "category_id": 47,
+   "cell": [
+    11,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 275198,
+   "ann_id": 692452,
+   "group": "usable_box",
+   "anchor": 1760,
+   "category_id": 48,
+   "cell": [
+    14,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 459272,
+   "ann_id": 2153331,
+   "group": "no_usable_box",
+   "anchor": 1049,
+   "category_id": 1,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 459272,
+   "ann_id": 1742037,
+   "group": "no_usable_box",
+   "anchor": 1173,
+   "category_id": 1,
+   "cell": [
+    9,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 459272,
+   "ann_id": 1760218,
+   "group": "usable_box",
+   "anchor": 1514,
+   "category_id": 1,
+   "cell": [
+    12,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 8277,
+   "ann_id": 1563091,
+   "group": "usable_box",
+   "anchor": 917,
+   "category_id": 56,
+   "cell": [
+    7,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 389566,
+   "ann_id": 68771,
+   "group": "no_usable_box",
+   "anchor": 797,
+   "category_id": 20,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 389566,
+   "ann_id": 1406449,
+   "group": "usable_box",
+   "anchor": 881,
+   "category_id": 20,
+   "cell": [
+    7,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 389566,
+   "ann_id": 63727,
+   "group": "no_usable_box",
+   "anchor": 1131,
+   "category_id": 20,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 403418,
+   "group": "no_usable_box",
+   "anchor": 1232,
+   "category_id": 10,
+   "cell": [
+    10,
+    5
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1776552,
+   "group": "usable_box",
+   "anchor": 1365,
+   "category_id": 3,
+   "cell": [
+    11,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1786725,
+   "group": "no_usable_box",
+   "anchor": 1481,
+   "category_id": 3,
+   "cell": [
+    12,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 2044087,
+   "group": "no_usable_box",
+   "anchor": 1721,
+   "category_id": 3,
+   "cell": [
+    14,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1782428,
+   "group": "no_usable_box",
+   "anchor": 1834,
+   "category_id": 3,
+   "cell": [
+    15,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1779448,
+   "group": "no_usable_box",
+   "anchor": 1835,
+   "category_id": 3,
+   "cell": [
+    15,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1786076,
+   "group": "usable_box",
+   "anchor": 1859,
+   "category_id": 3,
+   "cell": [
+    15,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 255917,
+   "ann_id": 1355973,
+   "group": "usable_box",
+   "anchor": 2091,
+   "category_id": 3,
+   "cell": [
+    17,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 1276141,
+   "group": "usable_box",
+   "anchor": 388,
+   "category_id": 1,
+   "cell": [
+    3,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 2213037,
+   "group": "no_usable_box",
+   "anchor": 532,
+   "category_id": 35,
+   "cell": [
+    4,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 2213061,
+   "group": "no_usable_box",
+   "anchor": 585,
+   "category_id": 35,
+   "cell": [
+    4,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 2212783,
+   "group": "no_usable_box",
+   "anchor": 676,
+   "category_id": 35,
+   "cell": [
+    5,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 1699144,
+   "group": "no_usable_box",
+   "anchor": 687,
+   "category_id": 1,
+   "cell": [
+    5,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 2212862,
+   "group": "no_usable_box",
+   "anchor": 782,
+   "category_id": 35,
+   "cell": [
+    6,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 2212917,
+   "group": "no_usable_box",
+   "anchor": 921,
+   "category_id": 35,
+   "cell": [
+    7,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 1694076,
+   "group": "usable_box",
+   "anchor": 933,
+   "category_id": 1,
+   "cell": [
+    7,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 463542,
+   "ann_id": 607591,
+   "group": "usable_box",
+   "anchor": 1497,
+   "category_id": 35,
+   "cell": [
+    12,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 105912,
+   "ann_id": 552296,
+   "group": "usable_box",
+   "anchor": 857,
+   "category_id": 1,
+   "cell": [
+    7,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 105912,
+   "ann_id": 543306,
+   "group": "usable_box",
+   "anchor": 921,
+   "category_id": 1,
+   "cell": [
+    7,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 105912,
+   "ann_id": 551466,
+   "group": "no_usable_box",
+   "anchor": 1048,
+   "category_id": 1,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 328238,
+   "ann_id": 541477,
+   "group": "no_usable_box",
+   "anchor": 678,
+   "category_id": 1,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 0,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 328238,
+   "ann_id": 1579026,
+   "group": "no_usable_box",
+   "anchor": 1179,
+   "category_id": 62,
+   "cell": [
+    9,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 236599,
+   "ann_id": 1465893,
+   "group": "usable_box",
+   "anchor": 406,
+   "category_id": 38,
+   "cell": [
+    3,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 236599,
+   "ann_id": 1466652,
+   "group": "usable_box",
+   "anchor": 531,
+   "category_id": 38,
+   "cell": [
+    4,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 236599,
+   "ann_id": 502823,
+   "group": "usable_box",
+   "anchor": 1154,
+   "category_id": 1,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 236599,
+   "ann_id": 2150695,
+   "group": "no_usable_box",
+   "anchor": 1497,
+   "category_id": 1,
+   "cell": [
+    12,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565563,
+   "ann_id": 1203351,
+   "group": "no_usable_box",
+   "anchor": 777,
+   "category_id": 1,
+   "cell": [
+    6,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565563,
+   "ann_id": 1785271,
+   "group": "no_usable_box",
+   "anchor": 887,
+   "category_id": 3,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565563,
+   "ann_id": 362970,
+   "group": "no_usable_box",
+   "anchor": 891,
+   "category_id": 3,
+   "cell": [
+    7,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565563,
+   "ann_id": 355544,
+   "group": "no_usable_box",
+   "anchor": 893,
+   "category_id": 3,
+   "cell": [
+    7,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 565563,
+   "ann_id": 364530,
+   "group": "no_usable_box",
+   "anchor": 1108,
+   "category_id": 3,
+   "cell": [
+    9,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 425226,
+   "ann_id": 1487998,
+   "group": "no_usable_box",
+   "anchor": 1763,
+   "category_id": 44,
+   "cell": [
+    14,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1238122,
+   "group": "no_usable_box",
+   "anchor": 639,
+   "category_id": 1,
+   "cell": [
+    5,
+    6
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1331599,
+   "group": "usable_box",
+   "anchor": 681,
+   "category_id": 1,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1332713,
+   "group": "no_usable_box",
+   "anchor": 741,
+   "category_id": 1,
+   "cell": [
+    6,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1330575,
+   "group": "usable_box",
+   "anchor": 914,
+   "category_id": 1,
+   "cell": [
+    7,
+    12
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 2012355,
+   "group": "no_usable_box",
+   "anchor": 1012,
+   "category_id": 1,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1305480,
+   "group": "no_usable_box",
+   "anchor": 1029,
+   "category_id": 1,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 1332186,
+   "group": "usable_box",
+   "anchor": 1047,
+   "category_id": 1,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 266892,
+   "ann_id": 657755,
+   "group": "usable_box",
+   "anchor": 1245,
+   "category_id": 43,
+   "cell": [
+    10,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 250177,
+   "group": "no_usable_box",
+   "anchor": 263,
+   "category_id": 9,
+   "cell": [
+    2,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 1800782,
+   "group": "no_usable_box",
+   "anchor": 405,
+   "category_id": 9,
+   "cell": [
+    3,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 263541,
+   "group": "no_usable_box",
+   "anchor": 465,
+   "category_id": 1,
+   "cell": [
+    3,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 251907,
+   "group": "no_usable_box",
+   "anchor": 471,
+   "category_id": 1,
+   "cell": [
+    3,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 249607,
+   "group": "no_usable_box",
+   "anchor": 491,
+   "category_id": 9,
+   "cell": [
+    4,
+    1
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 250354,
+   "group": "no_usable_box",
+   "anchor": 508,
+   "category_id": 9,
+   "cell": [
+    4,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 1261465,
+   "group": "no_usable_box",
+   "anchor": 585,
+   "category_id": 1,
+   "cell": [
+    4,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 20571,
+   "ann_id": 249786,
+   "group": "no_usable_box",
+   "anchor": 855,
+   "category_id": 9,
+   "cell": [
+    7,
+    2
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 153797,
+   "ann_id": 301565,
+   "group": "no_usable_box",
+   "anchor": 506,
+   "category_id": 37,
+   "cell": [
+    4,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 153797,
+   "ann_id": 635843,
+   "group": "usable_box",
+   "anchor": 1173,
+   "category_id": 40,
+   "cell": [
+    9,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 414795,
+   "ann_id": 1821391,
+   "group": "no_usable_box",
+   "anchor": 195,
+   "category_id": 22,
+   "cell": [
+    1,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 402720,
+   "ann_id": 2101637,
+   "group": "usable_box",
+   "anchor": 1700,
+   "category_id": 48,
+   "cell": [
+    14,
+    3
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 402720,
+   "ann_id": 1073972,
+   "group": "no_usable_box",
+   "anchor": 1718,
+   "category_id": 59,
+   "cell": [
+    14,
+    6
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 402720,
+   "ann_id": 693843,
+   "group": "usable_box",
+   "anchor": 1826,
+   "category_id": 49,
+   "cell": [
+    15,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 16228,
+   "ann_id": 1291466,
+   "group": "no_usable_box",
+   "anchor": 981,
+   "category_id": 1,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 16228,
+   "ann_id": 1676785,
+   "group": "no_usable_box",
+   "anchor": 1097,
+   "category_id": 1,
+   "cell": [
+    9,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 16228,
+   "ann_id": 1294336,
+   "group": "no_usable_box",
+   "anchor": 1098,
+   "category_id": 1,
+   "cell": [
+    9,
+    3
+   ],
+   "anchor_type": 0,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 16228,
+   "ann_id": 1739202,
+   "group": "no_usable_box",
+   "anchor": 1335,
+   "category_id": 1,
+   "cell": [
+    11,
+    2
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 465129,
+   "ann_id": 1877053,
+   "group": "usable_box",
+   "anchor": 1130,
+   "category_id": 47,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 465129,
+   "ann_id": 1883072,
+   "group": "no_usable_box",
+   "anchor": 1628,
+   "category_id": 47,
+   "cell": [
+    13,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 465129,
+   "ann_id": 2215072,
+   "group": "usable_box",
+   "anchor": 1640,
+   "category_id": 47,
+   "cell": [
+    13,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 465129,
+   "ann_id": 1483607,
+   "group": "no_usable_box",
+   "anchor": 1659,
+   "category_id": 44,
+   "cell": [
+    13,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 465129,
+   "ann_id": 1507943,
+   "group": "no_usable_box",
+   "anchor": 1751,
+   "category_id": 47,
+   "cell": [
+    14,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453166,
+   "ann_id": 296338,
+   "group": "no_usable_box",
+   "anchor": 551,
+   "category_id": 32,
+   "cell": [
+    4,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453166,
+   "ann_id": 299360,
+   "group": "no_usable_box",
+   "anchor": 573,
+   "category_id": 32,
+   "cell": [
+    4,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 453166,
+   "ann_id": 298532,
+   "group": "no_usable_box",
+   "anchor": 645,
+   "category_id": 32,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 2122844,
+   "group": "no_usable_box",
+   "anchor": 258,
+   "category_id": 62,
+   "cell": [
+    2,
+    3
+   ],
+   "anchor_type": 0,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 2026729,
+   "group": "no_usable_box",
+   "anchor": 344,
+   "category_id": 1,
+   "cell": [
+    2,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1696284,
+   "group": "no_usable_box",
+   "anchor": 418,
+   "category_id": 1,
+   "cell": [
+    3,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1679870,
+   "group": "no_usable_box",
+   "anchor": 436,
+   "category_id": 1,
+   "cell": [
+    3,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1312072,
+   "group": "no_usable_box",
+   "anchor": 561,
+   "category_id": 1,
+   "cell": [
+    4,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1304299,
+   "group": "usable_box",
+   "anchor": 678,
+   "category_id": 1,
+   "cell": [
+    5,
+    13
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1694580,
+   "group": "no_usable_box",
+   "anchor": 857,
+   "category_id": 1,
+   "cell": [
+    7,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1298075,
+   "group": "no_usable_box",
+   "anchor": 900,
+   "category_id": 1,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1307755,
+   "group": "no_usable_box",
+   "anchor": 909,
+   "category_id": 1,
+   "cell": [
+    7,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 2232119,
+   "group": "no_usable_box",
+   "anchor": 1042,
+   "category_id": 43,
+   "cell": [
+    8,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 541123,
+   "ann_id": 1460833,
+   "group": "no_usable_box",
+   "anchor": 1250,
+   "category_id": 37,
+   "cell": [
+    10,
+    8
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 1681190,
+   "group": "no_usable_box",
+   "anchor": 1115,
+   "category_id": 1,
+   "cell": [
+    9,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 1198133,
+   "group": "no_usable_box",
+   "anchor": 1223,
+   "category_id": 8,
+   "cell": [
+    10,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 2017079,
+   "group": "no_usable_box",
+   "anchor": 1229,
+   "category_id": 1,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 1373235,
+   "group": "no_usable_box",
+   "anchor": 1337,
+   "category_id": 8,
+   "cell": [
+    11,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 2015225,
+   "group": "no_usable_box",
+   "anchor": 1348,
+   "category_id": 1,
+   "cell": [
+    11,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 261461,
+   "group": "no_usable_box",
+   "anchor": 1456,
+   "category_id": 1,
+   "cell": [
+    12,
+    2
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 13348,
+   "ann_id": 191150,
+   "group": "no_usable_box",
+   "anchor": 1622,
+   "category_id": 1,
+   "cell": [
+    13,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 284764,
+   "ann_id": 694055,
+   "group": "no_usable_box",
+   "anchor": 1629,
+   "category_id": 49,
+   "cell": [
+    13,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 1378810,
+   "group": "no_usable_box",
+   "anchor": 701,
+   "category_id": 9,
+   "cell": [
+    5,
+    16
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 2003763,
+   "group": "no_usable_box",
+   "anchor": 749,
+   "category_id": 1,
+   "cell": [
+    6,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 1680118,
+   "group": "no_usable_box",
+   "anchor": 755,
+   "category_id": 1,
+   "cell": [
+    6,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 1378856,
+   "group": "no_usable_box",
+   "anchor": 932,
+   "category_id": 9,
+   "cell": [
+    7,
+    15
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 1378405,
+   "group": "no_usable_box",
+   "anchor": 939,
+   "category_id": 9,
+   "cell": [
+    7,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 288430,
+   "ann_id": 1801940,
+   "group": "no_usable_box",
+   "anchor": 1072,
+   "category_id": 9,
+   "cell": [
+    8,
+    18
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 2058891,
+   "group": "no_usable_box",
+   "anchor": 137,
+   "category_id": 10,
+   "cell": [
+    1,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 408281,
+   "group": "no_usable_box",
+   "anchor": 182,
+   "category_id": 10,
+   "cell": [
+    1,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 354284,
+   "group": "no_usable_box",
+   "anchor": 185,
+   "category_id": 3,
+   "cell": [
+    1,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 406112,
+   "group": "no_usable_box",
+   "anchor": 213,
+   "category_id": 10,
+   "cell": [
+    1,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 1386482,
+   "group": "no_usable_box",
+   "anchor": 344,
+   "category_id": 10,
+   "cell": [
+    2,
+    17
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 1211002,
+   "group": "no_usable_box",
+   "anchor": 405,
+   "category_id": 1,
+   "cell": [
+    3,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 2059393,
+   "group": "no_usable_box",
+   "anchor": 432,
+   "category_id": 10,
+   "cell": [
+    3,
+    12
+   ],
+   "anchor_type": 0,
+   "alpha": 1.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 2165423,
+   "group": "no_usable_box",
+   "anchor": 531,
+   "category_id": 1,
+   "cell": [
+    4,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 295809,
+   "ann_id": 357927,
+   "group": "no_usable_box",
+   "anchor": 676,
+   "category_id": 3,
+   "cell": [
+    5,
+    12
+   ],
+   "anchor_type": 4,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 151000,
+   "ann_id": 322701,
+   "group": "usable_box",
+   "anchor": 296,
+   "category_id": 77,
+   "cell": [
+    2,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 151000,
+   "ann_id": 2080385,
+   "group": "no_usable_box",
+   "anchor": 1354,
+   "category_id": 32,
+   "cell": [
+    11,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 151000,
+   "ann_id": 2137415,
+   "group": "usable_box",
+   "anchor": 1588,
+   "category_id": 77,
+   "cell": [
+    13,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308799,
+   "ann_id": 94723,
+   "group": "no_usable_box",
+   "anchor": 909,
+   "category_id": 44,
+   "cell": [
+    7,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308799,
+   "ann_id": 92633,
+   "group": "usable_box",
+   "anchor": 1029,
+   "category_id": 44,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308799,
+   "ann_id": 94370,
+   "group": "no_usable_box",
+   "anchor": 1168,
+   "category_id": 44,
+   "cell": [
+    9,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 308799,
+   "ann_id": 1506211,
+   "group": "usable_box",
+   "anchor": 1282,
+   "category_id": 47,
+   "cell": [
+    10,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 540280,
+   "ann_id": 1986488,
+   "group": "no_usable_box",
+   "anchor": 2216,
+   "category_id": 84,
+   "cell": [
+    18,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 292997,
+   "ann_id": 2024235,
+   "group": "no_usable_box",
+   "anchor": 1151,
+   "category_id": 1,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 292997,
+   "ann_id": 1255914,
+   "group": "no_usable_box",
+   "anchor": 1403,
+   "category_id": 1,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 428867,
+   "ann_id": 1946584,
+   "group": "usable_box",
+   "anchor": 1059,
+   "category_id": 62,
+   "cell": [
+    8,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 367095,
+   "ann_id": 2192527,
+   "group": "no_usable_box",
+   "anchor": 539,
+   "category_id": 62,
+   "cell": [
+    4,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 367095,
+   "ann_id": 2134331,
+   "group": "usable_box",
+   "anchor": 591,
+   "category_id": 72,
+   "cell": [
+    4,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 367095,
+   "ann_id": 2134247,
+   "group": "no_usable_box",
+   "anchor": 634,
+   "category_id": 72,
+   "cell": [
+    5,
+    5
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 367095,
+   "ann_id": 1629168,
+   "group": "no_usable_box",
+   "anchor": 1751,
+   "category_id": 74,
+   "cell": [
+    14,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 392722,
+   "ann_id": 238150,
+   "group": "usable_box",
+   "anchor": 1253,
+   "category_id": 1,
+   "cell": [
+    10,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 392722,
+   "ann_id": 240129,
+   "group": "no_usable_box",
+   "anchor": 1293,
+   "category_id": 1,
+   "cell": [
+    10,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 392722,
+   "ann_id": 142670,
+   "group": "no_usable_box",
+   "anchor": 1606,
+   "category_id": 3,
+   "cell": [
+    13,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1711394,
+   "group": "no_usable_box",
+   "anchor": 215,
+   "category_id": 1,
+   "cell": [
+    1,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1313221,
+   "group": "no_usable_box",
+   "anchor": 503,
+   "category_id": 1,
+   "cell": [
+    4,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1789752,
+   "group": "usable_box",
+   "anchor": 791,
+   "category_id": 4,
+   "cell": [
+    6,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1766392,
+   "group": "no_usable_box",
+   "anchor": 831,
+   "category_id": 2,
+   "cell": [
+    6,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1362955,
+   "group": "usable_box",
+   "anchor": 885,
+   "category_id": 4,
+   "cell": [
+    7,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1791731,
+   "group": "usable_box",
+   "anchor": 912,
+   "category_id": 4,
+   "cell": [
+    7,
+    12
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1336923,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 2,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1362469,
+   "group": "usable_box",
+   "anchor": 1044,
+   "category_id": 4,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1791245,
+   "group": "usable_box",
+   "anchor": 1086,
+   "category_id": 4,
+   "cell": [
+    9,
+    1
+   ],
+   "anchor_type": 0,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 241832,
+   "group": "no_usable_box",
+   "anchor": 1133,
+   "category_id": 2,
+   "cell": [
+    9,
+    8
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1261300,
+   "group": "usable_box",
+   "anchor": 1138,
+   "category_id": 1,
+   "cell": [
+    9,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1362975,
+   "group": "no_usable_box",
+   "anchor": 1220,
+   "category_id": 4,
+   "cell": [
+    10,
+    3
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1336467,
+   "group": "usable_box",
+   "anchor": 1240,
+   "category_id": 2,
+   "cell": [
+    10,
+    6
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 241548,
+   "group": "usable_box",
+   "anchor": 1330,
+   "category_id": 2,
+   "cell": [
+    11,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 2048200,
+   "group": "usable_box",
+   "anchor": 1372,
+   "category_id": 4,
+   "cell": [
+    11,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1314263,
+   "group": "no_usable_box",
+   "anchor": 1401,
+   "category_id": 1,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1361895,
+   "group": "usable_box",
+   "anchor": 1461,
+   "category_id": 4,
+   "cell": [
+    12,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1319984,
+   "group": "no_usable_box",
+   "anchor": 1533,
+   "category_id": 1,
+   "cell": [
+    12,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 254814,
+   "ann_id": 1245973,
+   "group": "no_usable_box",
+   "anchor": 1539,
+   "category_id": 1,
+   "cell": [
+    12,
+    16
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 342397,
+   "ann_id": 474122,
+   "group": "no_usable_box",
+   "anchor": 1161,
+   "category_id": 1,
+   "cell": [
+    9,
+    13
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 342397,
+   "ann_id": 472686,
+   "group": "usable_box",
+   "anchor": 1415,
+   "category_id": 1,
+   "cell": [
+    11,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 342397,
+   "ann_id": 1451867,
+   "group": "no_usable_box",
+   "anchor": 1520,
+   "category_id": 35,
+   "cell": [
+    12,
+    13
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 502136,
+   "ann_id": 1157020,
+   "group": "usable_box",
+   "anchor": 2066,
+   "category_id": 86,
+   "cell": [
+    17,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1749184,
+   "group": "no_usable_box",
+   "anchor": 797,
+   "category_id": 1,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 2006433,
+   "group": "no_usable_box",
+   "anchor": 1025,
+   "category_id": 1,
+   "cell": [
+    8,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1210057,
+   "group": "no_usable_box",
+   "anchor": 1048,
+   "category_id": 1,
+   "cell": [
+    8,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1746411,
+   "group": "no_usable_box",
+   "anchor": 1055,
+   "category_id": 1,
+   "cell": [
+    8,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1748137,
+   "group": "no_usable_box",
+   "anchor": 1126,
+   "category_id": 1,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1257873,
+   "group": "no_usable_box",
+   "anchor": 1150,
+   "category_id": 1,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1285611,
+   "group": "no_usable_box",
+   "anchor": 1181,
+   "category_id": 1,
+   "cell": [
+    9,
+    16
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 2152310,
+   "group": "no_usable_box",
+   "anchor": 1293,
+   "category_id": 1,
+   "cell": [
+    10,
+    15
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 1275009,
+   "group": "no_usable_box",
+   "anchor": 1395,
+   "category_id": 1,
+   "cell": [
+    11,
+    12
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 51938,
+   "ann_id": 2200840,
+   "group": "no_usable_box",
+   "anchor": 1499,
+   "category_id": 35,
+   "cell": [
+    12,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 1378063,
+   "group": "usable_box",
+   "anchor": 815,
+   "category_id": 9,
+   "cell": [
+    6,
+    15
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 178650,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 9,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 178189,
+   "group": "no_usable_box",
+   "anchor": 1148,
+   "category_id": 9,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 1377208,
+   "group": "usable_box",
+   "anchor": 1151,
+   "category_id": 9,
+   "cell": [
+    9,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 2055152,
+   "group": "usable_box",
+   "anchor": 1157,
+   "category_id": 9,
+   "cell": [
+    9,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 1377063,
+   "group": "no_usable_box",
+   "anchor": 1259,
+   "category_id": 9,
+   "cell": [
+    10,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 335529,
+   "ann_id": 1376667,
+   "group": "no_usable_box",
+   "anchor": 1263,
+   "category_id": 9,
+   "cell": [
+    10,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 33104,
+   "ann_id": 1451540,
+   "group": "usable_box",
+   "anchor": 1210,
+   "category_id": 35,
+   "cell": [
+    10,
+    1
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 33104,
+   "ann_id": 1450071,
+   "group": "no_usable_box",
+   "anchor": 2106,
+   "category_id": 35,
+   "cell": [
+    17,
+    11
+   ],
+   "anchor_type": 0,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 326248,
+   "ann_id": 655282,
+   "group": "no_usable_box",
+   "anchor": 1402,
+   "category_id": 43,
+   "cell": [
+    11,
+    13
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1697963,
+   "group": "usable_box",
+   "anchor": 623,
+   "category_id": 1,
+   "cell": [
+    5,
+    3
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1694722,
+   "group": "no_usable_box",
+   "anchor": 746,
+   "category_id": 1,
+   "cell": [
+    6,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1685926,
+   "group": "usable_box",
+   "anchor": 797,
+   "category_id": 1,
+   "cell": [
+    6,
+    12
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1498127,
+   "group": "no_usable_box",
+   "anchor": 897,
+   "category_id": 46,
+   "cell": [
+    7,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 667269,
+   "group": "no_usable_box",
+   "anchor": 905,
+   "category_id": 46,
+   "cell": [
+    7,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1873241,
+   "group": "usable_box",
+   "anchor": 1012,
+   "category_id": 46,
+   "cell": [
+    8,
+    8
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 664476,
+   "group": "no_usable_box",
+   "anchor": 1017,
+   "category_id": 46,
+   "cell": [
+    8,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 667202,
+   "group": "no_usable_box",
+   "anchor": 1143,
+   "category_id": 46,
+   "cell": [
+    9,
+    10
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1497293,
+   "group": "no_usable_box",
+   "anchor": 1145,
+   "category_id": 46,
+   "cell": [
+    9,
+    10
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 1499454,
+   "group": "no_usable_box",
+   "anchor": 1264,
+   "category_id": 46,
+   "cell": [
+    10,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 436617,
+   "ann_id": 667140,
+   "group": "usable_box",
+   "anchor": 1377,
+   "category_id": 46,
+   "cell": [
+    11,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 210520,
+   "ann_id": 1153306,
+   "group": "no_usable_box",
+   "anchor": 761,
+   "category_id": 86,
+   "cell": [
+    6,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 328286,
+   "ann_id": 1376586,
+   "group": "no_usable_box",
+   "anchor": 1001,
+   "category_id": 9,
+   "cell": [
+    8,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 328286,
+   "ann_id": 1375350,
+   "group": "no_usable_box",
+   "anchor": 1425,
+   "category_id": 9,
+   "cell": [
+    11,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 125778,
+   "ann_id": 288717,
+   "group": "no_usable_box",
+   "anchor": 982,
+   "category_id": 44,
+   "cell": [
+    8,
+    3
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 125778,
+   "ann_id": 1487881,
+   "group": "no_usable_box",
+   "anchor": 988,
+   "category_id": 44,
+   "cell": [
+    8,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 125778,
+   "ann_id": 79693,
+   "group": "no_usable_box",
+   "anchor": 995,
+   "category_id": 44,
+   "cell": [
+    8,
+    5
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 125778,
+   "ann_id": 288223,
+   "group": "no_usable_box",
+   "anchor": 1106,
+   "category_id": 44,
+   "cell": [
+    9,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 125778,
+   "ann_id": 84523,
+   "group": "usable_box",
+   "anchor": 1108,
+   "category_id": 44,
+   "cell": [
+    9,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.0,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 464689,
+   "ann_id": 1494339,
+   "group": "no_usable_box",
+   "anchor": 968,
+   "category_id": 44,
+   "cell": [
+    8,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 464689,
+   "ann_id": 1495178,
+   "group": "no_usable_box",
+   "anchor": 977,
+   "category_id": 44,
+   "cell": [
+    8,
+    2
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 464689,
+   "ann_id": 1495422,
+   "group": "no_usable_box",
+   "anchor": 1004,
+   "category_id": 44,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 464689,
+   "ann_id": 1493335,
+   "group": "no_usable_box",
+   "anchor": 1367,
+   "category_id": 44,
+   "cell": [
+    11,
+    7
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 464689,
+   "ann_id": 1495580,
+   "group": "no_usable_box",
+   "anchor": 1484,
+   "category_id": 44,
+   "cell": [
+    12,
+    7
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 498747,
+   "ann_id": 324597,
+   "group": "no_usable_box",
+   "anchor": 1126,
+   "category_id": 77,
+   "cell": [
+    9,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 162858,
+   "ann_id": 2038778,
+   "group": "no_usable_box",
+   "anchor": 749,
+   "category_id": 3,
+   "cell": [
+    6,
+    4
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 162858,
+   "ann_id": 1788895,
+   "group": "no_usable_box",
+   "anchor": 881,
+   "category_id": 3,
+   "cell": [
+    7,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 162858,
+   "ann_id": 1786936,
+   "group": "no_usable_box",
+   "anchor": 1221,
+   "category_id": 3,
+   "cell": [
+    10,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 185890,
+   "ann_id": 1972957,
+   "group": "no_usable_box",
+   "anchor": 424,
+   "category_id": 75,
+   "cell": [
+    3,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 185890,
+   "ann_id": 2133485,
+   "group": "no_usable_box",
+   "anchor": 550,
+   "category_id": 67,
+   "cell": [
+    4,
+    11
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 185890,
+   "ann_id": 1973913,
+   "group": "no_usable_box",
+   "anchor": 585,
+   "category_id": 75,
+   "cell": [
+    4,
+    17
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 93437,
+   "ann_id": 1669171,
+   "group": "no_usable_box",
+   "anchor": 1108,
+   "category_id": 86,
+   "cell": [
+    9,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 380998,
+   "group": "usable_box",
+   "anchor": 1005,
+   "category_id": 62,
+   "cell": [
+    8,
+    7
+   ],
+   "anchor_type": 3,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 2223119,
+   "group": "no_usable_box",
+   "anchor": 1016,
+   "category_id": 62,
+   "cell": [
+    8,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 2094796,
+   "group": "no_usable_box",
+   "anchor": 1139,
+   "category_id": 44,
+   "cell": [
+    9,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 664363,
+   "group": "no_usable_box",
+   "anchor": 1226,
+   "category_id": 46,
+   "cell": [
+    10,
+    4
+   ],
+   "anchor_type": 2,
+   "alpha": 0.25,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 86844,
+   "group": "no_usable_box",
+   "anchor": 1259,
+   "category_id": 44,
+   "cell": [
+    10,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 83297,
+   "group": "no_usable_box",
+   "anchor": 1378,
+   "category_id": 44,
+   "cell": [
+    11,
+    9
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 238410,
+   "ann_id": 371318,
+   "group": "no_usable_box",
+   "anchor": 1739,
+   "category_id": 44,
+   "cell": [
+    14,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1205302,
+   "group": "no_usable_box",
+   "anchor": 1031,
+   "category_id": 1,
+   "cell": [
+    8,
+    11
+   ],
+   "anchor_type": 5,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1696516,
+   "group": "no_usable_box",
+   "anchor": 1101,
+   "category_id": 1,
+   "cell": [
+    9,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1480933,
+   "group": "no_usable_box",
+   "anchor": 1220,
+   "category_id": 42,
+   "cell": [
+    10,
+    3
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1480130,
+   "group": "no_usable_box",
+   "anchor": 1269,
+   "category_id": 42,
+   "cell": [
+    10,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1282621,
+   "group": "no_usable_box",
+   "anchor": 1406,
+   "category_id": 1,
+   "cell": [
+    11,
+    14
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1713351,
+   "group": "no_usable_box",
+   "anchor": 1408,
+   "category_id": 1,
+   "cell": [
+    11,
+    14
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 304812,
+   "ann_id": 1236198,
+   "group": "no_usable_box",
+   "anchor": 1502,
+   "category_id": 1,
+   "cell": [
+    12,
+    10
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 261036,
+   "ann_id": 604720,
+   "group": "usable_box",
+   "anchor": 1988,
+   "category_id": 34,
+   "cell": [
+    16,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.0,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 261036,
+   "ann_id": 603128,
+   "group": "no_usable_box",
+   "anchor": 2108,
+   "category_id": 34,
+   "cell": [
+    17,
+    11
+   ],
+   "anchor_type": 2,
+   "alpha": 0.5,
+   "delta": 1.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 47112,
+   "ann_id": 2190229,
+   "group": "no_usable_box",
+   "anchor": 501,
+   "category_id": 62,
+   "cell": [
+    4,
+    3
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 47112,
+   "ann_id": 385074,
+   "group": "no_usable_box",
+   "anchor": 510,
+   "category_id": 62,
+   "cell": [
+    4,
+    5
+   ],
+   "anchor_type": 0,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 47112,
+   "ann_id": 384834,
+   "group": "no_usable_box",
+   "anchor": 641,
+   "category_id": 62,
+   "cell": [
+    5,
+    6
+   ],
+   "anchor_type": 5,
+   "alpha": 0.75,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 47112,
+   "ann_id": 1588823,
+   "group": "no_usable_box",
+   "anchor": 771,
+   "category_id": 62,
+   "cell": [
+    6,
+    8
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 339800,
+   "group": "no_usable_box",
+   "anchor": 549,
+   "category_id": 85,
+   "cell": [
+    4,
+    11
+   ],
+   "anchor_type": 3,
+   "alpha": 0.25,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 335284,
+   "group": "no_usable_box",
+   "anchor": 646,
+   "category_id": 85,
+   "cell": [
+    5,
+    7
+   ],
+   "anchor_type": 4,
+   "alpha": 0.5,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 2152737,
+   "group": "usable_box",
+   "anchor": 1739,
+   "category_id": 1,
+   "cell": [
+    14,
+    9
+   ],
+   "anchor_type": 5,
+   "alpha": 0.0,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 1193176,
+   "group": "no_usable_box",
+   "anchor": 1808,
+   "category_id": 3,
+   "cell": [
+    15,
+    1
+   ],
+   "anchor_type": 2,
+   "alpha": 0.75,
+   "delta": 1.5,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 2028050,
+   "group": "no_usable_box",
+   "anchor": 1828,
+   "category_id": 1,
+   "cell": [
+    15,
+    4
+   ],
+   "anchor_type": 4,
+   "alpha": 0.75,
+   "delta": 0.25,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 1720123,
+   "group": "no_usable_box",
+   "anchor": 1857,
+   "category_id": 1,
+   "cell": [
+    15,
+    9
+   ],
+   "anchor_type": 3,
+   "alpha": 0.5,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 2153261,
+   "group": "no_usable_box",
+   "anchor": 1976,
+   "category_id": 1,
+   "cell": [
+    16,
+    9
+   ],
+   "anchor_type": 2,
+   "alpha": 1.0,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 31118,
+   "ann_id": 489747,
+   "group": "no_usable_box",
+   "anchor": 2151,
+   "category_id": 1,
+   "cell": [
+    17,
+    18
+   ],
+   "anchor_type": 3,
+   "alpha": 0.75,
+   "delta": 0.0,
+   "dose_recovered_at_setting": true
+  },
+  {
+   "image_id": 473219,
+   "ann_id": 293827,
+   "group": "no_usable_box",
+   "anchor": 1384,
+   "category_id": 32,
+   "cell": [
+    11,
+    10
+   ],
+   "anchor_type": 4,
+   "alpha": 0.25,
+   "delta": 0.5,
+   "dose_recovered_at_setting": true
+  }
+ ],
+ "n_targets": 689,
+ "setting_counts": {
+  "a0_d0": 0,
+  "a0_d0.25": 53,
+  "a0_d0.5": 37,
+  "a0_d1": 46,
+  "a0_d1.5": 26,
+  "a0.25_d0": 76,
+  "a0.25_d0.25": 39,
+  "a0.25_d0.5": 12,
+  "a0.25_d1": 26,
+  "a0.25_d1.5": 18,
+  "a0.5_d0": 70,
+  "a0.5_d0.25": 18,
+  "a0.5_d0.5": 15,
+  "a0.5_d1": 27,
+  "a0.5_d1.5": 29,
+  "a0.75_d0": 65,
+  "a0.75_d0.25": 36,
+  "a0.75_d0.5": 15,
+  "a0.75_d1": 14,
+  "a0.75_d1.5": 24,
+  "a1_d0": 15,
+  "a1_d0.25": 6,
+  "a1_d0.5": 4,
+  "a1_d1": 14,
+  "a1_d1.5": 4
+ },
+ "sealed": "tuning images only; final cohort read as IDs; [4000:5000] never read"
+}

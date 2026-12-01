@@ -1,0 +1,311 @@
+{
+ "label": "Tuning-only oracle census on the 500 already-used tuning images: ground truth picks the best of the frozen candidates. Chooser training, NMS and held-out detection scoring are pending.",
+ "smoke": false,
+ "frozen": "research/audit/input72_box_census/frozen__v1.json",
+ "frozen_sha256": "68226b81ad7c144ea458381eba8f7485502971b3866fad64689adb692a6d12e0",
+ "script_sha256": "cfa23feec1b69ee002d288156ff00dee2c91a457520a9174640e537265b8fe17",
+ "protocol_sha256": "c310863d8501970604fbe54bbdb0bd178e1ee18dc0740711cf1a227f8eb11ce6",
+ "unedited_checks": {
+  "anchor_geometry_max_abs_px": 3.0517578125e-05,
+  "readout_cls_max_abs": 1.33514404296875e-05,
+  "readout_reg_max_abs": 3.24249267578125e-05,
+  "postprocess_same_count": true,
+  "postprocess_labels_equal": true,
+  "postprocess_box_max_abs_px": 0.0,
+  "postprocess_score_max_abs": 0.0,
+  "local_offsets_vs_head_max_abs": 5.0811226142144506e-06,
+  "high_band_equals_v1_rule": true
+ },
+ "verification": {
+  "reproduce_box_edit_pilot": {
+   "targets": 516,
+   "offsets_max_abs": 0.0,
+   "iou_max_abs": 0.0
+  },
+  "eligible_set_reproduced": true,
+  "zero_edit_identical": true,
+  "local_vs_patched_offsets_max_abs": 1.3340773024950181e-05,
+  "local_vs_patched_box_max_abs_px": 0.0001220703125,
+  "no_edit_box_vs_detector_max_abs_px": 0.0,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_vs_pattern_max_abs": 2.384185791015625e-07,
+  "prior_pilot_replay": {
+   "pass": true,
+   "high_band": 51,
+   "prior_in_images": 51,
+   "same_set": true,
+   "boxes_max_abs": 0.0,
+   "iou_max_abs": 0.0,
+   "flags_equal": true
+  }
+ },
+ "tolerances": {
+  "local_vs_patched_offsets_max_abs": 0.0001,
+  "local_vs_patched_box_max_abs_px": 0.001,
+  "no_edit_box_vs_detector_max_abs_px": 0.001,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_vs_pattern_max_abs": 1e-06
+ },
+ "table": {
+  "low": {
+   "eligible": 1216,
+   "eligible_images": 98,
+   "matched": 58,
+   "matched_images": 34,
+   "unmatched": 1158,
+   "unmatched_images": 92,
+   "unmatched_share": 0.9523026315789473,
+   "baseline_iou": {
+    "mean": 0.5966968764071955,
+    "ci95": [
+     0.5752548136255231,
+     0.6194406769287231
+    ],
+    "images": 34,
+    "units": 58
+   },
+   "best_gain": {
+    "mean": 0.019948513507963634,
+    "ci95": [
+     0.015717015902967507,
+     0.02467853679437251
+    ],
+    "images": 34,
+    "units": 58
+   },
+   "best_iou": {
+    "mean": 0.6166453899151592,
+    "ci95": [
+     0.5946328266544064,
+     0.6395983179333807
+    ],
+    "images": 34,
+    "units": 58
+   },
+   "gain_at_least": {
+    "mean": 0.7622549019607843,
+    "ci95": [
+     0.622549019607843,
+     0.8848039215686274
+    ],
+    "images": 34,
+    "units": 58
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "images": 34,
+    "units": 58
+   }
+  },
+  "mid": {
+   "eligible": 42,
+   "eligible_images": 25,
+   "matched": 15,
+   "matched_images": 15,
+   "unmatched": 27,
+   "unmatched_images": 17,
+   "unmatched_share": 0.6428571428571429,
+   "baseline_iou": {
+    "mean": 0.6704987863173095,
+    "ci95": [
+     0.6191461545621193,
+     0.7248067588632342
+    ],
+    "images": 15,
+    "units": 15
+   },
+   "best_gain": {
+    "mean": 0.011987868820534138,
+    "ci95": [
+     0.007872104394643625,
+     0.017264207993631812
+    ],
+    "images": 15,
+    "units": 15
+   },
+   "best_iou": {
+    "mean": 0.6824866551378436,
+    "ci95": [
+     0.6295440016621856,
+     0.7400216024104149
+    ],
+    "images": 15,
+    "units": 15
+   },
+   "gain_at_least": {
+    "mean": 0.3333333333333333,
+    "ci95": [
+     0.13333333333333333,
+     0.6
+    ],
+    "images": 15,
+    "units": 15
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "images": 15,
+    "units": 15
+   }
+  },
+  "high": {
+   "eligible": 51,
+   "eligible_images": 33,
+   "matched": 36,
+   "matched_images": 27,
+   "unmatched": 15,
+   "unmatched_images": 14,
+   "unmatched_share": 0.29411764705882354,
+   "baseline_iou": {
+    "mean": 0.7513672179649059,
+    "ci95": [
+     0.7126670202194809,
+     0.7874386803303353
+    ],
+    "images": 27,
+    "units": 36
+   },
+   "best_gain": {
+    "mean": 0.003956055732699227,
+    "ci95": [
+     0.0028768966312154092,
+     0.00514596967137246
+    ],
+    "images": 27,
+    "units": 36
+   },
+   "best_iou": {
+    "mean": 0.7553232736976051,
+    "ci95": [
+     0.717564078067134,
+     0.790600213731357
+    ],
+    "images": 27,
+    "units": 36
+   },
+   "gain_at_least": {
+    "mean": 0.037037037037037035,
+    "ci95": [
+     0.0,
+     0.1111111111111111
+    ],
+    "images": 27,
+    "units": 36
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "images": 27,
+    "units": 36
+   }
+  },
+  "all": {
+   "eligible": 1309,
+   "eligible_images": 103,
+   "matched": 109,
+   "matched_images": 57,
+   "unmatched": 1200,
+   "unmatched_images": 95,
+   "unmatched_share": 0.9167303284950343,
+   "baseline_iou": {
+    "mean": 0.6661708501296898,
+    "ci95": [
+     0.639618729769575,
+     0.6925190511131954
+    ],
+    "images": 57,
+    "units": 109
+   },
+   "best_gain": {
+    "mean": 0.01193876438548252,
+    "ci95": [
+     0.009566644323762974,
+     0.014463003552243128
+    ],
+    "images": 57,
+    "units": 109
+   },
+   "best_iou": {
+    "mean": 0.6781096145151724,
+    "ci95": [
+     0.6526614733842431,
+     0.703658421452151
+    ],
+    "images": 57,
+    "units": 109
+   },
+   "gain_at_least": {
+    "mean": 0.40643274853801165,
+    "ci95": [
+     0.29970760233918126,
+     0.5190058479532164
+    ],
+    "images": 57,
+    "units": 109
+   },
+   "best_is_no_edit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "images": 57,
+    "units": 109
+   }
+  },
+  "low_minus_high_best_gain": {
+   "mean": 0.015992457775264406,
+   "ci95": [
+    0.011505597449443582,
+    0.020923054519347638
+   ],
+   "images": [
+    34,
+    27
+   ]
+  },
+  "low_minus_high_gain_at_least": {
+   "mean": 0.7252178649237473,
+   "ci95": [
+    0.5637186819172112,
+    0.8602941176470589
+   ],
+   "images": [
+    34,
+    27
+   ]
+  },
+  "mid_minus_high_best_gain": {
+   "mean": 0.008031813087834912,
+   "ci95": [
+    0.0037766237258063484,
+    0.013363798650016098
+   ],
+   "images": [
+    15,
+    27
+   ]
+  },
+  "mid_minus_high_gain_at_least": {
+   "mean": 0.2962962962962963,
+   "ci95": [
+    0.05925925925925926,
+    0.5629629629629629
+   ],
+   "images": [
+    15,
+    27
+   ]
+  }
+ }
+}

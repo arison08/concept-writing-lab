@@ -1,0 +1,1059 @@
+{
+ "purpose": "Proposed held-out image group for a later frozen pixel-to-width test (pixel features -> input 72 natural-versus-shuffle type-5 width change). Proposal only: no pixel gate, no detector run.",
+ "candidate_slice": [
+  500,
+  1500
+ ],
+ "slice_role": "original held-out detector test (baseline AP; AP of the channel-146 x1.5 edit; CPU AP rerun)",
+ "shuffle_checks": {
+  "confirmation_slice_sha_matches": true,
+  "sealed_slice_sha_matches": true,
+  "n_val2017": 5000
+ },
+ "sealed": "[4000:5000]: positions excluded by construction; IDs only hashed in memory against the ROME manifest and never written; no image opened. All other reserved slices are outside the candidate slice and untouched.",
+ "exclusions": {
+  "frozen_new_image_test": {
+   "source": "research/audit/input72_newimage/frozen__v1.json",
+   "sha256": "a3385625fe5f35254dba6a1d027cf2f051a080912a2a8f68746284249569859b",
+   "n": 100,
+   "image_ids_sha256": "26be21b8f5a887745c014f143423a52a7de7164bdff81b64934acf1413d41070",
+   "found_by_scan": 100
+  },
+  "boundary_groups": {
+   "source": "research/audit/far_background_cues_pilot.json",
+   "n": 92,
+   "positions": [
+    2901,
+    2999
+   ]
+  },
+  "record_hits_in_slice": 33
+ },
+ "scan": {
+  "roots": [
+   "/home/aryan/Repos/wsp-replication/research",
+   "/home/aryan/Repos/wsp-replication/detector",
+   "/home/aryan/Repos/wsp-replication/comparison",
+   "/home/aryan/Repos/wsp-replication/tracking",
+   "/home/aryan/Repos/wsp-replication/harness",
+   "/home/aryan/Repos/wsp-replication/notes",
+   "/home/aryan/Repos/wsp-replication/skills",
+   "/home/aryan/Repos/wsp-replication/breakout_replication",
+   "/home/aryan/Projects/weight-space-programming"
+  ],
+  "text_files_scanned": 1591,
+  "binary_or_other_skipped": {
+   ".png": 942,
+   ".npz": 665,
+   ".pt": 3,
+   ".pdf": 83,
+   ".docx": 1,
+   ".epub": 3
+  },
+  "unreadable": [],
+  "valid_ids_seen_anywhere": 2190
+ },
+ "files_with_slice_hits": 417,
+ "files_by_slice_hits": [
+  [
+   "research/audit/input72_newimage/audit__v1.json",
+   100
+  ],
+  [
+   "research/audit/input72_newimage/audit__v2.json",
+   100
+  ],
+  [
+   "research/audit/input72_newimage/frozen__v1.json",
+   100
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/manifest.json",
+   100
+  ],
+  [
+   "research/audit/input72_newimage/measure__v1/manifest.json",
+   100
+  ],
+  [
+   "research/audit/channel229_hinge_v1.json",
+   29
+  ],
+  [
+   "research/audit/input72_newimage/score__v1.json",
+   9
+  ],
+  [
+   "research/audit/rome_fresh_v1.json",
+   9
+  ],
+  [
+   "research/audit/rome_edit_tune_tune_v1.json",
+   8
+  ],
+  [
+   "research/audit/anchor_occlusion_pilot.json",
+   7
+  ],
+  [
+   "research/audit/channel229_hinge_discovery_smoke.json",
+   6
+  ],
+  [
+   "research/audit/rome_feasibility_tune_v1.json",
+   5
+  ],
+  [
+   "research/audit/anchor_occlusion_pilot_smoke.json",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_104455.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_104455.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_105249.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_105249.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_105335.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_105335.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_110282.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_110282.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_111951.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_111951.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_119365.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_119365.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_129416.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_129416.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_131379.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_131379.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_134722.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_134722.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_137294.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_137294.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_142324.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_142324.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_150265.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_150265.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_173033.json.gz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_173033.npz",
+   1
+  ],
+  [
+   "research/audit/input72_newimage/gate__v1/shards/image_176778.json.gz",
+   1
+  ]
+ ],
+ "selection_rule": "first 100 IDs of [500:1500] in shuffle order that are not in frozen__v1, not in either boundary group, have no strict/broad/file-name hit in any scanned record, and have a non-empty local file",
+ "rejected_before_n": {
+  "frozen_new_image_test": 100,
+  "record_hit": 6,
+  "missing_or_empty_file": 0
+ },
+ "last_position_used": 705,
+ "overlap": {
+  "frozen_new_image_test": [],
+  "boundary_groups": []
+ },
+ "image_ids": [
+  289343,
+  475387,
+  213422,
+  119677,
+  259597,
+  288882,
+  490515,
+  448263,
+  261732,
+  488075,
+  553511,
+  504580,
+  511999,
+  175364,
+  45229,
+  22479,
+  48564,
+  357748,
+  344100,
+  189752,
+  40471,
+  460927,
+  135410,
+  129135,
+  282912,
+  311303,
+  145620,
+  117744,
+  575187,
+  530052,
+  552842,
+  546626,
+  404922,
+  442009,
+  333402,
+  492878,
+  554291,
+  288685,
+  326174,
+  557884,
+  36844,
+  488166,
+  233370,
+  389933,
+  417779,
+  131138,
+  535858,
+  233771,
+  307172,
+  268831,
+  364557,
+  535306,
+  499181,
+  546475,
+  494634,
+  522889,
+  182202,
+  505451,
+  502229,
+  64359,
+  468577,
+  20333,
+  91615,
+  368684,
+  424521,
+  324818,
+  329080,
+  293300,
+  336053,
+  186938,
+  403385,
+  404568,
+  563267,
+  405970,
+  290843,
+  317024,
+  302882,
+  511647,
+  335427,
+  459500,
+  476415,
+  404678,
+  415748,
+  23781,
+  147745,
+  242678,
+  50638,
+  470121,
+  384651,
+  365655,
+  480842,
+  23899,
+  371472,
+  182155,
+  222735,
+  475064,
+  429718,
+  272136,
+  382122,
+  529762
+ ],
+ "image_ids_sha256": "1ac64791f115c1fbabbf30407df0afc326dd31c16ff5f64509e11269281f5921",
+ "images_opened": 0,
+ "local_files": {
+  "root": "/home/aryan/data/coco/val2017",
+  "present": 100,
+  "bytes_total": 15780159,
+  "bytes_min": 10518,
+  "annotation_size_range": [
+   [
+    256,
+    200
+   ],
+   [
+    640,
+    640
+   ]
+  ],
+  "per_image": {
+   "289343": {
+    "file_name": "000000289343.jpg",
+    "bytes": 170295,
+    "width": 529,
+    "height": 640,
+    "annotations": 4
+   },
+   "475387": {
+    "file_name": "000000475387.jpg",
+    "bytes": 289034,
+    "width": 640,
+    "height": 431,
+    "annotations": 16
+   },
+   "213422": {
+    "file_name": "000000213422.jpg",
+    "bytes": 84401,
+    "width": 640,
+    "height": 428,
+    "annotations": 2
+   },
+   "119677": {
+    "file_name": "000000119677.jpg",
+    "bytes": 187174,
+    "width": 640,
+    "height": 480,
+    "annotations": 2
+   },
+   "259597": {
+    "file_name": "000000259597.jpg",
+    "bytes": 123092,
+    "width": 640,
+    "height": 312,
+    "annotations": 19
+   },
+   "288882": {
+    "file_name": "000000288882.jpg",
+    "bytes": 213576,
+    "width": 640,
+    "height": 359,
+    "annotations": 2
+   },
+   "490515": {
+    "file_name": "000000490515.jpg",
+    "bytes": 54346,
+    "width": 640,
+    "height": 427,
+    "annotations": 3
+   },
+   "448263": {
+    "file_name": "000000448263.jpg",
+    "bytes": 37753,
+    "width": 320,
+    "height": 240,
+    "annotations": 16
+   },
+   "261732": {
+    "file_name": "000000261732.jpg",
+    "bytes": 185194,
+    "width": 640,
+    "height": 438,
+    "annotations": 4
+   },
+   "488075": {
+    "file_name": "000000488075.jpg",
+    "bytes": 74971,
+    "width": 640,
+    "height": 480,
+    "annotations": 14
+   },
+   "553511": {
+    "file_name": "000000553511.jpg",
+    "bytes": 140083,
+    "width": 500,
+    "height": 333,
+    "annotations": 15
+   },
+   "504580": {
+    "file_name": "000000504580.jpg",
+    "bytes": 167402,
+    "width": 640,
+    "height": 427,
+    "annotations": 3
+   },
+   "511999": {
+    "file_name": "000000511999.jpg",
+    "bytes": 194149,
+    "width": 640,
+    "height": 446,
+    "annotations": 6
+   },
+   "175364": {
+    "file_name": "000000175364.jpg",
+    "bytes": 121389,
+    "width": 614,
+    "height": 461,
+    "annotations": 18
+   },
+   "45229": {
+    "file_name": "000000045229.jpg",
+    "bytes": 154068,
+    "width": 640,
+    "height": 480,
+    "annotations": 22
+   },
+   "22479": {
+    "file_name": "000000022479.jpg",
+    "bytes": 97567,
+    "width": 640,
+    "height": 605,
+    "annotations": 4
+   },
+   "48564": {
+    "file_name": "000000048564.jpg",
+    "bytes": 93200,
+    "width": 427,
+    "height": 640,
+    "annotations": 2
+   },
+   "357748": {
+    "file_name": "000000357748.jpg",
+    "bytes": 203580,
+    "width": 640,
+    "height": 480,
+    "annotations": 5
+   },
+   "344100": {
+    "file_name": "000000344100.jpg",
+    "bytes": 143493,
+    "width": 640,
+    "height": 427,
+    "annotations": 5
+   },
+   "189752": {
+    "file_name": "000000189752.jpg",
+    "bytes": 143725,
+    "width": 640,
+    "height": 480,
+    "annotations": 13
+   },
+   "40471": {
+    "file_name": "000000040471.jpg",
+    "bytes": 194230,
+    "width": 427,
+    "height": 640,
+    "annotations": 20
+   },
+   "460927": {
+    "file_name": "000000460927.jpg",
+    "bytes": 109823,
+    "width": 640,
+    "height": 360,
+    "annotations": 1
+   },
+   "135410": {
+    "file_name": "000000135410.jpg",
+    "bytes": 141815,
+    "width": 480,
+    "height": 640,
+    "annotations": 10
+   },
+   "129135": {
+    "file_name": "000000129135.jpg",
+    "bytes": 224230,
+    "width": 640,
+    "height": 480,
+    "annotations": 2
+   },
+   "282912": {
+    "file_name": "000000282912.jpg",
+    "bytes": 224431,
+    "width": 480,
+    "height": 640,
+    "annotations": 1
+   },
+   "311303": {
+    "file_name": "000000311303.jpg",
+    "bytes": 110274,
+    "width": 640,
+    "height": 427,
+    "annotations": 8
+   },
+   "145620": {
+    "file_name": "000000145620.jpg",
+    "bytes": 181367,
+    "width": 640,
+    "height": 436,
+    "annotations": 5
+   },
+   "117744": {
+    "file_name": "000000117744.jpg",
+    "bytes": 157177,
+    "width": 359,
+    "height": 640,
+    "annotations": 2
+   },
+   "575187": {
+    "file_name": "000000575187.jpg",
+    "bytes": 160403,
+    "width": 500,
+    "height": 375,
+    "annotations": 3
+   },
+   "530052": {
+    "file_name": "000000530052.jpg",
+    "bytes": 261101,
+    "width": 640,
+    "height": 427,
+    "annotations": 14
+   },
+   "552842": {
+    "file_name": "000000552842.jpg",
+    "bytes": 78746,
+    "width": 640,
+    "height": 427,
+    "annotations": 2
+   },
+   "546626": {
+    "file_name": "000000546626.jpg",
+    "bytes": 40983,
+    "width": 300,
+    "height": 400,
+    "annotations": 4
+   },
+   "404922": {
+    "file_name": "000000404922.jpg",
+    "bytes": 114451,
+    "width": 368,
+    "height": 500,
+    "annotations": 5
+   },
+   "442009": {
+    "file_name": "000000442009.jpg",
+    "bytes": 100635,
+    "width": 600,
+    "height": 399,
+    "annotations": 4
+   },
+   "333402": {
+    "file_name": "000000333402.jpg",
+    "bytes": 170018,
+    "width": 640,
+    "height": 425,
+    "annotations": 5
+   },
+   "492878": {
+    "file_name": "000000492878.jpg",
+    "bytes": 271783,
+    "width": 640,
+    "height": 640,
+    "annotations": 8
+   },
+   "554291": {
+    "file_name": "000000554291.jpg",
+    "bytes": 102865,
+    "width": 640,
+    "height": 428,
+    "annotations": 8
+   },
+   "288685": {
+    "file_name": "000000288685.jpg",
+    "bytes": 235712,
+    "width": 640,
+    "height": 436,
+    "annotations": 23
+   },
+   "326174": {
+    "file_name": "000000326174.jpg",
+    "bytes": 169530,
+    "width": 640,
+    "height": 480,
+    "annotations": 12
+   },
+   "557884": {
+    "file_name": "000000557884.jpg",
+    "bytes": 144138,
+    "width": 480,
+    "height": 640,
+    "annotations": 1
+   },
+   "36844": {
+    "file_name": "000000036844.jpg",
+    "bytes": 106936,
+    "width": 640,
+    "height": 480,
+    "annotations": 14
+   },
+   "488166": {
+    "file_name": "000000488166.jpg",
+    "bytes": 178764,
+    "width": 361,
+    "height": 640,
+    "annotations": 6
+   },
+   "233370": {
+    "file_name": "000000233370.jpg",
+    "bytes": 272004,
+    "width": 427,
+    "height": 640,
+    "annotations": 2
+   },
+   "389933": {
+    "file_name": "000000389933.jpg",
+    "bytes": 182015,
+    "width": 640,
+    "height": 480,
+    "annotations": 2
+   },
+   "417779": {
+    "file_name": "000000417779.jpg",
+    "bytes": 138500,
+    "width": 640,
+    "height": 480,
+    "annotations": 6
+   },
+   "131138": {
+    "file_name": "000000131138.jpg",
+    "bytes": 236433,
+    "width": 640,
+    "height": 480,
+    "annotations": 11
+   },
+   "535858": {
+    "file_name": "000000535858.jpg",
+    "bytes": 174216,
+    "width": 640,
+    "height": 426,
+    "annotations": 2
+   },
+   "233771": {
+    "file_name": "000000233771.jpg",
+    "bytes": 195232,
+    "width": 640,
+    "height": 640,
+    "annotations": 17
+   },
+   "307172": {
+    "file_name": "000000307172.jpg",
+    "bytes": 191846,
+    "width": 640,
+    "height": 425,
+    "annotations": 5
+   },
+   "268831": {
+    "file_name": "000000268831.jpg",
+    "bytes": 10518,
+    "width": 256,
+    "height": 200,
+    "annotations": 3
+   },
+   "364557": {
+    "file_name": "000000364557.jpg",
+    "bytes": 174123,
+    "width": 640,
+    "height": 427,
+    "annotations": 4
+   },
+   "535306": {
+    "file_name": "000000535306.jpg",
+    "bytes": 163968,
+    "width": 500,
+    "height": 333,
+    "annotations": 2
+   },
+   "499181": {
+    "file_name": "000000499181.jpg",
+    "bytes": 175596,
+    "width": 640,
+    "height": 480,
+    "annotations": 13
+   },
+   "546475": {
+    "file_name": "000000546475.jpg",
+    "bytes": 205319,
+    "width": 383,
+    "height": 640,
+    "annotations": 3
+   },
+   "494634": {
+    "file_name": "000000494634.jpg",
+    "bytes": 85753,
+    "width": 640,
+    "height": 480,
+    "annotations": 8
+   },
+   "522889": {
+    "file_name": "000000522889.jpg",
+    "bytes": 98176,
+    "width": 424,
+    "height": 640,
+    "annotations": 6
+   },
+   "182202": {
+    "file_name": "000000182202.jpg",
+    "bytes": 101496,
+    "width": 640,
+    "height": 385,
+    "annotations": 4
+   },
+   "505451": {
+    "file_name": "000000505451.jpg",
+    "bytes": 38237,
+    "width": 444,
+    "height": 265,
+    "annotations": 2
+   },
+   "502229": {
+    "file_name": "000000502229.jpg",
+    "bytes": 199300,
+    "width": 612,
+    "height": 612,
+    "annotations": 4
+   },
+   "64359": {
+    "file_name": "000000064359.jpg",
+    "bytes": 122243,
+    "width": 500,
+    "height": 332,
+    "annotations": 7
+   },
+   "468577": {
+    "file_name": "000000468577.jpg",
+    "bytes": 96245,
+    "width": 612,
+    "height": 612,
+    "annotations": 2
+   },
+   "20333": {
+    "file_name": "000000020333.jpg",
+    "bytes": 149099,
+    "width": 427,
+    "height": 640,
+    "annotations": 3
+   },
+   "91615": {
+    "file_name": "000000091615.jpg",
+    "bytes": 191693,
+    "width": 640,
+    "height": 425,
+    "annotations": 12
+   },
+   "368684": {
+    "file_name": "000000368684.jpg",
+    "bytes": 103027,
+    "width": 640,
+    "height": 480,
+    "annotations": 11
+   },
+   "424521": {
+    "file_name": "000000424521.jpg",
+    "bytes": 118590,
+    "width": 314,
+    "height": 500,
+    "annotations": 2
+   },
+   "324818": {
+    "file_name": "000000324818.jpg",
+    "bytes": 147732,
+    "width": 640,
+    "height": 426,
+    "annotations": 2
+   },
+   "329080": {
+    "file_name": "000000329080.jpg",
+    "bytes": 153708,
+    "width": 640,
+    "height": 480,
+    "annotations": 3
+   },
+   "293300": {
+    "file_name": "000000293300.jpg",
+    "bytes": 255041,
+    "width": 640,
+    "height": 427,
+    "annotations": 3
+   },
+   "336053": {
+    "file_name": "000000336053.jpg",
+    "bytes": 236709,
+    "width": 640,
+    "height": 480,
+    "annotations": 25
+   },
+   "186938": {
+    "file_name": "000000186938.jpg",
+    "bytes": 197940,
+    "width": 640,
+    "height": 427,
+    "annotations": 1
+   },
+   "403385": {
+    "file_name": "000000403385.jpg",
+    "bytes": 81462,
+    "width": 640,
+    "height": 511,
+    "annotations": 2
+   },
+   "404568": {
+    "file_name": "000000404568.jpg",
+    "bytes": 61847,
+    "width": 640,
+    "height": 480,
+    "annotations": 1
+   },
+   "563267": {
+    "file_name": "000000563267.jpg",
+    "bytes": 213803,
+    "width": 500,
+    "height": 375,
+    "annotations": 9
+   },
+   "405970": {
+    "file_name": "000000405970.jpg",
+    "bytes": 131526,
+    "width": 640,
+    "height": 427,
+    "annotations": 8
+   },
+   "290843": {
+    "file_name": "000000290843.jpg",
+    "bytes": 70199,
+    "width": 428,
+    "height": 640,
+    "annotations": 4
+   },
+   "317024": {
+    "file_name": "000000317024.jpg",
+    "bytes": 246354,
+    "width": 640,
+    "height": 480,
+    "annotations": 1
+   },
+   "302882": {
+    "file_name": "000000302882.jpg",
+    "bytes": 53712,
+    "width": 500,
+    "height": 400,
+    "annotations": 2
+   },
+   "511647": {
+    "file_name": "000000511647.jpg",
+    "bytes": 126147,
+    "width": 640,
+    "height": 480,
+    "annotations": 2
+   },
+   "335427": {
+    "file_name": "000000335427.jpg",
+    "bytes": 216102,
+    "width": 640,
+    "height": 448,
+    "annotations": 10
+   },
+   "459500": {
+    "file_name": "000000459500.jpg",
+    "bytes": 130835,
+    "width": 375,
+    "height": 500,
+    "annotations": 4
+   },
+   "476415": {
+    "file_name": "000000476415.jpg",
+    "bytes": 55758,
+    "width": 426,
+    "height": 640,
+    "annotations": 2
+   },
+   "404678": {
+    "file_name": "000000404678.jpg",
+    "bytes": 210893,
+    "width": 640,
+    "height": 425,
+    "annotations": 24
+   },
+   "415748": {
+    "file_name": "000000415748.jpg",
+    "bytes": 239573,
+    "width": 426,
+    "height": 640,
+    "annotations": 2
+   },
+   "23781": {
+    "file_name": "000000023781.jpg",
+    "bytes": 153693,
+    "width": 640,
+    "height": 427,
+    "annotations": 7
+   },
+   "147745": {
+    "file_name": "000000147745.jpg",
+    "bytes": 183114,
+    "width": 640,
+    "height": 480,
+    "annotations": 2
+   },
+   "242678": {
+    "file_name": "000000242678.jpg",
+    "bytes": 293019,
+    "width": 640,
+    "height": 481,
+    "annotations": 2
+   },
+   "50638": {
+    "file_name": "000000050638.jpg",
+    "bytes": 243662,
+    "width": 640,
+    "height": 393,
+    "annotations": 2
+   },
+   "470121": {
+    "file_name": "000000470121.jpg",
+    "bytes": 190473,
+    "width": 640,
+    "height": 480,
+    "annotations": 13
+   },
+   "384651": {
+    "file_name": "000000384651.jpg",
+    "bytes": 167172,
+    "width": 640,
+    "height": 436,
+    "annotations": 2
+   },
+   "365655": {
+    "file_name": "000000365655.jpg",
+    "bytes": 169671,
+    "width": 640,
+    "height": 427,
+    "annotations": 2
+   },
+   "480842": {
+    "file_name": "000000480842.jpg",
+    "bytes": 159025,
+    "width": 640,
+    "height": 590,
+    "annotations": 2
+   },
+   "23899": {
+    "file_name": "000000023899.jpg",
+    "bytes": 103211,
+    "width": 640,
+    "height": 425,
+    "annotations": 9
+   },
+   "371472": {
+    "file_name": "000000371472.jpg",
+    "bytes": 330260,
+    "width": 480,
+    "height": 640,
+    "annotations": 11
+   },
+   "182155": {
+    "file_name": "000000182155.jpg",
+    "bytes": 87400,
+    "width": 640,
+    "height": 426,
+    "annotations": 7
+   },
+   "222735": {
+    "file_name": "000000222735.jpg",
+    "bytes": 62529,
+    "width": 474,
+    "height": 640,
+    "annotations": 5
+   },
+   "475064": {
+    "file_name": "000000475064.jpg",
+    "bytes": 164200,
+    "width": 640,
+    "height": 427,
+    "annotations": 4
+   },
+   "429718": {
+    "file_name": "000000429718.jpg",
+    "bytes": 330721,
+    "width": 640,
+    "height": 640,
+    "annotations": 2
+   },
+   "272136": {
+    "file_name": "000000272136.jpg",
+    "bytes": 191165,
+    "width": 640,
+    "height": 428,
+    "annotations": 2
+   },
+   "382122": {
+    "file_name": "000000382122.jpg",
+    "bytes": 157971,
+    "width": 424,
+    "height": 640,
+    "annotations": 1
+   },
+   "529762": {
+    "file_name": "000000529762.jpg",
+    "bytes": 181999,
+    "width": 640,
+    "height": 480,
+    "annotations": 7
+   }
+  }
+ },
+ "related_records": {
+  "frozen_score": "research/audit/input72_newimage/score__v1.json",
+  "frozen_score_sha256": "83900513697a7686e9efcfe4bac552f4bb81c198d723eb9319cf42fac2d0731e"
+ },
+ "created_utc": "2026-12-01T10:50:15Z",
+ "script_sha256": "3a2e26ed384ffad8e05bc0a23019c024d4838d24a4a76dc279ffd15eb66537ac",
+ "reused_audit_code_sha256": "2e002658ed4936f7b4fd9af9067f07401106664873f32a8c8ad674d4d0576e4c"
+}

@@ -1,0 +1,42 @@
+{
+  "source": "research/audit/phase_runs/two_grating_phase__discovery__unseen_cuda_v1",
+  "source_manifest": "382750f2b7336c7b27c3d6ad108ba173f25ca2d86b29614f5b6b5eba2db6176a",
+  "source_digest": "be53e4e9580f72f9df98db0e2f138ebbd021953e97a4dec7b80132da3c1557d6",
+  "script": "ce9d696e38c29c3824a6b6d2a02b07028010b480ee750d2c51c64c1cf45bf275",
+  "code_sha256": {
+    "research/phase_engine/__init__.py": "e6253d7eb4aa729a3a431965d5fe849562088f5e3f3237e02c9d234deeae4a41",
+    "research/phase_engine/cli.py": "7b676ed5b1df03f17ed4407c17f052e8d5a4ff94db7bd80165461a23bc5afd6e",
+    "research/phase_engine/device.py": "de43355a816c94e1e9226bc428093d742db15c2d42fc32b9438a73f505d469db",
+    "research/phase_engine/engine.py": "8a6dab9431fe97e39e36cf3a9bbe3f275a5cb825ca7929b17d2abeaaf1200d18",
+    "research/phase_engine/replay.py": "78a98e84a474de70d0e6f013e741702fecf2f1b1dc83d6db1b695283806528ea",
+    "research/phase_engine/runner.py": "a881def9349b629432a54757819a79097cd8a6dde75f0c6607d47c2dbd4b8a5b",
+    "research/phase_engine/score.py": "0aa3891f8eb14e8710a2bdeb4a429107f6d288d56bcccd2f8e24078e47df4df6",
+    "research/phase_engine/stimuli.py": "ad4d87a2792b8ac46a20bbd076ae947aed41607c34b45ff784d55b09d1dc297c",
+    "research/phase_engine/store.py": "0f49ee1c71b6cef1a303a3852752ba05ad4c23497865b42235ce1f5df8df8aae",
+    "research/phase_engine/taps.py": "beac14b7c62f9e35c55a21ff6d24f12b27bcd02323d2671cda9491e839708c15",
+    "research/phase_test.py": "9d211c40fe4c905c272a8ef1a33beb9841badcd05eea8b36945cb079fd145396",
+    "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+    "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+    "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+    "research/shared_exec/hooks.py": "0832d7af3fe1147247c178a7189dee2a234df8bbd922f265e1866d2a1c51f7be",
+    "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+    "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+    "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+    "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+    "research/upstream_visual_tuning.py": "7fc1e346793b38f89adb6cb8fffb954ce943587e41c005e9c720bc8e0e90b713"
+  },
+  "backend": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "tf32": false,
+    "deterministic_convolution": true
+  },
+  "smoke": true,
+  "image_ids": [
+    2431,
+    3255
+  ]
+}

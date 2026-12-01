@@ -1,0 +1,374 @@
+{
+ "label": "Tuning-only oracle ceiling: ground truth chooses each edit; NMS and one-to-one matching then run normally with class scores fixed. Held-out scoring is pending.",
+ "smoke": false,
+ "plan": "research/audit/input72_box_nms/plan__v1.json",
+ "plan_sha256": "9c8bbf4718ee85e681fa96c1021086ddd81c679023265196ccf5ae2927d5232c",
+ "script_sha256": "e23448f4c14c906a13a58b49d9de82fd292d551bcbf19a46fa4fc4e8811ca39c",
+ "protocol_sha256": "5bbac4db1ea55c1617766afd4a98fa6fe993df87c2856b4ab64beba9e6af8772",
+ "images": 500,
+ "plan_counts": {
+  "considered": 1309,
+  "matched": 109,
+  "borderline": 87,
+  "other_unmatched": 1113,
+  "no_better_option": 0,
+  "edits": 196,
+  "images": 65,
+  "edits_matched": 109,
+  "edits_borderline": 87
+ },
+ "verification": {
+  "unedited_checks_ok": true,
+  "baseline_postprocess_reproduced": true,
+  "matcher_equals_rome": true,
+  "zero_edit_identical": true,
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_max_abs": 1.1920928955078125e-07,
+  "census_boxes_reproduced_max_abs_px": 0.0,
+  "single_edit_joint_vs_isolated_max_abs_px": 1.52587890625e-05
+ },
+ "tolerances": {
+  "preservation_outside_max_abs": 0.0,
+  "preservation_inside_max_abs": 1e-06,
+  "census_boxes_reproduced_max_abs_px": 0.001,
+  "single_edit_joint_vs_isolated_max_abs_px": 0.001
+ },
+ "summary": {
+  "images": 500,
+  "edited_images": 65,
+  "edits": 196,
+  "overlapping_window_images": 30,
+  "nms_entered": 110,
+  "nms_left": 110,
+  "nms_entered_person": 64,
+  "nms_left_person": 81,
+  "kept_boxes_moved": 5883,
+  "cls_change_if_not_fixed_max_abs": 0.19818031787872314,
+  "target_iou": {
+   "iou_before": 0.5654195860553449,
+   "iou_isolated": 0.5800609547826971,
+   "iou_joint": 0.5802447223199763
+  },
+  "joint_vs_isolated_px": {
+   "max": 2.5005340576171875,
+   "over_0_01": 114
+  },
+  "edits_by_kind": {
+   "matched": 109,
+   "borderline": 87
+  },
+  "0.5": {
+   "person_tp_before": 759,
+   "person_tp_after": 764,
+   "all_tp_before": 2197,
+   "all_tp_after": 2202,
+   "person_gained": 7,
+   "person_gained_by_cause": {
+    "box": 7,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_lost": 2,
+   "person_lost_by_cause": {
+    "box": 0,
+    "nms": 2,
+    "assignment": 0
+   },
+   "all_gained": 8,
+   "all_gained_by_cause": {
+    "box": 8,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_lost": 3,
+   "all_lost_by_cause": {
+    "box": 1,
+    "nms": 2,
+    "assignment": 0
+   },
+   "person_net": {
+    "total": 5.0,
+    "ci95": [
+     0.0,
+     11.0
+    ]
+   },
+   "all_net": {
+    "total": 5.0,
+    "ci95": [
+     -1.0,
+     12.0
+    ]
+   },
+   "examples": [
+    {
+     "ann_id": 1281279,
+     "category_id": 1,
+     "gained": false,
+     "cause": "nms",
+     "detection": [
+      893,
+      1
+     ],
+     "iou_before": 0.6621618866920471,
+     "iou_after": null,
+     "image_id": 266768
+    },
+    {
+     "ann_id": 568593,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1763,
+      1
+     ],
+     "iou_before": 0.48714736104011536,
+     "iou_after": 0.5411367416381836,
+     "image_id": 531134
+    },
+    {
+     "ann_id": 1712516,
+     "category_id": 1,
+     "gained": false,
+     "cause": "nms",
+     "detection": [
+      1835,
+      1
+     ],
+     "iou_before": 0.5073943734169006,
+     "iou_after": null,
+     "image_id": 314251
+    },
+    {
+     "ann_id": 2149012,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1739,
+      1
+     ],
+     "iou_before": 0.49773040413856506,
+     "iou_after": 0.5135693550109863,
+     "image_id": 281687
+    },
+    {
+     "ann_id": 2003285,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      551,
+      1
+     ],
+     "iou_before": 0.4943614900112152,
+     "iou_after": 0.5213444828987122,
+     "image_id": 569030
+    },
+    {
+     "ann_id": 1282960,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      263,
+      1
+     ],
+     "iou_before": 0.45420828461647034,
+     "iou_after": 0.5593822002410889,
+     "image_id": 540932
+    },
+    {
+     "ann_id": 2150695,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1497,
+      1
+     ],
+     "iou_before": 0.4959181547164917,
+     "iou_after": 0.5000703930854797,
+     "image_id": 236599
+    },
+    {
+     "ann_id": 1332186,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      807,
+      1
+     ],
+     "iou_before": 0.4993130564689636,
+     "iou_after": 0.5083857774734497,
+     "image_id": 266892
+    },
+    {
+     "ann_id": 2232119,
+     "category_id": 43,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1042,
+      43
+     ],
+     "iou_before": 0.4821425974369049,
+     "iou_after": 0.5046848058700562,
+     "image_id": 541123
+    },
+    {
+     "ann_id": 206151,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      635,
+      1
+     ],
+     "iou_before": 0.4966995418071747,
+     "iou_after": 0.506018340587616,
+     "image_id": 367095
+    },
+    {
+     "ann_id": 1174444,
+     "category_id": 31,
+     "gained": false,
+     "cause": "box",
+     "detection": [
+      1676,
+      31
+     ],
+     "iou_before": 0.5032132267951965,
+     "iou_after": 0.4941597878932953,
+     "image_id": 392722
+    }
+   ]
+  },
+  "0.75": {
+   "person_tp_before": 379,
+   "person_tp_after": 379,
+   "all_tp_before": 1102,
+   "all_tp_after": 1102,
+   "person_gained": 3,
+   "person_gained_by_cause": {
+    "box": 3,
+    "nms": 0,
+    "assignment": 0
+   },
+   "person_lost": 3,
+   "person_lost_by_cause": {
+    "box": 1,
+    "nms": 2,
+    "assignment": 0
+   },
+   "all_gained": 3,
+   "all_gained_by_cause": {
+    "box": 3,
+    "nms": 0,
+    "assignment": 0
+   },
+   "all_lost": 3,
+   "all_lost_by_cause": {
+    "box": 1,
+    "nms": 2,
+    "assignment": 0
+   },
+   "person_net": {
+    "total": 0.0,
+    "ci95": [
+     -5.0,
+     5.0
+    ]
+   },
+   "all_net": {
+    "total": 0.0,
+    "ci95": [
+     -5.0,
+     5.0
+    ]
+   },
+   "examples": [
+    {
+     "ann_id": 1286926,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1403,
+      1
+     ],
+     "iou_before": 0.7198607921600342,
+     "iou_after": 0.7547930479049683,
+     "image_id": 546823
+    },
+    {
+     "ann_id": 2008899,
+     "category_id": 1,
+     "gained": false,
+     "cause": "box",
+     "detection": [
+      861,
+      1
+     ],
+     "iou_before": 0.754156768321991,
+     "iou_after": 0.7337339520454407,
+     "image_id": 212800
+    },
+    {
+     "ann_id": 2158639,
+     "category_id": 1,
+     "gained": false,
+     "cause": "nms",
+     "detection": [
+      1023,
+      1
+     ],
+     "iou_before": 0.7774978876113892,
+     "iou_after": null,
+     "image_id": 414673
+    },
+    {
+     "ann_id": 1309845,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      1061,
+      1
+     ],
+     "iou_before": 0.7309848666191101,
+     "iou_after": 0.7583707571029663,
+     "image_id": 420069
+    },
+    {
+     "ann_id": 2008454,
+     "category_id": 1,
+     "gained": false,
+     "cause": "nms",
+     "detection": [
+      1287,
+      1
+     ],
+     "iou_before": 0.8186870217323303,
+     "iou_after": null,
+     "image_id": 105912
+    },
+    {
+     "ann_id": 1331849,
+     "category_id": 1,
+     "gained": true,
+     "cause": "box",
+     "detection": [
+      689,
+      1
+     ],
+     "iou_before": 0.706566572189331,
+     "iou_after": 0.774480938911438,
+     "image_id": 266892
+    }
+   ]
+  }
+ }
+}

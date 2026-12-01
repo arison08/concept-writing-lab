@@ -1,0 +1,148 @@
+{
+ "cell": [
+  11,
+  11
+ ],
+ "threads": 2,
+ "detector_backbone_head_macs": 583171904,
+ "x_macs": 310046208,
+ "detector_seconds_per_batch_of_4": 0.08293303599930368,
+ "note": "full_map_macs is the cost of reaching the tap in an ordinary forward. window_macs_fixed_se is the cost of the core window alone when the SE gains are fixed, as in this replay; with natural SE gains, taps at or after b4 also need the full-map pooled input of every earlier SE block.",
+ "taps": {
+  "input": {
+   "shape": [
+    3,
+    320,
+    320
+   ],
+   "stride": 1,
+   "core": [
+    152,
+    199,
+    152,
+    199
+   ],
+   "features": 6912,
+   "full_map_macs": 0,
+   "fraction_of_x": 0.0,
+   "fraction_of_detector": 0.0,
+   "window_macs_fixed_se": 0,
+   "seconds_per_batch_of_4": 0.0
+  },
+  "b1": {
+   "shape": [
+    16,
+    160,
+    160
+   ],
+   "stride": 2,
+   "core": [
+    76,
+    99,
+    76,
+    99
+   ],
+   "features": 9216,
+   "full_map_macs": 21299200,
+   "fraction_of_x": 0.0686968569536577,
+   "fraction_of_detector": 0.03652302152059781,
+   "window_macs_fixed_se": 522432,
+   "seconds_per_batch_of_4": 0.007043049990897998
+  },
+  "b3": {
+   "shape": [
+    24,
+    80,
+    80
+   ],
+   "stride": 4,
+   "core": [
+    38,
+    49,
+    38,
+    49
+   ],
+   "features": 3456,
+   "full_map_macs": 87296000,
+   "fraction_of_x": 0.28155803150477493,
+   "fraction_of_detector": 0.14969171079956553,
+   "window_macs_fixed_se": 2707520,
+   "seconds_per_batch_of_4": 0.03830234199995175
+  },
+  "b6": {
+   "shape": [
+    40,
+    40,
+    40
+   ],
+   "stride": 8,
+   "core": [
+    19,
+    24,
+    19,
+    24
+   ],
+   "features": 1440,
+   "full_map_macs": 146182016,
+   "fraction_of_x": 0.4714846117389057,
+   "fraction_of_detector": 0.25066711032772937,
+   "window_macs_fixed_se": 19973672,
+   "seconds_per_batch_of_4": 0.046953016993938945
+  },
+  "b10": {
+   "shape": [
+    80,
+    20,
+    20
+   ],
+   "stride": 16,
+   "core": [
+    10,
+    12,
+    10,
+    12
+   ],
+   "features": 720,
+   "full_map_macs": 208482816,
+   "fraction_of_x": 0.6724249825367966,
+   "fraction_of_detector": 0.3574980457220381,
+   "window_macs_fixed_se": 78593256,
+   "seconds_per_batch_of_4": 0.05461362999631092
+  },
+  "b12": {
+   "shape": [
+    112,
+    20,
+    20
+   ],
+   "stride": 16,
+   "core": [
+    10,
+    12,
+    10,
+    12
+   ],
+   "features": 1008,
+   "full_map_macs": 310046208,
+   "fraction_of_x": 1.0,
+   "fraction_of_detector": 0.5316549131969156,
+   "window_macs_fixed_se": 137895408,
+   "seconds_per_batch_of_4": 0.06247304999851622
+  },
+  "measured_gates": {
+   "full_map_macs": 310723656,
+   "fraction_of_x": 1.0021849904385864,
+   "fraction_of_detector": 0.5328165740988784,
+   "window_macs_fixed_se": 138572856,
+   "seconds_per_batch_of_4": 0.062102395997499116
+  },
+  "pixel_features": {
+   "full_map_macs": 0,
+   "window_macs_fixed_se": 0,
+   "fraction_of_x": 0.0,
+   "fraction_of_detector": 0.0,
+   "seconds_per_cell_render_set": 0.0031797300034668297,
+   "note": "no detector compute; FFT and pooling over six 128x128 render crops"
+  }
+ }
+}

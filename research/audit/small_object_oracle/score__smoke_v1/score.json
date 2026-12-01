@@ -1,0 +1,539 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: ground truth chooses which anchors get a box replacement or a fixed +1.5 class-logit boost. Held-out scoring is pending.",
+ "smoke": true,
+ "frozen": "research/audit/small_object_oracle/frozen__smoke_v1.json",
+ "frozen_sha256": "2476eecb3cc58c16d3594d2d985b3bdd664f5f52c7d5e13061d8aad984b22791",
+ "script_sha256": "4393875fc0097fa84c88cb398d6c57e89de61fdacd004570466a1a264db2b4ab",
+ "protocol_sha256": "f3cd4b02fc71308c375e54d13fef310b9439ff1302a9317fad9dc0484697967b",
+ "images": 2,
+ "freeze_summary": {
+  "box": {
+   "candidates": 949,
+   "targets": 11,
+   "excluded_shared_anchor": 0,
+   "shared_anchor_groups": 37,
+   "target_images": 2,
+   "baseline_stage": {
+    "dropped_by_per_class_topk": 6,
+    "nms_suppressed": 1,
+    "in_final_output": 2,
+    "dropped_by_detection_cap": 2
+   }
+  },
+  "score": {
+   "candidates": 290,
+   "targets": 3,
+   "excluded_shared_anchor": 0,
+   "shared_anchor_groups": 2,
+   "target_images": 2,
+   "baseline_stage": {
+    "dropped_by_per_class_topk": 2,
+    "dropped_by_detection_cap": 1
+   }
+  }
+ },
+ "reconciled": {
+  "counts": {
+   "fit": [
+    980,
+    738,
+    558,
+    180
+   ],
+   "check": [
+    677,
+    501,
+    391,
+    110
+   ],
+   "all": [
+    1657,
+    1239,
+    949,
+    290
+   ]
+  },
+  "usable_miss_stages": {
+   "nms_suppressed": 61,
+   "dropped_by_detection_cap": 79,
+   "dropped_by_per_class_topk": 128,
+   "in_final_output": 2,
+   "below_score_threshold": 20
+  }
+ },
+ "verification": {
+  "unedited_checks_ok": true,
+  "baseline_postprocess_reproduced": true,
+  "census_anchor_reproduced": true,
+  "census_usable_reproduced": true,
+  "census_hit_reproduced": true,
+  "identity_box": true,
+  "identity_score": true,
+  "box_only_planned_rows": true,
+  "box_rows_equal_planned": true,
+  "score_only_planned_entries": true,
+  "score_delta_max_abs_error": 0.0
+ },
+ "summary": {
+  "box": {
+   "edited_targets": 11,
+   "edited_images": 2,
+   "0.5": {
+    "small_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "small_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "target_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "other_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "other_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "outside_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "all_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "fp_change": {
+     "total": -2.0,
+     "ci95": null,
+     "per_target": -0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "causes": {
+     "target_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 2,
+      "reassignment": 0
+     },
+     "target_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     }
+    },
+    "fp_before": 581
+   },
+   "0.75": {
+    "small_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "small_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "target_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "other_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "other_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "outside_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "all_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "fp_change": {
+     "total": -2.0,
+     "ci95": null,
+     "per_target": -0.18181818181818182,
+     "per_target_ci95": null
+    },
+    "causes": {
+     "target_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 2,
+      "reassignment": 0
+     },
+     "target_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     }
+    },
+    "fp_before": 590
+   }
+  },
+  "score": {
+   "edited_targets": 3,
+   "edited_images": 2,
+   "0.5": {
+    "small_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.6666666666666666,
+     "per_target_ci95": null
+    },
+    "small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "small_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.6666666666666666,
+     "per_target_ci95": null
+    },
+    "target_gain": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.6666666666666666,
+     "per_target_ci95": null
+    },
+    "other_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "other_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "outside_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "all_net": {
+     "total": 2.0,
+     "ci95": null,
+     "per_target": 0.6666666666666666,
+     "per_target_ci95": null
+    },
+    "fp_change": {
+     "total": -2.0,
+     "ci95": null,
+     "per_target": -0.6666666666666666,
+     "per_target_ci95": null
+    },
+    "causes": {
+     "target_gained": {
+      "ranking": 1,
+      "nms": 0,
+      "cap": 1,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "target_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     }
+    },
+    "fp_before": 581
+   },
+   "0.75": {
+    "small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "small_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "target_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "other_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "other_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_gain": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "non_small_loss": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "outside_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "all_net": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "fp_change": {
+     "total": 0.0,
+     "ci95": null,
+     "per_target": 0.0,
+     "per_target_ci95": null
+    },
+    "causes": {
+     "target_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "target_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "other_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_gained": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     },
+     "non_small_lost": {
+      "ranking": 0,
+      "nms": 0,
+      "cap": 0,
+      "geometry": 0,
+      "reassignment": 0
+     }
+    },
+    "fp_before": 590
+   }
+  }
+ }
+}

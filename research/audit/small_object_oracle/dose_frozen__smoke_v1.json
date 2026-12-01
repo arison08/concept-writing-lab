@@ -1,0 +1,174 @@
+{
+ "label": "Ground-truth-guided diagnostics on the 500 already-used tuning images: partial box corrections (fraction alpha of the encoded offset gap to ground truth) crossed with smaller target-class logit boosts. Held-out scoring is pending.",
+ "smoke": true,
+ "protocol_sha256": "7cc8b39d2e15b66675d1781529379223d86e88a01e14de0b57bb7e662569ce1f",
+ "script_sha256": "12a111563381e0a5a6444a4a5ed65f8c330d42bca5d19cf4514a55be14f5c97e",
+ "source": "research/audit/small_object_oracle/factorial_frozen__tune_v1.json",
+ "source_sha256": "a5fc13718a479b4d362e8829fda82fcd60d971e8ee96342c364e93361096b37c",
+ "census_sha256": "5f993d73e864bded6eb12873d29e6f1f6d04883b84a5ada9c2a2f9a197120149",
+ "cohort_ids_sha256": "4daf98d7ad1b1a1478f65ab27eda8b75be53c6e36e3b1532c58067c561182b71",
+ "alphas": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "deltas": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  1.5
+ ],
+ "interpolation": "offsets o0 + alpha (o_gt - o0) in the detector's encoded units (box coder weights 10,10,5,5), decoded and clipped; alpha 0 = unedited box, alpha 1 = ground-truth box as in the factorial",
+ "sealed": "tuning images only; final cohort read as IDs; [4000:5000] and held-out slices never read",
+ "images": [
+  323496,
+  479155
+ ],
+ "targets": [
+  {
+   "image_id": 323496,
+   "ann_id": 1482351,
+   "category_id": 43,
+   "split": "check",
+   "anchor": 35,
+   "decoded_iou": 0.2084318995475769,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1481972,
+   "category_id": 43,
+   "split": "check",
+   "anchor": 59,
+   "decoded_iou": 0.3439215421676636,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2063189,
+   "category_id": 15,
+   "split": "check",
+   "anchor": 113,
+   "decoded_iou": 0.27897554636001587,
+   "baseline_stage": "dropped_by_detection_cap",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 660040,
+   "category_id": 43,
+   "split": "check",
+   "anchor": 167,
+   "decoded_iou": 0.5548083782196045,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 1482621,
+   "category_id": 43,
+   "split": "check",
+   "anchor": 310,
+   "decoded_iou": 0.22194910049438477,
+   "baseline_stage": "dropped_by_detection_cap",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 2062100,
+   "category_id": 15,
+   "split": "check",
+   "anchor": 356,
+   "decoded_iou": 0.4559527635574341,
+   "baseline_stage": "in_final_output",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 323496,
+   "ann_id": 659662,
+   "category_id": 43,
+   "split": "check",
+   "anchor": 372,
+   "decoded_iou": 0.41980642080307007,
+   "baseline_stage": "in_final_output",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1680533,
+   "category_id": 1,
+   "split": "fit",
+   "anchor": 99,
+   "decoded_iou": 0.40866535902023315,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2008007,
+   "category_id": 1,
+   "split": "fit",
+   "anchor": 118,
+   "decoded_iou": 0.4247846305370331,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1053043,
+   "category_id": 55,
+   "split": "fit",
+   "anchor": 688,
+   "decoded_iou": 0.5148334503173828,
+   "baseline_stage": "dropped_by_detection_cap",
+   "group": "usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 2186456,
+   "category_id": 53,
+   "split": "fit",
+   "anchor": 761,
+   "decoded_iou": 0.1699512004852295,
+   "baseline_stage": "nms_suppressed",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 190767,
+   "category_id": 1,
+   "split": "fit",
+   "anchor": 839,
+   "decoded_iou": 0.31526505947113037,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047183,
+   "category_id": 53,
+   "split": "fit",
+   "anchor": 982,
+   "decoded_iou": 0.522491991519928,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "usable_box"
+  },
+  {
+   "image_id": 479155,
+   "ann_id": 1047236,
+   "category_id": 53,
+   "split": "fit",
+   "anchor": 988,
+   "decoded_iou": 0.29382869601249695,
+   "baseline_stage": "dropped_by_per_class_topk",
+   "group": "no_usable_box"
+  }
+ ],
+ "n_targets": 14,
+ "n_target_images": 2
+}

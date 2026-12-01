@@ -1,0 +1,95 @@
+# Can the saved weights, applied to isolated signed responses, predict how the detector responds to two superposed
+# gratings as their relative phase varies, better than a phase-blind power-only account?
+# Field reference: research/phase_engine/README.md. Scoring plan: research/phase_protocols/two_grating_phase.md.
+# Nothing here is a claim about final detections.
+
+[protocol]
+id = "two_grating_phase"
+version = 1
+seed = 20261201
+question = """For two gratings that differ in spatial frequency or orientation, presented in the visual pilot's
+gray-filled aperture, does superposing their isolated signed responses at the projection inputs (b12) and running the
+saved detector from there predict the joint arm's channel-229 filter and gate better than a power-only baseline, at
+relative phases never measured before?"""
+status = "engine built; two-image smoke on discovery; unseen-phase evaluation frozen design, not run"
+
+[split.discovery]
+ids_from = "far_background_cues_pilot"
+group = "discovery_images"
+exposure = "46 boundary-pilot discovery images; used before for gate and cue discovery, the visual pilot's fit, the SE-gain and spatial traces; two-grating stimuli never shown before this protocol"
+
+[split.validation]
+ids_from = "far_background_cues_pilot"
+group = "validation_images"
+exposure = "46 previously used validation images; reserved here for a later image-transfer test, not part of this protocol's evaluation"
+
+[units]
+cells = [[5, 5], [5, 14], [14, 5], [14, 14], [8, 8], [8, 11], [11, 8], [11, 11]]   # the visual pilot's cells
+smoke_cells = [[8, 8], [11, 11]]
+
+[measure]
+threads = 4
+batch = 16
+upstream_channels = [53, 72]
+filter_channel = 229                  # feat0 channel read as z (pre-Hardswish), centre and 3x3 mean (post-Hardswish)
+anchors = [{ levels = [0], types = "all" }, { levels = [1, 2, 3, 4, 5], types = [5] }]   # the visual pilot's anchors
+
+[stimulus]                            # ApertureGrating geometry: control = photo blended to 0.5 by fill * aperture
+radius = 64
+fill = 0.75
+contrasts = [0.12]                    # per component (aperture-weighted RMS of the wave); clip-free for any photo
+
+[[stimulus.pairs]]
+name = "sf"                           # distinct spatial frequency: horizontal f + 2f compound
+a = { angle = 90, period = 32 }       # angle = stripe normal; 90 = horizontal stripes (input 53's preferred)
+b = { angle = 90, period = 16 }
+
+[[stimulus.pairs]]
+name = "ori"                          # distinct orientation: horizontal + vertical plaid
+a = { angle = 90, period = 32 }
+b = { angle = 0, period = 32 }
+
+[phases.discovery]                    # eighths of a cycle; B phase = (period_A / period_B) * phase_A + rel
+phase_a8 = [0, 4]
+rel8 = [0, 2, 4, 6]
+
+[phases.unseen]                       # never measured before the frozen evaluation
+phase_a8 = [0, 4]
+rel8 = [1, 3, 5, 7]
+
+[engine]
+primary_tap = "b12"                   # the 112 projection inputs: projection filter 229 -> Hardswish -> gate dw/BN -> ReLU6
+taps = ["input", "stem_bn", "b0", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "proj_bn"]
+primary_readouts = ["g229_post", "f229_mean3"]
+secondary_readouts = ["g229_pre", "z229_center", "route229_dw", "x53", "x72", "L0t5:dw", "L0t5:person_margin"]
+
+[checks]
+tolerance = 1e-4                      # hooks, identity propagation, affine additivity, input-tap propagation, b12 = proj_bn
+
+[replay]                              # already-used discovery inputs: single components must reproduce the visual pilot
+pilot_run = "visual_runs/input53_pixel_hypotheses__discovery__pilot_v1"
+images = [2431, 3255]
+cells = [[8, 8], [11, 11]]
+conditions = [{ angle = 90, period = 32, contrast = 0.24 }, { angle = 90, period = 16, contrast = 0.24 },
+              { angle = 0, period = 32, contrast = 0.24 }]
+tolerance = 1e-4
+
+[smoke]
+images = 2                            # the first two discovery images (2431, 3255)
+contrasts = [0.12, 0.24]              # 0.24 can clip; exercises the clipping accounting and the additivity exclusion
+phase_a8 = [0]
+rel8 = [0, 2, 4, 6]
+bootstrap_reps = 200
+
+[evaluation]                          # frozen by `freeze`; scored once on the unseen phases
+split = "discovery"
+phase_set = "unseen"
+endpoints = [
+  { name = "E1", readout = "g229_post", subset = "gate_informative" },
+  { name = "E2", readout = "f229_mean3", subset = "all" },
+]
+phase_profile_readout = "g229_pre"
+phase_profile_bar = 0.8
+bootstrap_reps = 5000
+bootstrap_seed = 20261201
+smoke_image_ids = [2431, 3255]        # sensitivity: E1/E2 differences recomputed without them
