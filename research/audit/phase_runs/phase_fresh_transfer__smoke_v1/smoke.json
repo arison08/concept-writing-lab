@@ -1,0 +1,78 @@
+{
+ "image": 2431,
+ "cells": 4,
+ "arms": 200,
+ "checks_worst": {
+  "all_off_correction": 0.0,
+  "all_on_linear_residual": 0.0,
+  "full_vs_joint": 4.499999999990623e-06,
+  "mask_all_false_vs_partial_gate_none": 0.0,
+  "mask_all_true_vs_partial_gate_pair": 0.0,
+  "native_decomposed_vs_native": 0.0,
+  "relu_isolated_vs_additive": 0.0,
+  "relu_superposed_vs_block1": 0.0,
+  "undriven_isolated_preact": 0.0,
+  "undriven_superposed_preact": 0.0,
+  "undriven_switching_positions": 0
+ },
+ "validity": {
+  "V1_full_vs_joint": true,
+  "V2_masks": true,
+  "V3_native_decomposed": true,
+  "V4_sealed_predictions": true,
+  "V5_complete": true
+ },
+ "seconds_per_cell": [
+  1.8,
+  1.39,
+  1.39,
+  1.39
+ ],
+ "passed": true,
+ "identity": {
+  "protocol": "research/phase_protocols/phase_early_channels.toml",
+  "protocol_sha256": "27d79b2e2a2e6bc4200ae0075f886177db00220c63c990ad30b690dd6b5ee58f",
+  "script_sha256": "c3f4da43a8e837bfa65cec698bb1e915c258e5938d18c2e8d6875cc7ac030b0a",
+  "superpose_sha256": "d6eced0149e7125798c0fe1d3774beb995a444e24ae7cdd53fcde69050ffd244",
+  "code_sha256": {
+   "research/phase_engine/__init__.py": "e6253d7eb4aa729a3a431965d5fe849562088f5e3f3237e02c9d234deeae4a41",
+   "research/phase_engine/cli.py": "7b676ed5b1df03f17ed4407c17f052e8d5a4ff94db7bd80165461a23bc5afd6e",
+   "research/phase_engine/device.py": "de43355a816c94e1e9226bc428093d742db15c2d42fc32b9438a73f505d469db",
+   "research/phase_engine/engine.py": "5a5404ab12c89850343f6d87530115a70b313fabdbb9d311206d9cd47c69cd17",
+   "research/phase_engine/replay.py": "78a98e84a474de70d0e6f013e741702fecf2f1b1dc83d6db1b695283806528ea",
+   "research/phase_engine/runner.py": "a881def9349b629432a54757819a79097cd8a6dde75f0c6607d47c2dbd4b8a5b",
+   "research/phase_engine/score.py": "99a02c4ad4f0dceea81d0269cfa253c6b74fc493ebeb6482a9b1e92ebb629455",
+   "research/phase_engine/stimuli.py": "ad4d87a2792b8ac46a20bbd076ae947aed41607c34b45ff784d55b09d1dc297c",
+   "research/phase_engine/store.py": "0f49ee1c71b6cef1a303a3852752ba05ad4c23497865b42235ce1f5df8df8aae",
+   "research/phase_engine/taps.py": "beac14b7c62f9e35c55a21ff6d24f12b27bcd02323d2671cda9491e839708c15",
+   "research/phase_test.py": "9d211c40fe4c905c272a8ef1a33beb9841badcd05eea8b36945cb079fd145396",
+   "research/visual_runner/families.py": "9712d9318feada7f2dbfa7f0a059a5783fc6cc6ca4d35d66e14ac84c0bce1df1",
+   "research/visual_runner/measure.py": "d2b071873d5f5a4f1df603a0a39f43e0fddae3f4ddb1e1e67aec7108f14bc11d",
+   "research/visual_runner/store.py": "6055b8bfa9a59cc9072c03da53700d8362d7a1c240d3df0b1028925a2d37eb41",
+   "research/shared_exec/hooks.py": "0832d7af3fe1147247c178a7189dee2a234df8bbd922f265e1866d2a1c51f7be",
+   "research/channel229_hinge_fresh.py": "c88870cafb8705639bb6e8358dbe9ed1f2055c1becf013034026b7de717a2022",
+   "research/shortlist_fresh_test.py": "a4611afae85cb2517364f4820f052940846b006e76a2a2fb21fb6c4e8d381c7d",
+   "research/far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9",
+   "research/natural_orientation_cue.py": "29ef04a43ea279f3a1f4911903263d28d30bf8153350ae1ad532f23da18087ff",
+   "research/upstream_visual_tuning.py": "7fc1e346793b38f89adb6cb8fffb954ce943587e41c005e9c720bc8e0e90b713"
+  },
+  "runner_sha256": "c832f00e63c0aeff9ec7a1a05df21f91bde9d33a8c0fd54acb9942936cf01f92",
+  "reused_sha256": {
+   "phase_early_channels.py": "c3f4da43a8e837bfa65cec698bb1e915c258e5938d18c2e8d6875cc7ac030b0a",
+   "phase_combined_replay.py": "ed4d808beaba51dd8cd2e197aafb63ef5510241c27054a75e6387e40f06a444e",
+   "phase_switch_replay.py": "ab4e3f60eb00429f7d29cb57821e429355ccfd1329c42b20a0eca8a534795c2f",
+   "phase_block2.py": "d6eced0149e7125798c0fe1d3774beb995a444e24ae7cdd53fcde69050ffd244",
+   "phase_circuit_search.py": "69632fe583de875a6e2c88f8f7ad8529e038b11a683800b7a74291f3fe9f6b3b",
+   "input72_newimage_test.py": "2e002658ed4936f7b4fd9af9067f07401106664873f32a8c8ad674d4d0576e4c",
+   "rome_fresh_confirm.py": "548b1f9ee674c091540f26abe081d54ba58a1f01128c2ef2b933a1c3bedacf8a",
+   "far_background_cues.py": "167b728c638ef480d95b9d0cc703e02e9300b3c9daf82216cd4c4caaf3ee6fc9"
+  },
+  "rule": "research/phase_protocols/phase_fresh_transfer_rule.toml",
+  "rule_sha256": "04010d84777f5632e49ba80d71134e7473222d408cf320ea247a2018493b9eae",
+  "checkpoint": "ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+  "checkpoint_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121"
+ },
+ "design_sha256": "80fcec60bf6956a58d150d9f0e13cbd8ffaa8956dfd91b74eea92a2d546ae74e"
+}

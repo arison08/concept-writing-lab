@@ -1,0 +1,33 @@
+{
+ "image_ids": [
+  323496,
+  479155,
+  340451,
+  156071,
+  555050,
+  382111,
+  563349,
+  111207
+ ],
+ "source_sha256": "c09e75100e1b5b8f670be0dca1258d6db7a52e2cb7589e47f6fff80fa02f0b96",
+ "script_sha256": "ba15fe622254fd61c1ea68873dbe4050a70f7f3b28b503f94449916e8f65dde9",
+ "matcher_sha256": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+ "weights_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+ "device": "cpu",
+ "torch": "2.5.1+cu121",
+ "torchvision": "0.20.1+cu121",
+ "sizes": [
+  320,
+  384
+ ],
+ "floor": 0.05,
+ "band": [
+  0.3,
+  0.5
+ ],
+ "bootstrap": {
+  "n": 5000,
+  "level": 0.95,
+  "seed": 0
+ }
+}

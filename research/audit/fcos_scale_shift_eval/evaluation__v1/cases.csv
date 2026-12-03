@@ -1,0 +1,132 @@
+image_id,ann_id,outcome,eligible,exclusions,members,baseline_score,success_1.00,success_1.20,recovery_effect,mapped_effect,fixed_effect,mapped_interaction_rms,gain_offsets,label
+465822,1289414,neither,False,"{""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18}",48,0.47245848178863525,,,,,,,,Locked retrospective follow-up on previously scored images
+465822,2012752,neither,True,{},25,0.35775670409202576,0,0,0.0,-0.3862604559792412,-0.19447089195251466,0.23811046655381526,0,Locked retrospective follow-up on previously scored images
+132375,263934,resize_only,True,{},18,0.4067949652671814,7,9,0.2222222222222222,0.306261392655196,0.36566037749066765,0.1551791882617055,2,Locked retrospective follow-up on previously scored images
+136715,1297603,resize_only,True,{},25,0.48003482818603516,5,7,0.2222222222222222,-0.1675060187445746,0.004019730885823586,0.0895503307342305,2,Locked retrospective follow-up on previously scored images
+136715,1318783,resize_only,True,{},21,0.38898053765296936,0,0,0.0,-0.26885163090216424,-0.1962321271341314,0.1792778532397176,0,Locked retrospective follow-up on previously scored images
+136715,1324823,resize_only,True,{},40,0.48161807656288147,3,8,0.5555555555555556,-0.20518653326564368,0.048199694852034264,0.08546789850956192,5,Locked retrospective follow-up on previously scored images
+136715,2030317,neither,True,{},16,0.35146838426589966,0,0,0.0,0.07119791540834638,0.0037119496199819776,0.16916444085128238,0,Locked retrospective follow-up on previously scored images
+136715,2031586,resize_only,True,{},33,0.39870530366897583,0,6,0.6666666666666666,-0.1889187268135122,0.15558951912504257,0.13458316140960203,6,Locked retrospective follow-up on previously scored images
+208423,1762584,neither,True,{},11,0.3657396137714386,0,0,0.0,0.2166081173251374,0.3146550540972238,0.2661474417249784,0,Locked retrospective follow-up on previously scored images
+301376,262391,neither,True,{},17,0.3511671721935272,0,0,0.0,-0.5689865128666748,-0.48810385216295327,0.2538085967021065,0,Locked retrospective follow-up on previously scored images
+509014,1300517,neither,True,{},9,0.3527074456214905,0,0,0.0,0.28751898547749466,0.18206014088642453,0.05773429175639188,0,Locked retrospective follow-up on previously scored images
+509014,1306245,resize_only,True,{},27,0.4261820316314697,1,1,0.0,0.21362155896646012,0.22317804009826098,0.27901328766328704,1,Locked retrospective follow-up on previously scored images
+509014,1718280,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 6, ""mapped_neighborhood_support"": 18, ""target_crop"": 14}",35,0.3088783919811249,,,,,,,,Locked retrospective follow-up on previously scored images
+158548,1690515,neither,True,{},3,0.3482789099216461,0,0,0.0,0.7501487599478827,0.6634923859878822,0.11419623120861518,0,Locked retrospective follow-up on previously scored images
+158548,1704175,neither,True,{},6,0.4621870219707489,0,0,0.0,-0.22626583554126597,-0.08701237815397754,0.19703230606062813,0,Locked retrospective follow-up on previously scored images
+158548,1707460,neither,True,{},8,0.40657976269721985,0,0,0.0,0.4076902891198794,0.2539457596010632,0.12887399923518394,0,Locked retrospective follow-up on previously scored images
+158548,2012742,neither,True,{},4,0.30389055609703064,0,0,0.0,0.9338850792911317,0.8165529320637385,0.19716812125383457,0,Locked retrospective follow-up on previously scored images
+477288,544155,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",35,0.36680349707603455,,,,,,,,Locked retrospective follow-up on previously scored images
+163314,1752931,neither,True,{},13,0.3808326721191406,0,5,0.5555555555555556,0.41908328044108856,0.28456304572586316,0.1315965067659072,5,Locked retrospective follow-up on previously scored images
+274272,2016591,neither,True,{},41,0.3047109544277191,0,0,0.0,-0.8709304345655572,-0.7867941155343198,0.15624116244407632,0,Locked retrospective follow-up on previously scored images
+172946,1316895,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 8, ""target_crop"": 9}",32,0.4692723751068115,,,,,,,,Locked retrospective follow-up on previously scored images
+172946,1693932,neither,True,{},45,0.46424591541290283,2,3,0.1111111111111111,-0.26128592123219996,-0.12175379476429511,0.12643958124296117,2,Locked retrospective follow-up on previously scored images
+172946,1749491,neither,True,{},55,0.40818652510643005,0,0,0.0,-0.1763567686080934,-0.004539718772425723,0.13009554876444993,0,Locked retrospective follow-up on previously scored images
+203629,2000962,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 8, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",59,0.46485766768455505,,,,,,,,Locked retrospective follow-up on previously scored images
+290248,1311210,resize_only,True,{},15,0.4271717071533203,0,2,0.2222222222222222,-0.037219951329407884,0.08489995576717238,0.05207479295631806,2,Locked retrospective follow-up on previously scored images
+290248,2031502,neither,True,{},19,0.3304576575756073,0,0,0.0,-0.052954601265533606,0.04208181824600489,0.09712261403352893,0,Locked retrospective follow-up on previously scored images
+193162,1236401,resize_only,True,{},63,0.37440818548202515,2,9,0.7777777777777778,-0.3697251856221935,0.06140851627581961,0.13186543506123327,7,Locked retrospective follow-up on previously scored images
+140286,1711189,resize_only,True,{},38,0.4567222595214844,7,9,0.2222222222222222,-0.26673496884909287,0.07185169165594536,0.43484568048037253,2,Locked retrospective follow-up on previously scored images
+59635,1708982,neither,False,"{""mapped_neighborhood_support"": 18}",37,0.4822433292865753,,,,,,,,Locked retrospective follow-up on previously scored images
+540414,1755234,neither,False,"{""mapped_neighborhood_support"": 9}",21,0.4267669916152954,,,,,,,,Locked retrospective follow-up on previously scored images
+199236,259682,neither,True,{},30,0.44388216733932495,0,3,0.3333333333333333,-0.1058832263505017,-0.01039236187934874,0.11360095173408419,3,Locked retrospective follow-up on previously scored images
+71711,1273722,resize_only,True,{},46,0.33238381147384644,2,3,0.1111111111111111,-0.33987259288916843,-0.17016758996507395,0.36244398432976077,2,Locked retrospective follow-up on previously scored images
+71711,1296886,neither,True,{},15,0.46607092022895813,0,1,0.1111111111111111,0.29888314185319126,0.38648054732216724,0.34862489640159866,1,Locked retrospective follow-up on previously scored images
+441553,1332616,neither,True,{},22,0.3972571790218353,0,1,0.1111111111111111,-0.04647364369546519,-0.016165779997604143,0.2581928487614893,1,Locked retrospective follow-up on previously scored images
+441553,1332832,neither,True,{},20,0.4405502676963806,0,0,0.0,-0.1440397736099031,-0.03527408805158405,0.036464567270622125,0,Locked retrospective follow-up on previously scored images
+441553,1724256,neither,True,{},21,0.3070741891860962,0,0,0.0,-0.08085989573645207,0.09905152598386084,0.09748673355505848,0,Locked retrospective follow-up on previously scored images
+182923,1328408,resize_only,True,{},48,0.47450152039527893,3,6,0.3333333333333333,-0.2562123312166443,-0.012408314341748185,0.08654209113623587,4,Locked retrospective follow-up on previously scored images
+182923,2012211,neither,True,{},35,0.4569525420665741,0,5,0.5555555555555556,-0.2962819144839331,0.013635283046298562,0.15366551724642846,5,Locked retrospective follow-up on previously scored images
+360097,473868,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",75,0.404287189245224,,,,,,,,Locked retrospective follow-up on previously scored images
+218997,542670,neither,True,{},13,0.34690189361572266,0,1,0.1111111111111111,0.23128723945373142,0.22010775050546366,0.5297566314806683,1,Locked retrospective follow-up on previously scored images
+218997,545858,neither,True,{},14,0.3940821886062622,0,4,0.4444444444444444,0.3566915837545243,0.2974987739608402,0.32040449566829005,4,Locked retrospective follow-up on previously scored images
+218997,1274370,neither,True,{},11,0.3754885792732239,0,5,0.5555555555555556,0.5401037738780783,0.3490266541037897,0.40550883191943476,5,Locked retrospective follow-up on previously scored images
+125572,260595,neither,True,{},8,0.34330713748931885,3,2,-0.1111111111111111,-0.10529625084665087,-0.054314090145958796,0.12639741081851033,1,Locked retrospective follow-up on previously scored images
+125572,264238,neither,True,{},7,0.31925779581069946,0,0,0.0,0.19194947727142816,0.16226998208061105,0.17277679749831254,0,Locked retrospective follow-up on previously scored images
+125572,265078,neither,True,{},9,0.4471254348754883,0,0,0.0,0.042633376739643215,0.07011201278662982,0.05769963442224745,0,Locked retrospective follow-up on previously scored images
+125572,2016815,neither,True,{},8,0.3958148658275604,0,0,0.0,0.26763205064667595,0.1486915664540397,0.09876719539131928,0,Locked retrospective follow-up on previously scored images
+434247,228947,resize_only,True,{},6,0.387836754322052,0,3,0.3333333333333333,0.34601449414535806,0.17325101296106965,0.2501027492592676,3,Locked retrospective follow-up on previously scored images
+434247,264234,neither,True,{},9,0.3811526894569397,0,0,0.0,-0.47145653433269924,-0.4212284051341774,0.2955198676505435,0,Locked retrospective follow-up on previously scored images
+129062,567373,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",47,0.3794465959072113,,,,,,,,Locked retrospective follow-up on previously scored images
+295316,513030,resize_only,True,{},21,0.4342805743217468,6,8,0.2222222222222222,-0.32017138269212514,-0.1476074479244374,0.20892940334267526,2,Locked retrospective follow-up on previously scored images
+471789,1288543,neither,True,{},3,0.37634947896003723,0,8,0.8888888888888888,0.5064429905679491,0.5142486779778093,0.1920359003993805,8,Locked retrospective follow-up on previously scored images
+471789,1691201,neither,True,{},7,0.47777223587036133,5,9,0.4444444444444444,0.3959654862918551,0.4342547957859341,0.11968272494437066,4,Locked retrospective follow-up on previously scored images
+172571,453697,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 5, ""target_crop"": 14}",15,0.3605038821697235,,,,,,,,Locked retrospective follow-up on previously scored images
+243034,1696359,neither,True,{},38,0.3552418649196625,0,0,0.0,-0.4856398912549717,-0.24177052978186575,0.37983061453117944,0,Locked retrospective follow-up on previously scored images
+243034,1739430,neither,True,{},4,0.4468763470649719,0,0,0.0,0.09252190755473243,0.296897280547354,0.4047851505334339,0,Locked retrospective follow-up on previously scored images
+191845,1722731,neither,True,{},28,0.4201749563217163,1,4,0.3333333333333333,0.14730549615526956,0.20477070505656894,0.19835618923471154,4,Locked retrospective follow-up on previously scored images
+84270,2004631,neither,True,{},13,0.4051050543785095,0,0,0.0,-0.10131617641856525,0.012111380568936372,0.1399170716704853,0,Locked retrospective follow-up on previously scored images
+257084,558314,resize_only,True,{},30,0.45899224281311035,5,4,-0.1111111111111111,-0.36530670148354993,-0.1566071307217633,0.6196555060261586,1,Locked retrospective follow-up on previously scored images
+341719,467305,neither,True,{},70,0.38146448135375977,0,0,0.0,-0.19386887815263545,-0.13787061695068614,0.18596449699521003,0,Locked retrospective follow-up on previously scored images
+97337,2029139,resize_only,True,{},74,0.440695196390152,0,3,0.3333333333333333,-0.6167944888094881,-0.31163168812657255,0.19846006299215063,3,Locked retrospective follow-up on previously scored images
+97337,2030401,neither,True,{},58,0.3047342300415039,0,0,0.0,0.20955203741903056,0.4187616298253509,0.18796968070722261,0,Locked retrospective follow-up on previously scored images
+537506,1223963,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",21,0.368765652179718,,,,,,,,Locked retrospective follow-up on previously scored images
+138639,1250467,resize_only,True,{},15,0.4272323250770569,0,7,0.7777777777777778,0.4204380490161754,0.21067689877969245,0.08889178415097301,7,Locked retrospective follow-up on previously scored images
+138639,1310946,resize_only,True,{},12,0.4729386568069458,6,9,0.3333333333333333,0.5683143183037086,0.4069961933074173,0.1895495954600375,3,Locked retrospective follow-up on previously scored images
+138639,1700112,neither,True,{},4,0.4004555642604828,0,0,0.0,0.33003030386235976,0.28168487052122754,0.19357878331750264,0,Locked retrospective follow-up on previously scored images
+138639,1700927,neither,True,{},7,0.4114396572113037,0,0,0.0,0.24587039531223365,0.2744913025507852,0.2441166958297251,0,Locked retrospective follow-up on previously scored images
+138639,2029391,resize_only,True,{},17,0.4428712725639343,5,9,0.4444444444444444,0.17532041688370553,0.4051063820427539,0.21202561133340472,4,Locked retrospective follow-up on previously scored images
+138639,2150858,resize_only,True,{},8,0.37526050209999084,0,0,0.0,0.47966671817832524,0.38676438066694474,0.21866574755153403,0,Locked retrospective follow-up on previously scored images
+554002,236498,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""target_crop"": 12}",29,0.3864353597164154,,,,,,,,Locked retrospective follow-up on previously scored images
+554002,2031960,resize_only,True,{},47,0.3096894919872284,7,9,0.2222222222222222,-0.5566881662564921,-0.387822742580522,0.09383827089941259,2,Locked retrospective follow-up on previously scored images
+554002,2032379,neither,True,{},17,0.44803470373153687,1,1,0.0,-0.16855052756328207,-0.1984268384042129,0.3913488311053561,1,Locked retrospective follow-up on previously scored images
+382125,1258198,neither,True,{},64,0.37872231006622314,0,0,0.0,-0.4132640001674493,-0.2723689793298642,0.16229819965957137,0,Locked retrospective follow-up on previously scored images
+283268,1706978,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",33,0.4814892113208771,,,,,,,,Locked retrospective follow-up on previously scored images
+334399,529165,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 14}",28,0.46263518929481506,,,,,,,,Locked retrospective follow-up on previously scored images
+62808,1247236,neither,True,{},21,0.33221039175987244,0,0,0.0,-0.37329802058991934,-0.2823610015647121,0.2449663905370917,0,Locked retrospective follow-up on previously scored images
+58393,467905,neither,True,{},43,0.3134075105190277,0,0,0.0,-0.3233684324478918,-0.09664672320511301,0.21714489406131288,0,Locked retrospective follow-up on previously scored images
+58393,1710990,neither,True,{},75,0.3579574525356293,0,0,0.0,-0.7646301958296033,-0.33882320633640994,0.24163525992082618,0,Locked retrospective follow-up on previously scored images
+388927,1235070,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",56,0.3066519498825073,,,,,,,,Locked retrospective follow-up on previously scored images
+532481,2021158,resize_only,True,{},17,0.48289987444877625,6,9,0.3333333333333333,0.3961168071802924,0.4015869096992842,0.3685549579510106,3,Locked retrospective follow-up on previously scored images
+410650,1309472,neither,True,{},33,0.43877455592155457,0,0,0.0,-0.012907397265386046,0.006124614866494355,0.08680053317810095,0,Locked retrospective follow-up on previously scored images
+410650,1317201,neither,True,{},26,0.40984025597572327,0,0,0.0,-0.1505988670719994,0.07821260940315386,0.0835368926112815,0,Locked retrospective follow-up on previously scored images
+410650,1327665,neither,True,{},23,0.39877623319625854,0,0,0.0,-0.06621552319918278,0.09231279495257688,0.1347135607834899,0,Locked retrospective follow-up on previously scored images
+187249,198698,neither,True,{},44,0.36142390966415405,0,0,0.0,-0.6812487030872191,-0.6358161267608102,0.20692579261971442,0,Locked retrospective follow-up on previously scored images
+267537,1297384,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",79,0.33614152669906616,,,,,,,,Locked retrospective follow-up on previously scored images
+369541,1718078,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 8, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",44,0.4017539620399475,,,,,,,,Locked retrospective follow-up on previously scored images
+279278,2167728,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""target_crop"": 12}",40,0.4493631422519684,,,,,,,,Locked retrospective follow-up on previously scored images
+159791,2010031,resize_only,True,{},55,0.4469599723815918,2,7,0.5555555555555556,0.04827670292420821,0.4295008113889983,0.2315223195816869,6,Locked retrospective follow-up on previously scored images
+159791,2020975,neither,True,{},26,0.330788791179657,0,0,0.0,-0.044109346010746155,0.14728648336524636,0.18537098114807699,0,Locked retrospective follow-up on previously scored images
+159791,2025463,neither,True,{},24,0.3903857171535492,0,0,0.0,0.011591169017332604,0.24426024213985162,0.3465082999745801,0,Locked retrospective follow-up on previously scored images
+159791,2034054,neither,True,{},28,0.4151233732700348,0,0,0.0,0.2821248140599992,0.5052494979093944,0.14591296861190484,0,Locked retrospective follow-up on previously scored images
+484893,207023,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",79,0.44605565071105957,,,,,,,,Locked retrospective follow-up on previously scored images
+479912,1686450,neither,True,{},6,0.4452125132083893,4,6,0.2222222222222222,0.1322914759318034,0.15954136186175877,0.3411581596404901,2,Locked retrospective follow-up on previously scored images
+479912,1692262,resize_only,True,{},7,0.4310445785522461,0,0,0.0,0.5675830424778044,0.5097417065075465,0.3339662348294718,0,Locked retrospective follow-up on previously scored images
+257566,1689328,resize_only,True,{},4,0.3392575681209564,0,3,0.3333333333333333,0.18320546713140276,-0.10617044733630286,0.24896380996940828,3,Locked retrospective follow-up on previously scored images
+497599,1737290,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",14,0.3239789307117462,,,,,,,,Locked retrospective follow-up on previously scored images
+497599,2160005,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""target_crop"": 9}",36,0.31161972880363464,,,,,,,,Locked retrospective follow-up on previously scored images
+288862,1727510,neither,True,{},22,0.4335084855556488,2,0,-0.2222222222222222,-0.7706857672845474,-0.6946329862782449,0.3717774799101991,0,Locked retrospective follow-up on previously scored images
+445602,1676946,resize_only,True,{},6,0.41438472270965576,0,0,0.0,0.34519245116798963,0.14548199706607398,0.1987528454557418,0,Locked retrospective follow-up on previously scored images
+445602,2021646,resize_only,True,{},8,0.4174494445323944,0,8,0.8888888888888888,0.4120686509542995,0.25079285022285247,0.16946350880472755,8,Locked retrospective follow-up on previously scored images
+354547,1717184,neither,True,{},14,0.34256288409233093,0,0,0.0,-0.7151360909144082,-0.6590176101714845,0.3972236757837494,0,Locked retrospective follow-up on previously scored images
+432898,1709397,resize_only,True,{},10,0.4164738655090332,0,1,0.1111111111111111,0.11113695634735955,0.16561836997667947,0.11283414702258972,1,Locked retrospective follow-up on previously scored images
+432898,1758095,resize_only,True,{},6,0.3074083626270294,1,9,0.8888888888888888,0.4104813392515536,0.3372680158526809,0.12513816001799835,8,Locked retrospective follow-up on previously scored images
+432898,2009841,neither,True,{},5,0.41138508915901184,0,0,0.0,0.2263776236110263,0.19581171274185177,0.09843035125339625,0,Locked retrospective follow-up on previously scored images
+329542,460009,neither,True,{},35,0.4810372591018677,1,0,-0.1111111111111111,-0.35529134879036556,-0.22667371318453838,0.22977253874006268,0,Locked retrospective follow-up on previously scored images
+477805,564585,resize_only,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18, ""target_crop"": 9}",69,0.3550560474395752,,,,,,,,Locked retrospective follow-up on previously scored images
+477805,2165810,neither,True,{},56,0.3396966755390167,0,0,0.0,-0.5924129658748234,-0.29024747368835274,0.1872692619187316,0,Locked retrospective follow-up on previously scored images
+259640,1239296,neither,True,{},38,0.31919169425964355,2,2,0.0,-0.3060122784118207,-0.04363402149133518,0.34152420062904154,1,Locked retrospective follow-up on previously scored images
+259640,1305639,resize_only,True,{},39,0.35627344250679016,2,3,0.1111111111111111,-0.5053506879045754,-0.3773072609874258,0.12458761243222237,3,Locked retrospective follow-up on previously scored images
+301135,1310866,neither,True,{},22,0.3645274341106415,0,0,0.0,-0.5779980980988706,-0.42038318484720555,0.10482161070272193,0,Locked retrospective follow-up on previously scored images
+150224,463052,neither,True,{},60,0.4060586392879486,0,0,0.0,-0.7475524320646569,-0.4930786089764702,0.2299026727074325,0,Locked retrospective follow-up on previously scored images
+513283,1202971,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 7, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",49,0.4268040060997009,,,,,,,,Locked retrospective follow-up on previously scored images
+296231,1704672,neither,True,{},27,0.37989526987075806,0,0,0.0,-0.5464431631221693,-0.35091156527829265,0.31767967219586785,0,Locked retrospective follow-up on previously scored images
+400573,514945,neither,True,{},15,0.34276679158210754,0,0,0.0,0.2991664740774366,0.11825376307522806,0.4975645987734962,0,Locked retrospective follow-up on previously scored images
+396903,195781,neither,True,{},14,0.432422935962677,0,6,0.6666666666666666,1.0729636114741128,0.8100406764045593,0.43510304540776584,6,Locked retrospective follow-up on previously scored images
+396903,209417,resize_only,True,{},17,0.41067570447921753,5,5,0.0,0.1488671380709979,0.10967701946208679,0.4140506133101774,2,Locked retrospective follow-up on previously scored images
+119641,553211,resize_only,True,{},11,0.4698916971683502,1,9,0.8888888888888888,0.277005262447126,0.11573103642222854,0.11830297252365973,8,Locked retrospective follow-up on previously scored images
+119641,1684780,resize_only,True,{},15,0.45371517539024353,0,1,0.1111111111111111,0.10971956562112879,0.04089316527048746,0.11879615550395152,1,Locked retrospective follow-up on previously scored images
+119641,1691100,neither,True,{},13,0.3680473864078522,0,0,0.0,-0.2999311675373306,-0.28825068728536624,0.1749007299064834,0,Locked retrospective follow-up on previously scored images
+99054,1209519,resize_only,True,{},27,0.4816904664039612,1,6,0.5555555555555556,0.1687635404092294,0.407127089706468,0.45887638450124335,5,Locked retrospective follow-up on previously scored images
+345027,1695697,resize_only,True,{},8,0.44222986698150635,0,4,0.4444444444444444,0.0771377616458469,0.06891192909744051,0.1132446351694782,4,Locked retrospective follow-up on previously scored images
+345027,2006186,resize_only,True,{},6,0.46782636642456055,0,9,1.0,0.28022170397970414,0.1358820641482318,0.08851659667952014,9,Locked retrospective follow-up on previously scored images
+21839,2154524,neither,True,{},11,0.3487757444381714,0,0,0.0,-0.6700418627623357,-0.8388684458202786,0.2882886430243086,0,Locked retrospective follow-up on previously scored images
+275749,1213166,neither,True,{},41,0.31451770663261414,0,0,0.0,-0.16118513310181737,0.12031227964049757,0.22525428997433813,0,Locked retrospective follow-up on previously scored images
+275749,1725937,resize_only,True,{},38,0.45679786801338196,0,7,0.7777777777777778,-0.43716132571125593,-0.16783750022363944,0.15874521359443144,7,Locked retrospective follow-up on previously scored images
+57597,1312007,neither,True,{},27,0.41780224442481995,0,0,0.0,-0.5582803257208302,-0.5060137296900338,0.08218922050420346,0,Locked retrospective follow-up on previously scored images
+57597,1332328,resize_only,True,{},18,0.46160513162612915,3,2,-0.1111111111111111,-0.0014688085626673392,0.1133941967546204,0.08616411127622313,2,Locked retrospective follow-up on previously scored images
+57597,1332895,resize_only,True,{},17,0.4410550594329834,0,2,0.2222222222222222,0.017726607182446626,0.049994502192229257,0.11075353540557198,2,Locked retrospective follow-up on previously scored images
+57597,2000188,neither,True,{},12,0.448268860578537,0,0,0.0,0.1652051409085592,0.18044706516795683,0.1341526609919829,0,Locked retrospective follow-up on previously scored images
+338219,1740655,neither,True,{},4,0.3119163513183594,0,0,0.0,0.21248830689324272,0.5637925598356459,0.3381565464973137,0,Locked retrospective follow-up on previously scored images
+530061,1222692,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 5, ""mapped_neighborhood_support"": 18, ""target_crop"": 12}",75,0.41027772426605225,,,,,,,,Locked retrospective follow-up on previously scored images
+302452,2026070,neither,False,"{""already_cropped_in_zoom_v1"": 1, ""fixed_cell_support"": 3, ""mapped_neighborhood_support"": 15, ""target_crop"": 9}",27,0.3825083374977112,,,,,,,,Locked retrospective follow-up on previously scored images

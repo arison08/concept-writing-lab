@@ -1,0 +1,27 @@
+{
+ "arm": "scale_aug",
+ "checkpoint": "research/audit/fcos_train_aug/train__v1/arms/scale_aug/checkpoint.pt",
+ "checkpoint_sha256": "9f78ee42bc8167067e4f078c47d7afa9dee83c1ce8bdbd92bf0d06fa2eaca250",
+ "final_trainable_digest": "c222f9ef4d60570faacd6d054879b6310a9d660c44f7bd55bbfc49166922c30e",
+ "initial_trainable_digest": "e6562820b5acf20732591b3f6515a18cfafdfbef873c47191d56ab7bd0ccd9e5",
+ "updates": 2000,
+ "examples_seen": 8000,
+ "scale_counts": {
+  "0.8": 398,
+  "0.9": 426,
+  "1.0": 424,
+  "1.1": 363,
+  "1.2": 389
+ },
+ "train_log_sha256": "d3c18a065f14a2766f7485860e600ed171d5ef6c6e66014e435d3a04e82ea709",
+ "seconds": 2007.9577231407166,
+ "reload_check": {
+  "image_id": 323496,
+  "same_count": true,
+  "box": 0.0,
+  "score": 0.0,
+  "labels_equal": true,
+  "pass": true
+ },
+ "finished": "2026-12-02T15:03:04+05:30"
+}

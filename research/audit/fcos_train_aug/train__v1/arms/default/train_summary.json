@@ -1,0 +1,23 @@
+{
+ "arm": "default",
+ "checkpoint": "research/audit/fcos_train_aug/train__v1/arms/default/checkpoint.pt",
+ "checkpoint_sha256": "71d8f4f7d91a60b99aa840d3a7583104c3eabba772bb857cba2a940021a6dad0",
+ "final_trainable_digest": "0738e489145d020b533ca1c21e0b8099a4ee93870798e869a730e3a6904e64e0",
+ "initial_trainable_digest": "e6562820b5acf20732591b3f6515a18cfafdfbef873c47191d56ab7bd0ccd9e5",
+ "updates": 2000,
+ "examples_seen": 8000,
+ "scale_counts": {
+  "1.0": 2000
+ },
+ "train_log_sha256": "a15a22b4118b051a49492714a624845bf0d8f6200a53bf486dd5497e6e7cb06a",
+ "seconds": 2051.8528826236725,
+ "reload_check": {
+  "image_id": 323496,
+  "same_count": true,
+  "box": 0.0,
+  "score": 0.0,
+  "labels_equal": true,
+  "pass": true
+ },
+ "finished": "2026-12-02T14:29:36+05:30"
+}

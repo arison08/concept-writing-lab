@@ -1,0 +1,151 @@
+{
+ "created": "2026-12-02T13:03:40+05:30",
+ "lock": "research/audit/fcos_aug/lock__v1.json",
+ "registration": "research/audit/fcos_aug/registration__v1.json",
+ "device": "cuda",
+ "checks_at_launch": {
+  "image_id": 528578,
+  "explicit_vs_model_forward": {
+   "same_count": true,
+   "box": 0.0,
+   "score": 0.0,
+   "labels_equal": true
+  },
+  "baseline_repeat": {
+   "same_count": true,
+   "box": 0.0,
+   "score": 0.0,
+   "labels_equal": true
+  },
+  "identity_arms": {
+   "brightness:1.0": {
+    "same_count": true,
+    "box": 0.0,
+    "score": 0.0,
+    "labels_equal": true
+   },
+   "contrast:1.0": {
+    "same_count": true,
+    "box": 0.0,
+    "score": 0.0,
+    "labels_equal": true
+   },
+   "scale:1.0": {
+    "same_count": true,
+    "box": 0.0,
+    "score": 0.0,
+    "labels_equal": true
+   }
+  },
+  "postprocessed_in_prefilter": {
+   "baseline": 0.0
+  },
+  "scale_roundtrip": {
+   "1.2": {
+    "input_hw": [
+     959,
+     1438
+    ],
+    "expected_hw": [
+     959,
+     1438
+    ],
+    "input_size_ok": true,
+    "gt_roundtrip_max_px": 3.0517578125e-05,
+    "det_roundtrip_max_px": 3.0517578125e-05,
+    "postprocessed_in_prefilter": 0.0
+   }
+  },
+  "matching_synthetic": {
+   "pass": true,
+   "orders_tested": 6,
+   "annotation_iou": 0.42857142857142855,
+   "expected": {
+    "A": "d0",
+    "B": "d2"
+   }
+  },
+  "matching_real_nearby": {
+   "pass": null,
+   "note": "no image with overlapping annotated people among those checked"
+  },
+  "failures": [],
+  "pass": true
+ },
+ "result": {
+  "arm": "scale:1.2",
+  "point": {
+   "recovered_fraction": 0.35333333333333333,
+   "lost_match_rate": 0.06,
+   "retained_mean_delta_score": 0.05798466598733942,
+   "retained_mean_delta_iou": -0.002455503557463623,
+   "delta_fp_per_image": 0.07666666666666666,
+   "op_lost_per_image": 0.10666666666666667,
+   "op_gained_per_image": 0.20666666666666667,
+   "net_op_tp_per_image": 0.1
+  },
+  "ci": {
+   "recovered_fraction": [
+    0.27388032182366745,
+    0.42777777777777776
+   ],
+   "lost_match_rate": [
+    0.025210084033613446,
+    0.10071942446043165
+   ],
+   "retained_mean_delta_score": [
+    0.04124732079750686,
+    0.07513417467270833
+   ],
+   "retained_mean_delta_iou": [
+    -0.02002051706098043,
+    0.013357215298121814
+   ],
+   "delta_fp_per_image": [
+    -0.006666666666666667,
+    0.16
+   ],
+   "op_lost_per_image": [
+    0.07,
+    0.14666666666666667
+   ],
+   "op_gained_per_image": [
+    0.14,
+    0.2733333333333333
+   ],
+   "net_op_tp_per_image": [
+    0.02666666666666667,
+    0.17666666666666667
+   ]
+  },
+  "counts": {
+   "cohort": 150,
+   "recovered": 53,
+   "lost": 9,
+   "retained": 141,
+   "fp_base": 152,
+   "fp_arm": 175,
+   "op_base": 809,
+   "op_arm": 839,
+   "op_lost": 32,
+   "op_gained": 62,
+   "below_band": 23,
+   "unmatched": 121,
+   "images_with_cohort": 83
+  },
+  "mean_clip_fraction": 0.0,
+  "images_hitting_detection_cap": 300
+ },
+ "criteria": {
+  "recovery_lower_bound_above_min": true,
+  "fp_upper_bound_within_budget": true,
+  "lost_upper_bound_within_budget": true
+ },
+ "verdict": "replicates within budget",
+ "baseline_miss_census": {
+  "no_localized_candidate": 55,
+  "candidate_removed_in_postprocess": 65,
+  "claimed_by_other_annotation": 1
+ },
+ "decision_rule": "Evaluate baseline and scale:1.2 on the registered images. Cohort: non-crowd person annotations whose original-image greedy one-to-one match (IoU >= 0.5) has score in [0.3, 0.5). Primary endpoint: fraction of the entire baseline cohort whose same-annotation match in the arm scores >= 0.5. The effect replicates only if, with 95% paired image-bootstrap intervals (5000 resamples, seed 0): (1) the primary lower bound exceeds 0.2; (2) the upper bound of the change in false positives per image at >= 0.5 is at most 0.25; (3) the upper bound of baseline operating-threshold matches lost per image is at most 0.2. With fewer than 40 cohort objects the test is underpowered and gives no verdict. Lost-match rate, retained score change and net operating true positives per image are reported, not tested."
+}

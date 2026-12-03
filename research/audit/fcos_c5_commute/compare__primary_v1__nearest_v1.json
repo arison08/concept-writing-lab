@@ -1,0 +1,158 @@
+{
+ "a": "primary_v1",
+ "b": "nearest_v1",
+ "interpolation": [
+  "bilinear",
+  "nearest"
+ ],
+ "groups": [
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "cases": 33,
+   "cells_kept": 6666,
+   "same_better_order": "22",
+   "same_outcome_A": 33,
+   "same_outcome_B": 33,
+   "order_error_diff_a": {
+    "value": 0.2331251995739302,
+    "ci": [
+     0.10724797942703958,
+     0.3972712730391571
+    ]
+   },
+   "order_error_diff_b": {
+    "value": 0.17881321353268922,
+    "ci": [
+     0.0923605361429348,
+     0.27234112475440964
+    ]
+   },
+   "difference": {
+    "value": 0.05431198604124096,
+    "ci": [
+     -0.12705932006211532,
+     0.26364911213994646
+    ]
+   },
+   "teacher_change_ratio": {
+    "value": 1.3629776071671407,
+    "ci": [
+     1.0544859085477654,
+     1.6757276531230059
+    ]
+   }
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "cases": 31,
+   "cells_kept": 7445,
+   "same_better_order": "21",
+   "same_outcome_A": 29,
+   "same_outcome_B": 30,
+   "order_error_diff_a": {
+    "value": 0.09382579951205013,
+    "ci": [
+     0.022736433642357654,
+     0.21170081291304368
+    ]
+   },
+   "order_error_diff_b": {
+    "value": 0.0846117952447955,
+    "ci": [
+     0.04432524200007373,
+     0.1324800122632263
+    ]
+   },
+   "difference": {
+    "value": 0.009214004267254619,
+    "ci": [
+     -0.04911797131210365,
+     0.10583366634780468
+    ]
+   },
+   "teacher_change_ratio": {
+    "value": 1.0883848063224375,
+    "ci": [
+     0.9358864453864715,
+     1.400092549247529
+    ]
+   }
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "cases": 17,
+   "cells_kept": 3391,
+   "same_better_order": "10",
+   "same_outcome_A": 14,
+   "same_outcome_B": 16,
+   "order_error_diff_a": {
+    "value": 1.395456962959025,
+    "ci": [
+     0.03056179276272462,
+     4.206566949387316
+    ]
+   },
+   "order_error_diff_b": {
+    "value": 0.13320746333504,
+    "ci": [
+     0.0471471998776292,
+     0.6410295763228084
+    ]
+   },
+   "difference": {
+    "value": 1.262249499623985,
+    "ci": [
+     -0.0825449155768989,
+     4.058959483017254
+    ]
+   },
+   "teacher_change_ratio": {
+    "value": 3.4517748686603094,
+    "ci": [
+     1.513784996511121,
+     7.483934132117846
+    ]
+   }
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "cases": 16,
+   "cells_kept": 3569,
+   "same_better_order": "10",
+   "same_outcome_A": 11,
+   "same_outcome_B": 15,
+   "order_error_diff_a": {
+    "value": 0.47261596092664565,
+    "ci": [
+     0.044894920998795156,
+     0.9664551362844986
+    ]
+   },
+   "order_error_diff_b": {
+    "value": 0.002324010969083218,
+    "ci": [
+     -0.14746797864689748,
+     0.11650389358648314
+    ]
+   },
+   "difference": {
+    "value": 0.4702919499575624,
+    "ci": [
+     -0.007759390612167174,
+     1.0451025433525756
+    ]
+   },
+   "teacher_change_ratio": {
+    "value": 1.1122718039974329,
+    "ci": [
+     0.9128574661945785,
+     1.6240722621837727
+    ]
+   }
+  }
+ ]
+}

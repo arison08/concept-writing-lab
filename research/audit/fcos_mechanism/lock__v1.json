@@ -1,0 +1,91 @@
+{
+ "created": "2026-12-02T16:08:06+05:30",
+ "tag": "v1",
+ "note": "frozen after tuning trace v2",
+ "hypotheses": {
+  "classification": "stronger person-logit evidence for the same candidate (cls swap decisive both ways)",
+  "centerness": "higher centerness for the same candidate (ctr swap decisive both ways)",
+  "geometry_or_new_candidate": "better box for the same candidate, or a location whose box is newly viable",
+  "survival_change": "a different candidate survives ranking or suppression (location/level change or blocking competitors)",
+  "joint_or_unresolved": "only combinations are decisive, results are asymmetric, or correspondence is unresolved"
+ },
+ "decision_rule": "Applied to each resize-recovered person (1.20x match to the same annotation at score >= 0.50) under the primary correspondence. A factor set X is sufficient if its forward swap (resized values into the original run) rescues the person (matched at >= 0.50) at the aligned candidate or across its region; necessary if its reverse swap (original values back into the 1.20x run) undoes the recovery at the aligned candidate or across its region; decisive if both. (1) Correspondence ambiguous, no_comparable_location or without an anchor -> joint_or_unresolved (unresolved correspondence). (2) no_comparable_box -> geometry_or_new_candidate (newly viable candidate). (2b) Defensible, but the original run had no person candidate with IoU >= 0.5 to the person -> geometry_or_new_candidate (no original localized candidate), annotated with decisive factors. (3) Defensible, but the resized winner's counterpart is a different location (same_level_shift) or level (cross_level) from the original winner -> survival_change, annotated with the decisive single factors at the new winner. (4) Same location: exactly one decisive single factor -> classification (cls), centerness (ctr) or geometry_or_new_candidate (box); several -> joint_or_unresolved (redundant singles); none, but a pair or triple is decisive -> joint_or_unresolved (combination); only the full location -> joint_or_unresolved (other-class logits); the full location is not sufficient -> survival_change (original competitors block); not necessary -> joint_or_unresolved (redundant resized candidates); otherwise joint_or_unresolved (asymmetric). Region swaps change every above-floor person candidate whose box overlaps the aligned box at IoU >= 0.5, each from its own counterpart. Interventions are tallied on defensible pairs; other statuses keep their own denominators.",
+ "correspondence": {
+  "primary": {
+   "rule": "center",
+   "margin": 0.1,
+   "box_tie": 0.01,
+   "min_pair_box_iou": 0.3,
+   "max_center_distance": 0.75,
+   "text": "Anchor on the resized winner: the 1.20x detection matched to the person; if none, the highest-score 1.20x person candidate with IoU >= 0.5 to the person; if none, the original anchor with the roles reversed. Counterpart: among the 2x2 cells at the SAME pyramid level around the anchor's center mapped to original-image coordinates (distance in counterpart-grid cells), the nearest. Cells within 0.10 cell of the nearest are center-tied (a 1.20x resize puts every third row or column exactly between two original cells). A tie goes to the original winner if it is among the tied cells, otherwise to the highest decoded-box IoU with the anchor's box. ambiguous: tie unresolved (box IoUs within 0.01); no_comparable_location: chosen center farther than 0.75 cell; no_comparable_box: chosen counterpart's box IoU with the anchor's box < 0.30 (the location predicts a different box: a newly viable candidate). Annotations enter through the anchor and the center-tie preference only."
+  },
+  "sensitivity": {
+   "rule": "box",
+   "neighborhood": 1,
+   "min_pair_box_iou": 0.5,
+   "tie": 0.01,
+   "text": "Same anchor. Counterpart: among the 3x3 same-level cells around the rounded center position, the one whose decoded box (original coordinates) has the highest IoU with the anchor's box; ties by distance, row, column. No annotation input. no_comparable_box if that IoU < 0.50; ambiguous if another cell is within 0.01 IoU."
+  }
+ },
+ "interventions": [
+  "noop",
+  "cls",
+  "ctr",
+  "box",
+  "cls+ctr",
+  "cls+box",
+  "ctr+box",
+  "cls+ctr+box",
+  "full",
+  "region_cls",
+  "region_ctr",
+  "region_box",
+  "region_cls+ctr",
+  "region_full",
+  "oracle_remove_suppressor",
+  "oracle_full_remove_suppressor"
+ ],
+ "denominators": {
+  "cohort": "non-crowd person, original greedy match at IoU >= 0.5 with score in [0.3, 0.5]",
+  "misses": "non-crowd person without an original match at the 0.05 floor (diagnostic)",
+  "explanations": "resize-recovered people (1.20x match >= 0.50), every correspondence status",
+  "interventions": "defensible pairs, by correspondence class and recovery outcome"
+ },
+ "metrics": [
+  "low-confidence outcome counts (resize only / threshold only / both / neither)",
+  "explanation fractions with 95% paired image-bootstrap intervals",
+  "forward-rescue and reverse-undo fractions per swap",
+  "per-image TP, FP and lost confident matches for resize at 0.50 and the frozen threshold"
+ ],
+ "operating_threshold": 0.5,
+ "band": [
+  0.3,
+  0.5
+ ],
+ "original_size_threshold": 0.4829474538564682,
+ "select_sha256": "8678183696720ffff787cbd7c798be1aabf5d75b312a49e42f21297ac907639b",
+ "bootstrap": {
+  "n": 5000,
+  "level": 0.95,
+  "seed": 0
+ },
+ "code_sha256": {
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_threshold_match.py": "dfa1809306bb0c4cee8b7e31aeaefab64c930103cdd8ac424b2e5237136bbb52"
+ },
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "tuning": {
+  "run": "research/audit/fcos_mechanism/trace__v2",
+  "manifest_sha256": "c0957419404e11466ac1fff83f6bf5d3d1bff425a5b6b7942a2402e2e8ac0b32",
+  "shards_sha256": "90de8adba39429fded29bc5b51cdb95f7d87b42d2f319f90fa4bc7b73fcb9b79",
+  "score_sha256": "488a0f46ffe8e5997b3859124b7a0fdf37cf531381abe8a0223e89fb9016e0b5",
+  "image_ids_sha256": "55d037f67b842052fb932525cd1487f2e649a4f7db7aa3172b9c940fa747e88e"
+ },
+ "evaluation_cohort": {
+  "registration": "research/audit/fcos_aug/registration__v1.json",
+  "registration_sha256": "e137e67272e7504b91423f2b1bbd01b2be503fc2c26397ab4544900ad4825a40",
+  "label": "retrospective follow-up: these 300 images were scored for the locked 1.20x test and the threshold comparison",
+  "opened_for_this_study": false
+ }
+}

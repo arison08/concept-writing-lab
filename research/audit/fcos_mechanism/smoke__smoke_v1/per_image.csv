@@ -1,0 +1,4 @@
+image_id,tp_baseline,fp_baseline,tp_resize,fp_resize,tp_threshold,fp_threshold,lost_resize,gained_resize,lost_threshold,gained_threshold,low_conf_n,low_conf_resize_only,low_conf_resize_recovered,low_conf_ex_joint_or_unresolved,low_conf_exs_survival_change,low_conf_cc_ambiguous,low_conf_neither,low_conf_cc_same_level_location_change,low_conf_cc_cross_level_change,miss_n,miss_neither,miss_cc_ambiguous,low_conf_cc_defensible_same_location,miss_cc_cross_level_change,miss_cc_defensible_same_location,miss_cc_same_level_location_change
+156071,8,0,10,0,8,0,0,2,0,0,4,2,2,2,2,2,2,1,1,1,1,1,,,,
+479155,6,0,6,1,6,1,0,0,0,0,1,,,,,,1,,,2,2,,1,1,1,
+98392,2,1,2,2,2,2,0,0,0,0,,,,,,,,,,1,1,,,,,1

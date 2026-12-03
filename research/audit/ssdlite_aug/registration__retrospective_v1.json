@@ -1,0 +1,1938 @@
+{
+ "created": "2026-12-02T16:32:01+05:30",
+ "tag": "retrospective_v1",
+ "slice": [
+  3200,
+  4000
+ ],
+ "image_ids": [
+  184978,
+  347174,
+  363875,
+  67213,
+  252507,
+  183716,
+  154718,
+  133244,
+  223959,
+  478420,
+  8690,
+  176606,
+  463174,
+  276018,
+  551820,
+  226802,
+  394940,
+  469192,
+  496597,
+  563702,
+  311394,
+  32334,
+  251824,
+  404249,
+  172877,
+  548339,
+  160012,
+  325347,
+  269316,
+  448365,
+  179642,
+  371699,
+  319721,
+  72852,
+  289938,
+  19432,
+  155341,
+  504074,
+  69224,
+  378139,
+  559160,
+  521819,
+  443426,
+  455301,
+  365208,
+  433915,
+  571598,
+  172648,
+  79031,
+  116208,
+  157767,
+  516038,
+  117492,
+  109900,
+  445792,
+  227482,
+  9769,
+  157756,
+  295138,
+  575081,
+  76547,
+  369037,
+  84170,
+  68409,
+  329456,
+  259690,
+  74860,
+  396863,
+  436883,
+  414385,
+  476215,
+  222559,
+  45550,
+  462904,
+  35197,
+  44195,
+  242946,
+  306893,
+  441247,
+  370486,
+  188296,
+  35279,
+  399296,
+  474344,
+  374083,
+  309391,
+  327605,
+  463522,
+  432553,
+  166747,
+  44279,
+  27768,
+  182611,
+  90956,
+  507975,
+  391290,
+  530162,
+  86582,
+  528705,
+  213547,
+  379332,
+  266981,
+  149770,
+  319184,
+  125129,
+  357978,
+  579307,
+  287347,
+  207306,
+  190753,
+  33759,
+  170474,
+  492362,
+  183437,
+  442161,
+  26465,
+  305309,
+  193181,
+  18193,
+  161978,
+  419974,
+  58350,
+  572462,
+  9400,
+  570688,
+  54967,
+  572900,
+  533816,
+  179141,
+  507667,
+  270297,
+  48396,
+  519688,
+  465180,
+  1268,
+  449432,
+  491213,
+  427256,
+  24027,
+  263068,
+  365521,
+  224675,
+  62692,
+  160728,
+  336356,
+  76625,
+  215723,
+  116439,
+  214720,
+  374545,
+  92091,
+  386352,
+  153011,
+  14226,
+  303653,
+  578093,
+  553221,
+  454404,
+  358195,
+  214703,
+  565962,
+  336209,
+  332351,
+  412286,
+  127263,
+  476119,
+  84031,
+  264535,
+  384468,
+  377723,
+  433515,
+  86220,
+  182441,
+  297595,
+  262631,
+  512564,
+  244496,
+  389812,
+  346703,
+  19221,
+  361586,
+  580418,
+  303818,
+  334555,
+  461751,
+  25386,
+  240049,
+  148508,
+  283318,
+  573258,
+  132796,
+  300276,
+  361919,
+  442463,
+  401244,
+  399205,
+  152214,
+  17899,
+  570471,
+  51314,
+  341196,
+  91406,
+  423617,
+  166165,
+  410456,
+  437205,
+  63047,
+  245320,
+  223747,
+  186873,
+  9891,
+  467176,
+  337055,
+  59044,
+  393569,
+  276434,
+  15956,
+  389451,
+  330396,
+  319607,
+  433204,
+  367228,
+  361147,
+  97679,
+  437351,
+  231339,
+  12670,
+  148719,
+  289417,
+  169169,
+  185473,
+  299887,
+  199771,
+  46497,
+  451714,
+  383384,
+  503755,
+  409542,
+  211825,
+  568195,
+  115870,
+  196141,
+  359540,
+  500565,
+  270883,
+  348881,
+  7816,
+  232692,
+  168337,
+  297578,
+  92939,
+  539962,
+  110449,
+  377393,
+  559842,
+  218439,
+  459662,
+  332901,
+  370813,
+  74200,
+  240023,
+  2153,
+  563281,
+  334767,
+  163562,
+  262487,
+  248616,
+  254368,
+  125936,
+  134886,
+  200961,
+  128699,
+  204186,
+  357737,
+  463918,
+  499622,
+  488710,
+  236426,
+  50943,
+  475191,
+  27186,
+  81594,
+  493286,
+  31217,
+  312552,
+  386912,
+  313454,
+  468501,
+  3553,
+  559956,
+  564091,
+  515077,
+  81738,
+  202001,
+  286182,
+  440171,
+  370208,
+  295478,
+  172617,
+  164883
+ ],
+ "image_ids_sha256": "d4c7ca2f9c8dfa8f3632953b2155ce720d2da24ad7ca5eede3ec21d034659191",
+ "positions": [
+  3201,
+  3202,
+  3204,
+  3208,
+  3210,
+  3213,
+  3214,
+  3217,
+  3219,
+  3221,
+  3223,
+  3225,
+  3226,
+  3230,
+  3231,
+  3232,
+  3233,
+  3234,
+  3241,
+  3243,
+  3244,
+  3248,
+  3250,
+  3252,
+  3253,
+  3256,
+  3257,
+  3258,
+  3259,
+  3263,
+  3264,
+  3265,
+  3266,
+  3267,
+  3270,
+  3274,
+  3278,
+  3279,
+  3281,
+  3283,
+  3284,
+  3285,
+  3289,
+  3290,
+  3291,
+  3292,
+  3294,
+  3296,
+  3299,
+  3302,
+  3304,
+  3306,
+  3307,
+  3308,
+  3312,
+  3313,
+  3314,
+  3315,
+  3316,
+  3319,
+  3320,
+  3321,
+  3322,
+  3324,
+  3325,
+  3326,
+  3327,
+  3328,
+  3333,
+  3334,
+  3336,
+  3338,
+  3339,
+  3340,
+  3342,
+  3343,
+  3344,
+  3345,
+  3347,
+  3348,
+  3350,
+  3353,
+  3354,
+  3355,
+  3359,
+  3363,
+  3364,
+  3365,
+  3366,
+  3369,
+  3372,
+  3374,
+  3375,
+  3376,
+  3377,
+  3379,
+  3380,
+  3381,
+  3382,
+  3383,
+  3384,
+  3385,
+  3386,
+  3387,
+  3388,
+  3389,
+  3390,
+  3391,
+  3393,
+  3395,
+  3396,
+  3397,
+  3402,
+  3404,
+  3405,
+  3408,
+  3409,
+  3410,
+  3411,
+  3414,
+  3415,
+  3416,
+  3417,
+  3419,
+  3421,
+  3422,
+  3423,
+  3425,
+  3426,
+  3427,
+  3430,
+  3434,
+  3435,
+  3436,
+  3438,
+  3441,
+  3442,
+  3443,
+  3444,
+  3445,
+  3446,
+  3447,
+  3448,
+  3450,
+  3451,
+  3452,
+  3454,
+  3456,
+  3458,
+  3459,
+  3461,
+  3463,
+  3464,
+  3466,
+  3468,
+  3469,
+  3471,
+  3475,
+  3476,
+  3478,
+  3481,
+  3483,
+  3484,
+  3485,
+  3486,
+  3487,
+  3491,
+  3492,
+  3495,
+  3497,
+  3498,
+  3499,
+  3500,
+  3501,
+  3505,
+  3507,
+  3508,
+  3509,
+  3510,
+  3511,
+  3513,
+  3514,
+  3515,
+  3516,
+  3520,
+  3521,
+  3522,
+  3523,
+  3526,
+  3529,
+  3530,
+  3531,
+  3532,
+  3534,
+  3537,
+  3538,
+  3539,
+  3540,
+  3541,
+  3544,
+  3545,
+  3546,
+  3549,
+  3550,
+  3551,
+  3552,
+  3555,
+  3556,
+  3557,
+  3558,
+  3559,
+  3561,
+  3563,
+  3565,
+  3567,
+  3570,
+  3571,
+  3572,
+  3573,
+  3575,
+  3576,
+  3578,
+  3582,
+  3583,
+  3584,
+  3587,
+  3588,
+  3589,
+  3592,
+  3593,
+  3599,
+  3600,
+  3601,
+  3606,
+  3607,
+  3608,
+  3609,
+  3611,
+  3612,
+  3614,
+  3615,
+  3619,
+  3620,
+  3621,
+  3624,
+  3626,
+  3628,
+  3629,
+  3632,
+  3633,
+  3634,
+  3639,
+  3640,
+  3643,
+  3647,
+  3649,
+  3651,
+  3654,
+  3656,
+  3657,
+  3658,
+  3660,
+  3665,
+  3666,
+  3668,
+  3670,
+  3671,
+  3672,
+  3673,
+  3674,
+  3678,
+  3682,
+  3683,
+  3684,
+  3685,
+  3688,
+  3689,
+  3690,
+  3691,
+  3694,
+  3696,
+  3697,
+  3700,
+  3704,
+  3710,
+  3711,
+  3712,
+  3713,
+  3715,
+  3717,
+  3718,
+  3721,
+  3724,
+  3725,
+  3726,
+  3727,
+  3728,
+  3732,
+  3734,
+  3735
+ ],
+ "rejected": [],
+ "audit": "research/audit/ssdlite_aug/registration_audit__retrospective_v1.json",
+ "audit_sha256": "bb0f9f86a062579d7373616be4bd80d91976b002b63c73c1d4895322b36e4ff9",
+ "accepted_prior_use": "Retrospective resize comparison on a tuning-disjoint slice previously used for SSDLite person-miss oracle analysis; report prior exposure and retain all reserved slices",
+ "prior_exposure_by_image": {
+  "184978": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "347174": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "363875": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "67213": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "252507": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "183716": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "154718": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "133244": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "223959": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "478420": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "8690": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "176606": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "463174": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "276018": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "551820": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "226802": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "394940": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "469192": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "496597": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "563702": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "311394": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "32334": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "251824": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "404249": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "172877": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "548339": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "160012": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "325347": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "269316": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "448365": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "179642": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "371699": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "319721": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "72852": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "289938": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "19432": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "155341": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "504074": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "69224": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "378139": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "559160": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "521819": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "443426": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "455301": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "365208": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "433915": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "571598": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "172648": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "79031": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "116208": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "157767": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "516038": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "117492": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "109900": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "445792": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "227482": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "9769": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_107851.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_107851.json.gz",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "157756": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "295138": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "575081": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "76547": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "369037": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "84170": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "68409": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "329456": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "259690": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "74860": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "396863": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "436883": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "414385": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "476215": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "222559": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "45550": [
+   "/home/aryan/Projects/weight-space-programming/claude_runs/breakout/events.jsonl",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "462904": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "35197": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "44195": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "242946": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "306893": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "441247": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "370486": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "188296": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "35279": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "399296": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "474344": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "374083": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "309391": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "327605": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "463522": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "432553": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "166747": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "44279": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "27768": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "182611": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "90956": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "507975": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "391290": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "530162": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "86582": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "528705": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "213547": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "379332": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "266981": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "149770": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "319184": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "125129": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "357978": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "579307": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "287347": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "207306": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "190753": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "33759": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "170474": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "492362": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "183437": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "442161": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "26465": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "305309": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "193181": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "18193": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "161978": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "419974": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "58350": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "572462": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "9400": [
+   "/home/aryan/Projects/weight-space-programming/claude_runs/breakout/events.jsonl",
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "570688": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "54967": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "572900": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "533816": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "179141": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "507667": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "270297": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "48396": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "519688": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "465180": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "1268": [
+   "research/audit/channel229_hinge_discovery_smoke.json",
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_aug/registration__v1.json",
+   "research/audit/fcos_mechanism/evaluation__v1/shards/image_373315.json.gz",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_153797.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_153797.json.gz",
+   "research/audit/fcos_threshold_match/sweep__v1.csv",
+   "research/audit/fcos_train_aug/train__v1/arms/default/train_log.jsonl",
+   "research/audit/fcos_train_aug/train__v1/arms/scale_aug/train_log.jsonl",
+   "research/audit/input72_box_census/detect__v1.json",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_140469__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_140469.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_180135.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_185409.json.gz",
+   "research/audit/rome_edit_tune_tune_v1.json",
+   "research/audit/rome_feasibility_tune_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/small_object_oracle/dose__tune_v1/records.json",
+   "research/audit/small_object_oracle/dose_frozen__tune_v1.json",
+   "research/audit/small_object_oracle/factorial_frozen__tune_v1.json",
+   "research/audit/small_object_oracle/frozen__tune_v1.json",
+   "research/audit/small_object_oracle/reach__tune_v1/records.json",
+   "research/audit/small_object_oracle/reach_frozen__tune_v1.json",
+   "research/audit/small_object_oracle/score__tune_v1/records.json"
+  ],
+  "449432": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "491213": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "427256": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "24027": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "263068": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "365521": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "224675": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "62692": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "160728": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "336356": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "76625": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "215723": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "116439": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "214720": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "374545": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "92091": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "386352": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "153011": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "14226": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "303653": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "578093": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "553221": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "454404": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "358195": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "214703": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "565962": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "336209": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "332351": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "412286": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "127263": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "476119": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "84031": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "264535": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "384468": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "377723": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "433515": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "86220": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "182441": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "297595": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "262631": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "512564": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "244496": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "389812": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "346703": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "19221": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "361586": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "580418": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "303818": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "334555": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "461751": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "25386": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "240049": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "148508": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "283318": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "573258": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "132796": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "300276": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "361919": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "442463": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "401244": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "399205": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "152214": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "17899": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "570471": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "51314": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "341196": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "91406": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "423617": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "166165": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "410456": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "437205": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "63047": [
+   "research/audit/fcos_mechanism/trace__v1/shards/image_402720.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_402720.json.gz",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "245320": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "223747": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "186873": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "9891": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "467176": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "337055": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "59044": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "393569": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "276434": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "15956": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "389451": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "330396": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "319607": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "433204": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "367228": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "361147": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "97679": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "437351": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "231339": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "12670": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_459272.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_459272.json.gz",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "148719": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "289417": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "169169": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "185473": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "299887": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "199771": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "46497": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "451714": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "383384": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "503755": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "409542": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "211825": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "568195": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "115870": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "196141": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "359540": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "500565": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "270883": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "348881": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "7816": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_383606.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_383606.json.gz",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "232692": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "168337": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "297578": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "92939": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "539962": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "110449": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "377393": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "559842": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "218439": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "459662": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "332901": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "370813": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "74200": [
+   "/home/aryan/Projects/weight-space-programming/claude_runs/breakout/events.jsonl",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "240023": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "2153": [
+   "research/audit/anchor_occlusion_pilot.json",
+   "research/audit/channel229_hinge_discovery_smoke.json",
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_mechanism/smoke__smoke_v1/shards/image_479155.json.gz",
+   "research/audit/fcos_mechanism/smoke__smoke_v2/shards/image_479155.json.gz",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_479155.json.gz",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_79969.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_479155.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_79969.json.gz",
+   "research/audit/fcos_threshold_match/sweep__v1.csv",
+   "research/audit/input72_box_census/detect__v1.json",
+   "research/audit/input72_box_edit/frozen__v1.json",
+   "research/audit/input72_box_edit/matched_repair__v1/plan.json",
+   "research/audit/input72_box_edit/score__v1/records.json",
+   "research/audit/input72_box_edit/targets__v1.json",
+   "research/audit/phase_runs/phase_mot_transfer__mot_smoke_v1/predictions/image_20301__r8c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_smoke_v1/shards/image_20301.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_110788__r11c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_110788__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_130282__r8c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_140094__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_140094__r8c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_140469__r11c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_140469__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_50314__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_50314__r8c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_70438__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_80079__r11c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_80079__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_80235__r8c8.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_80547__r11c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/predictions/image_90066__r8c11.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_110788.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_130282.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_140094.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_140469.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_50314.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_70438.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_80079.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_80235.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_80547.json.gz",
+   "research/audit/phase_runs/phase_mot_transfer__mot_v1/shards/image_90066.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_170670.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_180135.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_264441.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_30675.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_372819.json.gz",
+   "research/audit/phase_runs/phase_switch_replay__v1/shards/image_457884.json.gz",
+   "research/audit/rome_edit_tune_smoke.json",
+   "research/audit/rome_edit_tune_tune_v1.json",
+   "research/audit/rome_feasibility_tune_v1.json",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/small_object_oracle/dose__tune_v1/records.json",
+   "research/audit/small_object_oracle/dose_frozen__tune_v1.json",
+   "research/audit/small_object_oracle/factorial_frozen__tune_v1.json",
+   "research/audit/small_object_oracle/frozen__tune_v1.json"
+  ],
+  "563281": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "334767": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "163562": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "262487": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "248616": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "254368": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "125936": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "134886": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "200961": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "128699": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "204186": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "357737": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "463918": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "499622": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "488710": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "236426": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json",
+   "research/audit/rome_fresh_v1_summary.md"
+  ],
+  "50943": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "475191": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "27186": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "81594": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "493286": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "31217": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "312552": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "386912": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "313454": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "468501": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "3553": [
+   "research/audit/channel229_hinge_v1.json",
+   "research/audit/fcos_mechanism/trace__v1/shards/image_179487.json.gz",
+   "research/audit/fcos_mechanism/trace__v2/shards/image_179487.json.gz",
+   "research/audit/fcos_threshold_match/sweep__v1.csv",
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "559956": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "564091": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "515077": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "81738": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "202001": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "286182": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "440171": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "370208": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "295478": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "172617": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ],
+  "164883": [
+   "research/audit/rome_fresh_manifest_v1.json",
+   "research/audit/rome_fresh_v1.json"
+  ]
+ },
+ "selection_rule": "first 300 IDs of the slice in shuffle order with a non-crowd person, a local file and no explicit exclusion; record hits are recorded as accepted prior use"
+}

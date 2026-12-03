@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "candidates": 12984,
+  "cases_rows_reproduced": 624,
+  "direction_informative_keys": 12536,
+  "donor_logit_joined": 12760,
+  "images_with_rows": 57,
+  "native_score_formula_max_err": 6.737873348150458e-08,
+  "recipient_logit_joined": 12760,
+  "route_gap_r2_neither_abs_diff": 0.0,
+  "route_gap_r2_resize_only_abs_diff": 0.0,
+  "rows": 624
+ },
+ "code_sha256": {
+  "research/fcos_route_gap_interaction.py": "e8aae95a681ae13044b4effe5a18b9c4c3c57255c6e78c1b622454ef8ea78137",
+  "research/pairwise_interaction.py": "fc5a1e11c6da4005a5ae15b13a8c860a06506db6a003171f626de88e431f923e"
+ },
+ "created": "2026-12-03T01:06:59",
+ "images_opened": 0,
+ "inputs": {
+  "files": {
+   "research/audit/fcos_fpn_route_gap_eval/lock__v1.json": "329034f3d40ecfc0e13b7dcd12c729f942e2db8840a8571501d54b441fbb4b4b",
+   "research/audit/fcos_fpn_route_gap_eval/trace__v1/cases.csv": "cb4c98967171696d6d49b044ba09e65f2e3f7e77ac1a93ed17480fbdd3f84d5e",
+   "research/audit/fcos_fpn_route_gap_eval/trace__v1/manifest.json": "973eb254f40aa960a48b79c97e638d568eb8f9c28b54a2dbf368aaf021a55509",
+   "research/audit/fcos_fpn_route_gap_eval/trace__v1/score.json": "ff280fd56f80c239edc788c10eff6238086d780813a78be3ba8691858b884f94",
+   "research/audit/fcos_scale_shift_eval/evaluation__v1/manifest.json": "a79d149527c81972f046a1d877e88f1b78900565b8de263be3e9283c4f33f270",
+   "research/audit/fcos_scale_shift_eval/evaluation__v1/score.json": "ef83ec0ad6d0898777e71605b6132d0a03abe30e455d6a514a2780550a562360"
+  },
+  "native_lock": "research/audit/fcos_scale_shift_eval/lock__v1.json",
+  "native_shards_sha256": "9904a770cb81c0f59259443d5bd7a6386b47bf942b94d1c66f7dde44bdce98d2",
+  "route_lock_sha256": "329034f3d40ecfc0e13b7dcd12c729f942e2db8840a8571501d54b441fbb4b4b",
+  "route_shards_sha256": "51b65aa331cbeb3d1d3f5ad9f6b4d106d6698a3d44bbcc230b931a4eb73030d4",
+  "split": {
+   "dev_overlap": 0,
+   "fixture": "evaluation",
+   "n": 300,
+   "sealed_overlap": 0,
+   "slice": [
+    500,
+    1500
+   ],
+   "tuning_overlap": 0
+  }
+ },
+ "model_loaded": false,
+ "seconds": 1.7,
+ "stage": "run",
+ "tag": "v1"
+}

@@ -1,0 +1,133 @@
+{
+ "stage": "trace",
+ "image_ids": [
+  504000,
+  82085,
+  342128,
+  5586,
+  507223
+ ],
+ "device": "cuda",
+ "levels": [
+  "P3",
+  "P4"
+ ],
+ "arms": [
+  "noop",
+  "c5",
+  "c3",
+  "c4",
+  "c3+c4",
+  "c5+c3",
+  "c5+c4",
+  "c5+c3+c4",
+  "whole_frozen",
+  "whole_native",
+  "local_native"
+ ],
+ "local_arms": {
+  "noop": [],
+  "c5": [
+   "c5"
+  ],
+  "c3": [
+   "c3"
+  ],
+  "c4": [
+   "c4"
+  ],
+  "c3+c4": [
+   "c3",
+   "c4"
+  ],
+  "c5+c3": [
+   "c5",
+   "c3"
+  ],
+  "c5+c4": [
+   "c5",
+   "c4"
+  ],
+  "c5+c3+c4": [
+   "c5",
+   "c3",
+   "c4"
+  ]
+ },
+ "reference_arms": [
+  "whole_frozen",
+  "whole_native",
+  "local_native"
+ ],
+ "c4_shifts": [
+  [
+   0,
+   0
+  ],
+  [
+   -8,
+   0
+  ],
+  [
+   8,
+   0
+  ]
+ ],
+ "primary": {
+  "cohort": "resize_only",
+  "from": "c5",
+  "to": "c5+c3+c4",
+  "statistic": "(SSE_c5 \u2212 SSE_c5+c3+c4) / SSE_c5 against native donor \u2212 recipient person logits, pooled over candidates, offsets and both directions; 95% percentile image bootstrap"
+ },
+ "patch_radius_cells": 5,
+ "tolerances": {
+  "feature": 2e-05,
+  "delta": 0.001,
+  "logit": 0.002
+ },
+ "bootstrap": {
+  "samples": 5000,
+  "seed": 17,
+  "unit": "image"
+ },
+ "reserves": {
+  "tuning_slice": [
+   0,
+   500
+  ],
+  "sealed_slice": [
+   4000,
+   5000
+  ],
+  "scored_cohort_overlap": 0,
+  "scored_cohort_size": 300,
+  "fit_split_overlap": 0
+ },
+ "native_source": {
+  "path": "research/audit/fcos_scale_shift_grid/v1",
+  "manifest_sha256": "837739c0af602aeea57234b22294d62b7872b61a4a5f637021b876f0baf958e4",
+  "score_sha256": "6fcd41127177313b8ec7ed51328482f658d263e12593fe2c4748909aebbbb850",
+  "shards_sha256": "7b404d289fb70ada2324cbd215edd3846f8849d6f93fb116b44e8ee3d5e24199"
+ },
+ "c5_reference": {
+  "path": "research/audit/fcos_scale_shift_grid/c4_v1",
+  "manifest_sha256": "ba729f69dbc5aeca5f9d785146a8e2ef3e6d9b4ea88ea20db470f889abf4dec7",
+  "score_sha256": "b9da78809abdfbdf10662f28bb944ed120e1512dcbb0529e2ff1192084b37a0a",
+  "shards_sha256": "e1cd6d22b02c103b832a107698db92fb8089351ba1733ceb57532a4fecf172c6"
+ },
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+  "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+  "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+  "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+  "research/fcos_fpn_sources.py": "000dd40396f777fb5b8364279ef357ff2b7a4f44c2e3e49aa0216969c3ed364a",
+  "research/fcos_fpn_route_gap.py": "c7e2be5814184158169fb3bd7710b28a2e03ce43ba09cf04c741001b8647928a"
+ },
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "torch": "2.5.1+cu121",
+ "torchvision": "0.20.1+cu121"
+}

@@ -1,0 +1,82 @@
+{
+ "label": "Retrospective analysis of previously scored images",
+ "threshold": 0.5,
+ "localized_iou": 0.5,
+ "swaps": [
+  "ctr_swap",
+  "logit_swap",
+  "both"
+ ],
+ "directions": [
+  "1.00x",
+  "1.20x"
+ ],
+ "offsets": [
+  [
+   -8,
+   -8
+  ],
+  [
+   0,
+   -8
+  ],
+  [
+   8,
+   -8
+  ],
+  [
+   -8,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   8,
+   0
+  ],
+  [
+   -8,
+   8
+  ],
+  [
+   0,
+   8
+  ],
+  [
+   8,
+   8
+  ]
+ ],
+ "bootstrap": {
+  "samples": 5000,
+  "seed": 17,
+  "unit": "image"
+ },
+ "sources": {
+  "native_sweep": {
+   "path": "research/audit/fcos_scale_shift_eval/evaluation__v1",
+   "manifest_sha256": "a79d149527c81972f046a1d877e88f1b78900565b8de263be3e9283c4f33f270",
+   "score_sha256": "ef83ec0ad6d0898777e71605b6132d0a03abe30e455d6a514a2780550a562360",
+   "shards_sha256": "9904a770cb81c0f59259443d5bd7a6386b47bf942b94d1c66f7dde44bdce98d2"
+  },
+  "route_gap_trace": {
+   "path": "research/audit/fcos_fpn_route_gap_eval/trace__v1",
+   "manifest_sha256": "973eb254f40aa960a48b79c97e638d568eb8f9c28b54a2dbf368aaf021a55509",
+   "score_sha256": "ff280fd56f80c239edc788c10eff6238086d780813a78be3ba8691858b884f94",
+   "shards_sha256": "51b65aa331cbeb3d1d3f5ad9f6b4d106d6698a3d44bbcc230b931a4eb73030d4"
+  },
+  "residual_replay": {
+   "path": "research/audit/fcos_residual_replay/v1",
+   "manifest_sha256": "c199d8d780ee85b91e188cb684f66c96139eeca13bfc688957f69c49d58bdb2a",
+   "score_sha256": "cdb19e4c42de6efdc1ba13472aa95681304785f5646e77d478f932be4dcf031a",
+   "shards_sha256": "26da33f6f3d957257149b21b2e18e9736c16d34ce16eb6363d5e518823a5d9c6"
+  }
+ },
+ "code_sha256": {
+  "research/fcos_centerness_audit.py": "7eada8929045db81e53a2cff1a1f7a0c39fd12bad2955b84f2865586a82a14bd",
+  "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994"
+ },
+ "images_opened": 0
+}

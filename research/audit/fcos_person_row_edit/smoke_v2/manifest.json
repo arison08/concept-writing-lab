@@ -1,0 +1,63 @@
+{
+ "fit": [
+  52413,
+  112298,
+  336232,
+  383842,
+  301061,
+  397681,
+  25424,
+  258541,
+  106757,
+  187243,
+  292488,
+  302536,
+  148662,
+  20571,
+  76468,
+  420069,
+  111207,
+  442480,
+  292446,
+  563882,
+  378244,
+  146831,
+  511384,
+  66706,
+  356248,
+  231747,
+  2473,
+  19402,
+  105912,
+  329219,
+  424975,
+  341973,
+  296222,
+  565563,
+  414673,
+  556000,
+  51938
+ ],
+ "calibration": [
+  292082,
+  311180,
+  246454
+ ],
+ "test": [
+  284764,
+  99242,
+  455157,
+  96493,
+  504000
+ ],
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_person_row_edit.py": "67f1b535469c07391d4f48557f6f1bcbbb9d837c53b221dde3b587419821db84",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672"
+ },
+ "device": "cuda",
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "source_sha256": "90de8adba39429fded29bc5b51cdb95f7d87b42d2f319f90fa4bc7b73fcb9b79"
+}

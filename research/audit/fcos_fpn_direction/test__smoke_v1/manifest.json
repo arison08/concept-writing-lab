@@ -1,0 +1,18 @@
+{
+ "fit_sha256": "168783db7b14116cd2c0a74aee4333b01400b96a8d409ea52d6493fc875e6676",
+ "image_ids": [
+  284764,
+  99242,
+  455157,
+  96493,
+  504000
+ ],
+ "rule": "primary",
+ "files_sha256": {
+  "research/fcos_fpn_direction.py": "f9ebb556f43e993a23ae731551be7919da9ce22f938468303ee902d00375050f",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f"
+ },
+ "device": "cuda",
+ "radius": 5
+}

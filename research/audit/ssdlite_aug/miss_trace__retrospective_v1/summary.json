@@ -1,0 +1,39 @@
+{
+ "source": "research/audit/ssdlite_aug/evaluation__retrospective_v1",
+ "source_manifest_sha256": "d5c1375ca72b19037f8261d31daed74273c2e7a4008e9ec4d428ccdfc158b51b",
+ "script_sha256": "34a7178ec8d1b35e57d66150515f932507ad6338cae68d2e03ff7b7a0235a44f",
+ "device": "cuda",
+ "images_considered": 300,
+ "by_stage": {
+  "no_localized_box": {
+   "misses": 307,
+   "matched_after_resize": 44,
+   "confident_after_resize": 1
+  },
+  "nms": {
+   "misses": 43,
+   "matched_after_resize": 22,
+   "confident_after_resize": 5
+  },
+  "score_floor": {
+   "misses": 58,
+   "matched_after_resize": 16,
+   "confident_after_resize": 0
+  },
+  "top_k": {
+   "misses": 20,
+   "matched_after_resize": 6,
+   "confident_after_resize": 0
+  },
+  "detection_cap": {
+   "misses": 8,
+   "matched_after_resize": 4,
+   "confident_after_resize": 0
+  },
+  "assignment": {
+   "misses": 7,
+   "matched_after_resize": 2,
+   "confident_after_resize": 0
+  }
+ }
+}
