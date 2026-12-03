@@ -1,0 +1,1040 @@
+{
+ "kind": "fcos_fpn_route_gap_eval_lock",
+ "created": "2026-12-02T20:48:14+05:30",
+ "fixture": "evaluation",
+ "image_ids": [
+  528578,
+  226903,
+  514508,
+  515828,
+  229358,
+  406997,
+  407868,
+  187585,
+  449603,
+  474078,
+  43435,
+  350148,
+  431693,
+  518770,
+  467848,
+  465822,
+  132375,
+  501005,
+  520264,
+  576566,
+  309964,
+  160864,
+  167122,
+  84492,
+  136715,
+  415990,
+  351096,
+  53909,
+  208423,
+  166478,
+  301376,
+  499031,
+  229553,
+  532530,
+  248752,
+  509014,
+  482275,
+  158548,
+  328601,
+  477288,
+  462031,
+  163314,
+  67534,
+  119445,
+  274272,
+  427077,
+  473118,
+  516143,
+  172946,
+  135902,
+  201148,
+  66886,
+  54605,
+  203629,
+  322724,
+  414510,
+  555597,
+  290248,
+  568584,
+  33368,
+  350405,
+  193162,
+  435205,
+  140286,
+  341469,
+  59635,
+  40757,
+  92416,
+  260470,
+  329614,
+  527029,
+  85089,
+  306139,
+  209829,
+  540414,
+  265816,
+  217285,
+  199236,
+  71711,
+  158945,
+  242411,
+  147725,
+  441553,
+  438876,
+  267191,
+  182923,
+  84477,
+  518326,
+  64898,
+  210299,
+  360097,
+  54628,
+  258883,
+  246963,
+  146825,
+  121591,
+  122672,
+  85329,
+  218997,
+  128654,
+  125572,
+  248400,
+  434247,
+  537991,
+  90891,
+  191672,
+  383339,
+  21604,
+  129062,
+  295316,
+  170099,
+  378454,
+  171757,
+  31322,
+  86483,
+  471789,
+  303893,
+  355325,
+  442306,
+  172571,
+  243034,
+  291619,
+  191845,
+  458992,
+  198489,
+  32941,
+  486438,
+  484351,
+  109992,
+  84270,
+  480936,
+  155145,
+  43816,
+  428562,
+  248112,
+  257084,
+  345466,
+  187362,
+  359833,
+  87144,
+  327701,
+  396200,
+  500478,
+  564336,
+  341719,
+  128748,
+  206487,
+  54164,
+  97337,
+  492968,
+  34452,
+  537506,
+  138639,
+  554002,
+  484978,
+  344268,
+  382125,
+  525155,
+  283268,
+  100238,
+  334399,
+  302990,
+  206579,
+  62808,
+  157046,
+  94614,
+  277005,
+  143931,
+  85376,
+  460347,
+  370711,
+  407298,
+  481567,
+  130699,
+  477689,
+  58393,
+  388927,
+  246968,
+  532481,
+  460683,
+  410650,
+  429109,
+  496409,
+  187249,
+  515579,
+  563604,
+  267537,
+  369541,
+  279278,
+  159791,
+  373315,
+  484893,
+  149568,
+  427160,
+  358923,
+  479912,
+  78565,
+  297022,
+  257566,
+  304365,
+  133343,
+  230819,
+  203389,
+  579635,
+  442746,
+  161875,
+  227491,
+  497599,
+  288862,
+  154087,
+  220732,
+  290179,
+  144333,
+  445602,
+  354547,
+  544444,
+  289594,
+  432898,
+  329542,
+  269632,
+  73946,
+  331604,
+  322163,
+  575243,
+  271997,
+  405279,
+  205401,
+  477805,
+  186624,
+  426836,
+  548780,
+  40036,
+  39785,
+  473237,
+  578545,
+  259640,
+  407083,
+  580197,
+  213255,
+  489764,
+  308328,
+  256775,
+  301135,
+  102331,
+  485071,
+  150224,
+  71877,
+  140987,
+  198928,
+  191288,
+  422998,
+  513283,
+  437239,
+  99024,
+  296231,
+  469067,
+  377946,
+  108503,
+  357742,
+  350003,
+  400573,
+  396903,
+  103548,
+  568981,
+  281414,
+  119641,
+  47571,
+  317999,
+  406417,
+  320642,
+  99054,
+  374369,
+  507015,
+  275058,
+  280930,
+  420916,
+  570664,
+  345027,
+  21839,
+  275749,
+  57597,
+  474293,
+  338219,
+  530061,
+  284698,
+  356125,
+  42528,
+  36539,
+  568814,
+  58705,
+  464824,
+  152120,
+  302452,
+  417911,
+  520832,
+  456559,
+  197870,
+  561223,
+  237118,
+  197658
+ ],
+ "image_ids_sha256": "8f02096c36c675daedadf200063ac6c08f0186bee7e26d447850493c89bb7998",
+ "split": {
+  "fixture": "evaluation",
+  "slice": [
+   500,
+   1500
+  ],
+  "n": 300,
+  "tuning_overlap": 0,
+  "dev_overlap": 0,
+  "sealed_overlap": 0
+ },
+ "pins": {
+  "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+  "code_sha256": {
+   "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+   "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+   "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+   "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+   "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+   "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+   "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+   "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+   "research/fcos_fpn_sources.py": "000dd40396f777fb5b8364279ef357ff2b7a4f44c2e3e49aa0216969c3ed364a",
+   "research/fcos_fpn_route_gap.py": "c7e2be5814184158169fb3bd7710b28a2e03ce43ba09cf04c741001b8647928a",
+   "research/fcos_scale_shift_eval.py": "218994d651158dcb59cdcb1fdcec36abe4edcf03626dd10a16534bfc7f5b810f",
+   "research/fcos_fpn_route_gap_eval.py": "94e7adcb38e0d5439046d09be84ff6160d1c3232a7adb913df15fb0aa67861fb"
+  },
+  "registration": {
+   "path": "research/audit/fcos_aug/registration__v1.json",
+   "sha256": "e137e67272e7504b91423f2b1bbd01b2be503fc2c26397ab4544900ad4825a40"
+  },
+  "native_sweep": {
+   "path": "research/audit/fcos_scale_shift_eval/evaluation__v1",
+   "manifest_sha256": "a79d149527c81972f046a1d877e88f1b78900565b8de263be3e9283c4f33f270",
+   "score_sha256": "ef83ec0ad6d0898777e71605b6132d0a03abe30e455d6a514a2780550a562360",
+   "shards_sha256": "9904a770cb81c0f59259443d5bd7a6386b47bf942b94d1c66f7dde44bdce98d2"
+  },
+  "c4_replay": {
+   "path": "research/audit/fcos_scale_shift_eval/c4__v1",
+   "manifest_sha256": "223d657c4a7448416319cf4b102df476a572091edd17cda83bff355c8eb2955f",
+   "score_sha256": "83f4ac29184aeb1fdcc8f7efd6a5d10da8976d3c6960e0ce6e0df9299edd53b9",
+   "shards_sha256": "7298263281d0e1bc5a776b24e7d4117394337e23fa29160a91653237f2f1353f"
+  },
+  "development_route_gap": {
+   "path": "research/audit/fcos_fpn_route_gap/v1",
+   "manifest_sha256": "faa52dafdbb297641e0cad27a657752b54b916f813951db9f8c6f0fc8e2bbc1d",
+   "score_sha256": "e383c9b2ee118177a2f943cdd2ab7f0361346e36538eb1826d055952e7972fb6",
+   "shards_sha256": "314e552a1f006359ff2fced38f97640ffc7ee109ad9d09d12c424df855e5bc50",
+   "image_ids_sha256": "26e077ca5cfd9e75feaecbbaf612ea67c9bb5d5e93991157dfd5066522f76f42",
+   "resize_only_r2": {
+    "c5": 0.5661839081996167,
+    "c5+c4": 0.8914094066404585,
+    "c5+c3": 0.6771203196779407,
+    "c5+c3+c4": 0.9728402267551088
+   },
+   "resize_only_fraction_c5_to_c5+c4": 0.7496851882352293
+  },
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "upstream_locks": {
+   "scale_shift_eval": {
+    "path": "research/audit/fcos_scale_shift_eval/lock__v1.json",
+    "sha256": "e00f9e978537f591bae0274f97dad192c8af9a757c23ca4fe875d704c703a36b"
+   },
+   "mechanism": {
+    "path": "research/audit/fcos_mechanism/lock__v1.json",
+    "sha256": "bbccfe62ccefc9f1bb2bbb433dd99c8b1db115278489a4589b0c87fc6aa2371e"
+   }
+  }
+ },
+ "settings": {
+  "label": "Locked retrospective follow-up on previously scored images",
+  "offsets": [
+   [
+    0,
+    0
+   ],
+   [
+    -8,
+    0
+   ],
+   [
+    8,
+    0
+   ]
+  ],
+  "directions": [
+   "small",
+   "large"
+  ],
+  "levels": [
+   "P3",
+   "P4"
+  ],
+  "patch_radius_cells": 5,
+  "groupnorm": "recipient moments frozen",
+  "arms": [
+   "noop",
+   "c5",
+   "c3",
+   "c4",
+   "c3+c4",
+   "c5+c3",
+   "c5+c4",
+   "c5+c3+c4",
+   "whole_frozen",
+   "whole_native",
+   "local_native"
+  ],
+  "local_arms": {
+   "noop": [],
+   "c5": [
+    "c5"
+   ],
+   "c3": [
+    "c3"
+   ],
+   "c4": [
+    "c4"
+   ],
+   "c3+c4": [
+    "c3",
+    "c4"
+   ],
+   "c5+c3": [
+    "c5",
+    "c3"
+   ],
+   "c5+c4": [
+    "c5",
+    "c4"
+   ],
+   "c5+c3+c4": [
+    "c5",
+    "c3",
+    "c4"
+   ]
+  },
+  "primary": {
+   "cohort": "resize_only",
+   "from": "c5",
+   "to": "c5+c4",
+   "statistic": "(SSE_c5 \u2212 SSE_c5+c4) / SSE_c5 against native donor \u2212 recipient person logits at the P3/P4 candidates, pooled over candidates, the three offsets and both directions (development scorer weighting); paired 95% percentile image bootstrap"
+  },
+  "contrasts": [
+   [
+    "add C4 to C5 (primary)",
+    "c5",
+    "c5+c4"
+   ],
+   [
+    "add C3 after C4",
+    "c5+c4",
+    "c5+c3+c4"
+   ],
+   [
+    "combined: add C4+C3 to C5",
+    "c5",
+    "c5+c3+c4"
+   ],
+   [
+    "add C3 to C5",
+    "c5",
+    "c5+c3"
+   ],
+   [
+    "add C4 after C3",
+    "c5+c3",
+    "c5+c3+c4"
+   ]
+  ],
+  "ordering_rule": "ordering holds when R\u00b2(c5) < R\u00b2(c5+c4) < R\u00b2(c5+c3+c4) and the 95% intervals of both the primary fraction and the C3-after-C4 R\u00b2 gain exclude zero",
+  "weighting": "pooled squared error over candidates (fcos_fpn_route_gap.per_image)",
+  "bootstrap": {
+   "samples": 5000,
+   "seed": 17,
+   "unit": "image",
+   "interval": "percentile 95%"
+  },
+  "threshold": 0.5,
+  "match_iou": 0.5,
+  "tolerances": {
+   "feature": 2e-05,
+   "delta": 0.001,
+   "logit": 0.002
+  },
+  "device": "cuda",
+  "c4_meaning": "FPN source path (P4 lateral and top-down into P3), not the C4 backbone-state swap"
+ },
+ "cohort": {
+  "eligible": [
+   {
+    "image_id": 465822,
+    "ann_id": 2012752,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 132375,
+    "ann_id": 263934,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1297603,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1318783,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1324823,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 2030317,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 2031586,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 208423,
+    "ann_id": 1762584,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 301376,
+    "ann_id": 262391,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 509014,
+    "ann_id": 1300517,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 509014,
+    "ann_id": 1306245,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1690515,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1704175,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1707460,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 2012742,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 163314,
+    "ann_id": 1752931,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 274272,
+    "ann_id": 2016591,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 172946,
+    "ann_id": 1693932,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 172946,
+    "ann_id": 1749491,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 290248,
+    "ann_id": 1311210,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 290248,
+    "ann_id": 2031502,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 193162,
+    "ann_id": 1236401,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 140286,
+    "ann_id": 1711189,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 199236,
+    "ann_id": 259682,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 71711,
+    "ann_id": 1273722,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 71711,
+    "ann_id": 1296886,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1332616,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1332832,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1724256,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 182923,
+    "ann_id": 1328408,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 182923,
+    "ann_id": 2012211,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 542670,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 545858,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 1274370,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 260595,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 264238,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 265078,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 2016815,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 434247,
+    "ann_id": 228947,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 434247,
+    "ann_id": 264234,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 295316,
+    "ann_id": 513030,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 471789,
+    "ann_id": 1288543,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 471789,
+    "ann_id": 1691201,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 243034,
+    "ann_id": 1696359,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 243034,
+    "ann_id": 1739430,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 191845,
+    "ann_id": 1722731,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 84270,
+    "ann_id": 2004631,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 257084,
+    "ann_id": 558314,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 341719,
+    "ann_id": 467305,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 97337,
+    "ann_id": 2029139,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 97337,
+    "ann_id": 2030401,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1250467,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1310946,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1700112,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1700927,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 2029391,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 2150858,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 554002,
+    "ann_id": 2031960,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 554002,
+    "ann_id": 2032379,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 382125,
+    "ann_id": 1258198,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 62808,
+    "ann_id": 1247236,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 58393,
+    "ann_id": 467905,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 58393,
+    "ann_id": 1710990,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 532481,
+    "ann_id": 2021158,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1309472,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1317201,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1327665,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 187249,
+    "ann_id": 198698,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2010031,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2020975,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2025463,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2034054,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 479912,
+    "ann_id": 1686450,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 479912,
+    "ann_id": 1692262,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 257566,
+    "ann_id": 1689328,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 288862,
+    "ann_id": 1727510,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 445602,
+    "ann_id": 1676946,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 445602,
+    "ann_id": 2021646,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 354547,
+    "ann_id": 1717184,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 1709397,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 1758095,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 2009841,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 329542,
+    "ann_id": 460009,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 477805,
+    "ann_id": 2165810,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 259640,
+    "ann_id": 1239296,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 259640,
+    "ann_id": 1305639,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 301135,
+    "ann_id": 1310866,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 150224,
+    "ann_id": 463052,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 296231,
+    "ann_id": 1704672,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 400573,
+    "ann_id": 514945,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 396903,
+    "ann_id": 195781,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 396903,
+    "ann_id": 209417,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 553211,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 1684780,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 1691100,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 99054,
+    "ann_id": 1209519,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 345027,
+    "ann_id": 1695697,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 345027,
+    "ann_id": 2006186,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 21839,
+    "ann_id": 2154524,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 275749,
+    "ann_id": 1213166,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 275749,
+    "ann_id": 1725937,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1312007,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1332328,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1332895,
+    "outcome": "resize_only"
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 2000188,
+    "outcome": "neither"
+   },
+   {
+    "image_id": 338219,
+    "ann_id": 1740655,
+    "outcome": "neither"
+   }
+  ],
+  "eligible_counts": {
+   "neither": 68,
+   "resize_only": 38
+  },
+  "ineligible_counts": {
+   "neither": 24,
+   "resize_only": 1
+  },
+  "images_with_eligible": 58
+ }
+}

@@ -1,0 +1,790 @@
+{
+ "run": "research/audit/fcos_aug/discovery__v1",
+ "stage": "discovery",
+ "band_lo": 0.3,
+ "threshold": 0.5,
+ "floor": 0.05,
+ "n_images": 277,
+ "bootstrap": {
+  "n": 2000,
+  "level": 0.95,
+  "seed": 0,
+  "unit": "image"
+ },
+ "results": [
+  {
+   "arm": "brightness:0.8",
+   "point": {
+    "recovered_fraction": 0.05333333333333334,
+    "lost_match_rate": 0.02,
+    "retained_mean_delta_score": 0.00014816934154147194,
+    "retained_mean_delta_iou": -0.007214704027909209,
+    "delta_fp_per_image": 0.0,
+    "op_lost_per_image": 0.061371841155234655,
+    "op_gained_per_image": 0.02888086642599278,
+    "net_op_tp_per_image": -0.032490974729241874
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.021735220519236792,
+     0.09244393121487002
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.04411764705882353
+    ],
+    "retained_mean_delta_score": [
+     -0.005417632663989589,
+     0.006149383549355278
+    ],
+    "retained_mean_delta_iou": [
+     -0.015792164353825914,
+     0.0008215447838993655
+    ],
+    "delta_fp_per_image": [
+     -0.04332129963898917,
+     0.039711191335740074
+    ],
+    "op_lost_per_image": [
+     0.032490974729241874,
+     0.09386281588447654
+    ],
+    "op_gained_per_image": [
+     0.010830324909747292,
+     0.05054151624548736
+    ],
+    "net_op_tp_per_image": [
+     -0.06859205776173286,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 8,
+    "lost": 3,
+    "retained": 147,
+    "fp_base": 142,
+    "fp_arm": 142,
+    "op_base": 831,
+    "op_arm": 822,
+    "op_lost": 17,
+    "op_gained": 8,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "brightness:0.9",
+   "point": {
+    "recovered_fraction": 0.05333333333333334,
+    "lost_match_rate": 0.013333333333333334,
+    "retained_mean_delta_score": 0.0008770326102102125,
+    "retained_mean_delta_iou": -0.00519504891635224,
+    "delta_fp_per_image": -0.01444043321299639,
+    "op_lost_per_image": 0.036101083032490974,
+    "op_gained_per_image": 0.02888086642599278,
+    "net_op_tp_per_image": -0.007220216606498195
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.021735220519236792,
+     0.09244393121487002
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.034013605442176874
+    ],
+    "retained_mean_delta_score": [
+     -0.0029087117373216885,
+     0.005089524532756941
+    ],
+    "retained_mean_delta_iou": [
+     -0.013138615130906481,
+     0.00187515371217869
+    ],
+    "delta_fp_per_image": [
+     -0.05054151624548736,
+     0.018050541516245487
+    ],
+    "op_lost_per_image": [
+     0.01444043321299639,
+     0.05776173285198556
+    ],
+    "op_gained_per_image": [
+     0.010830324909747292,
+     0.05054151624548736
+    ],
+    "net_op_tp_per_image": [
+     -0.036101083032490974,
+     0.021660649819494584
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 8,
+    "lost": 2,
+    "retained": 148,
+    "fp_base": 142,
+    "fp_arm": 138,
+    "op_base": 831,
+    "op_arm": 829,
+    "op_lost": 10,
+    "op_gained": 8,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "brightness:1.1",
+   "point": {
+    "recovered_fraction": 0.006666666666666667,
+    "lost_match_rate": 0.006666666666666667,
+    "retained_mean_delta_score": -0.0011130105329039913,
+    "retained_mean_delta_iou": -0.004914722041702671,
+    "delta_fp_per_image": 0.010830324909747292,
+    "op_lost_per_image": 0.02527075812274368,
+    "op_gained_per_image": 0.0036101083032490976,
+    "net_op_tp_per_image": -0.021660649819494584
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0,
+     0.023439797794117635
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.022058823529411766
+    ],
+    "retained_mean_delta_score": [
+     -0.00446144432919276,
+     0.0015256123352939588
+    ],
+    "retained_mean_delta_iou": [
+     -0.013154042216909839,
+     0.002822273631945114
+    ],
+    "delta_fp_per_image": [
+     -0.021660649819494584,
+     0.04332129963898917
+    ],
+    "op_lost_per_image": [
+     0.007220216606498195,
+     0.04693140794223827
+    ],
+    "op_gained_per_image": [
+     0.0,
+     0.010830324909747292
+    ],
+    "net_op_tp_per_image": [
+     -0.04332129963898917,
+     -0.0036101083032490976
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 1,
+    "lost": 1,
+    "retained": 149,
+    "fp_base": 142,
+    "fp_arm": 145,
+    "op_base": 831,
+    "op_arm": 825,
+    "op_lost": 7,
+    "op_gained": 1,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.06937521342021209,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "brightness:1.2",
+   "point": {
+    "recovered_fraction": 0.03333333333333333,
+    "lost_match_rate": 0.013333333333333334,
+    "retained_mean_delta_score": 0.0005868904896684595,
+    "retained_mean_delta_iou": -0.013061022735191042,
+    "delta_fp_per_image": 0.05054151624548736,
+    "op_lost_per_image": 0.05054151624548736,
+    "op_gained_per_image": 0.021660649819494584,
+    "net_op_tp_per_image": -0.02888086642599278
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.006993006993006993,
+     0.06579762940408869
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.03402040816326527
+    ],
+    "retained_mean_delta_score": [
+     -0.005111272043853787,
+     0.005894636830841567
+    ],
+    "retained_mean_delta_iou": [
+     -0.024478803023110302,
+     -0.002289154191432118
+    ],
+    "delta_fp_per_image": [
+     0.0036101083032490976,
+     0.09747292418772563
+    ],
+    "op_lost_per_image": [
+     0.02527075812274368,
+     0.07581227436823104
+    ],
+    "op_gained_per_image": [
+     0.007220216606498195,
+     0.039711191335740074
+    ],
+    "net_op_tp_per_image": [
+     -0.05776173285198556,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 5,
+    "lost": 2,
+    "retained": 148,
+    "fp_base": 142,
+    "fp_arm": 156,
+    "op_base": 831,
+    "op_arm": 823,
+    "op_lost": 14,
+    "op_gained": 6,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.12030151817575002,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "contrast:0.8",
+   "point": {
+    "recovered_fraction": 0.04,
+    "lost_match_rate": 0.03333333333333333,
+    "retained_mean_delta_score": -0.0012137306147608263,
+    "retained_mean_delta_iou": -0.009085893796283507,
+    "delta_fp_per_image": 0.0,
+    "op_lost_per_image": 0.061371841155234655,
+    "op_gained_per_image": 0.021660649819494584,
+    "net_op_tp_per_image": -0.039711191335740074
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.013069773363891014,
+     0.0738255033557047
+    ],
+    "lost_match_rate": [
+     0.006022303499713142,
+     0.07238040257929586
+    ],
+    "retained_mean_delta_score": [
+     -0.0075348630915958795,
+     0.004770399799353064
+    ],
+    "retained_mean_delta_iou": [
+     -0.02042615191649223,
+     0.0025253054034874564
+    ],
+    "delta_fp_per_image": [
+     -0.04332129963898917,
+     0.04332129963898917
+    ],
+    "op_lost_per_image": [
+     0.036101083032490974,
+     0.09025270758122744
+    ],
+    "op_gained_per_image": [
+     0.007220216606498195,
+     0.039711191335740074
+    ],
+    "net_op_tp_per_image": [
+     -0.07220216606498195,
+     -0.010740072202166558
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 6,
+    "lost": 5,
+    "retained": 145,
+    "fp_base": 142,
+    "fp_arm": 142,
+    "op_base": 831,
+    "op_arm": 820,
+    "op_lost": 17,
+    "op_gained": 6,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "contrast:0.9",
+   "point": {
+    "recovered_fraction": 0.02666666666666667,
+    "lost_match_rate": 0.03333333333333333,
+    "retained_mean_delta_score": -2.2239109565471782e-05,
+    "retained_mean_delta_iou": -0.006367063616972999,
+    "delta_fp_per_image": 0.018050541516245487,
+    "op_lost_per_image": 0.039711191335740074,
+    "op_gained_per_image": 0.01444043321299639,
+    "net_op_tp_per_image": -0.02527075812274368
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0062490295031055925,
+     0.0547945205479452
+    ],
+    "lost_match_rate": [
+     0.006133110243539695,
+     0.07237739234449757
+    ],
+    "retained_mean_delta_score": [
+     -0.003646312232571416,
+     0.0030714428017066895
+    ],
+    "retained_mean_delta_iou": [
+     -0.01746623857117587,
+     0.004507586127248224
+    ],
+    "delta_fp_per_image": [
+     -0.018050541516245487,
+     0.05054151624548736
+    ],
+    "op_lost_per_image": [
+     0.018050541516245487,
+     0.06498194945848375
+    ],
+    "op_gained_per_image": [
+     0.0036101083032490976,
+     0.02888086642599278
+    ],
+    "net_op_tp_per_image": [
+     -0.05054151624548736,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 4,
+    "lost": 5,
+    "retained": 145,
+    "fp_base": 142,
+    "fp_arm": 147,
+    "op_base": 831,
+    "op_arm": 824,
+    "op_lost": 11,
+    "op_gained": 4,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "contrast:1.1",
+   "point": {
+    "recovered_fraction": 0.02,
+    "lost_match_rate": 0.02,
+    "retained_mean_delta_score": -0.0004607116689487379,
+    "retained_mean_delta_iou": -0.006778549057735602,
+    "delta_fp_per_image": 0.04332129963898917,
+    "op_lost_per_image": 0.036101083032490974,
+    "op_gained_per_image": 0.010830324909747292,
+    "net_op_tp_per_image": -0.02527075812274368
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0,
+     0.047244094488188976
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.04395604395604396
+    ],
+    "retained_mean_delta_score": [
+     -0.004665105856639777,
+     0.0033761377818090593
+    ],
+    "retained_mean_delta_iou": [
+     -0.015597512266380145,
+     0.0013120765058945078
+    ],
+    "delta_fp_per_image": [
+     0.0,
+     0.09025270758122744
+    ],
+    "op_lost_per_image": [
+     0.01444043321299639,
+     0.061371841155234655
+    ],
+    "op_gained_per_image": [
+     0.0,
+     0.02527075812274368
+    ],
+    "net_op_tp_per_image": [
+     -0.05054151624548736,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 3,
+    "lost": 3,
+    "retained": 147,
+    "fp_base": 142,
+    "fp_arm": 154,
+    "op_base": 831,
+    "op_arm": 824,
+    "op_lost": 10,
+    "op_gained": 3,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.08710466422766436,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "contrast:1.2",
+   "point": {
+    "recovered_fraction": 0.06,
+    "lost_match_rate": 0.04,
+    "retained_mean_delta_score": 0.001489056067334281,
+    "retained_mean_delta_iou": -0.005533563852114062,
+    "delta_fp_per_image": 0.021660649819494584,
+    "op_lost_per_image": 0.07942238267148015,
+    "op_gained_per_image": 0.032490974729241874,
+    "net_op_tp_per_image": -0.04693140794223827
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.023391812865497075,
+     0.10294117647058823
+    ],
+    "lost_match_rate": [
+     0.013067678684376985,
+     0.07463194232917043
+    ],
+    "retained_mean_delta_score": [
+     -0.004241042479830964,
+     0.007927338960986805
+    ],
+    "retained_mean_delta_iou": [
+     -0.016071507948053423,
+     0.00562885972568905
+    ],
+    "delta_fp_per_image": [
+     -0.036101083032490974,
+     0.07942238267148015
+    ],
+    "op_lost_per_image": [
+     0.04693140794223827,
+     0.11552346570397112
+    ],
+    "op_gained_per_image": [
+     0.010830324909747292,
+     0.05776173285198556
+    ],
+    "net_op_tp_per_image": [
+     -0.08664259927797834,
+     -0.007220216606498195
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 9,
+    "lost": 6,
+    "retained": 144,
+    "fp_base": 142,
+    "fp_arm": 148,
+    "op_base": 831,
+    "op_arm": 818,
+    "op_lost": 22,
+    "op_gained": 9,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.13960269905983164,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "scale:0.8",
+   "point": {
+    "recovered_fraction": 0.06,
+    "lost_match_rate": 0.16666666666666666,
+    "retained_mean_delta_score": -0.018719097137451172,
+    "retained_mean_delta_iou": -0.006601306145949656,
+    "delta_fp_per_image": -0.08664259927797834,
+    "op_lost_per_image": 0.3862815884476534,
+    "op_gained_per_image": 0.039711191335740074,
+    "net_op_tp_per_image": -0.34657039711191334
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.026489190230912087,
+     0.10127040909924782
+    ],
+    "lost_match_rate": [
+     0.10368464052287585,
+     0.23530348445110522
+    ],
+    "retained_mean_delta_score": [
+     -0.03415023024502522,
+     -0.0023420178642239164
+    ],
+    "retained_mean_delta_iou": [
+     -0.028362320357748473,
+     0.01598674509367694
+    ],
+    "delta_fp_per_image": [
+     -0.17689530685920576,
+     -0.0036101083032490976
+    ],
+    "op_lost_per_image": [
+     0.2924187725631769,
+     0.48736462093862815
+    ],
+    "op_gained_per_image": [
+     0.018050541516245487,
+     0.06498194945848375
+    ],
+    "net_op_tp_per_image": [
+     -0.45126353790613716,
+     -0.2490974729241877
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 9,
+    "lost": 25,
+    "retained": 125,
+    "fp_base": 142,
+    "fp_arm": 118,
+    "op_base": 831,
+    "op_arm": 735,
+    "op_lost": 107,
+    "op_gained": 11,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "scale:0.9",
+   "point": {
+    "recovered_fraction": 0.13333333333333333,
+    "lost_match_rate": 0.06,
+    "retained_mean_delta_score": 0.0009663170533822784,
+    "retained_mean_delta_iou": -0.007893564592481396,
+    "delta_fp_per_image": -0.032490974729241874,
+    "op_lost_per_image": 0.23826714801444043,
+    "op_gained_per_image": 0.08303249097472924,
+    "net_op_tp_per_image": -0.1552346570397112
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0730326826867875,
+     0.19852941176470587
+    ],
+    "lost_match_rate": [
+     0.027620514844271755,
+     0.10144927536231885
+    ],
+    "retained_mean_delta_score": [
+     -0.014522111603474852,
+     0.01580033582858748
+    ],
+    "retained_mean_delta_iou": [
+     -0.02805683267064969,
+     0.014754362398944874
+    ],
+    "delta_fp_per_image": [
+     -0.11913357400722022,
+     0.04332129963898917
+    ],
+    "op_lost_per_image": [
+     0.17328519855595667,
+     0.3104693140794224
+    ],
+    "op_gained_per_image": [
+     0.04693140794223827,
+     0.12274368231046931
+    ],
+    "net_op_tp_per_image": [
+     -0.23104693140794225,
+     -0.08664259927797834
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 20,
+    "lost": 9,
+    "retained": 141,
+    "fp_base": 142,
+    "fp_arm": 133,
+    "op_base": 831,
+    "op_arm": 788,
+    "op_lost": 66,
+    "op_gained": 23,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "scale:1.1",
+   "point": {
+    "recovered_fraction": 0.28,
+    "lost_match_rate": 0.04,
+    "retained_mean_delta_score": 0.03399104707770877,
+    "retained_mean_delta_iou": 0.009993647772879618,
+    "delta_fp_per_image": 0.1263537906137184,
+    "op_lost_per_image": 0.1444043321299639,
+    "op_gained_per_image": 0.17328519855595667,
+    "net_op_tp_per_image": 0.02888086642599278
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.2086255995203837,
+     0.35507415684681026
+    ],
+    "lost_match_rate": [
+     0.007514650597080945,
+     0.08333333333333333
+    ],
+    "retained_mean_delta_score": [
+     0.022007755381310213,
+     0.046265357506202795
+    ],
+    "retained_mean_delta_iou": [
+     -0.009030563098924249,
+     0.03004845386295123
+    ],
+    "delta_fp_per_image": [
+     0.032490974729241874,
+     0.21660649819494585
+    ],
+    "op_lost_per_image": [
+     0.10108303249097472,
+     0.19133574007220217
+    ],
+    "op_gained_per_image": [
+     0.11552346570397112,
+     0.23826714801444043
+    ],
+    "net_op_tp_per_image": [
+     -0.02888086642599278,
+     0.09025270758122744
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 42,
+    "lost": 6,
+    "retained": 144,
+    "fp_base": 142,
+    "fp_arm": 177,
+    "op_base": 831,
+    "op_arm": 839,
+    "op_lost": 40,
+    "op_gained": 48,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  {
+   "arm": "scale:1.2",
+   "point": {
+    "recovered_fraction": 0.36666666666666664,
+    "lost_match_rate": 0.05333333333333334,
+    "retained_mean_delta_score": 0.05957363755770133,
+    "retained_mean_delta_iou": 0.015661451826650404,
+    "delta_fp_per_image": 0.15162454873646208,
+    "op_lost_per_image": 0.15162454873646208,
+    "op_gained_per_image": 0.23465703971119134,
+    "net_op_tp_per_image": 0.08303249097472924
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.2878787878787879,
+     0.45004518072289135
+    ],
+    "lost_match_rate": [
+     0.020833333333333332,
+     0.09155223004694835
+    ],
+    "retained_mean_delta_score": [
+     0.04516535385355596,
+     0.0731344728741319
+    ],
+    "retained_mean_delta_iou": [
+     -0.004915080098940927,
+     0.03648145318643887
+    ],
+    "delta_fp_per_image": [
+     0.06498194945848375,
+     0.23465703971119134
+    ],
+    "op_lost_per_image": [
+     0.10469314079422383,
+     0.19855595667870035
+    ],
+    "op_gained_per_image": [
+     0.16606498194945848,
+     0.3140794223826715
+    ],
+    "net_op_tp_per_image": [
+     0.0036101083032490976,
+     0.16606498194945848
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 55,
+    "lost": 8,
+    "retained": 142,
+    "fp_base": 142,
+    "fp_arm": 184,
+    "op_base": 831,
+    "op_arm": 854,
+    "op_lost": 42,
+    "op_gained": 65,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  }
+ ],
+ "baseline_miss_census": {
+  "no_localized_candidate": 39,
+  "candidate_removed_in_postprocess": 63,
+  "claimed_by_other_annotation": 1
+ },
+ "baseline_operating_matches": 831
+}

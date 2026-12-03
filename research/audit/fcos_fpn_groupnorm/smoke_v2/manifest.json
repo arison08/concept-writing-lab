@@ -1,0 +1,20 @@
+{
+ "image_ids": [
+  284764,
+  99242,
+  455157,
+  96493,
+  504000
+ ],
+ "rule": "primary",
+ "device": "cuda",
+ "tolerance": 0.0002,
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "source_sha256": "90de8adba39429fded29bc5b51cdb95f7d87b42d2f319f90fa4bc7b73fcb9b79",
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_fpn_groupnorm.py": "2b6132b65dd8edffe4938e486fe96890f0bb549d5b60b26b9752b94aa006c90f"
+ }
+}

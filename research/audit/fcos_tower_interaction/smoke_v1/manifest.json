@@ -1,0 +1,111 @@
+{
+ "stage": "trace",
+ "label": "Development smoke; not interpreted",
+ "image_ids": [
+  504000,
+  82085,
+  342128,
+  5586,
+  507223
+ ],
+ "device": "cuda",
+ "arms": [
+  "c5",
+  "c5+c3",
+  "c5+c4",
+  "c5+c3+c4"
+ ],
+ "sign": [
+  1.0,
+  -1.0,
+  -1.0,
+  1.0
+ ],
+ "points": [
+  "input",
+  "pre1",
+  "post1",
+  "pre2",
+  "post2",
+  "pre3",
+  "post3",
+  "pre4",
+  "post4"
+ ],
+ "reach_cells": {
+  "input": 5,
+  "pre1": 4,
+  "post1": 4,
+  "pre2": 3,
+  "post2": 3,
+  "pre3": 2,
+  "post3": 2,
+  "pre4": 1,
+  "post4": 1
+ },
+ "patch_radius_cells": 5,
+ "groupnorm": "recipient moments frozen",
+ "tolerances": {
+  "zero64": 1e-09,
+  "recon": 0.002,
+  "identity64": 1e-09
+ },
+ "cudnn_allow_tf32": true,
+ "reserves": {
+  "tuning_slice": [
+   0,
+   500
+  ],
+  "sealed_slice": [
+   4000,
+   5000
+  ],
+  "scored_cohort_overlap": 0,
+  "scored_cohort_size": 300,
+  "fit_split_overlap": 0
+ },
+ "synthetic": {
+  "hand_equal_rms": true,
+  "hand_suppressed": true,
+  "hand_created": true,
+  "p3_zero64": true,
+  "p3_zero32_small": true,
+  "p3_arises_at_relu1": true,
+  "p3_logit_nonzero": true,
+  "p3_recon32": true,
+  "p3_recon64_identity": true,
+  "p3_f64_matches_f32": true,
+  "p3_class_identities": true,
+  "p3_class_sums": true,
+  "p3_matches_gn_logits": true,
+  "p4_all_exact_zero": true,
+  "p4_recon32": true,
+  "p4_recon64_identity": true,
+  "p4_f64_matches_f32": true,
+  "p4_class_identities": true,
+  "p4_class_sums": true,
+  "p4_matches_gn_logits": true
+ },
+ "route_source": {
+  "path": "research/audit/fcos_fpn_route_gap/v1",
+  "manifest_sha256": "faa52dafdbb297641e0cad27a657752b54b916f813951db9f8c6f0fc8e2bbc1d",
+  "score_sha256": "e383c9b2ee118177a2f943cdd2ab7f0361346e36538eb1826d055952e7972fb6",
+  "shards_sha256": "314e552a1f006359ff2fced38f97640ffc7ee109ad9d09d12c424df855e5bc50"
+ },
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+  "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+  "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+  "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+  "research/fcos_fpn_sources.py": "000dd40396f777fb5b8364279ef357ff2b7a4f44c2e3e49aa0216969c3ed364a",
+  "research/fcos_fpn_route_gap.py": "c7e2be5814184158169fb3bd7710b28a2e03ce43ba09cf04c741001b8647928a",
+  "research/fcos_tower_interaction.py": "ebe774a8db931ed34e36176fe01ba54d96e256e965b266514f9673fb35b9dbe1"
+ },
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "torch": "2.5.1+cu121",
+ "torchvision": "0.20.1+cu121"
+}

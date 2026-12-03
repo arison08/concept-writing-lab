@@ -1,0 +1,57 @@
+{
+ "image_ids": [
+  504000,
+  82085,
+  342128,
+  398028
+ ],
+ "device": "cuda",
+ "scale": 1.2,
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "rendering": {
+  "dilate_px": 3,
+  "dilate_shape": "square",
+  "feather_sigma": 1.0,
+  "feather_radius": 3,
+  "fill": "push_pull_bilinear",
+  "resampling": "zoom.warp bilinear, align_corners=False, border padding; round trips restore unsupported pixels"
+ },
+ "exclusions": {
+  "order": [
+   "missing_mask",
+   "crop",
+   "crowd",
+   "overlap"
+  ],
+  "overlap_frac": 0.1,
+  "overlap_px": 10,
+  "low_fill": 0.75
+ },
+ "reading": {
+  "r2_bar": 0.8,
+  "discrepancy_ratio": 0.5,
+  "discrepancy_flips": 0.2,
+  "bootstrap": 5000,
+  "seed": 17
+ },
+ "synthetic": {
+  "tolerance_synthetic": 1e-12,
+  "tolerance_composite": 1e-06,
+  "tolerance_box_px": 2.0,
+  "passed": true
+ },
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_person_context.py": "0ab3256599d93ef983f30da3a9eba7cf4da1d6ff701835fa8ec77aa1598abeff",
+  "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+  "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+  "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85"
+ },
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "source_sha256": "90de8adba39429fded29bc5b51cdb95f7d87b42d2f319f90fa4bc7b73fcb9b79",
+ "prior_v1_score_sha256": "596242c7d4435b3bec9312c93624bc1bab49c796185915d1f529ef94504a572b"
+}

@@ -1,0 +1,245 @@
+{
+ "rows": [
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "full_fixed",
+   "changed": 2,
+   "n": 2,
+   "mean_case_remote_rms": 0.0,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "full_native",
+   "changed": 2,
+   "n": 2,
+   "mean_case_remote_rms": 0.01396071631544282,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "full_stats_only",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.01396071631544282,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "shuffle_fixed",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.0,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "shuffle_native",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.016202189941598832,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "mode": "shuffle_stats_only",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.016202189941598832,
+   "remote_cells": 22558,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "full_fixed",
+   "changed": 2,
+   "n": 2,
+   "mean_case_remote_rms": 0.0,
+   "remote_cells": 36626,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "full_native",
+   "changed": 2,
+   "n": 2,
+   "mean_case_remote_rms": 0.024076658744869448,
+   "remote_cells": 36626,
+   "remote_crossings": 3
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "full_stats_only",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.024076658744869448,
+   "remote_cells": 36626,
+   "remote_crossings": 3
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "shuffle_fixed",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.0,
+   "remote_cells": 36626,
+   "remote_crossings": 0
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "shuffle_native",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.01407742786868048,
+   "remote_cells": 36626,
+   "remote_crossings": 2
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "mode": "shuffle_stats_only",
+   "changed": 0,
+   "n": 2,
+   "mean_case_remote_rms": 0.01407742786868048,
+   "remote_cells": 36626,
+   "remote_crossings": 2
+  }
+ ],
+ "contrasts": [
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "contrast": [
+    "full_fixed",
+    "shuffle_fixed"
+   ],
+   "n": 2,
+   "rate_delta": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "contrast": [
+    "full_native",
+    "full_fixed"
+   ],
+   "n": 2,
+   "rate_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "contrast": [
+    "full_native",
+    "shuffle_native"
+   ],
+   "n": 2,
+   "rate_delta": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "orig",
+   "contrast": [
+    "full_stats_only",
+    "shuffle_stats_only"
+   ],
+   "n": 2,
+   "rate_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "contrast": [
+    "full_fixed",
+    "shuffle_fixed"
+   ],
+   "n": 2,
+   "rate_delta": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "contrast": [
+    "full_native",
+    "full_fixed"
+   ],
+   "n": 2,
+   "rate_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "contrast": [
+    "full_native",
+    "shuffle_native"
+   ],
+   "n": 2,
+   "rate_delta": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "group": "resize_only",
+   "side": "resize",
+   "contrast": [
+    "full_stats_only",
+    "shuffle_stats_only"
+   ],
+   "n": 2,
+   "rate_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "levels": 8,
+  "clean_fixed_max": 0.0,
+  "fixed_remote_max": 0.0,
+  "stats_only_remote_max": 0.0
+ },
+ "manifest_sha256": "633845cbc5554442929b348f2fbf5f99883e4c97bb4230a5a58587d6598ea63e"
+}

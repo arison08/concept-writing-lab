@@ -1,0 +1,765 @@
+{
+ "label": "Retrospective analysis of previously scored images",
+ "unit": "person-offset cases",
+ "cases": 22,
+ "by_group": {
+  "outside_p3p4": {
+   "cases": 5,
+   "coverage": "outside",
+   "rescued": {
+    "recipient": 0,
+    "orig_logit": 0,
+    "exp_logit": 0,
+    "exp_logit_ctr": 2,
+    "exp_logit_box": 1,
+    "exp_all": 5
+   },
+   "verdicts": {
+    "recipient": {
+     "operating_threshold": 5
+    },
+    "orig_logit": {
+     "operating_threshold": 5
+    },
+    "exp_logit": {
+     "operating_threshold": 5
+    },
+    "exp_logit_ctr": {
+     "success": 2,
+     "operating_threshold": 3
+    },
+    "exp_logit_box": {
+     "operating_threshold": 4,
+     "success": 1
+    },
+    "exp_all": {
+     "success": 5
+    }
+   }
+  },
+  "outside_p5plus": {
+   "cases": 5,
+   "coverage": "outside",
+   "rescued": {
+    "recipient": 0,
+    "orig_logit": 0,
+    "exp_logit": 1,
+    "exp_logit_ctr": 2,
+    "exp_logit_box": 4,
+    "exp_all": 5
+   },
+   "verdicts": {
+    "recipient": {
+     "operating_threshold": 2,
+     "assignment": 3
+    },
+    "orig_logit": {
+     "operating_threshold": 2,
+     "assignment": 3
+    },
+    "exp_logit": {
+     "operating_threshold": 1,
+     "success": 1,
+     "assignment": 3
+    },
+    "exp_logit_ctr": {
+     "success": 2,
+     "assignment": 3
+    },
+    "exp_logit_box": {
+     "operating_threshold": 1,
+     "success": 4
+    },
+    "exp_all": {
+     "success": 5
+    }
+   }
+  },
+  "inside_all_below": {
+   "cases": 12,
+   "coverage": "inside",
+   "rescued": {
+    "recipient": 0,
+    "orig_logit": 0,
+    "exp_logit": 0,
+    "exp_logit_ctr": 10,
+    "exp_logit_box": 1,
+    "exp_all": 7
+   },
+   "verdicts": {
+    "recipient": {
+     "operating_threshold": 12
+    },
+    "orig_logit": {
+     "operating_threshold": 12
+    },
+    "exp_logit": {
+     "operating_threshold": 12
+    },
+    "exp_logit_ctr": {
+     "success": 10,
+     "operating_threshold": 2
+    },
+    "exp_logit_box": {
+     "operating_threshold": 7,
+     "localization": 4,
+     "success": 1
+    },
+    "exp_all": {
+     "success": 7,
+     "localization": 4,
+     "operating_threshold": 1
+    }
+   }
+  }
+ },
+ "by_arm": {
+  "recipient": {
+   "rescued": 0,
+   "verdicts": {
+    "operating_threshold": 19,
+    "assignment": 3
+   },
+   "best_localized_stage": {
+    "final": 21,
+    "nms_suppressed": 1
+   }
+  },
+  "orig_logit": {
+   "rescued": 0,
+   "verdicts": {
+    "operating_threshold": 19,
+    "assignment": 3
+   },
+   "best_localized_stage": {
+    "final": 19,
+    "nms_suppressed": 3
+   }
+  },
+  "exp_logit": {
+   "rescued": 1,
+   "verdicts": {
+    "operating_threshold": 18,
+    "success": 1,
+    "assignment": 3
+   },
+   "best_localized_stage": {
+    "final": 20,
+    "nms_suppressed": 2
+   }
+  },
+  "exp_logit_ctr": {
+   "rescued": 14,
+   "verdicts": {
+    "success": 14,
+    "operating_threshold": 5,
+    "assignment": 3
+   },
+   "best_localized_stage": {
+    "final": 20,
+    "nms_suppressed": 2
+   }
+  },
+  "exp_logit_box": {
+   "rescued": 6,
+   "verdicts": {
+    "operating_threshold": 12,
+    "success": 6,
+    "localization": 4
+   },
+   "best_localized_stage": {
+    "final": 18,
+    "None": 4
+   }
+  },
+  "exp_all": {
+   "rescued": 17,
+   "verdicts": {
+    "success": 17,
+    "localization": 4,
+    "operating_threshold": 1
+   },
+   "best_localized_stage": {
+    "final": 18,
+    "None": 4
+   }
+  }
+ },
+ "cases_table": [
+  {
+   "case": "136715/2031586/+0,+0",
+   "group": "outside_p3p4",
+   "winner": "P3",
+   "expanded_cells": 82,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "winner",
+    "exp_logit_ctr": "winner",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.515614926815033,
+   "donor_winner_iou_recipient_frame": 0.6022945188587524
+  },
+  {
+   "case": "257566/1689328/+0,+0",
+   "group": "outside_p3p4",
+   "winner": "P3",
+   "expanded_cells": 21,
+   "needs": "joint",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "operating_threshold",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.504562258720398,
+   "donor_winner_iou_recipient_frame": 0.5428977603053827
+  },
+  {
+   "case": "434247/228947/-8,+0",
+   "group": "outside_p3p4",
+   "winner": "P3",
+   "expanded_cells": 23,
+   "needs": "logit_box",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "operating_threshold",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": null,
+    "orig_logit": null,
+    "exp_logit": null,
+    "exp_logit_ctr": null,
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.5586170554161072,
+   "donor_winner_iou_recipient_frame": 0.6609174401671061
+  },
+  {
+   "case": "434247/228947/+0,+0",
+   "group": "outside_p3p4",
+   "winner": "P3",
+   "expanded_cells": 23,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "original",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.5186607837677002,
+   "donor_winner_iou_recipient_frame": 0.6825450760319192
+  },
+  {
+   "case": "434247/228947/+8,+0",
+   "group": "outside_p3p4",
+   "winner": "P3",
+   "expanded_cells": 23,
+   "needs": "joint",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "operating_threshold",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.5489524602890015,
+   "donor_winner_iou_recipient_frame": 0.5825968298733448
+  },
+  {
+   "case": "193162/1236401/+0,+0",
+   "group": "outside_p5plus",
+   "winner": "P5",
+   "expanded_cells": 75,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "winner",
+    "exp_logit_box": "original",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.5465580224990845,
+   "donor_winner_iou_recipient_frame": 0.69408726631551
+  },
+  {
+   "case": "193162/1236401/+8,+0",
+   "group": "outside_p5plus",
+   "winner": "P5",
+   "expanded_cells": 75,
+   "needs": "logit_only",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "success",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "winner",
+    "exp_logit_ctr": "winner",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.5766074657440186,
+   "donor_winner_iou_recipient_frame": 0.7130637939320994
+  },
+  {
+   "case": "259640/1305639/-8,+0",
+   "group": "outside_p5plus",
+   "winner": "P5",
+   "expanded_cells": 67,
+   "needs": "logit_box",
+   "recipient": "assignment",
+   "orig_logit": "assignment",
+   "exp_logit": "assignment",
+   "exp_logit_ctr": "assignment",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.7642744779586792,
+   "donor_winner_iou_recipient_frame": 0.5739435430718982
+  },
+  {
+   "case": "259640/1305639/+0,+0",
+   "group": "outside_p5plus",
+   "winner": "P5",
+   "expanded_cells": 67,
+   "needs": "logit_box",
+   "recipient": "assignment",
+   "orig_logit": "assignment",
+   "exp_logit": "assignment",
+   "exp_logit_ctr": "assignment",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "neighborhood",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.6879913806915283,
+   "donor_winner_iou_recipient_frame": 0.6425536912548088
+  },
+  {
+   "case": "259640/1305639/+8,+0",
+   "group": "outside_p5plus",
+   "winner": "P5",
+   "expanded_cells": 67,
+   "needs": "logit_box",
+   "recipient": "assignment",
+   "orig_logit": "assignment",
+   "exp_logit": "assignment",
+   "exp_logit_ctr": "assignment",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "winner",
+    "exp_all": "winner"
+   },
+   "donor_winner_score": 0.7162089347839355,
+   "donor_winner_iou_recipient_frame": 0.5544077945967879
+  },
+  {
+   "case": "57597/1332328/-8,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 40,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.504248321056366,
+   "donor_winner_iou_recipient_frame": 0.7268546552578878
+  },
+  {
+   "case": "57597/1332328/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 40,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "winner+original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5053690671920776,
+   "donor_winner_iou_recipient_frame": 0.6597259385168527
+  },
+  {
+   "case": "119641/553211/-8,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 33,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5235732197761536,
+   "donor_winner_iou_recipient_frame": 0.7234988037823286
+  },
+  {
+   "case": "119641/553211/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 33,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "winner+original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5481681227684021,
+   "donor_winner_iou_recipient_frame": 0.8266242380287993
+  },
+  {
+   "case": "132375/263934/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 42,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5101326107978821,
+   "donor_winner_iou_recipient_frame": 0.5635220616085811
+  },
+  {
+   "case": "138639/1250467/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 35,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": "original",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5158032178878784,
+   "donor_winner_iou_recipient_frame": 0.6745229405755536
+  },
+  {
+   "case": "345027/2006186/-8,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 20,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "localization",
+   "exp_all": "localization",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": null,
+    "exp_all": null
+   },
+   "donor_winner_score": 0.5229173898696899,
+   "donor_winner_iou_recipient_frame": 0.4341821243134367
+  },
+  {
+   "case": "432898/1758095/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 20,
+   "needs": "logit_box",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "operating_threshold",
+   "exp_logit_box": "success",
+   "exp_all": "success",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": "original",
+    "exp_logit": "original",
+    "exp_logit_ctr": "original",
+    "exp_logit_box": "neighborhood",
+    "exp_all": "winner+original"
+   },
+   "donor_winner_score": 0.5756611824035645,
+   "donor_winner_iou_recipient_frame": 0.7222724199253797
+  },
+  {
+   "case": "445602/2021646/-8,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 24,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "localization",
+   "exp_all": "localization",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": null,
+    "exp_all": null
+   },
+   "donor_winner_score": 0.5544378161430359,
+   "donor_winner_iou_recipient_frame": 0.3862344643832172
+  },
+  {
+   "case": "445602/2021646/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 24,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "localization",
+   "exp_all": "localization",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": null,
+    "exp_all": null
+   },
+   "donor_winner_score": 0.5481254458427429,
+   "donor_winner_iou_recipient_frame": 0.3945580644108741
+  },
+  {
+   "case": "445602/2021646/+8,+0",
+   "group": "inside_all_below",
+   "winner": "P3",
+   "expanded_cells": 24,
+   "needs": "logit_ctr",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "success",
+   "exp_logit_box": "localization",
+   "exp_all": "localization",
+   "winner_provenance": {
+    "recipient": "winner+original",
+    "orig_logit": "winner+original",
+    "exp_logit": "winner+original",
+    "exp_logit_ctr": "winner+original",
+    "exp_logit_box": null,
+    "exp_all": null
+   },
+   "donor_winner_score": 0.5017609596252441,
+   "donor_winner_iou_recipient_frame": 0.4141595407853387
+  },
+  {
+   "case": "554002/2031960/+0,+0",
+   "group": "inside_all_below",
+   "winner": "P4",
+   "expanded_cells": 99,
+   "needs": "not_rescued",
+   "recipient": "operating_threshold",
+   "orig_logit": "operating_threshold",
+   "exp_logit": "operating_threshold",
+   "exp_logit_ctr": "operating_threshold",
+   "exp_logit_box": "operating_threshold",
+   "exp_all": "operating_threshold",
+   "winner_provenance": {
+    "recipient": "original",
+    "orig_logit": null,
+    "exp_logit": "outside_support",
+    "exp_logit_ctr": null,
+    "exp_logit_box": "outside_support",
+    "exp_all": "outside_support"
+   },
+   "donor_winner_score": 0.5535208582878113,
+   "donor_winner_iou_recipient_frame": 0.36603252517140733
+  }
+ ],
+ "joint_required": [
+  "257566/1689328/+0,+0",
+  "434247/228947/+8,+0"
+ ],
+ "beyond_logits": [
+  "136715/2031586/+0,+0",
+  "257566/1689328/+0,+0",
+  "434247/228947/-8,+0",
+  "434247/228947/+0,+0",
+  "434247/228947/+8,+0",
+  "193162/1236401/+0,+0",
+  "259640/1305639/-8,+0",
+  "259640/1305639/+0,+0",
+  "259640/1305639/+8,+0",
+  "57597/1332328/-8,+0",
+  "57597/1332328/+0,+0",
+  "119641/553211/-8,+0",
+  "119641/553211/+0,+0",
+  "132375/263934/+0,+0",
+  "138639/1250467/+0,+0",
+  "345027/2006186/-8,+0",
+  "432898/1758095/+0,+0",
+  "445602/2021646/-8,+0",
+  "445602/2021646/+0,+0",
+  "445602/2021646/+8,+0"
+ ],
+ "checks": {
+  "native_outcomes_equal": 44,
+  "native_replays_exact": 44,
+  "orig_logit_outcome_equal": 22,
+  "replay_invariants": 132,
+  "route_logits_equal": 378,
+  "saved_cells_equal": 494,
+  "self_transplant_exact": 22
+ },
+ "geometry": {
+  "boxes": 957,
+  "clipped": 0,
+  "decode_max_px": 0,
+  "invalid_clipped": 0,
+  "invalid_preclip": 0
+ },
+ "nonperson_side_effects": {
+  "recipient": 0,
+  "orig_logit": 0,
+  "exp_logit": 0,
+  "exp_logit_ctr": 26357,
+  "exp_logit_box": 22421,
+  "exp_all": 26357
+ },
+ "needs": {
+  "outside_p3p4": {
+   "logit_ctr": 2,
+   "joint": 2,
+   "logit_box": 1
+  },
+  "outside_p5plus": {
+   "logit_ctr": 1,
+   "logit_only": 1,
+   "logit_box": 3
+  },
+  "inside_all_below": {
+   "logit_ctr": 10,
+   "logit_box": 1,
+   "not_rescued": 1
+  }
+ },
+ "manifest_sha256": "c199d8d780ee85b91e188cb684f66c96139eeca13bfc688957f69c49d58bdb2a",
+ "shards_sha256": "26da33f6f3d957257149b21b2e18e9736c16d34ce16eb6363d5e518823a5d9c6"
+}

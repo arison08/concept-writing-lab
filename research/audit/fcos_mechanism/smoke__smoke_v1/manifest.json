@@ -1,0 +1,279 @@
+{
+ "stage": "smoke",
+ "tag": "smoke_v1",
+ "created": "2026-12-02T15:06:48+05:30",
+ "script": "research/fcos_mechanism.py",
+ "code_sha256": {
+  "research/fcos_mechanism.py": "cbbd951210dbdd9cfeae57e41427de6f9042ec44fd9208665f0d48ad99f144a3",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_threshold_match.py": "dfa1809306bb0c4cee8b7e31aeaefab64c930103cdd8ac424b2e5237136bbb52"
+ },
+ "settings": {
+  "model": "torchvision fcos_resnet50_fpn",
+  "weights": "FCOS_ResNet50_FPN_Weights.COCO_V1",
+  "weights_url": "https://download.pytorch.org/models/fcos_resnet50_fpn_coco-99b0c9b7.pth",
+  "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "device": "cpu",
+  "cuda_device": null,
+  "score_floor": 0.05,
+  "nms_thresh": 0.6,
+  "topk_candidates": 1000,
+  "detections_per_img": 100,
+  "transform": {
+   "min_size": 800,
+   "max_size": 1333,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "size_divisible": 32
+  },
+  "person_label": 1,
+  "match_iou": 0.5,
+  "arm_definitions": {
+   "brightness": "torchvision adjust_brightness on the [0,1] RGB image: clamp(v * x, 0, 1)",
+   "contrast": "torchvision adjust_contrast: clamp(v * x + (1 - v) * mean(grayscale(x)), 0, 1)",
+   "scale": "transform resize target multiplied by v (min side 800 v, max side 1333 v); boxes mapped back by the model's postprocess"
+  },
+  "sizes": {
+   "orig": 1.0,
+   "resize": 1.2
+  },
+  "band": [
+   0.3,
+   0.5
+  ],
+  "operating_threshold": 0.5,
+  "original_size_threshold": 0.4829474538564682,
+  "select": "research/audit/fcos_threshold_match/select__v1.json",
+  "select_sha256": "8678183696720ffff787cbd7c798be1aabf5d75b312a49e42f21297ac907639b",
+  "correspondence": {
+   "primary": {
+    "rule": "center",
+    "margin": 0.1,
+    "min_pair_box_iou": 0.3,
+    "max_center_distance": 0.75,
+    "text": "Anchor on the resized winner (the 1.20x detection matched to the person; if none, the highest-score 1.20x person candidate with IoU >= 0.5 to the person; if none, the original winner with the roles reversed). Its counterpart at the other size is the cell at the SAME pyramid level whose anchor center, mapped to original-image coordinates, is nearest to the anchor's center (distances in counterpart-grid cells). ambiguous: the second-nearest cell is closer than 0.10 cell beyond the nearest; no_comparable_location: nearest center farther than 0.75 cell; no_comparable_box: the counterpart's decoded box has IoU < 0.30 with the anchor's box (the location predicts a different box: a newly viable candidate). Precedence: location, ambiguity, box. Annotations choose the anchor only; the counterpart search ignores them."
+   },
+   "sensitivity": {
+    "rule": "box",
+    "neighborhood": 1,
+    "min_pair_box_iou": 0.5,
+    "tie": 0.01,
+    "text": "Same anchor. Counterpart: among the 3x3 same-level cells around the nearest-center cell, the one whose decoded box (original coordinates) has the highest IoU with the anchor's box; ties by distance then row then column. no_comparable_box if that IoU < 0.50; ambiguous if a different cell is within 0.01 IoU. Prespecified before any trace was run."
+   }
+  },
+  "interventions": [
+   "noop",
+   "cls",
+   "ctr",
+   "box",
+   "cls+ctr",
+   "cls+box",
+   "ctr+box",
+   "cls+ctr+box",
+   "full",
+   "oracle_remove_suppressor",
+   "oracle_full_remove_suppressor"
+  ],
+  "nms_iou_tolerance": 0.001,
+  "roundtrip_tol_px": 0.001,
+  "swap_scope": {
+   "cls": "person logit at one location; only that (location, person) candidate changes",
+   "ctr": "centerness logit at one location; all 91 class candidates there change score",
+   "box": "pre-clip decoded box at one location, mapped donor input -> original -> recipient input; all class candidates there change box",
+   "full": "all 91 class logits + centerness + box at one location",
+   "oracle_remove_suppressor": "remove (class logit -inf) the NMS suppressor of the aligned candidate in the recipient's no-op replay",
+   "oracle_full_remove_suppressor": "full swap plus removal of the aligned candidate's suppressor in that replay"
+  }
+ },
+ "image_ids": [
+  156071,
+  479155,
+  98392
+ ],
+ "image_ids_sha256": "ccc313fabdd74ca43bc8438048302ef196646d7cf9376bb3655959d0d5fd5076",
+ "n_images": 3,
+ "saved_reference": "research/audit/fcos_aug/discovery__resize_grid_v1",
+ "shuffle_checks": {
+  "confirmation_slice_sha_matches": true,
+  "sealed_slice_sha_matches": true,
+  "n_val2017": 5000
+ },
+ "command": "research/fcos_mechanism.py smoke --tag smoke_v1 --device cpu",
+ "synthetic_tests": {
+  "score_factor_swaps": {
+   "noop_equals_native": true,
+   "cls_swap_score": 0.6480740308761597,
+   "expected_cls": 0.648074069840786,
+   "ctr_swap_score": 0.4898979663848877,
+   "expected_ctr": 0.4898979485566356,
+   "cls_swap_other_class_unchanged": true,
+   "ctr_swap_other_class_moves": true,
+   "other_class_touched_count": {
+    "cls": 0,
+    "ctr": 1
+   },
+   "score_only_boxes_unchanged": true
+  },
+  "box_transfer": {
+   "input_hw": [
+    [
+     194,
+     406
+    ],
+    [
+     232,
+     487
+    ]
+   ],
+   "final_box_err_px": 0.0,
+   "roundtrip_px": 0.0,
+   "score_unchanged": true,
+   "reverse_err_px": 0.0,
+   "clipped_roundtrip_px": 0.0,
+   "clipped_box_orig": [
+    0.0,
+    0.0,
+    30.0,
+    40.0
+   ],
+   "changed_box_in_recipient": true,
+   "stress_max_roundtrip_px": 6.103515625e-05,
+   "stress_nonzero_cases": 198
+  },
+  "correspondence": {
+   "exact": {
+    "status": "defensible",
+    "relation": "same_location",
+    "key": [
+     0,
+     260
+    ],
+    "distance": 0.0,
+    "margin": 1.0
+   },
+   "equidistant": {
+    "status": "ambiguous",
+    "key": [
+     0,
+     262
+    ],
+    "distance": 0.5,
+    "margin": 0.0
+   },
+   "cross_level": {
+    "status": "defensible",
+    "relation": "cross_level",
+    "key": [
+     1,
+     80
+    ],
+    "margin": 0.3333
+   },
+   "no_comparable_box": {
+    "status": "no_comparable_box",
+    "pair_box_iou": 0.0
+   },
+   "box_rule": {
+    "status": "defensible",
+    "key": [
+     0,
+     261
+    ],
+    "pair_box_iou": 0.9999998092651731
+   }
+  },
+  "suppression": {
+   "B_stage": "nms_suppressed",
+   "B_suppressor": {
+    "found": true,
+    "level": 0,
+    "loc": 355,
+    "class": 1,
+    "score": 0.800000011920929,
+    "iou": 0.6666666666666666,
+    "nms_rank": 0,
+    "reliable": true,
+    "score_tie": false,
+    "near_threshold_iou": false
+   },
+   "A_target": {
+    "matched": true,
+    "score": 0.800000011920929,
+    "key": [
+     0,
+     355
+    ],
+    "iou": 1.0,
+    "success": true
+   },
+   "B_target": {
+    "matched": false,
+    "score": null,
+    "iou": null,
+    "key": null,
+    "success": false
+   },
+   "after_swap_A_stage": "nms_suppressed",
+   "after_swap_A_suppressor_loc": 356,
+   "after_swap_targets": [
+    {
+     "matched": false,
+     "score": null,
+     "iou": null,
+     "key": null,
+     "success": false
+    },
+    {
+     "matched": true,
+     "score": 0.949999988079071,
+     "key": [
+      0,
+      356
+     ],
+     "iou": 1.0,
+     "success": true
+    }
+   ],
+   "oracle_remove_A_B_target": {
+    "matched": true,
+    "score": 0.44999998807907104,
+    "key": [
+     0,
+     356
+    ],
+    "iou": 1.0,
+    "success": false
+   }
+  },
+  "stages": {
+   "stages": [
+    "final",
+    "final",
+    "topk_removed",
+    "cap_removed"
+   ],
+   "native_equal": true
+  },
+  "pilot_matching_check": {
+   "pass": true,
+   "orders_tested": 6,
+   "annotation_iou": 0.42857142857142855,
+   "expected": {
+    "A": "d0",
+    "B": "d2"
+   }
+  },
+  "failures": [],
+  "pass": true
+ }
+}

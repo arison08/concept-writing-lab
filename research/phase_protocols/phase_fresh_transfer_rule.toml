@@ -1,0 +1,48 @@
+# Decision rule for the prospective fresh-image transfer of the six-channel replay and block 1 ReLU switching.
+# Runner: research/phase_fresh_transfer.py. Written 2026-12-02, before any fresh-image prediction or joint target was
+# computed. `freeze` pins this file's hash; `measure` and `score` refuse if it changes.
+#
+# Basis: exploratory results on the 46 reused boundary-validation images, 24/48 px overlapping pair, 9,200 arms,
+# 97.5% paired image bootstraps (research/audit/phase_runs/phase_combined_replay__v1/score.json and
+# research/audit/phase_runs/phase_switch_replay__v1/score.json).
+#   compact replay (stem [1,3,14,15] + block 1 [3,15]) recovered 0.947 [0.941, 0.952] of the full-stem gain over the
+#     both-additive baseline; per image min 0.906, median 0.947. No image fell below 0.80.
+#   switching-only [3,15] recovered 0.909 [0.894, 0.923] of the full pair's gain over the partial-stem baseline;
+#     per image min 0.837, median 0.919. Non-switching-only recovered 0.231 [0.167, 0.290]; per image max 0.428.
+#   non-switching minus switching MSE: 0.00167 [0.00133, 0.00209].
+#   Half-sample (23 of 46 images) 2.5th percentiles: compact 0.942, switching 0.898.
+#
+# Bars. The compact bar repeats the 0.80 lower-bound bar of the frozen early-channel rule. It stays more than 0.10
+# below every reused image, so it fails only if transfer loses about a sixth of the reused effect or more. The
+# switching bar of 0.75 is a clear majority ("most of the pair's gain"), more than 0.08 below every reused image, and
+# above the largest non-switching fraction seen on any reused image (0.428). The bars are fixed lower bounds rather
+# than equivalence to the reused point estimates, because the question is whether the mechanism transfers, and 46
+# new images bring different backgrounds under the same aperture.
+
+[rule]
+interval = 0.975                    # paired image bootstrap, 5,000 resamples, seed from the protocol's [score]
+min_full_gain_fraction = 0.10       # informative only if full stem restoration removes >= 10% of the both-additive
+                                    # MSE and its gain interval excludes zero
+compact_fraction_lower = 0.80       # H1
+switch_fraction_lower = 0.75        # H2
+switch_minus_nonswitch_lower = 0.0  # H3: lower bound of MSE(nonswitch) - MSE(switch) must exceed this
+invariant_tolerance = 1e-4          # full stem restoration vs the measured joint gate, every arm
+
+# Validity (run is invalid, no verdict, if any fails):
+#   V1. Full stem restoration matches the measured joint gate within invariant_tolerance on every arm.
+#   V2. All-true and all-false switching masks reproduce the full-pair and no-pair (partial stem only) conditions
+#       of the independent partial_gate path within invariant_tolerance in every cell.
+#   V3. Channel-by-channel native block 1 matches the module path within invariant_tolerance in every cell.
+#   V4. Sealed predictions are unchanged after the joint arms are measured.
+#   V5. All 46 frozen images, 4 cells and 50 arms per cell are present.
+# Informativeness (verdict "uninformative" if either fails):
+#   I1. Full stem gain over both-additive: lower bound > 0 and point >= min_full_gain_fraction of the additive MSE.
+#   I2. Full pair gain over the partial-stem baseline: lower bound > 0 (needed for the H2 denominator).
+# Hypotheses (each with its own 97.5% interval):
+#   H1. (MSE_additive - MSE_pair_full) / (MSE_additive - MSE_full_stem) has lower bound >= 0.80.
+#   H2. (MSE_stem_only - MSE_pair_switch) / (MSE_stem_only - MSE_pair_full) has lower bound >= 0.75.
+#   H3. MSE_pair_nonswitch - MSE_pair_switch has lower bound > 0.
+# Verdict: "transfers" if H1, H2 and H3 all pass; otherwise each failed hypothesis is named. H1 alone answers the
+# six-channel question; H2 and H3 together answer the switching question. Everything else in the report is
+# descriptive: raw MSEs, R², non-switching fraction, native block 1, the gap closed by the other 14 channels at
+# switching or non-switching positions, correction energy at switching positions, and the phase profile.

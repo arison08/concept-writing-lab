@@ -1,0 +1,81 @@
+{
+ "created": "2026-12-02T16:35:01+05:30",
+ "lock": "research/audit/ssdlite_aug/lock__retrospective_v1.json",
+ "registration": "research/audit/ssdlite_aug/registration__retrospective_v1.json",
+ "result": {
+  "arm": "scale:1.2",
+  "point": {
+   "recovered_fraction": 0.463768115942029,
+   "lost_match_rate": 0.08695652173913043,
+   "retained_mean_delta_score": 0.12401153028957428,
+   "retained_mean_delta_iou": -0.03518195812142599,
+   "delta_fp_per_image": 0.15,
+   "op_lost_per_image": 0.12666666666666668,
+   "op_gained_per_image": 0.22,
+   "net_op_tp_per_image": 0.09333333333333334
+  },
+  "ci": {
+   "recovered_fraction": [
+    0.3333333333333333,
+    0.581081081081081
+   ],
+   "lost_match_rate": [
+    0.02857142857142857,
+    0.1566265060240964
+   ],
+   "retained_mean_delta_score": [
+    0.05889510880755608,
+    0.1835292045194961
+   ],
+   "retained_mean_delta_iou": [
+    -0.067345931011438,
+    -0.004238333640416754
+   ],
+   "delta_fp_per_image": [
+    0.09333333333333334,
+    0.20666666666666667
+   ],
+   "op_lost_per_image": [
+    0.08666666666666667,
+    0.17
+   ],
+   "op_gained_per_image": [
+    0.15333333333333332,
+    0.29
+   ],
+   "net_op_tp_per_image": [
+    0.02666666666666667,
+    0.16666666666666666
+   ]
+  },
+  "counts": {
+   "cohort": 69,
+   "recovered": 32,
+   "lost": 6,
+   "retained": 63,
+   "fp_base": 31,
+   "fp_arm": 76,
+   "op_base": 452,
+   "op_arm": 480,
+   "op_lost": 38,
+   "op_gained": 66,
+   "below_band": 349,
+   "unmatched": 443,
+   "images_with_cohort": 52
+  },
+  "mean_clip_fraction": 0.0,
+  "images_hitting_detection_cap": 45
+ },
+ "criteria": {
+  "recovery_lower_bound_above_min": true,
+  "fp_upper_bound_within_budget": true,
+  "lost_upper_bound_within_budget": true
+ },
+ "verdict": "confirmed within budget",
+ "baseline_miss_census": {
+  "no_localized_candidate": 365,
+  "candidate_removed_in_postprocess": 71,
+  "claimed_by_other_annotation": 7
+ },
+ "decision_rule": "Evaluate SSDLite at 320 px (baseline) and 384 px on the registered images with score floor 0.05. Cohort: non-crowd person annotations whose 320 px greedy one-to-one match (IoU >= 0.5) scores in [0.3, 0.5). Primary endpoint: fraction of the entire cohort whose same-annotation 384 px match scores >= 0.5. Confirmed only if, with 95% paired image-bootstrap intervals (5000 resamples, seed 0): (1) the primary lower bound exceeds 0.2; (2) the upper bound of added false positives per image at >= 0.5 is at most 0.25; (3) the upper bound of 320 px confident matches lost per image is at most 0.2. Fewer than 40 cohort objects gives no verdict. Net confident true positives, lost-match rate and the miss census are reported, not tested."
+}

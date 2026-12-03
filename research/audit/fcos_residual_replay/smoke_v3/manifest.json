@@ -1,0 +1,124 @@
+{
+ "stage": "trace",
+ "label": "Retrospective analysis of previously scored images",
+ "unit": "person-offset cases",
+ "image_ids": [
+  119641,
+  136715,
+  193162
+ ],
+ "subset": true,
+ "case_counts": {
+  "recipient_rows": 111,
+  "recipient_miss": 90,
+  "still_miss_exact_logit": 69,
+  "native_120_success": 22,
+  "outside_p3p4": 5,
+  "outside_p5plus": 5,
+  "inside_all_below": 12,
+  "inside_other": 0
+ },
+ "cases": [
+  [
+   "119641/553211/+0,+0",
+   "inside_all_below"
+  ],
+  [
+   "119641/553211/-8,+0",
+   "inside_all_below"
+  ],
+  [
+   "136715/2031586/+0,+0",
+   "outside_p3p4"
+  ],
+  [
+   "193162/1236401/+0,+0",
+   "outside_p5plus"
+  ],
+  [
+   "193162/1236401/+8,+0",
+   "outside_p5plus"
+  ]
+ ],
+ "cases_sha256": "0bcfbf8f90470f6fc7754efc8788a6ac3d7e4b01ab14d627cf67e69730782d3f",
+ "arms": {
+  "recipient": {
+   "support": null,
+   "factors": []
+  },
+  "orig_logit": {
+   "support": "original",
+   "factors": [
+    "cls"
+   ]
+  },
+  "exp_logit": {
+   "support": "expanded",
+   "factors": [
+    "cls"
+   ]
+  },
+  "exp_logit_ctr": {
+   "support": "expanded",
+   "factors": [
+    "cls",
+    "ctr"
+   ]
+  },
+  "exp_logit_box": {
+   "support": "expanded",
+   "factors": [
+    "cls",
+    "box"
+   ]
+  },
+  "exp_all": {
+   "support": "expanded",
+   "factors": [
+    "cls",
+    "ctr",
+    "box"
+   ]
+  }
+ },
+ "support_rule": "Chebyshev radius-1 dilation on each level of original P3/P4 support \u222a donor native winner; grid cells with anchors inside the unpadded input",
+ "box_convention": "FCOS regression = (l, t, r, b) distances from the anchor center, normalized by anchor size (BoxLinearCoder, normalize_by_size=True); decoded pre-clip (x1, y1, x2, y2) in resized-input px; clipped to the input size, then rescaled to original-image px. Recipient and donor share the canvas, input size, padded grid and anchors, so a donor box is transplanted unchanged.",
+ "threshold": 0.5,
+ "match_iou": 0.5,
+ "floor": 0.05,
+ "device": "cuda",
+ "sources": {
+  "route_gap_trace": {
+   "path": "research/audit/fcos_fpn_route_gap_eval/trace__v1",
+   "manifest_sha256": "973eb254f40aa960a48b79c97e638d568eb8f9c28b54a2dbf368aaf021a55509",
+   "score_sha256": "ff280fd56f80c239edc788c10eff6238086d780813a78be3ba8691858b884f94",
+   "shards_sha256": "51b65aa331cbeb3d1d3f5ad9f6b4d106d6698a3d44bbcc230b931a4eb73030d4",
+   "lock_sha256": "329034f3d40ecfc0e13b7dcd12c729f942e2db8840a8571501d54b441fbb4b4b"
+  },
+  "native_sweep": {
+   "path": "research/audit/fcos_scale_shift_eval/evaluation__v1",
+   "manifest_sha256": "a79d149527c81972f046a1d877e88f1b78900565b8de263be3e9283c4f33f270",
+   "score_sha256": "ef83ec0ad6d0898777e71605b6132d0a03abe30e455d6a514a2780550a562360",
+   "shards_sha256": "9904a770cb81c0f59259443d5bd7a6386b47bf942b94d1c66f7dde44bdce98d2",
+   "lock_sha256": "e00f9e978537f591bae0274f97dad192c8af9a757c23ca4fe875d704c703a36b"
+  }
+ },
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+  "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+  "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+  "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+  "research/fcos_fpn_sources.py": "000dd40396f777fb5b8364279ef357ff2b7a4f44c2e3e49aa0216969c3ed364a",
+  "research/fcos_fpn_route_gap.py": "c7e2be5814184158169fb3bd7710b28a2e03ce43ba09cf04c741001b8647928a",
+  "research/fcos_scale_shift_eval.py": "218994d651158dcb59cdcb1fdcec36abe4edcf03626dd10a16534bfc7f5b810f",
+  "research/fcos_fpn_route_gap_eval.py": "94e7adcb38e0d5439046d09be84ff6160d1c3232a7adb913df15fb0aa67861fb",
+  "research/fcos_residual_replay.py": "455829e95723b62871ba15fe1bf60c4d1bba1226cb286429ab9f05e4bc0898de"
+ },
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+ "torch": "2.5.1+cu121",
+ "torchvision": "0.20.1+cu121"
+}

@@ -999,3 +999,569 @@ spatial layouts on the reused boundary-validation images.
 
 The CUDA measurement resumes by image with the same tag. Its score is
 `research/audit/phase_runs/phase_frequency_boundary__v1/score.json`.
+
+### Fresh-image transfer of the six-channel replay and block 1 switching
+
+`research/phase_fresh_transfer.py` asks whether stem [1, 3, 14, 15] plus block 1 [3, 15] recover most of the 24/48 px phase-MSE gain on unused val2017 images, and whether block 1 switching positions still carry most of the pair's gain. It imports the stimulus, replay, mask and scoring code of `phase_early_channels.py`, `phase_combined_replay.py` and `phase_switch_replay.py` unchanged. It also imports the exposure scanner of `input72_newimage_test.py`. The decision rule is [phase_fresh_transfer_rule.toml](../research/phase_protocols/phase_fresh_transfer_rule.toml), written before any fresh prediction.
+
+- **Images:** `audit` takes the first 46 IDs of `[500:1500]` in the project's shuffle order that pass the checks below. That slice is the original held-out detector test, with AP-only exposure.
+  - It rejects the 100 `input72_newimage` and 100 `pixel_width_group` IDs, both far-background halves, and every phase-run manifest ID.
+  - It also rejects any ID found in a scanned text, gzip, top-level or `.npz` ID array record.
+  - `[4000:5000]` stays sealed. `[1500:2500]` and `[2900:3000]` lie outside the candidate positions.
+  - The [audit](../research/audit/phase_runs/phase_fresh_transfer__audit__v1.md) chose positions 706–755. It rejected 200 earlier new-image draws and 10 IDs with other record hits. Box-edit and small-object held-out scoring on this slice is still pending; this test fits and chooses nothing on these images.
+- **Design:** the stimulus, phase grid, cells and contrasts are copied from the `phase_early_channels__validation__new_v1` manifest. The mask rule is unchanged from `phase_switch_replay.py`.
+  - Each cell's predictions are sealed before its joint arms are rendered.
+  - Conditions: both sites additive, partial stem only, switching-only pair, non-switching-only pair, full pair, native block 1 and full stem. The pair with the other 14 channels at switching or non-switching positions is descriptive.
+- **Rule:** 97.5% paired image bootstraps. The verdict is "transfers" only if all three hold:
+  - H1: the compact fraction of the full-stem gain has a lower bound ≥ 0.80;
+  - H2: the switching-only fraction of the pair gain has a lower bound ≥ 0.75;
+  - H3: MSE(non-switching) − MSE(switching) has a lower bound > 0.
+  - Validity requires full stem within 1e−4 of the joint gate on every arm. All-true and all-false masks must match the independent `partial_gate` path, and decomposed native block 1 must match the module path.
+- **Smoke:** `smoke_v1`, on far-background discovery image 2431 (4 cells, 200 arms), passed.
+  - Full stem matched the joint gate within 4.5e−6, and every mask and decomposition check was 0.
+  - The target and the both-additive and native predictions were bit-identical to the earlier `phase_early_channels` smoke on that image.
+  - Resume skipped the completed image. It ran in about 1.4 s per cell on the RTX 3050.
+- **Freeze:** pins the image list, the audit, the smoke, model checkpoint and code hashes, the design and the rule text. It rescans all records for the chosen IDs and refuses on any new hit. `measure` and `score` refuse if any of these changed. Editing the runner requires a new smoke before freezing.
+
+```fish
+.venv/bin/python research/phase_fresh_transfer.py smoke --tag smoke_v1
+.venv/bin/python research/phase_fresh_transfer.py audit --tag v1
+.venv/bin/python research/phase_fresh_transfer.py freeze --audit research/audit/phase_runs/phase_fresh_transfer__audit__v1.json --smoke research/audit/phase_runs/phase_fresh_transfer__smoke_v1 --tag v1
+systemd-inhibit --what=sleep:idle --why="fresh-image phase transfer" .venv/bin/python research/phase_fresh_transfer.py measure --frozen research/audit/phase_runs/phase_fresh_transfer__frozen__v1.json
+.venv/bin/python research/phase_fresh_transfer.py score --frozen research/audit/phase_runs/phase_fresh_transfer__frozen__v1.json
+```
+
+The smoke and audit for `v1` are complete. Rerunning `measure` resumes by image. Outputs are under `research/audit/phase_runs/`: `phase_fresh_transfer__frozen__v1.json`, then `phase_fresh_transfer__measure__v1/` with `shards/`, sealed `predictions/`, `score.json`, `report.md` and `phase_profile.csv`.
+
+### MOT17 phase-transfer replay
+
+The MOT17 runner reads JPEGs directly from `~/data/mot17/MOT17.zip`. It
+uses one copy of each sequence (FRCNN archive paths). The sequence
+previously used for tracking is the smoke sequence. The frozen cohort samples four
+frames at fixed eighths of each of the other 13 sequences. The exposure scan
+covers named sequence references in the repository's tracking, research and
+notes directories. Frame order and archive member checksums are recorded.
+The existing overlapping 24/48 px stimulus and transfer bars are reused.
+Phase MSE is computed within frame and averaged within sequence. Inference
+resamples whole sequences and reports per-sequence MSE.
+
+```fish
+.venv/bin/python research/phase_mot_transfer.py smoke --device cpu --tag mot_smoke_v1
+.venv/bin/python research/phase_mot_transfer.py freeze --tag mot_v1
+systemd-inhibit --what=sleep:idle --why="MOT17 phase transfer" .venv/bin/python research/phase_mot_transfer.py measure --tag mot_v1
+.venv/bin/python research/phase_mot_transfer.py score --tag mot_v1
+```
+
+The measurement resumes by frame under the same tag. The result is
+`research/audit/phase_runs/phase_mot_transfer__mot_v1/score.json`.
+
+## Frozen FCOS augmentation pilot
+
+`research/fcos_aug_pilot.py` asks whether one mild full-image brightness, contrast or scale change lifts low-confidence person detections of pretrained Torchvision FCOS (`FCOS_ResNet50_FPN_Weights.COCO_V1`) over the operating threshold. Outputs go under `research/audit/fcos_aug/`.
+
+- **Arms:** baseline plus one change at a time on the whole image. Brightness and contrast use torchvision's `adjust_brightness` and `adjust_contrast` on the [0, 1] image. Scale multiplies the model transform's 800/1333 px resize target. The model's own postprocess maps boxes back to original coordinates. No ground-truth crops. The default discovery grid is 0.8, 0.9, 1.1 and 1.2 for each kind.
+- **Cohort and matching:** a non-crowd person annotation whose original-image detection matches it one-to-one (greedy by score, IoU ≥ 0.5) with a score in [band_lo, threshold). Every arm uses the same diagnostic floor (`score_thresh`, default 0.05) and the same matcher over the full image. Each arm follows the cohort by annotation ID. Unmatched detections covering a crowd region are ignored, as in COCO.
+- **Saved per arm:** person detections, match score and IoU for each annotation, clip fraction, and the best pre-filter person candidate at IoU ≥ 0.5. Pre-filter means every location, before the floor, top-k and NMS. Baseline misses are labelled `no_localized_candidate`, `candidate_removed_in_postprocess` or `claimed_by_other_annotation` for the later miss audit.
+- **Readouts:** recovered fraction of the entire baseline cohort (primary), lost-match rate, score change for retained matches, change in false positives per image, lost and gained operating-threshold matches per image, and net operating true positives per image. Intervals are paired image bootstraps. Net true positives is the guard against regression to the mean: noise moves scores both ways.
+- **Checks before each run:** the explicit forward reproduces `model()`, and baseline repeats exactly. Identity arms (brightness 1.0, contrast 1.0, scale 1.0) reproduce baseline boxes and scores. For scale, the input size, ground-truth round trip and detection round trip agree within 1e−3 px. Every postprocessed detection is a pre-filter candidate. A synthetic two-nearby-people matching case and a real overlapping-people image give order-independent annotation assignments.
+- **Images:** smoke and discovery use eligible `[0:500]` tuning images (a non-crowd person and a local file; `--ids` is checked against the slice). `register` takes the first `--n` (default 300) eligible IDs of `[500:1500]` in shuffle order. It applies the phase-fresh-transfer exposure scan and explicit exclusions, and reads annotations only. A trial run reached position 1338 and rejected 148 IDs. Coincidental integer hits inside this study's own tuning shards and lock files are dropped only after a structural check. `[4000:5000]` and the other reserves are not read.
+- **Lock and evaluate:** `lock` records, from a complete discovery run, the arm, band, threshold, primary endpoint, minimum recovery, false-positive and lost-match budgets, minimum cohort, bootstrap settings and the hashes of the script, weights, discovery manifest and discovery shards. `evaluate` refuses if any of these changed, if the registration overlaps discovery, or if a rescan finds new record hits for the registered IDs. It then measures baseline and the locked arm, resumes by image, and scores once.
+
+Verified on a trial run. The CPU smoke takes about 6 s per image. Discovery on the RTX 3050 takes about 1.5 s per image for 13 arms, roughly 7 minutes for the 277 eligible tuning images. Registration takes about 2.5 minutes.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/fcos_aug_pilot.py smoke --device cpu --tag smoke_v1
+.venv/bin/python research/fcos_aug_pilot.py register --tag v1
+.venv/bin/python research/fcos_aug_pilot.py discover --tag v1
+```
+
+`summarize --run research/audit/fcos_aug/discovery__v1 --band-lo B --threshold T` re-scores discovery at another band or threshold. After choosing from discovery, run `lock --tag v1 --discovery research/audit/fcos_aug/discovery__v1` with `--arm`, `--band-lo`, `--threshold`, `--min-recovery`, `--fp-budget`, `--lost-budget` and `--note`. Then run `evaluate --tag v1 --lock research/audit/fcos_aug/lock__v1.json --registration research/audit/fcos_aug/registration__v1.json`. Any edit to the script after the lock blocks evaluation.
+
+### Detector follow-ups after FCOS confirmation
+
+**FCOS scale tuning.** Compare nearby resize settings on the original tuning slice. The 300 confirmation images served the locked 1.2× test. Use separate registered images for confirming any newly selected setting.
+
+```fish
+.venv/bin/python research/fcos_aug_pilot.py discover --tag resize_grid_v1 --device cuda --arms scale:1.1 scale:1.15 scale:1.2 scale:1.25 scale:1.3
+```
+
+**SSDLite comparison.** The runner uses the same 277 tuning images and person-matching and scoring rules as FCOS discovery. Each model defines its cohort from its own baseline scores. SSDLite runs its original fixed 320 px transform and a fixed 384 px transform, with each feature grid generating its own default boxes. This compares each detector's response to its own 20% resize change. COCO reserves remain available for their registered uses. Output includes per-image rows, cohort rows, miss rows and a summary under `research/audit/ssdlite_aug/`.
+
+```fish
+.venv/bin/python research/ssdlite_aug_comparison.py --tag smoke_v1 --device cpu --limit 8
+.venv/bin/python research/ssdlite_aug_comparison.py --tag tuning_v1 --device cuda
+```
+
+**FCOS weight tuning.** For the training comparison, start both arms from the same pretrained checkpoint. Use the same train2017 examples, optimization settings, update count and paired seeds. Keep inference at the baseline resize on original evaluation images. Compare net correct detections, false positives and losses at the same operating threshold. Choose training settings on development data before registering a separate evaluation cohort.
+
+### Detector tests after the resize grid
+
+These runners were built and smoke-tested on 2026-12-02. Their real runs are pending. `research/fcos_aug_pilot.py` is unchanged (SHA-256 `46a181e7…`, as pinned in `lock__v1.json`). The new runners import its matcher, crowd rule, scoring and miss census.
+
+**FCOS 1.20× resize versus a matched-false-positive threshold** (`research/fcos_threshold_match.py`, outputs `research/audit/fcos_threshold_match/`). Records-only: it reads the saved baseline and `scale:1.2` predictions in `fcos_aug/discovery__resize_grid_v1` (tuning) and `fcos_aug/evaluation__v1` (evaluation).
+
+- **Validation before any sweep:** the pilot's matcher and crowd rule are re-run on the saved detections. They must reproduce the saved per-detection status, the annotation assignments and the reported 0.50 TP and FP counts. Thresholding the saved matches must equal re-matching only the kept detections at 0.05–0.95 in steps of 0.05. The tuning check passes exactly: baseline 831 TP and 142 FP, 1.2× 854 TP and 184 FP. The resize-grid baseline is identical to the `discovery__v1` baseline on all 277 images.
+- **Supported thresholds:** saved detections exist only above the 0.05 floor, and the sweep stops at 0.50. Every saved image hit the 100-detection cap. Thresholds therefore apply to the saved capped output, the postprocessing of the confirmed test. A rerun with that `score_thresh` is provably identical only for images with a saved person detection at or below the threshold. The selection and score files list the images where this cannot be shown. Per-level top-k boundaries are not recorded.
+- **Selection (`select`, tuning only):** the candidates are every distinct saved baseline person score in (0.05, 0.50], plus 0.50. Each candidate keeps detections with score ≥ candidate. The rule picks the most true positives with false positives ≤ the 1.2× false positives at 0.50. Ties go to fewer false positives, then the higher threshold. The frozen value is the midpoint between the chosen candidate and the next lower saved score. `select` never opens the evaluation records. It saves the sweep, the threshold, the realized false-positive gap, the source hashes and the synthetic threshold-tie and crowd-ignored checks.
+- **Evaluation (`evaluate`, descriptive):** refuses if the script, matcher, sweep or tuning records changed after selection. On the 300 previously scored images it applies 1.2× at 0.50 and the frozen threshold at the original resize. It reports paired 95% image-bootstrap intervals for ΔTP/image and ΔFP/image, the realized FP gap, who is found by each operating point, and gains on the original [0.30, 0.50) cohort. It saves `per_image.csv`, `score.json` and `report.md`.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/fcos_threshold_match.py check
+.venv/bin/python research/fcos_threshold_match.py select --tag v1
+.venv/bin/python research/fcos_threshold_match.py evaluate --tag v1 --select research/audit/fcos_threshold_match/select__v1.json
+```
+
+**SSDLite 320 vs 384 px confirmation** (`research/ssdlite_aug_comparison.py`, outputs `research/audit/ssdlite_aug/`). The file that produced `tuning_v1` (SHA-256 `ba15fe62…`) is kept at `research/audit/ssdlite_aug/source_snapshots/ssdlite_aug_comparison__ba15fe62.py`. The `tuning` stage keeps its measurement code and adds `per_image.csv`. The original `--tag X` invocation still means `tuning`.
+
+- **`smoke`:** CPU, two tuning images. It checks the forward against `model()` at both sizes, repeat exactness and the pilot's matching case. It saves shards, per-image, cohort and miss records, and exercises the evaluation scorer with a throwaway lock.
+- **`lock`:** from a complete tuning run. It fixes the [0.30, 0.50) cohort, the 0.50 threshold and the 0.05 floor, plus explicit `--min-recovery`, `--fp-budget` (added FP per image) and `--lost-budget` (lost 320 px confident matches per image) bounds and a minimum cohort. It records the script, matcher, weights and tuning-record hashes.
+- **`register`:** audits every documented slice and runs the shared exposure scan over the used slices. Tuning, the pending SSDLite held-out slice `[500:1500]`, the audit reserve `[1500:2500]` and the sealed `[4000:5000]` are not eligible. A trial audit found that all used slices `[2500:4000]` have prior SSDLite exposure: 866 of 868 person images have record hits, 50 are far-background exclusions, and two are clean. It therefore writes `registration_audit__TAG.json/.md` with the conflict and leaves evaluation pending. Registering from a used slice needs `--slice A B --accept-prior-use "reason"`. The per-image record hits are then kept as declared exposure, and `evaluate` refuses only on hits that appear later.
+- **`evaluate`:** refuses on changed hashes, overlap with tuning or new record hits. It measures 320 and 384 px, scores once against the lock, and saves `score.json`, `report.md`, `per_image.csv`, `cohort_rows.csv` and `miss_rows.csv`.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/ssdlite_aug_comparison.py smoke --tag smoke_v1 --device cpu
+.venv/bin/python research/ssdlite_aug_comparison.py register --tag v1
+```
+
+After choosing the bounds, run `lock --tag v1 --tuning research/audit/ssdlite_aug/tuning_v1` with `--min-recovery`, `--fp-budget`, `--lost-budget` and `--note`. Run `evaluate --tag v1 --lock research/audit/ssdlite_aug/lock__v1.json --registration research/audit/ssdlite_aug/registration__v1.json` only after a registration exists.
+
+**FCOS training augmentation** (`research/fcos_train_aug.py`, outputs `research/audit/fcos_train_aug/`). Both arms start from the same pretrained weights. They share the same train2017-subset examples in the same order, SGD (momentum 0.9), trainable layers (FPN and head by default; body frozen), update count, warmup and seed. `default` trains at 800/1333 px. `scale_aug` multiplies the resize target per update by a factor from a seeded schedule over `--scales` (default 0.8, 0.9, 1.0, 1.1, 1.2). The manifest saves the full example order, both schedules and the initial-weight digest.
+
+- Training reads only `~/data/coco/train_subset`, and the runner checks that no training ID is a val2017 ID.
+- Each arm saves its trainable parameters as `arms/ARM/checkpoint.pt` (git-ignored; the SHA-256 is in `train_summary.json`) and a per-update loss log. A reload check must reproduce the in-memory detections exactly.
+- `evaluate` runs the pretrained model and both checkpoints on original tuning images at the default inference resize. It reports scale_aug vs default, default vs pretrained and scale_aug vs pretrained with the pilot's cohort, scoring and miss census. Treat it as development data. A held-out comparison needs a separately registered cohort.
+- The CPU smoke passed: both arms trained two updates, reloaded exactly, differed after a non-default scale and were evaluated on two tuning images. A GPU probe with batch 2 at 1.2× peaked at 2.1 GB and took about 0.7 s per micro-batch. The default 2,000 updates × 2 micro-batches should take about 45 minutes per arm.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/fcos_train_aug.py smoke --tag smoke_v1 --device cpu --scales 0.8 1.2
+```
+
+Keep the real run pending until the threshold comparison is read. Then:
+
+```fish
+systemd-inhibit --what=sleep:idle --why="FCOS training augmentation" .venv/bin/python research/fcos_train_aug.py train --tag v1 --device cuda
+.venv/bin/python research/fcos_train_aug.py evaluate --run research/audit/fcos_train_aug/train__v1 --tag dev_v1 --device cuda
+```
+
+### FCOS resize mechanism tests
+
+`research/fcos_mechanism.py` (outputs `research/audit/fcos_mechanism/`) asks why the confirmed 1.20× resize recovers low-confidence people that the tuning-selected original-size threshold (0.482947, `fcos_threshold_match/select__v1.json`) does not. It imports the pilot's model loading, matcher, crowd rule, cohort tallies and miss census, and the threshold study's status counting. Neither locked runner is modified. Built and smoke-tested on 2026-12-02.
+
+- **Replay engine.** `replay()` re-executes Torchvision 0.20.1 `FCOS.postprocess_detections` op for op on the raw head outputs. The steps are: score √(σ(class logit)·σ(centerness logit)), strict 0.05 floor, per-level top-1000 over location × class, decode and clip, class-wise `batched_nms` at 0.6, the first 100, then resize. Without overrides it must equal the native postprocess bit for bit (`torch.equal` on boxes, scores, labels and order; the trace aborts otherwise) and `model()` within 1e-5. Each recorded candidate gets its stage: `below_floor`, `topk_removed` (with level rank), `nms_suppressed`, `cap_removed` or `final`. Per run it also saves per-level top-k boundaries with tie counts and the cap boundary.
+- **Suppressors.** A suppressor is the first NMS-kept same-class candidate, in kept order, with score ≥ the target's and IoU > 0.6. It is marked unreliable on a score tie or when any kept IoU lies within 1e-3 of 0.6. CUDA `batched_nms` uses the coordinate-offset path and CPU uses the per-class path, so near-threshold IoUs can differ in float32.
+- **Objects.** The cohort is non-crowd people whose original greedy match (IoU ≥ 0.5) scores in [0.30, 0.50). Baseline misses form a separate diagnostic group with the pilot's census kind. Outcomes are resize only, threshold only, both or neither. Each object stores its original and 1.20× match, roles (winner, anchor, best-score and max-IoU candidates, top five IoU ≥ 0.5 candidates) and candidate records. A candidate record holds the ID `run/L{level}/loc{index}`, grid cell, center in original coordinates, person and centerness logits, score, box, IoU with the person, stage, suppressor and assigned annotation.
+- **Correspondence (primary, prespecified).** The anchor is the resized winner: the matched 1.20× detection; else the best IoU ≥ 0.5 candidate; else the original anchor, with roles reversed. The counterpart is the nearest same-level cell center in original coordinates. A 1.20× resize puts every third row and column exactly between two original cells, so cells within 0.10 cell of the nearest count as center-tied. A tie goes to the original winner when it is among the tied cells (the only annotation influence beyond the anchor), otherwise to the higher box IoU. Statuses: `ambiguous` if box IoUs are within 0.01; `no_comparable_location` if the center is more than 0.75 cell away; `no_comparable_box` if the pair's box IoU is < 0.30 (a newly viable candidate). Defensible pairs are classed as same location, same-level shift (with cell distance), cross-level, or no original or resized candidate. **Sensitivity:** the highest box IoU among the 3 × 3 same-level cells, with no annotation input.
+- **Swaps.** Both directions: resized values into the original run (forward, rescue) and original values back into the 1.20× run (reverse, undo). The candidate set is no-op, `cls`, `ctr`, `box`, all pairs and the triple, and `full` (all 91 logits, centerness and box). Region variants change every above-floor person candidate whose box overlaps the aligned box at IoU ≥ 0.5, each from its own counterpart. They exist because reverting one resized candidate is often masked by a neighbour that also clears 0.50. Two labelled oracles remove the aligned candidate's NMS suppressor. The person logit touches one candidate. Centerness and box are per-location, so they also move the location's other-class candidates; each swap records how many above-floor ones it touched. Boxes move through original coordinates; the round trip is about 6e-5 px against a 1e-3 tolerance. Every swap reruns the full postprocess and matcher.
+- **Decision rule.** Stored in the script, score and lock. A factor is decisive when forward rescues and reverse undoes, at the candidate or region level. Unresolved correspondences go to joint/unresolved. `no_comparable_box` and recovered people with no original candidate go to geometry/new candidate. Location or level changes go to survival change, annotated with the decisive factor. At the same location, one decisive factor names the mechanism; otherwise the case falls to joint, context (survival change) or redundant resized candidates.
+- **Saved-run check.** Every image is compared with `fcos_aug/discovery__resize_grid_v1` (tuning) or `fcos_aug/evaluation__v1` (evaluation): detections, 0.50 TP/FP, assignments, and an order-free pairing. On CPU the TP/FP and assignments match; near-tied low scores reorder, and about one detection per image can cross the 100 cap.
+- **Smoke** (`smoke__smoke_v2`, CPU, 3 tuning images, script `a7ce2bf9…`). The synthetic suite passes: score-factor swaps and class scope, box transfer including clipping and a 4,000-box stress test, correspondence (exact, equidistant, tie toward the winner, tie by box, cross-level, no comparable box, box rule), the two-nearby-people suppression and rematch case, top-k and cap stages, the decision-rule branches and the pilot matching check. The real smoke gives replay = native in 6/6 runs, exact no-op replays in 32/32, unchanged boxes for 192/192 score-only swaps, all suppressors found and saved TP/FP reproduced. About 12 s per image on CPU.
+- **Provisional `trace__v1`.** It ran on CUDA at 15:12 from a mid-development version whose source (`b9a51b23…`) no longer exists; it was scored later with different code. Its checks passed on all 277 images: replay = native in 554/554 runs, saved detections identical in 554/554, TP/FP 831/142 and 854/184 as saved, no-op exact in 824/824. It took about 6.5 minutes and 1.9 MB of shards. Use it to check scale, not for interpretation; rerun under `v2`.
+- **Lock and evaluate.** `lock` needs a complete, scored tuning trace with all checks passing and unchanged code. It freezes the hypotheses, rule, correspondence, interventions, denominators, metrics, bootstrap settings and hashes. `evaluate` refuses changed code, selection, registration or tuning records, any overlap with tuning, or IDs outside `[500:1500]`. It then traces the 300 IDs in `fcos_aug/registration__v1.json` and labels the score a retrospective follow-up. `--dry-run` validates and stops before any evaluation image is opened. `trace` accepts only the registered 277 tuning IDs.
+
+```fish
+cd ~/Repos/wsp-replication
+.venv/bin/python research/fcos_mechanism.py test
+.venv/bin/python research/fcos_mechanism.py smoke --tag smoke_v3 --device cpu
+.venv/bin/python research/fcos_mechanism.py trace --tag v2 --device cuda
+.venv/bin/python research/fcos_mechanism.py score --run research/audit/fcos_mechanism/trace__v2
+```
+
+Optional retrospective follow-up, after reading the tuning report:
+
+```fish
+.venv/bin/python research/fcos_mechanism.py lock --tag v1 --run research/audit/fcos_mechanism/trace__v2 --note "frozen after tuning trace v2"
+.venv/bin/python research/fcos_mechanism.py evaluate --tag v1 --lock research/audit/fcos_mechanism/lock__v1.json --device cuda --dry-run
+.venv/bin/python research/fcos_mechanism.py evaluate --tag v1 --lock research/audit/fcos_mechanism/lock__v1.json --device cuda
+```
+
+### SSDLite missed-detection stage replay
+
+`research/ssdlite_miss_trace.py` replays the 320 px baseline on images with a saved unmatched person. It checks the reconstructed postprocessing against the native output and the baseline assignments against the saved run. It reports the furthest stage achieved by any candidate box with IoU ≥ 0.50 for that person. Resize recovery comes from the saved 384 px output by annotation ID. This is a descriptive audit of existing runs.
+
+```fish
+.venv/bin/python research/ssdlite_miss_trace.py --run research/audit/ssdlite_aug/tuning_v1 --tag tuning_v1 --device cuda
+```
+
+### FCOS classification-only FPN feature-direction pilot
+
+`research/fcos_fpn_direction.py` reuses the checked CUDA mechanism trace and restricts measurement to its 277 tuning images. A hash-ordered split with seed 17 assigns 184 images to fit and 93 to test. Fit averages the enlarged-minus-original feature differences within each resize-only case, then within each fit image, then across fit images. The normalized mean is one 256-channel direction shared across pyramid levels. The score file retains an image-paired comparison to the mean of four orthogonal random directions with the same per-cell edit magnitudes.
+
+Each intervention covers the union of radius-five neighborhoods around overlapping person candidates. Donor feature cells are bilinearly sampled in original-image coordinates within the same pyramid level. Cells outside common image support are excluded. The classification tower recomputes the entire pyramid level with native GroupNorm. Replay inserts only the selected person logits, with recipient centerness, box geometry and other class logits fixed. The full donor feature patch, direct donor-logit swap and no-op are controls. The direction and norm-matched controls use the donor projection magnitude. The fixed-dose arm uses a fit-derived magnitude but still uses the diagnostic region and its common support. These are mediation tests. An exploratory v2 follow-up on the same split also tests the residual after subtracting the shared component, a four-direction basis fitted to the same fit-image vectors, and a seeded spatial shuffle that preserves the collection of feature changes within each patch. The same test can be rerun with the alternate alignment, and the score also reports the subset on which the two nominated candidate pairs agree.
+
+```fish
+.venv/bin/python research/fcos_fpn_direction.py fit --tag v2 --device cuda
+.venv/bin/python research/fcos_fpn_direction.py evaluate --tag primary_v2 --fit research/audit/fcos_fpn_direction/fit__v2.json --device cuda
+.venv/bin/python research/fcos_fpn_direction.py evaluate --tag sensitivity_v2 --fit research/audit/fcos_fpn_direction/fit__v2.json --rule sensitivity --device cuda
+```
+
+### FCOS GroupNorm controls for feature transfer
+
+`research/fcos_fpn_groupnorm.py` uses the same 93-image development test split as the FPN direction pilot. It replays full and spatially shuffled donor patches with native normalization, with all four recipient GroupNorm layers held to their original statistics, and on clean recipient features with the patch-derived statistics. The fixed-statistics calculation is anchored to the exact native GroupNorm output. Its affine slope is the native reciprocal standard deviation times the learned scale. This avoids numerical error from re-evaluating the clean normalization formula across the four-layer tower.
+
+The runner checks native-logit equality, clean fixed-statistics equality, and locality. With fixed moments, logits more than five cells from every patched cell must remain unchanged. With the same patch-derived moments, clean and patched features must also agree outside that radius. It reports per-case remote person-logit RMS and raw score crossings at 0.50. Counts are candidate-location exposures across cases and can count the same location more than once. Only selected person logits enter detection replay. Recipient centerness and geometry remain fixed. Intervals resample images and are descriptive on the reused development split.
+
+```fish
+.venv/bin/python research/fcos_fpn_groupnorm.py --tag smoke_v3 --device cuda --limit 5
+.venv/bin/python research/fcos_fpn_groupnorm.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_fpn_groupnorm.py --tag sensitivity_v1 --device cuda --rule sensitivity
+```
+
+### FCOS person classification row edit
+
+`research/fcos_person_row_edit.py` fits a gradient-free edit of the 2,304 values in the final 3×3 person-classification filter. It uses logit deltas from full FPN patches with recipient GroupNorm statistics fixed. The fitted row acts on original-size classification-tower receptive fields. Image-weighted preservation rows come from high-score competing locations, and a dual ridge solve sets the edit.
+
+The original 277 tuning images are split into 122 fit, 62 calibration and 93 development test images. All locations and pyramid levels receive the same filter at inference, with other class logits, geometry and centerness held exact. The smoke compares the cached-tower replay to a temporary actual weight edit and verifies identical logits and native detections. The saved base checkpoint is untouched.
+
+Calibration selects among doses 0.25, 0.5, 1 and 2, with at most 0.10 additional false positives per image and a required net true-positive gain over baseline. Comparator selection uses the edit's calibration false-positive count and includes a threshold grid, a norm-matched random row, an affine transformation of the existing row and a teacher-label shuffle. The untouched model is used if no eligible dose gains true positives. A fixed unit-dose diagnostic is saved in either case. Tests report realized false-positive counts and image-paired intervals. This is an image-disjoint development comparison on previously studied images.
+
+```fish
+.venv/bin/python research/fcos_person_row_edit.py --tag smoke_v2 --smoke --device cuda
+.venv/bin/python research/fcos_person_row_edit.py --tag v1 --device cuda
+```
+
+The separate teacher-fidelity diagnostic uses enlarged inputs only to measure the patch target on development test images. The saved row is evaluated on original-size receptive fields. It reports an image-weighted squared error against a zero-change predictor.
+
+```fish
+.venv/bin/python research/fcos_person_row_edit_diagnostics.py --run research/audit/fcos_person_row_edit/v1 --device cuda
+```
+
+### FCOS classification tower replay
+
+`research/fcos_tower_replay.py` reuses the same 93 development images as the feature and GroupNorm pilots. The teacher is the full aligned FPN patch with every recipient GroupNorm moment frozen. At the tower input and after each of four Conv–GroupNorm–ReLU blocks, it replaces either the union of selected candidate cells or the union of their 3×3 neighborhoods with teacher activations. The companion removal restores the clean values in those cells while leaving the rest of the teacher state in place. Threshold outcomes are always compared against the unpatched recipient. The logit R² uses the full teacher against predicting zero change as the baseline, with image-bootstrap intervals and equal weighting per case in the error sum.
+
+The full convolutional support expands by one cell per block. Replaying that full support is an accounting check and must exactly reproduce the teacher within tolerance. The compact masks have the same definitions at every block. The final filter is also decomposed into its center tap and eight neighboring taps using float64 arithmetic on the measured activation differences. The report records the maximum discrepancy between this decomposition and the native final convolution. Only selected person logits enter postprocessing, with recipient geometry and centerness fixed. These are development interventions using annotated cases.
+
+```fish
+.venv/bin/python research/fcos_tower_replay.py --tag smoke_v2 --device cuda --limit 5
+.venv/bin/python research/fcos_tower_replay.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_tower_replay.py --tag sensitivity_v1 --device cuda --rule sensitivity
+```
+
+### FCOS pyramid source replay
+
+`research/fcos_fpn_sources.py` reuses the 93-image classification development split. It captures C3–C5 before FPN fusion, reproduces the native P3–P7 maps bit for bit, and splits P3–P5 into their source contributions. P3 contains its direct C3 lateral projection plus C4 and C5 transported by nearest-neighbor upsampling. P4 has direct C4 and transported C5. P5 uses direct C5. The smoothing convolutions are affine, so native readouts with sources successively added provide a telescoping split. The code checks the component sum before and after bilinear alignment in original-image coordinates. P6 and P7 use P5 as input and are kept as a separate coarse path because P7 includes an additional ReLU.
+
+The replay transfers one feature-change component at a time over the same spatial support as the full FPN patch. Only selected person logits enter postprocessing, with recipient GroupNorm statistics, centerness and geometry fixed. A direct C3 arm is confined to P3; the C4/C5 union includes their contributions wherever present in P3–P5. Candidate-level coverage is reported. Intervals are paired image bootstraps on the development split. These are component-transfer results under measured alignment, rather than interventions on the original image or estimates of production gain.
+
+```fish
+.venv/bin/python research/fcos_fpn_sources.py --tag smoke_v1 --device cuda --limit 5
+.venv/bin/python research/fcos_fpn_sources.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_fpn_sources.py --tag sensitivity_v1 --device cuda --rule sensitivity
+```
+
+### FCOS C5 content and top-down routing crossover
+
+`research/fcos_c5_routing.py` crosses the projected C5 field and the native routing grids at the two resize settings. P3 and P4 are the only recipients. The clean arm uses native C5 and native sequential nearest upsampling. The values arm samples donor C5 at recipient coarse-grid positions and keeps recipient routing. The routing arm samples recipient C5 at donor coarse-grid positions and uses the donor router, then maps the routed map back into original-image coordinates. The joint arm uses donor C5 and donor routing. The round-trip arm resamples recipient C5 through the donor grid and back with native recipient routing as a resampling control. The P3/P4 lateral terms and C4 contribution are held fixed.
+
+The replay uses patch cells supported in all arms, including each smoothing stencil. It applies the recipient's 3×3 FPN smoothing filter to the presmoothing change, then compares the joint condition with the original output-level C5 patch on the same support. Bilinear sampling is primary. The nearest sensitivity uses index selections on the cross-grid transfers and retains the bilinear output reference. The synthetic checks cover same-grid identity, cross-grid constant fields and sequential index replication. Both recipient directions retain original GroupNorm statistics, geometry and centerness. The reports show patch support, a paired fit contrast and the factorial interaction. The host images are the same 93-image development split as earlier replays.
+
+```fish
+.venv/bin/python research/fcos_c5_routing.py --tag smoke_v1 --device cuda --limit 5
+.venv/bin/python research/fcos_c5_routing.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_c5_routing.py --tag sensitivity_v1 --device cuda --rule sensitivity
+.venv/bin/python research/fcos_c5_routing.py --tag nearest_v1 --device cuda --interpolation nearest
+```
+
+### FCOS C5 residual-block replay
+
+`research/fcos_c5_blocks.py` reuses the 93-image classification development split and tests which resized backbone states can reproduce the aligned C5 transfer. B0 is the C4 input to the three layer4 bottlenecks. B1–B3 are the post-ReLU outputs of those blocks. At each stage the donor is bilinearly transferred into original-image coordinates and the unchanged recipient suffix runs to C5. The B3 transfer is the reference. A round-trip recipient resampling control is scored at each stage. Separate pre-ReLU arms swap either the BN3 residual output, the skip output, or both. The both-branch arm measures the impact of aligning before the final ReLU versus aligning after it.
+
+Every arm uses the recipient C5 projection, nearest-neighbor P3/P4 routing, and 3×3 FPN smoothing. All comparisons share support propagated through the relevant suffix, with unsupported smoothing stencils removed. The classification tower freezes the recipient GroupNorm moments. Only selected person logits enter postprocessing. The replay verifies native residual sums, exact clean suffix reconstruction, clean classification logits, and fixed box geometry and centerness. Intervals use image bootstrap. These targeted stage transfers measure how much of the final feature change is recoverable at each stage. They cannot identify where a feature was first generated when the translation between grids discards information.
+
+```fish
+.venv/bin/python research/fcos_c5_blocks.py --tag smoke_v1 --device cuda --limit 5
+.venv/bin/python research/fcos_c5_blocks.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_c5_blocks.py --tag sensitivity_v1 --device cuda --rule sensitivity
+```
+
+### FCOS C5 block-2 operation order
+
+`research/fcos_c5_commute.py` uses the same 93-image development split and asks whether layer4 block 2 commutes with the cross-grid alignment. For each recipient direction, arm A aligns the donor block-1 output and runs the recipient's block 2. Arm B runs block 2 on the donor grid and aligns its output. Intermediate arms move the alignment point through the explicit bottleneck states: input, after ReLU 1, after the 3×3 convolution, after ReLU 2, before the final ReLU, and output. The A − B gap therefore telescopes into ReLU 1, conv2, ReLU 2, residual addition and final ReLU terms. The aligned donor block-3 output is the teacher. The replay checks the explicit states against hook clones taken before in-place ReLUs or the residual add, and against the native block output. A paired skip swap must leave A unchanged. A main-path swap must equal the pre-final-ReLU arm.
+
+The round-trip control moves the recipient's block-1 features to the donor grid, runs block 2 and block 3 there, and aligns them back, so it contains no natural resize change. One block-2 support is shared by every natural and round-trip arm under both bilinear and nearest alignment. It accounts for the donor and recipient 3×3 stencils, block 3, nearest routing and smoothing. This keeps fewer patch cells than the earlier block replay. Each run records coverage. Logit measures use the same candidates in every arm. Recipient routing, frozen classification GroupNorm moments, boxes, centerness and unselected logits stay fixed. Replays verify those invariants and native detections.
+
+Float64 synthetic checks on the real block-2 weights cover constant fields, interior integer shifts with a padding-rim counterexample, same-grid identity, locality and linear-step commutation. They also confirm that nearest alignment commutes with every pointwise step. A translation control shifts the normalized original-size input by one C5 stride and aligns interior cells by indexing. Reports separate resize-only from comparison cases and both recipients. Image-paired bootstrap intervals cover the order error difference, its round-trip analogue and their difference. Threshold changes are secondary. `--compare` reads two finished runs with identical support and reports per-case agreement between interpolations. The guard rejects IDs outside the tuning slice or in the 300-image scored cohort.
+
+```fish
+.venv/bin/python research/fcos_c5_commute.py --tag smoke_v1 --device cuda --limit 5
+.venv/bin/python research/fcos_c5_commute.py --tag primary_v1 --device cuda
+.venv/bin/python research/fcos_c5_commute.py --tag sensitivity_v1 --device cuda --rule sensitivity
+.venv/bin/python research/fcos_c5_commute.py --tag nearest_v1 --device cuda --interpolation nearest
+.venv/bin/python research/fcos_c5_commute.py --compare primary_v1 nearest_v1
+```
+
+### FCOS fixed-canvas zoom replay
+
+`research/fcos_fixed_canvas_zoom.py` tests whether increasing person scale still helps when the model's input dimensions, padding, pyramid grids and candidate centers are identical. It uses baseline low-confidence cases from the same 93-image development split, separating people recovered only by the original inference-resize experiment from those recovered by neither resize nor threshold lowering. Each diagnostic stimulus zooms the entire scene 1.20× around the annotated person's box center on the unchanged canvas. It transforms every annotation, excludes crops of the target box and compares with a reversible-scale resampling control. The control zooms in and back and restores original pixels where the crop removes support. Zoom changes background context as well as person scale. Target-centered stimuli and patches use annotations for diagnosis.
+
+The replay transplants native C4/C5 activations by index on the common grids. Local arms use the union of candidate-centered, radius-one C5 neighborhoods, expanded to the corresponding finer cells for C4. Each arm replays the native remaining backbone and modifies the C5 route into the selected P3/P4 classification neighborhoods. Recipient GroupNorm moments, box predictions, centerness and nonselected logits stay fixed. The full C5 transfer supplies the reference for the local replay R². A separate comparison measures its fidelity to the actual native zoom logits on those same candidate locations. Intervals resample images. Stage scores for the resize-only cohort are conditional on the person also being rescued by fixed-canvas zoom.
+
+```fish
+.venv/bin/python research/fcos_fixed_canvas_zoom.py --tag smoke_v1 --device cuda --limit 5
+.venv/bin/python research/fcos_fixed_canvas_zoom.py --tag v1 --device cuda
+```
+
+### FCOS person versus context on a fixed canvas
+
+`research/fcos_person_context.py` (outputs `research/audit/fcos_person_context/`) separates person enlargement from surrounding-scene zoom. It uses the 93-image development split, frozen pretrained weights, 1.20× scale and the box-center target of the fixed-canvas zoom runner, whose warp, round trip, annotation zoom, capture, grid checks and C4/C5 replay it imports unchanged. Cohorts come from the saved trace v2 outcomes (low confidence, resize only versus neither). `cohort.json` fixes exclusions and the low-fill flag from masks and rendering only and is written before the model loads. The guard rejects IDs outside the 93-image split or in the 300-image registered cohort.
+
+- **Arms.** Untouched; identity composite; person only; context only; person plus context; native whole-scene zoom (the v1 stimulus); the v1 native round trip; and a composite round trip that sends foreground, alpha and plate through the same zoom-in/zoom-out. Composites remove the target COCO mask plus a 3-px square-dilated ring, fill it with a deterministic push-pull pyramid (2× average pooling until every cell has support, bilinear upsampling into empty cells), and paste the person with a Gaussian-feathered mask (σ = 1 px, radius 3). Foreground and background are warped separately, so the context arm contains no second copy of the target. The ring never erases another non-crowd object's pixels, except containers holding ≥ 50% of the target's pixels (a person in a vehicle window).
+- **Visible fill.** Per arm, Σ(1 − foreground alpha) × (warped fill indicator) in pixels and as a fraction of the target mask. The context arm always reveals a band around the original-size person, so the low-fill sensitivity keeps cases whose fill beyond the identity composite is ≤ 0.75 of the mask area in every stimulus.
+- **Exclusions, in order:** missing mask; crop (the v1 rule); crowd (≥ 10% of the target mask inside a crowd region); overlap (another non-crowd object of any category has ≥ 10% and ≥ 10 px of its mask shared with the target or newly covered by the 1.20× target mask). Thresholds were set from mask geometry before any new detector output. On the full split this leaves 14 of 19 resize-only and 19 of 37 neither cases. Other annotations follow their own content: zoomed with the surroundings (v1 transform, clipped) and kept unchanged in the person-only arm. Image-level false positives are descriptive.
+- **Measures.** Recovery is the same annotation ID matched by the pilot greedy matcher at score ≥ 0.50 and IoU ≥ 0.50 against that arm's transformed box; missing matches count as failures. Person logit, centerness and decoded-box IoU are read at the region members fixed from the untouched run. The 2×2 contrasts are person (at either context level), context (at either person level), joint and interaction (both − person − context + identity). The report shows identity − untouched, both − native zoom and both round-trip discrepancies beside them, flagged large when their case RMS is ≥ 0.5 × the joint-effect RMS or they flip ≥ 20% of outcomes. Intervals are paired 5,000-sample image bootstraps (seed 17).
+- **Backbone trace.** For person, context and both stimuli, the C4 input to layer4 (B0) and the three block outputs are transplanted locally in both directions against the identity composite, plus the full C5 transfer. The candidate set and footprint follow the v1 convention. Recipient GroupNorm moments, geometry, centerness and nonselected logits stay fixed; only P3/P4 candidates are replayed. Rows keep every eligible case with P3/P4 candidates and report pooled and within-case R² against each stimulus's own C5 transfer (0.8 bar), threshold changes, and C5-transfer fidelity to the stimulus's native logit change. A conditional subgroup restricted to cases the stimulus recovered is labelled with its denominator.
+- **Checks.** Synthetic (float64): warp identity and analytic zoom, fill invariance and range, oracle-plate composite algebra (identity = image, both = native zoom, 1e-12), no red target pixels outside the original-scale alpha in the context arm, neighbour-pixel protection, annotation transforms, and exclusion cases for overlap, crowd, crop, container and missing mask. Real, per case: deterministic rerendering (`torch.equal`), identity composite exact outside the feathered edit and within 1e-6 where the feather overlaps protected pixels, scaled-mask box within 2 px of the transformed annotation, equal input, padding, pyramid and anchor grids for all seven edited arms, exact native replay, clean C5 suffix and clean classification, unchanged geometry and centerness in every stage replay, and the native-zoom arm reproducing the v1 shard's target match. Failures abort.
+- **Smoke** (`smoke_v1`, CUDA, IDs 504000 82085 342128 398028; built 2026-12-02): 7 eligible of 10 saved cases (2 crop, 1 overlap), all checks passing, 49 grid checks, native zoom equal to v1 in 7/7, 210 stage rows, about 2 s per case. Deleting a shard and rerunning reproduced it and the score byte for byte. Smoke numbers are not interpreted.
+
+```fish
+.venv/bin/python research/fcos_person_context.py --test
+.venv/bin/python research/fcos_person_context.py --tag smoke_v1 --device cuda --ids 504000 82085 342128 398028 --panels -1
+.venv/bin/python research/fcos_person_context.py --tag v1 --device cuda --panels -1
+```
+
+### FCOS compositing sensitivity for the person/context factorial
+
+`research/fcos_composite_sensitivity.py` (outputs `research/audit/fcos_composite_sensitivity/`) re-renders the seven eligible cases of `fcos_person_context/smoke_v1` (IDs 504000 82085 342128 398028). It reads that smoke's cohort, verifies its hashes and leaves the factorial runner and its artifacts unchanged. Target, 1.20× scale, push-pull fill and eligibility are fixed. Four variants cross the removal ring (3 or 1 px) with the paste edge (σ = 1 px Gaussian feather or a hard mask). The hard mask's scaled alpha is the bilinearly warped mask thresholded at 0.5. `ring3_feather` is the existing pipeline. `ring1_feather` and `ring3_hard` are the prespecified sensitivity arms, and `ring1_hard` completes the factorial. Each variant renders its own identity, person, context and combined composites; untouched and native zoom are shared.
+
+- **Identity decomposition.** In a feathered variant, identity − untouched splits exactly into three pixel components: removal-ring fill with a hard edge, a feather tail that restores original pixels over the ring, and fill bleeding into the mask edge. The float32 reconstruction must agree within 1e-6. Three extra arms add the components cumulatively (ring, then tail, then bleed); a separate arm adds the bleed alone. Each arm reports paired changes in the anchor candidate's person logit, centerness, box IoU and threshold status, plus the region-mean logit.
+- **Single copy.** Per variant: no target-mask pixel survives in the plate, and the context arm differs from the zoomed plate only under the original-scale alpha. A halo-exposure count gives an upper bound on a possible partial outline. It counts pixels within 3 px of the mask that the ring keeps and that remain visible after the background zoom. A synthetic 2-px halo leaves no red pixels with 3-px rings and a detectable outline with 1-px rings.
+- **Discrepancies.** Identity − untouched and combined − native zoom per variant. They use the factorial runner's flag: mean-logit RMS ≥ 0.5 × that variant's joint-effect RMS, or ≥ 20% threshold flips. A revised variant is usable only if neither discrepancy is flagged on the pooled cases.
+- **Checks.** Deterministic rerendering, the composite identity and spill checks, equal grids (161), exact native replay, and the 3-px reference reproducing all 42 factorial smoke arm readouts. The hard 3-px identity must also agree with the ring-only component of the feathered 3-px pipeline. Each case folder holds PNG crops of arms, signed difference images (128 + 4·255·Δ) and visible-fill and halo masks, plus a JPEG sheet per variant.
+- **Result (`smoke_v1`, 2026-12-02, 7 cases, descriptive).** The 3-px ring fill drove the existing identity shift: hard-edge ring fill alone moved the anchor logit by +0.639 and flipped 5/7 outcomes. The feather tail and bleed partly offset it (−0.101, −0.216), leaving +0.322 and 4/7 flips. A 1-px feathered ring cut the mean shift to +0.056 with 1/7 flips. Its per-case scatter remained comparable to the joint effect (mean-logit RMS 0.313 versus 0.356), so it is still flagged; its combined − native gap was unflagged (RMS 0.103, 1/7 flips). Hard-mask variants were flagged on both comparisons. No revised variant met the usability rule. The 1-px rings also leave up to 3 px of possible halo visible in the context arm. Person versus context is therefore exploratory, and the native scale × translation grid takes priority.
+
+```fish
+.venv/bin/python research/fcos_composite_sensitivity.py --test
+.venv/bin/python research/fcos_composite_sensitivity.py --tag smoke_v1 --device cuda
+```
+
+### FCOS scale × translation grid on a fixed canvas
+
+`research/fcos_scale_shift_grid.py` (outputs `research/audit/fcos_scale_shift_grid/`) tests whether the 1.20× fixed-canvas zoom gain is robust across nearby placements. It uses the 93-image development split, frozen pretrained weights and the saved trace v2 cohorts (low confidence, resize-only versus neither). Scales 1.00× and 1.20× (zoom about the target box center, as in `fcos_fixed_canvas_zoom.py`) are crossed with offsets of −8, 0 and +8 px per axis in FCOS's resized input coordinates. The offsets are converted to source pixels using each image's actual transform ratio. Each arm is one bilinear `grid_sample` from the original (`align_corners=False`, border fill), and the 1.00× zero-shift arm is the untouched image. Canvas, padded input, pyramid grids and anchors are checked to be identical in all 18 arms. Annotations, including crowd boxes, go through the same map and are clipped to the canvas. The target is matched by annotation ID with the existing matcher and crowd rule.
+
+Eligibility is fixed from baseline boxes, baseline region-member cells and transform geometry, under one rule for all 18 arms. A person is excluded if the target box is cropped in any arm. A person is also excluded if any original member cell, mapped member cell or 3×3 mapped neighborhood falls outside the grid or the unpadded image, or samples outside the source pixel-center hull. Readouts kept separate: `fixed` = person logits at the original member cells; `mapped` = the nearest cell to each member's transformed anchor; `nbhd` = the maximum over 3×3 neighborhoods of the mapped cells. Mapped cells are computed in integer input pixels; the half-cell P4 tie at ±8 px rounds up. Each arm also records centerness, decoded IoU with the transformed target, postprocessing stage, and the winner's level, location and whether it lies in the fixed set or neighborhood. The per-person 1.20× − 1.00× effect is averaged over nine offsets before image bootstrap. The report also gives each offset, a shifted-only mean that drops the untouched pair, counts of people benefiting at most (≥5/9) versus a few offsets, translation SD within scale, interaction RMS, and a bootstrap-covariance Wald test of the mean interaction profile.
+
+Checks: zero-shift 1.20× rendering and annotations equal the fixed-canvas runner bit for bit. On the same device its target and mean member-logit change equal the v1 shards. The untouched arm reproduces the saved baseline candidate. Rendering is repeated and compared exactly, and one forward is repeated per image. A same-size tensor shift of (+32, −32) px must put minimum logit mismatch at the predicted P3/P4/P5/C4 cell offset over interior cells ≥96 px from fill and padding, among 3×3 neighbors and an axis swap. The rendered ±8 px 1.00× arms must do the same at P3.
+
+The `c4` stage runs only if the prespecified gate holds: resize-only mapped-logit interaction RMS ≥ 0.5 × |mean scale effect|. `--force` is for smoke only and is recorded. At offsets (0,0), (−8,0) and (+8,0) it compares 1.00× and 1.20× on the identical grid, swaps C4 (`b0_local`) and later layer4 states by native index at the mapped 1.00× member cells, and holds recipient GroupNorm, centerness and geometry fixed. It reports R² against the full C5 transfer and against the native logit difference between scales. At zero shift its rows equal the fixed-canvas v1 rows.
+
+The CUDA smoke (5 images; `smoke_v1`, `c4_smoke_v1`) passed every check: 122 equal-grid arms, exact native replays, v1 zero-shift equality in 10/10 people (max diff 0.0), all stride and render-shift index checks, byte-identical resumed shards, and C4 zero-shift equality to v1 across 100 rows. Smoke numbers are not interpreted.
+
+```fish
+.venv/bin/python research/fcos_scale_shift_grid.py --tag smoke_v1 --device cuda --ids 504000 82085 342128 5586 507223
+.venv/bin/python research/fcos_scale_shift_grid.py c4 --source smoke_v1 --tag c4_smoke_v1 --device cuda --force
+.venv/bin/python research/fcos_scale_shift_grid.py --tag v1 --device cuda
+.venv/bin/python research/fcos_scale_shift_grid.py c4 --source v1 --tag c4_v1 --device cuda
+```
+
+### FCOS scale × translation: locked retrospective follow-up
+
+`research/fcos_scale_shift_eval.py` (outputs `research/audit/fcos_scale_shift_eval/`) repeats the grid on the 300 IDs in `fcos_aug/registration__v1.json`. Every output is labelled a locked retrospective follow-up on previously scored images. Cohorts (low confidence, resize-only versus neither) and baseline candidates come from the locked mechanism records in `fcos_mechanism/evaluation__v1`: 39 resize-only and 92 neither-recovered people on 77 images. The runner calls the development runner's `measure`, `c4_measure`, scoring and eligibility unchanged. Only the record and image loaders are swapped to the chosen source, so `fcos_scale_shift_grid.py` and its development guards and artifacts stay as they were.
+
+- **Lock** (`lock --tag v1`, writes `lock__v1.json`, opens no image). It pins:
+  - the 300 IDs in registration order, required to equal the mechanism evaluation IDs;
+  - the split checks: all IDs in `[500:1500]`, none in tuning, the 93/184 development and fit splits, or `[4000:5000]`;
+  - registration, cohort-source manifest, score, shard digest and mechanism lock hashes; the cohort rows;
+  - weights, code, and the completed development `v1`/`c4_v1` manifests, scores and shards, plus the passed development gate;
+  - the analysis settings: scales 1.00×/1.20×; offsets −8/0/+8 px per axis; threshold 0.50; IoU ≥ 0.50; the eligibility rule; denominators; 5,000 image-bootstrap samples with seed 17; C4 offsets (−8,0), (0,0), (+8,0) with no retrospective gate; device `cuda`.
+- **Dry run** (`--dry-run` on `evaluate` or `c4`). It recomputes every pin under a guard that makes image opening raise, then reports `images_opened: 0`. `evaluate` and `c4` run the same validation before any work. Any changed code, weights, registration, cohort, development artifact or setting refuses the lock.
+- **Primary endpoint.** Resize-only 1.20× − 1.00× recovery, averaged within person over the eight nonzero offsets (one resampling per arm), then over all eligible people. Unmatched targets count as failures, and the interval is a paired 95% image bootstrap. The report also gives the nine-offset estimate, each offset, people who benefit at most offsets, fixed/mapped/neighbourhood logits, candidate changes, exclusions by reason and sample sizes. The neither cohort is reported separately.
+- **Zero-shift reference.** The untouched 1.00× zero-shift arm is compared with the source records' baseline candidate and score, and any discrepancy is listed. No fixed-canvas 1.20× render exists for these images. The zero-shift zoom is checked bit for bit against the fixed-canvas runner's code instead.
+- **C4.** At the three locked offsets, both directions. The report puts C4 R² against the native scale-induced logit change first, then full C5 against native and C4 against C5. It also gives recoveries (1.00× recipient), reversals (1.20× recipient), per-offset n/eligible, summed candidate-location support and image-bootstrap intervals. A subgroup whose native 1.20× arm recovered is labelled conditional. The stage requires a finished native evaluation with the same lock and code.
+- **Smoke** (2026-12-02, development fixture `lock__smoke_v1`, IDs 504000 82085 342128 5586 507223, CUDA).
+  - `test`: synthetic warp, geometry and annotation checks; scoring fixtures with a hand-computed primary endpoint; C4 recovery, reversal and conditional counts; seven kinds of stale lock refused; split guards; no image opened.
+  - The locked path reproduced the completed development `v1` shards and `c4_v1` shards (300 rows) byte for byte. It also kept 14/14 zero-shift baseline candidates and v1 zoom equality in 10/10 people.
+  - Deleting a native and a C4 shard and rerunning reproduced the shards and both scores byte for byte; a finished tag is refused.
+  - A scratch 300-image lock and both dry runs validated with zero images opened. The device and subset guards refuse changes, and the development command still rejects evaluation IDs.
+  - Expected full runtime on the RTX 3050 is about 5–8 min native and 3–5 min C4.
+
+```fish
+.venv/bin/python research/fcos_scale_shift_eval.py test
+.venv/bin/python research/fcos_scale_shift_eval.py lock --tag v1
+.venv/bin/python research/fcos_scale_shift_eval.py evaluate --lock research/audit/fcos_scale_shift_eval/lock__v1.json --tag v1 --device cuda --dry-run
+.venv/bin/python research/fcos_scale_shift_eval.py evaluate --lock research/audit/fcos_scale_shift_eval/lock__v1.json --tag v1 --device cuda
+.venv/bin/python research/fcos_scale_shift_eval.py c4 --lock research/audit/fcos_scale_shift_eval/lock__v1.json --source v1 --tag v1 --device cuda
+```
+
+### FCOS C5-route gap: FPN sources, patch extent and GroupNorm
+
+`research/fcos_fpn_route_gap.py` (outputs `research/audit/fcos_fpn_route_gap/`) asks why the C5-route transfer reproduces only part of the native person-logit change in the scale × translation replay. It uses the 93-image development split only and the saved cases, eligibility and mapped candidate cells of `fcos_scale_shift_grid/v1` at (−8,0), (0,0) and (+8,0). Within each offset the 1.00× and 1.20× renders share the identical grid, and both recipient directions run. The target is the actual native donor − recipient person logit at the same P3/P4 candidates as the earlier C5 replay. P5, P6 and P7 are unchanged in every arm, and no P5–P7 candidates are replayed; their member count is reported.
+
+- **Source paths.** Each level's donor − recipient change is split by FPN path: inner-projection difference, nearest top-down transport, then the unbiased 3×3 smoothing convolution.
+  - P3 receives C3 (lateral), C4 (top-down) and C5 (top-down). P4 receives C4 (lateral) and C5 (top-down). C4 here is this FPN path, not the earlier swap of C4 activations before layer4.
+  - The C5 path uses the earlier replay's arithmetic, so the C5 arm is compared with it exactly.
+  - The telescoped split of `fcos_fpn_sources.pyramid_parts` verifies native pyramid reconstruction (component sums ≤ 2e-5). The path deltas agree with it, and with the full donor map difference, within 1e-3 (float32 cancellation).
+- **Arms.** No-op, C5, C3, C4, C3+C4, C5+C3, C5+C4 and C5+C3+C4 on the existing local patch (radius 5 cells, from `fcos_fpn_direction.geometry`) with recipient GroupNorm moments frozen. References are whole donor P3/P4 maps with frozen moments, the same with native moments recomputed, and the local all-source patch with native moments.
+  - Every arm recomputes the classification head; joint arms are never summed. In synthetic features, summing single-source effects missed the joint effect by up to 0.28 logit.
+  - With frozen moments the head reaches exactly the patch radius. Local and whole-level frozen arms can therefore differ only where the patch is clipped at the image edge.
+- **Primary.** For resize-only cases, the share of C5-only squared error against native logit changes removed by adding C3+C4 on the same patch. It is pooled over candidates, offsets and directions, with a 95% image bootstrap. The report also gives:
+  - R² against zero change, RMSE and MAE for every arm, and the paired contrasts;
+  - the error reduction per offset and direction, a leave-one-offset-out estimate, and the units and people improved, with the top-5-person share of the reduction;
+  - the GroupNorm effect on the local patch against the whole level (overlap, not additive shares);
+  - candidate rescues (1.00× recipient) and reversals (1.20× recipient), using candidate person logits only.
+  The neither cohort is kept separate.
+- **Checks.**
+  - Equal grids and zero anchor-center error; native logits at the saved members match the scale × translation run.
+  - Native FPN reconstruction; exact no-op; the C5 arm exactly equal to a recomputed `fcz.replay_levels` row; every `c4_v1` c5_full row reproduced exactly (errors, before/after, support).
+  - Whole-level native GroupNorm returning the donor's native logits (tolerance 2e-3; observed 0).
+  - Detection replays leaving boxes, centerness and every non-person logit unchanged; identical candidate denominators across paired arms.
+  - Synthetic CPU fixtures on the real FPN and head, including a hand-computed scoring case.
+  - `trace` resumes by image; `score` refuses code that changed since the trace; IDs outside the development split and the 300-image cohort are rejected.
+- **Smoke** (`smoke_v1`, CUDA, IDs 504000 82085 342128 5586 507223, 2026-12-02): every check passed, 60/60 reference rows exact, 720 replay invariants, about 33 s. A deleted shard regenerated byte-identically, and so did the score, report and cases. Smoke numbers are not interpreted.
+
+```fish
+.venv/bin/python research/fcos_fpn_route_gap.py test
+.venv/bin/python research/fcos_fpn_route_gap.py trace --tag smoke_v1 --device cuda --ids 504000 82085 342128 5586 507223
+.venv/bin/python research/fcos_fpn_route_gap.py score --tag smoke_v1
+.venv/bin/python research/fcos_fpn_route_gap.py trace --tag v1 --device cuda
+.venv/bin/python research/fcos_fpn_route_gap.py score --tag v1
+```
+
+### FCOS C5-route gap: locked retrospective follow-up
+
+`research/fcos_fpn_route_gap_eval.py` (outputs `research/audit/fcos_fpn_route_gap_eval/`) repeats the development route-gap replay on the 300 registered images. Every output is labelled a locked retrospective follow-up on previously scored images. Cohorts, eligibility, mapped candidate cells and C5 reference rows come from the completed locked scale × translation sweep (`fcos_scale_shift_eval/evaluation__v1`, `c4__v1`): 38 resize-only and 68 neither-recovered eligible people on 58 images. The development `fcos_fpn_route_gap.measure` runs unchanged; only its sweep directories and the record/image loaders are swapped, so the development runner and its split guard stay as they were.
+
+- **Lock** (`lock --tag v1`, opens no image). It pins the 300 IDs and split checks (via `fcos_scale_shift_eval.check_split`) and the registration. It pins the scale × translation lock, which it fully revalidates, and the mechanism lock. For the native sweep and the C4 replay it pins manifests, scores and shards, and checks that both used that lock and that the C4 replay used that sweep. It also pins the completed development route-gap `v1` run, whose checks must have passed (its resize-only R² values are recorded as the reference), plus code, weights and analysis settings:
+  - offsets (−8,0), (0,0), (+8,0); both directions; the radius-5 P3/P4 patch with frozen recipient GroupNorm;
+  - arms, the primary and secondary contrasts, the ordering rule, the development scorer's weighting, and 5,000 image-bootstrap samples with seed 17; device `cuda`.
+- **Dry run** (`trace --dry-run`): recomputes every pin while image opening is blocked, then reports `images_opened: 0`. `trace` and `score` revalidate before any work.
+- **Primary.** For resize-only people, the fraction of C5-only squared error against native person-logit changes removed by adding the C4 FPN path (C5 → C5+C4), pooled over candidates, offsets and directions.
+- **Secondary:**
+  - C3 after C4 (C5+C4 → C5+C4+C3), as both the absolute R² gain and the fraction of the C5+C4 residual removed;
+  - the combined C5 → C5+C4+C3 comparison, per offset and direction, with leave-one-offset-out;
+  - C3 first and C4 after C3;
+  - the neither cohort;
+  - rescues and reversals.
+  An ordering rule is fixed in the lock: R² C5 < C5+C4 < C5+C4+C3, with intervals for the primary fraction and for the C3-after-C4 gain both excluding zero. The report also gives eligible and replayed people, people without P3/P4 candidates (listed), units, contributing images, and concentration (units and people improved, top-5 share).
+- **Smoke** (2026-12-02, development fixture `lock__smoke_v1`, IDs 504000 82085 342128 5586 507223, CUDA):
+  - The locked path reproduced the completed development route-gap records for 5/5 images byte for byte.
+  - It reproduced all 60 C5 reference rows exactly. It passed native FPN reconstruction, 78/78 exact no-ops, whole-level native GroupNorm with difference 0, and 720 replays with boxes, centerness and non-person logits unchanged.
+  - Stale locks are refused (code, weights, sweep, C4 replay, development run, registration, offsets, primary contrast or cohort), and so are wrong IDs.
+  - A deleted shard and rescoring reproduced the records, score, report and cases byte for byte.
+  - A scratch 300-image lock and dry run validated with zero image opens.
+  - Expected full trace: about 5–7 min on the RTX 3050.
+- **Run** (`lock__v1`, `trace__v1`, 2026-12-02, CUDA): the lock and dry run validated with zero image opens, and the trace took 304 s. 624/624 C5 reference rows matched exactly, along with 816/816 no-ops and 7,488 replay invariants; whole-level native GroupNorm matched the donor exactly. One person per cohort had no P3/P4 candidates (275749/1725937 resize-only, 187249/198698 neither).
+
+```fish
+.venv/bin/python research/fcos_fpn_route_gap_eval.py test
+.venv/bin/python research/fcos_fpn_route_gap_eval.py lock --tag v1
+.venv/bin/python research/fcos_fpn_route_gap_eval.py trace --lock research/audit/fcos_fpn_route_gap_eval/lock__v1.json --tag v1 --device cuda --dry-run
+.venv/bin/python research/fcos_fpn_route_gap_eval.py trace --lock research/audit/fcos_fpn_route_gap_eval/lock__v1.json --tag v1 --device cuda
+.venv/bin/python research/fcos_fpn_route_gap_eval.py score --tag v1
+```
+
+### FCOS route-gap C3 × C4 interaction (records only)
+
+`research/fcos_route_gap_interaction.py` (outputs `research/audit/fcos_route_gap_interaction/<tag>/`) applies the paired-interaction method of `research/pairwise_interaction.py` to the saved locked retrospective route-gap replay (`fcos_fpn_route_gap_eval/trace__v1`). It joins the native scale × translation records (`fcos_scale_shift_eval/evaluation__v1`) for recipient centerness. It loads no model and opens no image. The analysis was not prespecified in either lock and is descriptive.
+
+- **Interaction.** C5 is the common baseline. On the identical candidate keys of each replay row (person, offset, recipient direction), interaction = joint(C5+C3+C4) − (C5+C3) − (C5+C4) + C5 on raw person logits. The additive prediction is (C5+C3) + (C5+C4) − C5, so observed joint − additive equals the interaction. The runner reports signed mean, mean absolute value and RMS, the RMS of each main effect and of the joint effect, and the additive R² for the joint effect. It also gives R² against native donor − recipient change for the joint arm and for the additive prediction. Each summary has 95% image-clustered bootstrap intervals (5,000 draws, seed 17, contributing images resampled), by cohort and recipient direction. Offset and level breakdowns are point estimates.
+- **P4 is structurally zero.** C3 does not feed P4. On the saved records every P4 C3 arm is bitwise equal to its C3-free counterpart; the runner asserts this. Main tables therefore use P3 candidates, with pooled P3+P4 rows for comparison with the route-gap report.
+- **Scoring.** With recipient centerness t fixed (detection replays preserve it), g(z) = sqrt(sigmoid(z) · sigmoid(t)), the FCOS engine formula. For the same candidates the runner compares (1) the logit interaction, (2) the four-arm score interaction, and (3) g(joint) − g(additive). It also gives the nonlinearity term g(additive) − g(C5+C3) − g(C5+C4) + g(C5), so that score interaction = (3) + nonlinearity exactly. It also checks the nonlinearity against the local curvature prediction g''(C5) · ΔC3 · ΔC4.
+- **Thresholds.** At 0.50 (score ≥ 0.50 counts as above), the runner counts candidate disagreements between the observed joint arm and the additive prediction in both directions and lists them. These are candidate crossings only: the additive prediction has no detection replay, and final outcomes depend on top-k, NMS, the cap and assignment.
+- **Centerness join.** Centerness is read from the same person's native arm at the recipient scale and offset, using its fixed, mapped, neighbourhood-best and winner cells. A pre-build scan found 100% coverage for the 1.00× recipient and about 96% for the 1.20× recipient (P3: 1,584/1,650 resize-only, 2,569/2,688 neither; P4: 782/792 and 1,333/1,362). Unjoined candidates stay in the logit analysis and are unscored in the score analysis. Coverage is reported per cohort × direction × level, with a sensitivity restricted to fully scored rows.
+- **Checks before scoring:**
+  - lock hash, fixture and image IDs agree across the trace, lock and native run, and the lock records zero tuning, development and sealed overlap;
+  - every row reproduces the route-gap `cases.csv` per-row SSE;
+  - keys equal the person's 1.00×-mapped P3/P4 cells in both directions, with every arm aligned to them;
+  - recipient logits equal the native recipient-scale arm exactly and donor logits equal the opposite scale, and the two directions swap recipient and donor exactly;
+  - the no-op arm equals the recipient logits;
+  - offsets are limited to (−8,0), (0,0) and (+8,0), and cohort labels agree;
+  - saved native scores equal the formula within 1e-6;
+  - the pooled P3+P4 joint-arm R² must reproduce the route-gap score (0.977 resize-only, 0.954 neither) within 1e-9.
+
+  In the pre-build scan all joined recipient logits matched exactly, with zero no-op and zero P4 violations.
+- **Synthetic `test`:**
+  - exactly additive logits (−1, 0, 0, +1 with centerness logit 0) give zero logit interaction but a score interaction of −0.0287, equal to the hand calculation;
+  - the curvature sign flips across sigmoid = 1/3;
+  - threshold crossings are counted in both directions;
+  - a synthetic join gives the P4 zero and one unscored candidate;
+  - a single-image bootstrap is degenerate.
+
+  Seven corrupted inputs are refused, each by the check it targets: swapped direction, C3 changing P4, misaligned keys, a missing offset arm, a cohort mismatch, an arm-length mismatch and unpaired directions.
+- **Run** (`v1`, 2026-12-03, CPU, 1.7 s, no image opened). 624/624 rows reproduced `cases.csv`, and the pooled joint R² matched the route-gap score exactly in both cohorts. All 12,760 joined recipient and donor logits matched exactly; the two scales differ at 12,536 of those keys. Saved native scores matched the formula within 6.7e−8, and no candidate lay within 1e−6 of 0.50. Centerness coverage was 100% for 1.00× recipients and 95.6–98.7% for 1.20× recipients by cohort and level. Of the 1.20×-recipient rows, 70/111 resize-only and 134/201 neither rows were fully scored.
+
+```fish
+.venv/bin/python research/fcos_route_gap_interaction.py test
+.venv/bin/python research/fcos_route_gap_interaction.py run --tag v1
+```
+
+### FCOS residual-miss replay on an expanded support
+
+`research/fcos_residual_replay.py` (outputs `research/audit/fcos_residual_replay/<tag>/`) follows up the residual miss audit. Every output is labelled a retrospective analysis of previously scored images, and counts are person-offset cases. Cases are rebuilt from saved records only, with no image opened: the locked route-gap trace (`fcos_fpn_route_gap_eval/trace__v1`) and the native scale × translation sweep (`fcos_scale_shift_eval/evaluation__v1`). A case is a resize-only person at one of (−8,0), (0,0), (+8,0) where the native 1.00× recipient missed, exact donor person logits on the selected P3/P4 cells (route-gap arm `whole_native`) still missed, and native 1.20× zoom at the same offset succeeded. The runner refuses to continue unless it reproduces 111 → 90 → 69 → 22 cases, split 5 (donor winner outside the support, P3/P4) + 5 (outside, P5+) + 12 (inside, every localized replayed cell below 0.50 with donor logits and recipient centerness), with no inside case left over. The 22 cases are on 13 images; `test` lists them as `image/annotation/dx,dy`.
+
+- **Reproduction first.** Per case: both native renders on the identical grid; native target outcomes, the donor winner and the recipient's mapped cells equal the saved sweep; support logits equal the route-gap records; the original-support exact-logit replay reproduces the route-gap `whole_native` outcome; and a self-transplant of logits, centerness and boxes on the expanded support leaves detections bit-identical.
+- **Expanded support.** The original P3/P4 support plus the donor's native winning cell, dilated by Chebyshev radius 1 (3×3) on each cell's own level. Cells must lie on the grid with anchor centers inside the unpadded input. Keys are sorted, and each is tagged `original`, `winner`, `winner+original` or `neighborhood`.
+- **Arms**, all on the shared 1.00×/1.20× grid with non-person logits fixed: `recipient`; `orig_logit` (donor person logits, original support); `exp_logit`; `exp_logit_ctr` (+ donor centerness); `exp_logit_box` (+ donor decoded box); `exp_all`. Centerness and boxes are per location in FCOS, so those arms also move non-person scores and boxes at touched cells; the report counts this and matching never uses them.
+- **Box convention.** The regression output is (l, t, r, b) from the anchor center, normalized by anchor size (`BoxLinearCoder`, `normalize_by_size=True`). It decodes to pre-clip (x1, y1, x2, y2) in resized-input pixels, is clipped to the input size, then rescaled to original pixels. Both renders share the canvas and anchors, so a donor box is transplanted unchanged. The runner checks that anchors are equal, that the box decodes identically on the recipient anchors, and that it is finite with positive area before and after clipping. IoU is measured against the recipient's shifted 1.00× target. The donor box describes the 1.2×-zoomed person.
+- **Readout.** For each case and arm, every expanded-support cell is recorded, plus every final person detection (the full set entering matching). Each record gives key, person logit, centerness logit, joint score, recipient-frame IoU, the first stage that removes it (`below_floor`, `topk_removed`, `nms_suppressed`, `cap_removed`, `final`), its assignment, and the 0.50 score and 0.50 IoU criteria. Case verdicts follow this order: success, `localization` (no person cell with IoU ≥ 0.50), `operating_threshold` (none of those reaches 0.50), then the stage that stopped the best qualifying candidate (`topk`, `nms`, `cap`) or `assignment`. The best localized candidate's stage, including the score floor, is kept separately. The report gives rescues by arm and coverage group, the minimal sufficient arm per case, cases needing centerness or geometry, cases needing all three, and each winner's provenance.
+- **Smoke** (`smoke_v3`, CUDA, IDs 119641 136715 193162, 2026-12-03; 5 cases covering all three subgroups): 10/10 native outcomes and replays exact, 186 saved cells and 126 route-gap logits equal, 5/5 original-support outcomes equal to route-gap, 5/5 exact self-transplants, 30 replay invariants, 298 transplanted boxes valid with zero decode difference. A deleted shard and rescoring regenerated byte-identically. A finished tag and stale code are refused. Every matched target appears once among the saved survivors. `smoke_v1`, from the draft before survivors covered all final person detections, has the same outcomes. Smoke numbers are not interpreted. The full trace should take about a minute on the RTX 3050.
+
+```fish
+.venv/bin/python research/fcos_residual_replay.py test
+.venv/bin/python research/fcos_residual_replay.py trace --tag smoke_v3 --device cuda --ids 119641 136715 193162
+.venv/bin/python research/fcos_residual_replay.py score --tag smoke_v3
+.venv/bin/python research/fcos_residual_replay.py trace --tag v1 --device cuda
+.venv/bin/python research/fcos_residual_replay.py score --tag v1
+```
+
+### FCOS centerness versus person-logit swaps (records only)
+
+`research/fcos_centerness_audit.py` (outputs `research/audit/fcos_centerness_audit/<tag>/`) is a retrospective analysis of previously scored images. It opens no image and loads no model. Its source is the locked native scale × translation sweep (`fcos_scale_shift_eval/evaluation__v1`). The 1.00× and 1.20× arms at one offset share the canvas, grid and anchors. A candidate is any cell stored in the recipient arm whose key is also stored in the donor arm at the same offset. Stored cells are the fixed members, mapped members, neighbourhood best and winner. Unjoined recipient cells are counted as coverage gaps by cohort, direction and level.
+
+- **Scoring.** Score = sqrt(sigmoid(logit) · sigmoid(ctr)) is computed for four combinations: recipient values, centerness swap, logit swap, and both. The recipient box and its IoU with the recipient-frame target stay fixed. Among localized candidates (IoU ≥ 0.50), it records which swaps cross 0.50: upward from below, downward from at or above (score ≥ 0.50 counts as above). Directions are 1.00× recipient with 1.20× donor and the reverse. Cohorts are resize-only (38 eligible people) and neither (68). All nine offsets are included, and per-offset counts are given.
+- **Intervals.** Crossing fractions get 95% percentile bootstraps over the 300 images (5,000 draws, seed 17). Units are person × offset × direction × cell; the same cell can recur across people and offsets.
+- **Candidate outcomes only.** Top-k, NMS, the cap and assignment are not replayed. The 22-case residual replay (`fcos_residual_replay/v1`) is the detection reference.
+- **Checks.** Stored scores follow the formula within 1e-6. Duplicated cells within an arm agree exactly. Route-gap trace logits (`fcos_fpn_route_gap_eval/trace__v1`) equal the joined logits at all 12,536 shared keys. Residual-replay recipient and donor values equal the joined values at all 459 shared cells, with IoU within 1e-9. A finished tag is refused.
+- **Run** (`v1`, 2026-12-03, about 6 s).
+
+```fish
+.venv/bin/python research/fcos_centerness_audit.py test
+.venv/bin/python research/fcos_centerness_audit.py run --tag v1
+```
+
+### FCOS tower localization of the C3 × C4 interaction
+
+`research/fcos_tower_interaction.py` (outputs `research/audit/fcos_tower_interaction/<tag>/`) rebuilds the four local route-gap arms C5, C5+C3, C5+C4 and C5+C3+C4 for each saved development route-gap row. It uses the same patch and path deltas and frozen recipient GroupNorm moments, in the addition order of `fcos_fpn_route_gap.arm_logits`. It measures the signed contrast C = (C5+C3+C4) − (C5+C3) − (C5+C4) + C5 at the summed tower input, before and after each of the four tower ReLUs, and at the person logits.
+
+- **Regions.** Each point is measured over its dependency region: cells within 5 (input), 4, 3, 2 and 1 (ReLU 1–4) of a candidate.
+- **Expected zeros.** With frozen moments each block is conv → affine GroupNorm → ReLU, so C vanishes at the input and before ReLU 1 up to rounding. ReLU 1 is the earliest point where it can arise. P4 is the structural-zero control, because C3 does not feed P4.
+- **ReLU accounting.** Per ReLU, units are classed by gate pattern across the four arms: all on (C passes unchanged, checked exactly), all off (C suppressed, output exactly 0) and switching. For each class the runner saves units and the sums of squares of inherited C, outgoing C and their change.
+- **Two numerical paths.** The float32 native path keeps cuDNN defaults (TF32 included) and must reproduce the saved development route-gap arm logits bit for bit. A float64 tower replay on a crop of candidates ± 5 cells is built from float64 recipient maps and path deltas; there, input and pre-ReLU-1 C must be ≤ 1e−9. Gate disagreements between the paths are counted.
+- **Reconstruction.** The post-ReLU-4 contrast through the bias-free person filter of `cls_logits` must reproduce the saved logit interaction: within 2e−3 for float32, and to 1e−9 for the float64 identity. The biases cancel because the contrast weights sum to zero.
+- **Synthetic `test` (CPU).** It covers:
+  - a hand-built ReLU where inherited and outgoing RMS are equal, but one unit is suppressed and one created;
+  - a small FCOS-layout tower: P3-like zeros at the input and pre-ReLU 1, the contrast arising at ReLU 1, P4-like exact zeros, both reconstructions, the class identities and sums, and bitwise equality with `gn.logits`.
+- **Smoke** (`smoke_v1`, CUDA, 2026-12-03, IDs 504000 82085 342128 5586 507223, about 30 s). PASS on 78 level replays (60 P3, 18 P4):
+  - arms exact 78/78 and P4 exactly zero 18/18;
+  - no saved row was missed;
+  - P3 input and pre-ReLU-1 float64 max |C| was 1.9e−14, against a float32 TF32 floor of 5.5e−4 and max |C| 0.93 after ReLU 1;
+  - float32 reconstruction error was 7.0e−4 and the float64 identity 1.4e−14;
+  - float64 and native logits differed by at most 1.1e−3;
+  - float32 and float64 gates disagreed on 305, 286, 230 and 116 units at ReLUs 1–4.
+
+  Smoke numbers are not interpreted.
+- **Frozen-gate replay.** Recipient GroupNorm moments stay fixed. In all four arms every ReLU gate is first fixed to the C5 arm's native pattern (`pre > 0`), which makes the tower the same affine map for every arm, so the all-frozen contrast L_0 must vanish. ReLUs 1–4 are released in forward order; at step s, ReLUs 1..s gate each arm's own pre-activation, later ReLUs multiply by the C5 masks, and downstream activations are recomputed. Per candidate the runner saves L_0…L_4 for the float32 path and the float64 crop. Its own float64 C5 gates are used on the crop.
+  - Increments Δ_s = L_s − L_{s−1} telescope to L_4 − L_0.
+  - The report gives each increment's RMS, its signed alignment Σ Δ_s·I / Σ I² (these add to 1 minus the all-frozen alignment), its cosine with I and float64 repeats. Each statistic has 95% image-bootstrap intervals (5,000 draws, seed 17), for all P3, by cohort and by cohort × recipient direction.
+  - The increments depend on release order and are contributions under this intervention; their RMS values do not add.
+  - Checks: all-frozen max |L_0| ≤ 1e−9 (float64) and ≤ 2e−3 (float32 TF32 path); the all-released arms equal the native arms bit for bit; the C5 arm is unchanged at every step; Σ Δ_s equals the saved interaction within 2e−3; P4 is exactly zero at every step.
+  - Synthetic tests add these checks plus the alignment sum.
+- **Stages.** `trace` writes shards: `--ids` for a smoke, all 93 development images by default. `score` writes the report and refuses code that changed since the trace.
+- **Frozen-gate smoke** (`smoke_v2`, CUDA, 2026-12-03, same five IDs, 88 s trace): PASS.
+  - All `smoke_v1` checks held again, and all 78 `smoke_v1` level rows were identical in `smoke_v2`. `smoke_v1` was traced with the pre-extension script; its manifest hash refers to that version.
+  - Float64 max |L_0| was 2.2e−14 and the float32 maximum 9.5e−4. All-released arms were exact, the C5 arm was invariant, Σ Δ matched the saved interaction within 9.5e−4, and P4 was zero 18/18.
+  - Float32 and float64 increments differed by 1e−4 to 1e−3 RMS.
+
+  Smoke numbers are not interpreted. Expected full trace: about 25–35 min on the RTX 3050 (5 images took 88 s, one without eligible people).
+- **Scored run (pending; Aryan launches it).** It covers the 93-image development split, so the reference full-interaction RMS is the one this run reports, not the 0.093 of the 300-image follow-up.
+
+```fish
+.venv/bin/python research/fcos_tower_interaction.py test
+.venv/bin/python research/fcos_tower_interaction.py trace --tag smoke_v2 --device cuda --ids 504000 82085 342128 5586 507223
+.venv/bin/python research/fcos_tower_interaction.py score --tag smoke_v2
+.venv/bin/python research/fcos_tower_interaction.py trace --tag v1 --device cuda
+.venv/bin/python research/fcos_tower_interaction.py score --tag v1
+```

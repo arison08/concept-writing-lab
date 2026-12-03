@@ -1,0 +1,482 @@
+{
+ "kind": "fcos_scale_shift_eval_lock",
+ "created": "2026-12-02T20:06:22+05:30",
+ "fixture": "development",
+ "image_ids": [
+  504000,
+  82085,
+  342128,
+  5586,
+  507223
+ ],
+ "image_ids_sha256": "224896425f6461293887c7d788dc8c3434442913f10d1898a0c0941299d10400",
+ "split": {
+  "fixture": "development",
+  "tuning_slice": [
+   0,
+   500
+  ],
+  "sealed_slice": [
+   4000,
+   5000
+  ],
+  "scored_cohort_overlap": 0,
+  "scored_cohort_size": 300,
+  "fit_split_overlap": 0
+ },
+ "pins": {
+  "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+  "code_sha256": {
+   "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+   "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+   "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+   "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+   "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+   "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+   "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+   "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+   "research/fcos_scale_shift_eval.py": "218994d651158dcb59cdcb1fdcec36abe4edcf03626dd10a16534bfc7f5b810f"
+  },
+  "registration": {
+   "path": "research/audit/fcos_aug/registration__v1.json",
+   "sha256": "e137e67272e7504b91423f2b1bbd01b2be503fc2c26397ab4544900ad4825a40"
+  },
+  "cohort_source": {
+   "path": "research/audit/fcos_mechanism/trace__v2",
+   "manifest_sha256": "c0957419404e11466ac1fff83f6bf5d3d1bff425a5b6b7942a2402e2e8ac0b32",
+   "score_sha256": "488a0f46ffe8e5997b3859124b7a0fdf37cf531381abe8a0223e89fb9016e0b5",
+   "shards_sha256": "90de8adba39429fded29bc5b51cdb95f7d87b42d2f319f90fa4bc7b73fcb9b79"
+  },
+  "development": {
+   "native": {
+    "path": "research/audit/fcos_scale_shift_grid/v1",
+    "manifest_sha256": "837739c0af602aeea57234b22294d62b7872b61a4a5f637021b876f0baf958e4",
+    "score_sha256": "6fcd41127177313b8ec7ed51328482f658d263e12593fe2c4748909aebbbb850",
+    "shards_sha256": "7b404d289fb70ada2324cbd215edd3846f8849d6f93fb116b44e8ee3d5e24199"
+   },
+   "c4": {
+    "path": "research/audit/fcos_scale_shift_grid/c4_v1",
+    "manifest_sha256": "ba729f69dbc5aeca5f9d785146a8e2ef3e6d9b4ea88ea20db470f889abf4dec7",
+    "score_sha256": "b9da78809abdfbdf10662f28bb944ed120e1512dcbb0529e2ff1192084b37a0a",
+    "shards_sha256": "e1cd6d22b02c103b832a107698db92fb8089351ba1733ceb57532a4fecf172c6"
+   },
+   "c4_gate": {
+    "cohort": "resize_only",
+    "measure": "mapped",
+    "threshold": 0.5,
+    "ratio": 2.600034435262665,
+    "sizeable": true
+   }
+  },
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121"
+ },
+ "settings": {
+  "label": "Locked retrospective follow-up on previously scored images",
+  "scales": [
+   1.0,
+   1.2
+  ],
+  "offsets_input_px": [
+   -8,
+   0,
+   8
+  ],
+  "shifts": [
+   [
+    -8,
+    -8
+   ],
+   [
+    0,
+    -8
+   ],
+   [
+    8,
+    -8
+   ],
+   [
+    -8,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    -8,
+    8
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "operating_threshold": 0.5,
+  "match_iou": 0.5,
+  "score_floor": 0.05,
+  "cohorts": [
+   "resize_only",
+   "neither"
+  ],
+  "cohort_rule": "group low_conf, outcome in cohorts, from the source records",
+  "eligibility": "fcos_scale_shift_grid.eligibility: target box uncropped and all original, mapped and 3x3-neighborhood cells supported in all 18 arms; computed from the baseline run before any new arm",
+  "neighborhood_radius_cells": 1,
+  "most_offsets": 5,
+  "primary": {
+   "cohort": "resize_only",
+   "measure": "success",
+   "statistic": "scale_effect_shifted_only",
+   "definition": "1.20x \u2212 1.00x recovery at score >= 0.50 and IoU >= 0.50, averaged within person over the eight nonzero offsets (one resampling per arm), then over eligible people; unmatched targets count as failures; paired 95% percentile image bootstrap"
+  },
+  "denominators": "all eligible people per cohort; unmatched targets count as failures; C4 rows use people with P3/P4 candidates, reported per offset",
+  "bootstrap": {
+   "samples": 5000,
+   "seed": 17,
+   "unit": "image",
+   "interval": "percentile 95%"
+  },
+  "c4": {
+   "shifts": [
+    [
+     0,
+     0
+    ],
+    [
+     -8,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "stages": [
+    "c5_full",
+    "b0_local",
+    "b1_local",
+    "b2_local",
+    "b3_local"
+   ],
+   "directions": {
+    "small": "1.00x recipient, 1.20x donor",
+    "large": "1.20x recipient, 1.00x donor"
+   },
+   "gate": "none on retrospective outcomes; the development gate passed and is pinned",
+   "fixed": "recipient GroupNorm moments, centerness, geometry and unselected class logits"
+  },
+  "rendering": "bilinear grid_sample, align_corners=False, border padding, one resampling per arm; 1.00x zero shift is the untouched image",
+  "device": "cuda"
+ },
+ "cohort": {
+  "rows": [
+   {
+    "image_id": 504000,
+    "ann_id": 186890,
+    "outcome": "resize_only",
+    "bbox": [
+     564.35,
+     123.76,
+     586.71,
+     176.43
+    ],
+    "baseline": {
+     "iou": 0.9077783713124384,
+     "key": [
+      0,
+      6702
+     ],
+     "matched": true,
+     "score": 0.4344615936279297,
+     "success": false
+    }
+   },
+   {
+    "image_id": 504000,
+    "ann_id": 1264605,
+    "outcome": "resize_only",
+    "bbox": [
+     614.39,
+     125.42,
+     629.13,
+     171.99
+    ],
+    "baseline": {
+     "iou": 0.724235676381382,
+     "key": [
+      0,
+      6714
+     ],
+     "matched": true,
+     "score": 0.38134199380874634,
+     "success": false
+    }
+   },
+   {
+    "image_id": 82085,
+    "ann_id": 1747014,
+    "outcome": "resize_only",
+    "bbox": [
+     210.78,
+     187.86,
+     223.4,
+     210.49
+    ],
+    "baseline": {
+     "iou": 0.664481418999117,
+     "key": [
+      0,
+      7043
+     ],
+     "matched": true,
+     "score": 0.3613894581794739,
+     "success": false
+    }
+   },
+   {
+    "image_id": 82085,
+    "ann_id": 2011151,
+    "outcome": "neither",
+    "bbox": [
+     397.26,
+     144.33,
+     426.71999999999997,
+     220.11
+    ],
+    "baseline": {
+     "iou": 0.5729141556621574,
+     "key": [
+      0,
+      6785
+     ],
+     "matched": true,
+     "score": 0.39096319675445557,
+     "success": false
+    }
+   },
+   {
+    "image_id": 342128,
+    "ann_id": 1293270,
+    "outcome": "neither",
+    "bbox": [
+     283.19,
+     147.53,
+     306.61,
+     205.18
+    ],
+    "baseline": {
+     "iou": 0.7085075879961169,
+     "key": [
+      0,
+      3761
+     ],
+     "matched": true,
+     "score": 0.437020868062973,
+     "success": false
+    }
+   },
+   {
+    "image_id": 342128,
+    "ann_id": 1700785,
+    "outcome": "resize_only",
+    "bbox": [
+     32.3,
+     136.64,
+     53.65,
+     159.14999999999998
+    ],
+    "baseline": {
+     "iou": 0.8587829864445614,
+     "key": [
+      0,
+      3009
+     ],
+     "matched": true,
+     "score": 0.3317725956439972,
+     "success": false
+    }
+   },
+   {
+    "image_id": 342128,
+    "ann_id": 1704075,
+    "outcome": "neither",
+    "bbox": [
+     0.0,
+     154.24,
+     12.62,
+     191.33
+    ],
+    "baseline": {
+     "iou": 0.6736411128085957,
+     "key": [
+      0,
+      3701
+     ],
+     "matched": true,
+     "score": 0.36485153436660767,
+     "success": false
+    }
+   },
+   {
+    "image_id": 342128,
+    "ann_id": 2207976,
+    "outcome": "neither",
+    "bbox": [
+     460.78,
+     195.02,
+     487.46,
+     278.31
+    ],
+    "baseline": {
+     "iou": 0.6583329273376287,
+     "key": [
+      1,
+      1199
+     ],
+     "matched": true,
+     "score": 0.43248113989830017,
+     "success": false
+    }
+   },
+   {
+    "image_id": 5586,
+    "ann_id": 1244177,
+    "outcome": "resize_only",
+    "bbox": [
+     146.46,
+     29.57,
+     155.25,
+     44.019999999999996
+    ],
+    "baseline": {
+     "iou": 0.7523822860967726,
+     "key": [
+      0,
+      2103
+     ],
+     "matched": true,
+     "score": 0.39047032594680786,
+     "success": false
+    }
+   },
+   {
+    "image_id": 5586,
+    "ann_id": 1269178,
+    "outcome": "resize_only",
+    "bbox": [
+     154.26,
+     31.46,
+     162.14999999999998,
+     44.21
+    ],
+    "baseline": {
+     "iou": 0.6012122518532195,
+     "key": [
+      0,
+      2241
+     ],
+     "matched": true,
+     "score": 0.45369648933410645,
+     "success": false
+    }
+   },
+   {
+    "image_id": 5586,
+    "ann_id": 1281601,
+    "outcome": "neither",
+    "bbox": [
+     186.46,
+     32.3,
+     197.85000000000002,
+     44.12
+    ],
+    "baseline": {
+     "iou": 0.8101147405097048,
+     "key": [
+      0,
+      2256
+     ],
+     "matched": true,
+     "score": 0.41669896245002747,
+     "success": false
+    }
+   },
+   {
+    "image_id": 5586,
+    "ann_id": 1282514,
+    "outcome": "neither",
+    "bbox": [
+     178.0,
+     26.34,
+     186.24,
+     43.89
+    ],
+    "baseline": {
+     "iou": 0.7789109481013169,
+     "key": [
+      0,
+      2252
+     ],
+     "matched": true,
+     "score": 0.37055766582489014,
+     "success": false
+    }
+   },
+   {
+    "image_id": 507223,
+    "ann_id": 1733591,
+    "outcome": "neither",
+    "bbox": [
+     181.71,
+     0.0,
+     291.99,
+     43.87
+    ],
+    "baseline": {
+     "iou": 0.7913747275645087,
+     "key": [
+      1,
+      175
+     ],
+     "matched": true,
+     "score": 0.39144253730773926,
+     "success": false
+    }
+   },
+   {
+    "image_id": 507223,
+    "ann_id": 1745190,
+    "outcome": "neither",
+    "bbox": [
+     136.74,
+     0.57,
+     196.82,
+     51.59
+    ],
+    "baseline": {
+     "iou": 0.8819458271395937,
+     "key": [
+      0,
+      634
+     ],
+     "matched": true,
+     "score": 0.4685799479484558,
+     "success": false
+    }
+   }
+  ],
+  "counts": {
+   "resize_only": 6,
+   "neither": 8
+  },
+  "images_with_cohort": 5
+ }
+}

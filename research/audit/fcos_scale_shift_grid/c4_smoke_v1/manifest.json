@@ -1,0 +1,38 @@
+{
+ "stage": "c4",
+ "source": "research/audit/fcos_scale_shift_grid/smoke_v1",
+ "source_score_sha256": "63b2745af4ab96228e444993b332faf101c7a212cf4ea8e2ae2d435d224d366a",
+ "forced_without_gate": false,
+ "image_ids": [
+  504000,
+  82085,
+  342128,
+  5586,
+  507223
+ ],
+ "c4_shifts": [
+  [
+   0,
+   0
+  ],
+  [
+   -8,
+   0
+  ],
+  [
+   8,
+   0
+  ]
+ ],
+ "device": "cuda",
+ "code_sha256": {
+  "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+  "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+  "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+  "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+  "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+  "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+  "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+  "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85"
+ }
+}

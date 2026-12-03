@@ -1,0 +1,214 @@
+{
+ "run": "research/audit/fcos_aug/smoke__smoke_v1",
+ "stage": "smoke",
+ "band_lo": 0.3,
+ "threshold": 0.5,
+ "floor": 0.05,
+ "n_images": 2,
+ "bootstrap": {
+  "n": 2000,
+  "level": 0.95,
+  "seed": 0,
+  "unit": "image"
+ },
+ "results": [
+  {
+   "arm": "brightness:1.2",
+   "point": {
+    "recovered_fraction": 0.0,
+    "lost_match_rate": 0.0,
+    "retained_mean_delta_score": -0.00364077091217041,
+    "retained_mean_delta_iou": 0.022331079149857436,
+    "delta_fp_per_image": 1.0,
+    "op_lost_per_image": 0.0,
+    "op_gained_per_image": 0.0,
+    "net_op_tp_per_image": 0.0
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0,
+     0.0
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.0
+    ],
+    "retained_mean_delta_score": [
+     -0.00364077091217041,
+     -0.00364077091217041
+    ],
+    "retained_mean_delta_iou": [
+     0.022331079149857436,
+     0.022331079149857436
+    ],
+    "delta_fp_per_image": [
+     0.0,
+     2.0
+    ],
+    "op_lost_per_image": [
+     0.0,
+     0.0
+    ],
+    "op_gained_per_image": [
+     0.0,
+     0.0
+    ],
+    "net_op_tp_per_image": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 1,
+    "recovered": 0,
+    "lost": 0,
+    "retained": 1,
+    "fp_base": 0,
+    "fp_arm": 2,
+    "op_base": 12,
+    "op_arm": 12,
+    "op_lost": 0,
+    "op_gained": 0,
+    "below_band": 0,
+    "unmatched": 2,
+    "images_with_cohort": 1
+   },
+   "mean_clip_fraction": 0.054940223693847656,
+   "images_hitting_detection_cap": 2
+  },
+  {
+   "arm": "contrast:0.8",
+   "point": {
+    "recovered_fraction": 0.0,
+    "lost_match_rate": 0.0,
+    "retained_mean_delta_score": 0.0334932804107666,
+    "retained_mean_delta_iou": 0.006314555118434151,
+    "delta_fp_per_image": 0.0,
+    "op_lost_per_image": 0.0,
+    "op_gained_per_image": 0.0,
+    "net_op_tp_per_image": 0.0
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0,
+     0.0
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.0
+    ],
+    "retained_mean_delta_score": [
+     0.0334932804107666,
+     0.0334932804107666
+    ],
+    "retained_mean_delta_iou": [
+     0.006314555118434151,
+     0.006314555118434151
+    ],
+    "delta_fp_per_image": [
+     0.0,
+     0.0
+    ],
+    "op_lost_per_image": [
+     0.0,
+     0.0
+    ],
+    "op_gained_per_image": [
+     0.0,
+     0.0
+    ],
+    "net_op_tp_per_image": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 1,
+    "recovered": 0,
+    "lost": 0,
+    "retained": 1,
+    "fp_base": 0,
+    "fp_arm": 0,
+    "op_base": 12,
+    "op_arm": 12,
+    "op_lost": 0,
+    "op_gained": 0,
+    "below_band": 0,
+    "unmatched": 2,
+    "images_with_cohort": 1
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 2
+  },
+  {
+   "arm": "scale:1.2",
+   "point": {
+    "recovered_fraction": 0.0,
+    "lost_match_rate": 0.0,
+    "retained_mean_delta_score": 0.004890084266662598,
+    "retained_mean_delta_iou": 0.046317168851883306,
+    "delta_fp_per_image": 1.5,
+    "op_lost_per_image": 0.5,
+    "op_gained_per_image": 0.0,
+    "net_op_tp_per_image": -0.5
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.0,
+     0.0
+    ],
+    "lost_match_rate": [
+     0.0,
+     0.0
+    ],
+    "retained_mean_delta_score": [
+     0.004890084266662598,
+     0.004890084266662598
+    ],
+    "retained_mean_delta_iou": [
+     0.046317168851883306,
+     0.046317168851883306
+    ],
+    "delta_fp_per_image": [
+     1.0,
+     2.0
+    ],
+    "op_lost_per_image": [
+     0.0,
+     1.0
+    ],
+    "op_gained_per_image": [
+     0.0,
+     0.0
+    ],
+    "net_op_tp_per_image": [
+     -1.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "cohort": 1,
+    "recovered": 0,
+    "lost": 0,
+    "retained": 1,
+    "fp_base": 0,
+    "fp_arm": 3,
+    "op_base": 12,
+    "op_arm": 11,
+    "op_lost": 1,
+    "op_gained": 0,
+    "below_band": 0,
+    "unmatched": 2,
+    "images_with_cohort": 1
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 2
+  }
+ ],
+ "baseline_miss_census": {
+  "no_localized_candidate": 0,
+  "candidate_removed_in_postprocess": 2,
+  "claimed_by_other_annotation": 0
+ },
+ "baseline_operating_matches": 12
+}

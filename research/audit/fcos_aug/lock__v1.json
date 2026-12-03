@@ -1,0 +1,145 @@
+{
+ "created": "2026-12-02T12:59:52+05:30",
+ "tag": "v1",
+ "arm": "scale:1.2",
+ "band_lo": 0.3,
+ "threshold": 0.5,
+ "floor": 0.05,
+ "match_iou": 0.5,
+ "primary_endpoint": "recovered_fraction",
+ "min_recovery": 0.2,
+ "fp_budget_per_image": 0.25,
+ "lost_budget_per_image": 0.2,
+ "min_cohort": 40,
+ "bootstrap": {
+  "n": 5000,
+  "level": 0.95,
+  "seed": 0,
+  "unit": "image"
+ },
+ "decision_rule": "Evaluate baseline and scale:1.2 on the registered images. Cohort: non-crowd person annotations whose original-image greedy one-to-one match (IoU >= 0.5) has score in [0.3, 0.5). Primary endpoint: fraction of the entire baseline cohort whose same-annotation match in the arm scores >= 0.5. The effect replicates only if, with 95% paired image-bootstrap intervals (5000 resamples, seed 0): (1) the primary lower bound exceeds 0.2; (2) the upper bound of the change in false positives per image at >= 0.5 is at most 0.25; (3) the upper bound of baseline operating-threshold matches lost per image is at most 0.2. With fewer than 40 cohort objects the test is underpowered and gives no verdict. Lost-match rate, retained score change and net operating true positives per image are reported, not tested.",
+ "settings": {
+  "model": "torchvision fcos_resnet50_fpn",
+  "weights": "FCOS_ResNet50_FPN_Weights.COCO_V1",
+  "weights_url": "https://download.pytorch.org/models/fcos_resnet50_fpn_coco-99b0c9b7.pth",
+  "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "device": "cuda",
+  "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "score_floor": 0.05,
+  "nms_thresh": 0.6,
+  "topk_candidates": 1000,
+  "detections_per_img": 100,
+  "transform": {
+   "min_size": 800,
+   "max_size": 1333,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "size_divisible": 32
+  },
+  "person_label": 1,
+  "match_iou": 0.5,
+  "arm_definitions": {
+   "brightness": "torchvision adjust_brightness on the [0,1] RGB image: clamp(v * x, 0, 1)",
+   "contrast": "torchvision adjust_contrast: clamp(v * x + (1 - v) * mean(grayscale(x)), 0, 1)",
+   "scale": "transform resize target multiplied by v (min side 800 v, max side 1333 v); boxes mapped back by the model's postprocess"
+  }
+ },
+ "discovery": {
+  "run": "research/audit/fcos_aug/discovery__v1",
+  "manifest_sha256": "c09e75100e1b5b8f670be0dca1258d6db7a52e2cb7589e47f6fff80fa02f0b96",
+  "shards_sha256": "3456ed906336f3e8ea9427b733bcb43a07bc08883d3f16420f8983241c062d81",
+  "n_images": 277,
+  "image_ids_sha256": "55d037f67b842052fb932525cd1487f2e649a4f7db7aa3172b9c940fa747e88e",
+  "arms_compared": [
+   "brightness:0.8",
+   "brightness:0.9",
+   "brightness:1.1",
+   "brightness:1.2",
+   "contrast:0.8",
+   "contrast:0.9",
+   "contrast:1.1",
+   "contrast:1.2",
+   "scale:0.8",
+   "scale:0.9",
+   "scale:1.1",
+   "scale:1.2"
+  ],
+  "locked_arm_estimate": {
+   "arm": "scale:1.2",
+   "point": {
+    "recovered_fraction": 0.36666666666666664,
+    "lost_match_rate": 0.05333333333333334,
+    "retained_mean_delta_score": 0.05957363755770133,
+    "retained_mean_delta_iou": 0.015661451826650404,
+    "delta_fp_per_image": 0.15162454873646208,
+    "op_lost_per_image": 0.15162454873646208,
+    "op_gained_per_image": 0.23465703971119134,
+    "net_op_tp_per_image": 0.08303249097472924
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.2892937815572682,
+     0.4477740607308284
+    ],
+    "lost_match_rate": [
+     0.020833333333333332,
+     0.09154929577464789
+    ],
+    "retained_mean_delta_score": [
+     0.04501218661355447,
+     0.07323409772705913
+    ],
+    "retained_mean_delta_iou": [
+     -0.005435360689066266,
+     0.03673712965251668
+    ],
+    "delta_fp_per_image": [
+     0.06498194945848375,
+     0.23826714801444043
+    ],
+    "op_lost_per_image": [
+     0.10821299638989208,
+     0.19855595667870035
+    ],
+    "op_gained_per_image": [
+     0.16606498194945848,
+     0.3140794223826715
+    ],
+    "net_op_tp_per_image": [
+     0.0036101083032490976,
+     0.16606498194945848
+    ]
+   },
+   "counts": {
+    "cohort": 150,
+    "recovered": 55,
+    "lost": 8,
+    "retained": 142,
+    "fp_base": 142,
+    "fp_arm": 184,
+    "op_base": 831,
+    "op_arm": 854,
+    "op_lost": 42,
+    "op_gained": 65,
+    "below_band": 31,
+    "unmatched": 103,
+    "images_with_cohort": 77
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 277
+  },
+  "selection_note": "Highest discovery recovery and positive net operating true positives"
+ },
+ "script_sha256": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+ "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7"
+}

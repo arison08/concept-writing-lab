@@ -1,0 +1,3232 @@
+{
+ "kind": "fcos_scale_shift_eval_lock",
+ "created": "2026-12-02T20:10:05+05:30",
+ "fixture": "evaluation",
+ "image_ids": [
+  528578,
+  226903,
+  514508,
+  515828,
+  229358,
+  406997,
+  407868,
+  187585,
+  449603,
+  474078,
+  43435,
+  350148,
+  431693,
+  518770,
+  467848,
+  465822,
+  132375,
+  501005,
+  520264,
+  576566,
+  309964,
+  160864,
+  167122,
+  84492,
+  136715,
+  415990,
+  351096,
+  53909,
+  208423,
+  166478,
+  301376,
+  499031,
+  229553,
+  532530,
+  248752,
+  509014,
+  482275,
+  158548,
+  328601,
+  477288,
+  462031,
+  163314,
+  67534,
+  119445,
+  274272,
+  427077,
+  473118,
+  516143,
+  172946,
+  135902,
+  201148,
+  66886,
+  54605,
+  203629,
+  322724,
+  414510,
+  555597,
+  290248,
+  568584,
+  33368,
+  350405,
+  193162,
+  435205,
+  140286,
+  341469,
+  59635,
+  40757,
+  92416,
+  260470,
+  329614,
+  527029,
+  85089,
+  306139,
+  209829,
+  540414,
+  265816,
+  217285,
+  199236,
+  71711,
+  158945,
+  242411,
+  147725,
+  441553,
+  438876,
+  267191,
+  182923,
+  84477,
+  518326,
+  64898,
+  210299,
+  360097,
+  54628,
+  258883,
+  246963,
+  146825,
+  121591,
+  122672,
+  85329,
+  218997,
+  128654,
+  125572,
+  248400,
+  434247,
+  537991,
+  90891,
+  191672,
+  383339,
+  21604,
+  129062,
+  295316,
+  170099,
+  378454,
+  171757,
+  31322,
+  86483,
+  471789,
+  303893,
+  355325,
+  442306,
+  172571,
+  243034,
+  291619,
+  191845,
+  458992,
+  198489,
+  32941,
+  486438,
+  484351,
+  109992,
+  84270,
+  480936,
+  155145,
+  43816,
+  428562,
+  248112,
+  257084,
+  345466,
+  187362,
+  359833,
+  87144,
+  327701,
+  396200,
+  500478,
+  564336,
+  341719,
+  128748,
+  206487,
+  54164,
+  97337,
+  492968,
+  34452,
+  537506,
+  138639,
+  554002,
+  484978,
+  344268,
+  382125,
+  525155,
+  283268,
+  100238,
+  334399,
+  302990,
+  206579,
+  62808,
+  157046,
+  94614,
+  277005,
+  143931,
+  85376,
+  460347,
+  370711,
+  407298,
+  481567,
+  130699,
+  477689,
+  58393,
+  388927,
+  246968,
+  532481,
+  460683,
+  410650,
+  429109,
+  496409,
+  187249,
+  515579,
+  563604,
+  267537,
+  369541,
+  279278,
+  159791,
+  373315,
+  484893,
+  149568,
+  427160,
+  358923,
+  479912,
+  78565,
+  297022,
+  257566,
+  304365,
+  133343,
+  230819,
+  203389,
+  579635,
+  442746,
+  161875,
+  227491,
+  497599,
+  288862,
+  154087,
+  220732,
+  290179,
+  144333,
+  445602,
+  354547,
+  544444,
+  289594,
+  432898,
+  329542,
+  269632,
+  73946,
+  331604,
+  322163,
+  575243,
+  271997,
+  405279,
+  205401,
+  477805,
+  186624,
+  426836,
+  548780,
+  40036,
+  39785,
+  473237,
+  578545,
+  259640,
+  407083,
+  580197,
+  213255,
+  489764,
+  308328,
+  256775,
+  301135,
+  102331,
+  485071,
+  150224,
+  71877,
+  140987,
+  198928,
+  191288,
+  422998,
+  513283,
+  437239,
+  99024,
+  296231,
+  469067,
+  377946,
+  108503,
+  357742,
+  350003,
+  400573,
+  396903,
+  103548,
+  568981,
+  281414,
+  119641,
+  47571,
+  317999,
+  406417,
+  320642,
+  99054,
+  374369,
+  507015,
+  275058,
+  280930,
+  420916,
+  570664,
+  345027,
+  21839,
+  275749,
+  57597,
+  474293,
+  338219,
+  530061,
+  284698,
+  356125,
+  42528,
+  36539,
+  568814,
+  58705,
+  464824,
+  152120,
+  302452,
+  417911,
+  520832,
+  456559,
+  197870,
+  561223,
+  237118,
+  197658
+ ],
+ "image_ids_sha256": "8f02096c36c675daedadf200063ac6c08f0186bee7e26d447850493c89bb7998",
+ "split": {
+  "fixture": "evaluation",
+  "slice": [
+   500,
+   1500
+  ],
+  "n": 300,
+  "tuning_overlap": 0,
+  "dev_overlap": 0,
+  "sealed_overlap": 0
+ },
+ "pins": {
+  "weights_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+  "code_sha256": {
+   "research/fcos_fpn_direction.py": "7153c231938923557098937a99c98aef3b113402cc47a0284ed0a8457d49ff60",
+   "research/fcos_mechanism.py": "a7ce2bf9cf49e71a6e6df17b16d6cecec3204b7c500253a09738cd5124f9b9c7",
+   "research/fcos_aug_pilot.py": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+   "research/fcos_scale_shift_grid.py": "d4bf9dcb25acd7ce61af0cb40f59f1bb96403123a0b1b9194a5073f70245e994",
+   "research/fcos_fixed_canvas_zoom.py": "e978f74f08b68ad19fac22e2395fa40d41ffe2a9250f43a7c8e841f588ee1f14",
+   "research/fcos_fpn_groupnorm.py": "a8f0e41ff37651bf3eda93ca3241a4115d15494390038eefedbb4dd622386672",
+   "research/fcos_tower_replay.py": "bd7d11aab01e73dbd44861639bc0fc11dc40125328bfe3871efca47381a0e0cd",
+   "research/fcos_c5_routing.py": "c1ca355dfa1200c9657635af71fb90953b7516deb205fff405883593e0f71d85",
+   "research/fcos_scale_shift_eval.py": "218994d651158dcb59cdcb1fdcec36abe4edcf03626dd10a16534bfc7f5b810f"
+  },
+  "registration": {
+   "path": "research/audit/fcos_aug/registration__v1.json",
+   "sha256": "e137e67272e7504b91423f2b1bbd01b2be503fc2c26397ab4544900ad4825a40"
+  },
+  "cohort_source": {
+   "path": "research/audit/fcos_mechanism/evaluation__v1",
+   "manifest_sha256": "fe6916d54214bbf781d4e7d477068f2fa3a9d3e4a9b218d4e27e6eea465145f7",
+   "score_sha256": "b041d4cd28fb82e79262387ffc9257348587e7a5049c081725487a15dc169cc3",
+   "shards_sha256": "7fe558584c38cd37746ed8436d3b94a66605cb9044175e314da7b6606efdc2fc",
+   "mechanism_lock_sha256": "bbccfe62ccefc9f1bb2bbb433dd99c8b1db115278489a4589b0c87fc6aa2371e"
+  },
+  "development": {
+   "native": {
+    "path": "research/audit/fcos_scale_shift_grid/v1",
+    "manifest_sha256": "837739c0af602aeea57234b22294d62b7872b61a4a5f637021b876f0baf958e4",
+    "score_sha256": "6fcd41127177313b8ec7ed51328482f658d263e12593fe2c4748909aebbbb850",
+    "shards_sha256": "7b404d289fb70ada2324cbd215edd3846f8849d6f93fb116b44e8ee3d5e24199"
+   },
+   "c4": {
+    "path": "research/audit/fcos_scale_shift_grid/c4_v1",
+    "manifest_sha256": "ba729f69dbc5aeca5f9d785146a8e2ef3e6d9b4ea88ea20db470f889abf4dec7",
+    "score_sha256": "b9da78809abdfbdf10662f28bb944ed120e1512dcbb0529e2ff1192084b37a0a",
+    "shards_sha256": "e1cd6d22b02c103b832a107698db92fb8089351ba1733ceb57532a4fecf172c6"
+   },
+   "c4_gate": {
+    "cohort": "resize_only",
+    "measure": "mapped",
+    "threshold": 0.5,
+    "ratio": 2.600034435262665,
+    "sizeable": true
+   }
+  },
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121"
+ },
+ "settings": {
+  "label": "Locked retrospective follow-up on previously scored images",
+  "scales": [
+   1.0,
+   1.2
+  ],
+  "offsets_input_px": [
+   -8,
+   0,
+   8
+  ],
+  "shifts": [
+   [
+    -8,
+    -8
+   ],
+   [
+    0,
+    -8
+   ],
+   [
+    8,
+    -8
+   ],
+   [
+    -8,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    -8,
+    8
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "operating_threshold": 0.5,
+  "match_iou": 0.5,
+  "score_floor": 0.05,
+  "cohorts": [
+   "resize_only",
+   "neither"
+  ],
+  "cohort_rule": "group low_conf, outcome in cohorts, from the source records",
+  "eligibility": "fcos_scale_shift_grid.eligibility: target box uncropped and all original, mapped and 3x3-neighborhood cells supported in all 18 arms; computed from the baseline run before any new arm",
+  "neighborhood_radius_cells": 1,
+  "most_offsets": 5,
+  "primary": {
+   "cohort": "resize_only",
+   "measure": "success",
+   "statistic": "scale_effect_shifted_only",
+   "definition": "1.20x \u2212 1.00x recovery at score >= 0.50 and IoU >= 0.50, averaged within person over the eight nonzero offsets (one resampling per arm), then over eligible people; unmatched targets count as failures; paired 95% percentile image bootstrap"
+  },
+  "denominators": "all eligible people per cohort; unmatched targets count as failures; C4 rows use people with P3/P4 candidates, reported per offset",
+  "bootstrap": {
+   "samples": 5000,
+   "seed": 17,
+   "unit": "image",
+   "interval": "percentile 95%"
+  },
+  "c4": {
+   "shifts": [
+    [
+     0,
+     0
+    ],
+    [
+     -8,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "stages": [
+    "c5_full",
+    "b0_local",
+    "b1_local",
+    "b2_local",
+    "b3_local"
+   ],
+   "directions": {
+    "small": "1.00x recipient, 1.20x donor",
+    "large": "1.20x recipient, 1.00x donor"
+   },
+   "gate": "none on retrospective outcomes; the development gate passed and is pinned",
+   "fixed": "recipient GroupNorm moments, centerness, geometry and unselected class logits"
+  },
+  "rendering": "bilinear grid_sample, align_corners=False, border padding, one resampling per arm; 1.00x zero shift is the untouched image",
+  "device": "cuda"
+ },
+ "cohort": {
+  "rows": [
+   {
+    "image_id": 465822,
+    "ann_id": 1289414,
+    "outcome": "neither",
+    "bbox": [
+     65.73,
+     48.03,
+     225.0,
+     266.28999999999996
+    ],
+    "baseline": {
+     "iou": 0.5748418234492083,
+     "key": [
+      2,
+      348
+     ],
+     "matched": true,
+     "score": 0.47245848178863525,
+     "success": false
+    }
+   },
+   {
+    "image_id": 465822,
+    "ann_id": 2012752,
+    "outcome": "neither",
+    "bbox": [
+     226.01,
+     168.17,
+     270.28,
+     253.6
+    ],
+    "baseline": {
+     "iou": 0.6820038318936912,
+     "key": [
+      1,
+      1870
+     ],
+     "matched": true,
+     "score": 0.35775670409202576,
+     "success": false
+    }
+   },
+   {
+    "image_id": 132375,
+    "ann_id": 263934,
+    "outcome": "resize_only",
+    "bbox": [
+     554.61,
+     49.99,
+     576.13,
+     71.51
+    ],
+    "baseline": {
+     "iou": 0.659484828619871,
+     "key": [
+      0,
+      1886
+     ],
+     "matched": true,
+     "score": 0.4067949652671814,
+     "success": false
+    }
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1297603,
+    "outcome": "resize_only",
+    "bbox": [
+     157.58,
+     108.64,
+     183.9,
+     140.54
+    ],
+    "baseline": {
+     "iou": 0.7555398892478205,
+     "key": [
+      0,
+      4600
+     ],
+     "matched": true,
+     "score": 0.48003482818603516,
+     "success": false
+    }
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1318783,
+    "outcome": "resize_only",
+    "bbox": [
+     472.46,
+     63.95,
+     492.47999999999996,
+     87.54
+    ],
+    "baseline": {
+     "iou": 0.6197451293611885,
+     "key": [
+      0,
+      3001
+     ],
+     "matched": true,
+     "score": 0.38898053765296936,
+     "success": false
+    }
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 1324823,
+    "outcome": "resize_only",
+    "bbox": [
+     453.17,
+     60.94,
+     476.69,
+     112.50999999999999
+    ],
+    "baseline": {
+     "iou": 0.6821713883897388,
+     "key": [
+      0,
+      2997
+     ],
+     "matched": true,
+     "score": 0.48161807656288147,
+     "success": false
+    }
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 2030317,
+    "outcome": "neither",
+    "bbox": [
+     485.8,
+     89.05,
+     509.49,
+     118.44
+    ],
+    "baseline": {
+     "iou": 0.6770405790249149,
+     "key": [
+      0,
+      3613
+     ],
+     "matched": true,
+     "score": 0.35146838426589966,
+     "success": false
+    }
+   },
+   {
+    "image_id": 136715,
+    "ann_id": 2031586,
+    "outcome": "resize_only",
+    "bbox": [
+     28.35,
+     51.55,
+     55.02,
+     100.44999999999999
+    ],
+    "baseline": {
+     "iou": 0.6672736920157469,
+     "key": [
+      1,
+      765
+     ],
+     "matched": true,
+     "score": 0.39870530366897583,
+     "success": false
+    }
+   },
+   {
+    "image_id": 208423,
+    "ann_id": 1762584,
+    "outcome": "neither",
+    "bbox": [
+     493.15,
+     419.94,
+     501.71,
+     435.78
+    ],
+    "baseline": {
+     "iou": 0.6319367268384943,
+     "key": [
+      0,
+      12344
+     ],
+     "matched": true,
+     "score": 0.3657396137714386,
+     "success": false
+    }
+   },
+   {
+    "image_id": 301376,
+    "ann_id": 262391,
+    "outcome": "neither",
+    "bbox": [
+     207.87,
+     366.29,
+     216.85,
+     404.49
+    ],
+    "baseline": {
+     "iou": 0.7585264940157745,
+     "key": [
+      0,
+      11564
+     ],
+     "matched": true,
+     "score": 0.3511671721935272,
+     "success": false
+    }
+   },
+   {
+    "image_id": 509014,
+    "ann_id": 1300517,
+    "outcome": "neither",
+    "bbox": [
+     122.2,
+     151.86,
+     125.16,
+     160.06
+    ],
+    "baseline": {
+     "iou": 0.5709161786086592,
+     "key": [
+      0,
+      6920
+     ],
+     "matched": true,
+     "score": 0.3527074456214905,
+     "success": false
+    }
+   },
+   {
+    "image_id": 509014,
+    "ann_id": 1306245,
+    "outcome": "resize_only",
+    "bbox": [
+     230.51,
+     158.13,
+     244.23999999999998,
+     196.7
+    ],
+    "baseline": {
+     "iou": 0.9135482745457465,
+     "key": [
+      0,
+      7958
+     ],
+     "matched": true,
+     "score": 0.4261820316314697,
+     "success": false
+    }
+   },
+   {
+    "image_id": 509014,
+    "ann_id": 1718280,
+    "outcome": "neither",
+    "bbox": [
+     633.62,
+     210.2,
+     640.0,
+     281.0
+    ],
+    "baseline": {
+     "iou": 0.6091025123553955,
+     "key": [
+      1,
+      2771
+     ],
+     "matched": true,
+     "score": 0.3088783919811249,
+     "success": false
+    }
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1690515,
+    "outcome": "neither",
+    "bbox": [
+     584.55,
+     182.97,
+     591.0699999999999,
+     192.35
+    ],
+    "baseline": {
+     "iou": 0.6785844445711673,
+     "key": [
+      0,
+      5426
+     ],
+     "matched": true,
+     "score": 0.3482789099216461,
+     "success": false
+    }
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1704175,
+    "outcome": "neither",
+    "bbox": [
+     602.21,
+     189.1,
+     609.6700000000001,
+     204.01999999999998
+    ],
+    "baseline": {
+     "iou": 0.8038413927650813,
+     "key": [
+      0,
+      5702
+     ],
+     "matched": true,
+     "score": 0.4621870219707489,
+     "success": false
+    }
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 1707460,
+    "outcome": "neither",
+    "bbox": [
+     280.66,
+     191.23,
+     290.05,
+     199.33999999999997
+    ],
+    "baseline": {
+     "iou": 0.5044158705217736,
+     "key": [
+      0,
+      5635
+     ],
+     "matched": true,
+     "score": 0.40657976269721985,
+     "success": false
+    }
+   },
+   {
+    "image_id": 158548,
+    "ann_id": 2012742,
+    "outcome": "neither",
+    "bbox": [
+     513.75,
+     189.02,
+     518.93,
+     202.44
+    ],
+    "baseline": {
+     "iou": 0.7560277319324726,
+     "key": [
+      0,
+      5547
+     ],
+     "matched": true,
+     "score": 0.30389055609703064,
+     "success": false
+    }
+   },
+   {
+    "image_id": 477288,
+    "ann_id": 544155,
+    "outcome": "neither",
+    "bbox": [
+     426.04,
+     202.67,
+     479.87,
+     351.30999999999995
+    ],
+    "baseline": {
+     "iou": 0.5146136705670364,
+     "key": [
+      1,
+      1697
+     ],
+     "matched": true,
+     "score": 0.36680349707603455,
+     "success": false
+    }
+   },
+   {
+    "image_id": 163314,
+    "ann_id": 1752931,
+    "outcome": "neither",
+    "bbox": [
+     322.87,
+     219.36,
+     332.31,
+     245.59
+    ],
+    "baseline": {
+     "iou": 0.7323877583531939,
+     "key": [
+      0,
+      10739
+     ],
+     "matched": true,
+     "score": 0.3808326721191406,
+     "success": false
+    }
+   },
+   {
+    "image_id": 274272,
+    "ann_id": 2016591,
+    "outcome": "neither",
+    "bbox": [
+     404.02,
+     349.54,
+     446.01,
+     443.71000000000004
+    ],
+    "baseline": {
+     "iou": 0.6195402069056579,
+     "key": [
+      0,
+      11105
+     ],
+     "matched": true,
+     "score": 0.3047109544277191,
+     "success": false
+    }
+   },
+   {
+    "image_id": 172946,
+    "ann_id": 1316895,
+    "outcome": "neither",
+    "bbox": [
+     12.44,
+     86.16,
+     200.35,
+     398.48
+    ],
+    "baseline": {
+     "iou": 0.954595052456753,
+     "key": [
+      3,
+      94
+     ],
+     "matched": true,
+     "score": 0.4692723751068115,
+     "success": false
+    }
+   },
+   {
+    "image_id": 172946,
+    "ann_id": 1693932,
+    "outcome": "neither",
+    "bbox": [
+     319.98,
+     111.16,
+     346.0,
+     176.0
+    ],
+    "baseline": {
+     "iou": 0.5288404435293449,
+     "key": [
+      1,
+      938
+     ],
+     "matched": true,
+     "score": 0.46424591541290283,
+     "success": false
+    }
+   },
+   {
+    "image_id": 172946,
+    "ann_id": 1749491,
+    "outcome": "neither",
+    "bbox": [
+     222.15,
+     102.15,
+     250.93,
+     155.61
+    ],
+    "baseline": {
+     "iou": 0.7187023780775513,
+     "key": [
+      0,
+      3154
+     ],
+     "matched": true,
+     "score": 0.40818652510643005,
+     "success": false
+    }
+   },
+   {
+    "image_id": 203629,
+    "ann_id": 2000962,
+    "outcome": "neither",
+    "bbox": [
+     0.59,
+     184.09,
+     28.419999999999998,
+     240.88
+    ],
+    "baseline": {
+     "iou": 0.7326196463136112,
+     "key": [
+      0,
+      7451
+     ],
+     "matched": true,
+     "score": 0.46485766768455505,
+     "success": false
+    }
+   },
+   {
+    "image_id": 290248,
+    "ann_id": 1311210,
+    "outcome": "resize_only",
+    "bbox": [
+     190.02,
+     317.81,
+     205.44,
+     398.61
+    ],
+    "baseline": {
+     "iou": 0.7275178669954718,
+     "key": [
+      1,
+      2604
+     ],
+     "matched": true,
+     "score": 0.4271717071533203,
+     "success": false
+    }
+   },
+   {
+    "image_id": 290248,
+    "ann_id": 2031502,
+    "outcome": "neither",
+    "bbox": [
+     127.69,
+     314.69,
+     147.76,
+     351.3
+    ],
+    "baseline": {
+     "iou": 0.6472109511168183,
+     "key": [
+      0,
+      9412
+     ],
+     "matched": true,
+     "score": 0.3304576575756073,
+     "success": false
+    }
+   },
+   {
+    "image_id": 193162,
+    "ann_id": 1236401,
+    "outcome": "resize_only",
+    "bbox": [
+     394.62,
+     97.83,
+     488.45,
+     166.25
+    ],
+    "baseline": {
+     "iou": 0.6647655832075076,
+     "key": [
+      1,
+      1420
+     ],
+     "matched": true,
+     "score": 0.37440818548202515,
+     "success": false
+    }
+   },
+   {
+    "image_id": 140286,
+    "ann_id": 1711189,
+    "outcome": "resize_only",
+    "bbox": [
+     254.83,
+     265.36,
+     282.93,
+     337.95000000000005
+    ],
+    "baseline": {
+     "iou": 0.770724458344637,
+     "key": [
+      0,
+      7244
+     ],
+     "matched": true,
+     "score": 0.4567222595214844,
+     "success": false
+    }
+   },
+   {
+    "image_id": 59635,
+    "ann_id": 1708982,
+    "outcome": "neither",
+    "bbox": [
+     457.35,
+     27.33,
+     478.92,
+     97.8
+    ],
+    "baseline": {
+     "iou": 0.8424154874343691,
+     "key": [
+      0,
+      1396
+     ],
+     "matched": true,
+     "score": 0.4822433292865753,
+     "success": false
+    }
+   },
+   {
+    "image_id": 540414,
+    "ann_id": 1755234,
+    "outcome": "neither",
+    "bbox": [
+     606.68,
+     204.72,
+     628.02,
+     229.34
+    ],
+    "baseline": {
+     "iou": 0.5566714464830753,
+     "key": [
+      0,
+      6249
+     ],
+     "matched": true,
+     "score": 0.4267669916152954,
+     "success": false
+    }
+   },
+   {
+    "image_id": 199236,
+    "ann_id": 259682,
+    "outcome": "neither",
+    "bbox": [
+     502.02,
+     197.24,
+     526.3199999999999,
+     225.34
+    ],
+    "baseline": {
+     "iou": 0.8625939633536803,
+     "key": [
+      0,
+      7721
+     ],
+     "matched": true,
+     "score": 0.44388216733932495,
+     "success": false
+    }
+   },
+   {
+    "image_id": 71711,
+    "ann_id": 1273722,
+    "outcome": "resize_only",
+    "bbox": [
+     40.88,
+     252.83,
+     69.69,
+     320.91
+    ],
+    "baseline": {
+     "iou": 0.7293668448391114,
+     "key": [
+      0,
+      10198
+     ],
+     "matched": true,
+     "score": 0.33238381147384644,
+     "success": false
+    }
+   },
+   {
+    "image_id": 71711,
+    "ann_id": 1296886,
+    "outcome": "neither",
+    "bbox": [
+     591.85,
+     292.26,
+     607.9200000000001,
+     328.24
+    ],
+    "baseline": {
+     "iou": 0.6177203880446241,
+     "key": [
+      0,
+      11084
+     ],
+     "matched": true,
+     "score": 0.46607092022895813,
+     "success": false
+    }
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1332616,
+    "outcome": "neither",
+    "bbox": [
+     387.31,
+     262.06,
+     407.18,
+     324.78
+    ],
+    "baseline": {
+     "iou": 0.7694592447451089,
+     "key": [
+      0,
+      8242
+     ],
+     "matched": true,
+     "score": 0.3972571790218353,
+     "success": false
+    }
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1332832,
+    "outcome": "neither",
+    "bbox": [
+     427.23,
+     269.89,
+     443.65000000000003,
+     302.41999999999996
+    ],
+    "baseline": {
+     "iou": 0.6548756276433024,
+     "key": [
+      0,
+      8251
+     ],
+     "matched": true,
+     "score": 0.4405502676963806,
+     "success": false
+    }
+   },
+   {
+    "image_id": 441553,
+    "ann_id": 1724256,
+    "outcome": "neither",
+    "bbox": [
+     263.62,
+     259.26,
+     290.39,
+     334.71
+    ],
+    "baseline": {
+     "iou": 0.5802510571391797,
+     "key": [
+      1,
+      2205
+     ],
+     "matched": true,
+     "score": 0.3070741891860962,
+     "success": false
+    }
+   },
+   {
+    "image_id": 182923,
+    "ann_id": 1328408,
+    "outcome": "resize_only",
+    "bbox": [
+     220.39,
+     48.18,
+     272.34,
+     131.1
+    ],
+    "baseline": {
+     "iou": 0.8711988097250888,
+     "key": [
+      1,
+      583
+     ],
+     "matched": true,
+     "score": 0.47450152039527893,
+     "success": false
+    }
+   },
+   {
+    "image_id": 182923,
+    "ann_id": 2012211,
+    "outcome": "neither",
+    "bbox": [
+     183.63,
+     50.66,
+     224.55,
+     117.83
+    ],
+    "baseline": {
+     "iou": 0.941415005801187,
+     "key": [
+      1,
+      577
+     ],
+     "matched": true,
+     "score": 0.4569525420665741,
+     "success": false
+    }
+   },
+   {
+    "image_id": 360097,
+    "ann_id": 473868,
+    "outcome": "neither",
+    "bbox": [
+     464.62,
+     87.61,
+     499.43,
+     134.28
+    ],
+    "baseline": {
+     "iou": 0.8761116388960131,
+     "key": [
+      0,
+      5161
+     ],
+     "matched": true,
+     "score": 0.404287189245224,
+     "success": false
+    }
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 542670,
+    "outcome": "neither",
+    "bbox": [
+     582.52,
+     100.02,
+     594.46,
+     130.54
+    ],
+    "baseline": {
+     "iou": 0.6922238808146335,
+     "key": [
+      0,
+      1967
+     ],
+     "matched": true,
+     "score": 0.34690189361572266,
+     "success": false
+    }
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 545858,
+    "outcome": "neither",
+    "bbox": [
+     605.4,
+     105.52,
+     618.64,
+     130.41
+    ],
+    "baseline": {
+     "iou": 0.6621498798853733,
+     "key": [
+      0,
+      2074
+     ],
+     "matched": true,
+     "score": 0.3940821886062622,
+     "success": false
+    }
+   },
+   {
+    "image_id": 218997,
+    "ann_id": 1274370,
+    "outcome": "neither",
+    "bbox": [
+     251.88,
+     98.28,
+     268.36,
+     120.74000000000001
+    ],
+    "baseline": {
+     "iou": 0.8742464257977626,
+     "key": [
+      0,
+      1914
+     ],
+     "matched": true,
+     "score": 0.3754885792732239,
+     "success": false
+    }
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 260595,
+    "outcome": "neither",
+    "bbox": [
+     237.5,
+     336.79,
+     244.03,
+     361.39000000000004
+    ],
+    "baseline": {
+     "iou": 0.6003393548695458,
+     "key": [
+      0,
+      12521
+     ],
+     "matched": true,
+     "score": 0.34330713748931885,
+     "success": false
+    }
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 264238,
+    "outcome": "neither",
+    "bbox": [
+     150.29,
+     336.74,
+     157.56,
+     355.99
+    ],
+    "baseline": {
+     "iou": 0.8189567274929124,
+     "key": [
+      0,
+      12348
+     ],
+     "matched": true,
+     "score": 0.31925779581069946,
+     "success": false
+    }
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 265078,
+    "outcome": "neither",
+    "bbox": [
+     183.64,
+     341.12,
+     192.36999999999998,
+     356.21
+    ],
+    "baseline": {
+     "iou": 0.7189178655075701,
+     "key": [
+      0,
+      12508
+     ],
+     "matched": true,
+     "score": 0.4471254348754883,
+     "success": false
+    }
+   },
+   {
+    "image_id": 125572,
+    "ann_id": 2016815,
+    "outcome": "neither",
+    "bbox": [
+     441.44,
+     338.52,
+     447.34,
+     357.96
+    ],
+    "baseline": {
+     "iou": 0.7238841427521254,
+     "key": [
+      0,
+      12568
+     ],
+     "matched": true,
+     "score": 0.3958148658275604,
+     "success": false
+    }
+   },
+   {
+    "image_id": 434247,
+    "ann_id": 228947,
+    "outcome": "resize_only",
+    "bbox": [
+     365.88,
+     269.88,
+     376.35,
+     289.64
+    ],
+    "baseline": {
+     "iou": 0.7477475108103356,
+     "key": [
+      0,
+      7829
+     ],
+     "matched": true,
+     "score": 0.387836754322052,
+     "success": false
+    }
+   },
+   {
+    "image_id": 434247,
+    "ann_id": 264234,
+    "outcome": "neither",
+    "bbox": [
+     403.54,
+     270.95,
+     412.48,
+     286.17
+    ],
+    "baseline": {
+     "iou": 0.5025801248241438,
+     "key": [
+      0,
+      7973
+     ],
+     "matched": true,
+     "score": 0.3811526894569397,
+     "success": false
+    }
+   },
+   {
+    "image_id": 129062,
+    "ann_id": 567373,
+    "outcome": "neither",
+    "bbox": [
+     532.85,
+     343.01,
+     625.62,
+     474.61
+    ],
+    "baseline": {
+     "iou": 0.7545711481447247,
+     "key": [
+      1,
+      2985
+     ],
+     "matched": true,
+     "score": 0.3794465959072113,
+     "success": false
+    }
+   },
+   {
+    "image_id": 295316,
+    "ann_id": 513030,
+    "outcome": "resize_only",
+    "bbox": [
+     94.05,
+     200.54,
+     132.97,
+     232.97
+    ],
+    "baseline": {
+     "iou": 0.7786521782246799,
+     "key": [
+      0,
+      6143
+     ],
+     "matched": true,
+     "score": 0.4342805743217468,
+     "success": false
+    }
+   },
+   {
+    "image_id": 471789,
+    "ann_id": 1288543,
+    "outcome": "neither",
+    "bbox": [
+     216.37,
+     235.26,
+     221.79,
+     246.60999999999999
+    ],
+    "baseline": {
+     "iou": 0.6988161420071837,
+     "key": [
+      0,
+      6846
+     ],
+     "matched": true,
+     "score": 0.37634947896003723,
+     "success": false
+    }
+   },
+   {
+    "image_id": 471789,
+    "ann_id": 1691201,
+    "outcome": "neither",
+    "bbox": [
+     208.72,
+     233.4,
+     216.48,
+     243.22
+    ],
+    "baseline": {
+     "iou": 0.6596897320069942,
+     "key": [
+      0,
+      6844
+     ],
+     "matched": true,
+     "score": 0.47777223587036133,
+     "success": false
+    }
+   },
+   {
+    "image_id": 172571,
+    "ann_id": 453697,
+    "outcome": "neither",
+    "bbox": [
+     199.56,
+     1.62,
+     640.0,
+     80.31
+    ],
+    "baseline": {
+     "iou": 0.7566700194342845,
+     "key": [
+      3,
+      36
+     ],
+     "matched": true,
+     "score": 0.3605038821697235,
+     "success": false
+    }
+   },
+   {
+    "image_id": 243034,
+    "ann_id": 1696359,
+    "outcome": "neither",
+    "bbox": [
+     78.33,
+     566.36,
+     107.75999999999999,
+     594.42
+    ],
+    "baseline": {
+     "iou": 0.7126081869249983,
+     "key": [
+      0,
+      13521
+     ],
+     "matched": true,
+     "score": 0.3552418649196625,
+     "success": false
+    }
+   },
+   {
+    "image_id": 243034,
+    "ann_id": 1739430,
+    "outcome": "neither",
+    "bbox": [
+     101.6,
+     536.69,
+     107.36,
+     556.22
+    ],
+    "baseline": {
+     "iou": 0.5740401455926317,
+     "key": [
+      0,
+      12824
+     ],
+     "matched": true,
+     "score": 0.4468763470649719,
+     "success": false
+    }
+   },
+   {
+    "image_id": 191845,
+    "ann_id": 1722731,
+    "outcome": "neither",
+    "bbox": [
+     419.19,
+     215.71,
+     463.15,
+     314.5
+    ],
+    "baseline": {
+     "iou": 0.5263265772303924,
+     "key": [
+      1,
+      2828
+     ],
+     "matched": true,
+     "score": 0.4201749563217163,
+     "success": false
+    }
+   },
+   {
+    "image_id": 84270,
+    "ann_id": 2004631,
+    "outcome": "neither",
+    "bbox": [
+     475.98,
+     261.57,
+     488.15000000000003,
+     307.44
+    ],
+    "baseline": {
+     "iou": 0.8864698814444956,
+     "key": [
+      0,
+      8124
+     ],
+     "matched": true,
+     "score": 0.4051050543785095,
+     "success": false
+    }
+   },
+   {
+    "image_id": 257084,
+    "ann_id": 558314,
+    "outcome": "resize_only",
+    "bbox": [
+     171.36,
+     111.05,
+     200.27,
+     190.81
+    ],
+    "baseline": {
+     "iou": 0.6253450354567859,
+     "key": [
+      1,
+      1852
+     ],
+     "matched": true,
+     "score": 0.45899224281311035,
+     "success": false
+    }
+   },
+   {
+    "image_id": 341719,
+    "ann_id": 467305,
+    "outcome": "neither",
+    "bbox": [
+     522.08,
+     305.99,
+     598.47,
+     412.06
+    ],
+    "baseline": {
+     "iou": 0.6610062682111446,
+     "key": [
+      1,
+      2506
+     ],
+     "matched": true,
+     "score": 0.38146448135375977,
+     "success": false
+    }
+   },
+   {
+    "image_id": 97337,
+    "ann_id": 2029139,
+    "outcome": "resize_only",
+    "bbox": [
+     244.16,
+     104.63,
+     292.07,
+     173.74
+    ],
+    "baseline": {
+     "iou": 0.8425328858116259,
+     "key": [
+      1,
+      1260
+     ],
+     "matched": true,
+     "score": 0.440695196390152,
+     "success": false
+    }
+   },
+   {
+    "image_id": 97337,
+    "ann_id": 2030401,
+    "outcome": "neither",
+    "bbox": [
+     181.82,
+     104.84,
+     250.47,
+     175.07
+    ],
+    "baseline": {
+     "iou": 0.5639117275773321,
+     "key": [
+      1,
+      1321
+     ],
+     "matched": true,
+     "score": 0.3047342300415039,
+     "success": false
+    }
+   },
+   {
+    "image_id": 537506,
+    "ann_id": 1223963,
+    "outcome": "neither",
+    "bbox": [
+     506.97,
+     80.0,
+     600.0,
+     257.98
+    ],
+    "baseline": {
+     "iou": 0.6256523478143526,
+     "key": [
+      3,
+      151
+     ],
+     "matched": true,
+     "score": 0.368765652179718,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1250467,
+    "outcome": "resize_only",
+    "bbox": [
+     165.57,
+     317.4,
+     175.6,
+     330.71
+    ],
+    "baseline": {
+     "iou": 0.8963829723427184,
+     "key": [
+      0,
+      9284
+     ],
+     "matched": true,
+     "score": 0.4272323250770569,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1310946,
+    "outcome": "resize_only",
+    "bbox": [
+     211.02,
+     314.01,
+     219.38,
+     333.58
+    ],
+    "baseline": {
+     "iou": 0.7749308669334227,
+     "key": [
+      0,
+      9157
+     ],
+     "matched": true,
+     "score": 0.4729386568069458,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1700112,
+    "outcome": "neither",
+    "bbox": [
+     69.59,
+     304.34,
+     75.01,
+     321.04999999999995
+    ],
+    "baseline": {
+     "iou": 0.6490080458909123,
+     "key": [
+      0,
+      8991
+     ],
+     "matched": true,
+     "score": 0.4004555642604828,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 1700927,
+    "outcome": "neither",
+    "bbox": [
+     59.9,
+     303.58,
+     66.47,
+     323.71999999999997
+    ],
+    "baseline": {
+     "iou": 0.6530201438316933,
+     "key": [
+      0,
+      8853
+     ],
+     "matched": true,
+     "score": 0.4114396572113037,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 2029391,
+    "outcome": "resize_only",
+    "bbox": [
+     33.26,
+     308.11,
+     54.04,
+     339.29
+    ],
+    "baseline": {
+     "iou": 0.5863785694488929,
+     "key": [
+      0,
+      9121
+     ],
+     "matched": true,
+     "score": 0.4428712725639343,
+     "success": false
+    }
+   },
+   {
+    "image_id": 138639,
+    "ann_id": 2150858,
+    "outcome": "resize_only",
+    "bbox": [
+     80.76,
+     303.22,
+     88.12,
+     323.26000000000005
+    ],
+    "baseline": {
+     "iou": 0.7540003854200183,
+     "key": [
+      0,
+      8858
+     ],
+     "matched": true,
+     "score": 0.37526050209999084,
+     "success": false
+    }
+   },
+   {
+    "image_id": 554002,
+    "ann_id": 236498,
+    "outcome": "neither",
+    "bbox": [
+     155.51,
+     1.63,
+     251.91,
+     273.83
+    ],
+    "baseline": {
+     "iou": 0.7674651953431731,
+     "key": [
+      2,
+      354
+     ],
+     "matched": true,
+     "score": 0.3864353597164154,
+     "success": false
+    }
+   },
+   {
+    "image_id": 554002,
+    "ann_id": 2031960,
+    "outcome": "resize_only",
+    "bbox": [
+     531.28,
+     42.02,
+     551.79,
+     99.1
+    ],
+    "baseline": {
+     "iou": 0.6054347652448352,
+     "key": [
+      0,
+      3015
+     ],
+     "matched": true,
+     "score": 0.3096894919872284,
+     "success": false
+    }
+   },
+   {
+    "image_id": 554002,
+    "ann_id": 2032379,
+    "outcome": "neither",
+    "bbox": [
+     472.76,
+     53.6,
+     497.21,
+     77.56
+    ],
+    "baseline": {
+     "iou": 0.7408096019896924,
+     "key": [
+      0,
+      2546
+     ],
+     "matched": true,
+     "score": 0.44803470373153687,
+     "success": false
+    }
+   },
+   {
+    "image_id": 382125,
+    "ann_id": 1258198,
+    "outcome": "neither",
+    "bbox": [
+     296.55,
+     153.89,
+     360.67,
+     357.99
+    ],
+    "baseline": {
+     "iou": 0.5007661589311839,
+     "key": [
+      1,
+      2074
+     ],
+     "matched": true,
+     "score": 0.37872231006622314,
+     "success": false
+    }
+   },
+   {
+    "image_id": 283268,
+    "ann_id": 1706978,
+    "outcome": "neither",
+    "bbox": [
+     0.0,
+     235.09,
+     436.6,
+     422.20000000000005
+    ],
+    "baseline": {
+     "iou": 0.9507883590800228,
+     "key": [
+      3,
+      215
+     ],
+     "matched": true,
+     "score": 0.4814892113208771,
+     "success": false
+    }
+   },
+   {
+    "image_id": 334399,
+    "ann_id": 529165,
+    "outcome": "neither",
+    "bbox": [
+     552.43,
+     104.86,
+     640.0,
+     477.84000000000003
+    ],
+    "baseline": {
+     "iou": 0.7282762352581607,
+     "key": [
+      3,
+      135
+     ],
+     "matched": true,
+     "score": 0.46263518929481506,
+     "success": false
+    }
+   },
+   {
+    "image_id": 62808,
+    "ann_id": 1247236,
+    "outcome": "neither",
+    "bbox": [
+     315.67,
+     128.89,
+     344.45000000000005,
+     159.11999999999998
+    ],
+    "baseline": {
+     "iou": 0.680977078120022,
+     "key": [
+      0,
+      4149
+     ],
+     "matched": true,
+     "score": 0.33221039175987244,
+     "success": false
+    }
+   },
+   {
+    "image_id": 58393,
+    "ann_id": 467905,
+    "outcome": "neither",
+    "bbox": [
+     342.52,
+     163.33,
+     534.76,
+     240.8
+    ],
+    "baseline": {
+     "iou": 0.7712530733130272,
+     "key": [
+      2,
+      385
+     ],
+     "matched": true,
+     "score": 0.3134075105190277,
+     "success": false
+    }
+   },
+   {
+    "image_id": 58393,
+    "ann_id": 1710990,
+    "outcome": "neither",
+    "bbox": [
+     418.99,
+     182.65,
+     480.11,
+     227.65
+    ],
+    "baseline": {
+     "iou": 0.713462140971175,
+     "key": [
+      0,
+      5900
+     ],
+     "matched": true,
+     "score": 0.3579574525356293,
+     "success": false
+    }
+   },
+   {
+    "image_id": 388927,
+    "ann_id": 1235070,
+    "outcome": "neither",
+    "bbox": [
+     293.39,
+     0.0,
+     442.97,
+     235.87
+    ],
+    "baseline": {
+     "iou": 0.8557377488439669,
+     "key": [
+      2,
+      193
+     ],
+     "matched": true,
+     "score": 0.3066519498825073,
+     "success": false
+    }
+   },
+   {
+    "image_id": 532481,
+    "ann_id": 2021158,
+    "outcome": "resize_only",
+    "bbox": [
+     285.55,
+     370.56,
+     297.62,
+     389.77
+    ],
+    "baseline": {
+     "iou": 0.8871342622187786,
+     "key": [
+      0,
+      13596
+     ],
+     "matched": true,
+     "score": 0.48289987444877625,
+     "success": false
+    }
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1309472,
+    "outcome": "neither",
+    "bbox": [
+     169.73,
+     89.15,
+     205.31,
+     140.34
+    ],
+    "baseline": {
+     "iou": 0.7460073969981438,
+     "key": [
+      0,
+      3303
+     ],
+     "matched": true,
+     "score": 0.43877455592155457,
+     "success": false
+    }
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1317201,
+    "outcome": "neither",
+    "bbox": [
+     201.76,
+     108.18,
+     235.47,
+     143.26
+    ],
+    "baseline": {
+     "iou": 0.6355014101223125,
+     "key": [
+      0,
+      3853
+     ],
+     "matched": true,
+     "score": 0.40984025597572327,
+     "success": false
+    }
+   },
+   {
+    "image_id": 410650,
+    "ann_id": 1327665,
+    "outcome": "neither",
+    "bbox": [
+     160.42,
+     45.93,
+     182.79999999999998,
+     81.84
+    ],
+    "baseline": {
+     "iou": 0.6354071587994244,
+     "key": [
+      0,
+      1939
+     ],
+     "matched": true,
+     "score": 0.39877623319625854,
+     "success": false
+    }
+   },
+   {
+    "image_id": 187249,
+    "ann_id": 198698,
+    "outcome": "neither",
+    "bbox": [
+     267.51,
+     127.1,
+     454.11,
+     320.18
+    ],
+    "baseline": {
+     "iou": 0.7473903482043215,
+     "key": [
+      2,
+      426
+     ],
+     "matched": true,
+     "score": 0.36142390966415405,
+     "success": false
+    }
+   },
+   {
+    "image_id": 267537,
+    "ann_id": 1297384,
+    "outcome": "neither",
+    "bbox": [
+     387.92,
+     0.0,
+     424.42,
+     53.71
+    ],
+    "baseline": {
+     "iou": 0.5487997541911264,
+     "key": [
+      0,
+      923
+     ],
+     "matched": true,
+     "score": 0.33614152669906616,
+     "success": false
+    }
+   },
+   {
+    "image_id": 369541,
+    "ann_id": 1718078,
+    "outcome": "neither",
+    "bbox": [
+     54.55,
+     0.0,
+     96.69,
+     28.08
+    ],
+    "baseline": {
+     "iou": 0.7895868103806206,
+     "key": [
+      0,
+      519
+     ],
+     "matched": true,
+     "score": 0.4017539620399475,
+     "success": false
+    }
+   },
+   {
+    "image_id": 279278,
+    "ann_id": 2167728,
+    "outcome": "neither",
+    "bbox": [
+     90.02,
+     0.0,
+     136.1,
+     80.5
+    ],
+    "baseline": {
+     "iou": 0.9211770878993067,
+     "key": [
+      1,
+      394
+     ],
+     "matched": true,
+     "score": 0.4493631422519684,
+     "success": false
+    }
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2010031,
+    "outcome": "resize_only",
+    "bbox": [
+     264.86,
+     306.03,
+     287.99,
+     334.52
+    ],
+    "baseline": {
+     "iou": 0.5400076131032404,
+     "key": [
+      0,
+      11906
+     ],
+     "matched": true,
+     "score": 0.4469599723815918,
+     "success": false
+    }
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2020975,
+    "outcome": "neither",
+    "bbox": [
+     227.33,
+     313.75,
+     257.44,
+     343.35
+    ],
+    "baseline": {
+     "iou": 0.6410066902029767,
+     "key": [
+      0,
+      12034
+     ],
+     "matched": true,
+     "score": 0.330788791179657,
+     "success": false
+    }
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2025463,
+    "outcome": "neither",
+    "bbox": [
+     215.81,
+     315.77,
+     231.07,
+     340.0
+    ],
+    "baseline": {
+     "iou": 0.913014266038744,
+     "key": [
+      0,
+      11892
+     ],
+     "matched": true,
+     "score": 0.3903857171535492,
+     "success": false
+    }
+   },
+   {
+    "image_id": 159791,
+    "ann_id": 2034054,
+    "outcome": "neither",
+    "bbox": [
+     147.46,
+     204.13,
+     158.69,
+     234.89
+    ],
+    "baseline": {
+     "iou": 0.6423988549599132,
+     "key": [
+      0,
+      8201
+     ],
+     "matched": true,
+     "score": 0.4151233732700348,
+     "success": false
+    }
+   },
+   {
+    "image_id": 484893,
+    "ann_id": 207023,
+    "outcome": "neither",
+    "bbox": [
+     270.87,
+     240.51,
+     526.3199999999999,
+     422.7
+    ],
+    "baseline": {
+     "iou": 0.7504970097272181,
+     "key": [
+      3,
+      201
+     ],
+     "matched": true,
+     "score": 0.44605565071105957,
+     "success": false
+    }
+   },
+   {
+    "image_id": 479912,
+    "ann_id": 1686450,
+    "outcome": "neither",
+    "bbox": [
+     128.05,
+     331.73,
+     131.46,
+     344.21000000000004
+    ],
+    "baseline": {
+     "iou": 0.5506650749383184,
+     "key": [
+      0,
+      7127
+     ],
+     "matched": true,
+     "score": 0.4452125132083893,
+     "success": false
+    }
+   },
+   {
+    "image_id": 479912,
+    "ann_id": 1692262,
+    "outcome": "resize_only",
+    "bbox": [
+     90.17,
+     342.81,
+     95.09,
+     355.06
+    ],
+    "baseline": {
+     "iou": 0.8829527408300987,
+     "key": [
+      0,
+      7319
+     ],
+     "matched": true,
+     "score": 0.4310445785522461,
+     "success": false
+    }
+   },
+   {
+    "image_id": 257566,
+    "ann_id": 1689328,
+    "outcome": "resize_only",
+    "bbox": [
+     285.03,
+     118.6,
+     295.65,
+     127.63
+    ],
+    "baseline": {
+     "iou": 0.6787280277708183,
+     "key": [
+      0,
+      3461
+     ],
+     "matched": true,
+     "score": 0.3392575681209564,
+     "success": false
+    }
+   },
+   {
+    "image_id": 497599,
+    "ann_id": 1737290,
+    "outcome": "neither",
+    "bbox": [
+     360.33,
+     292.75,
+     427.0,
+     437.41999999999996
+    ],
+    "baseline": {
+     "iou": 0.5374990921064307,
+     "key": [
+      2,
+      623
+     ],
+     "matched": true,
+     "score": 0.3239789307117462,
+     "success": false
+    }
+   },
+   {
+    "image_id": 497599,
+    "ann_id": 2160005,
+    "outcome": "neither",
+    "bbox": [
+     148.33,
+     337.5,
+     278.33000000000004,
+     625.8299999999999
+    ],
+    "baseline": {
+     "iou": 0.6665423413288059,
+     "key": [
+      2,
+      687
+     ],
+     "matched": true,
+     "score": 0.31161972880363464,
+     "success": false
+    }
+   },
+   {
+    "image_id": 288862,
+    "ann_id": 1727510,
+    "outcome": "neither",
+    "bbox": [
+     320.89,
+     417.23,
+     334.31,
+     458.95000000000005
+    ],
+    "baseline": {
+     "iou": 0.7047130465739354,
+     "key": [
+      0,
+      10377
+     ],
+     "matched": true,
+     "score": 0.4335084855556488,
+     "success": false
+    }
+   },
+   {
+    "image_id": 445602,
+    "ann_id": 1676946,
+    "outcome": "resize_only",
+    "bbox": [
+     198.08,
+     233.03,
+     202.84,
+     241.76
+    ],
+    "baseline": {
+     "iou": 0.7238316323571398,
+     "key": [
+      0,
+      6842
+     ],
+     "matched": true,
+     "score": 0.41438472270965576,
+     "success": false
+    }
+   },
+   {
+    "image_id": 445602,
+    "ann_id": 2021646,
+    "outcome": "resize_only",
+    "bbox": [
+     216.43,
+     233.37,
+     221.26000000000002,
+     241.70000000000002
+    ],
+    "baseline": {
+     "iou": 0.580163339711295,
+     "key": [
+      0,
+      6710
+     ],
+     "matched": true,
+     "score": 0.4174494445323944,
+     "success": false
+    }
+   },
+   {
+    "image_id": 354547,
+    "ann_id": 1717184,
+    "outcome": "neither",
+    "bbox": [
+     61.27,
+     97.43,
+     77.85,
+     117.69000000000001
+    ],
+    "baseline": {
+     "iou": 0.7332594216790246,
+     "key": [
+      0,
+      2516
+     ],
+     "matched": true,
+     "score": 0.34256288409233093,
+     "success": false
+    }
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 1709397,
+    "outcome": "resize_only",
+    "bbox": [
+     433.33,
+     286.15,
+     440.85999999999996,
+     308.51
+    ],
+    "baseline": {
+     "iou": 0.5965730815112038,
+     "key": [
+      0,
+      6088
+     ],
+     "matched": true,
+     "score": 0.4164738655090332,
+     "success": false
+    }
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 1758095,
+    "outcome": "resize_only",
+    "bbox": [
+     473.64,
+     289.43,
+     484.47999999999996,
+     309.9
+    ],
+    "baseline": {
+     "iou": 0.6534378468249956,
+     "key": [
+      0,
+      6097
+     ],
+     "matched": true,
+     "score": 0.3074083626270294,
+     "success": false
+    }
+   },
+   {
+    "image_id": 432898,
+    "ann_id": 2009841,
+    "outcome": "neither",
+    "bbox": [
+     194.09,
+     286.4,
+     199.93,
+     299.5
+    ],
+    "baseline": {
+     "iou": 0.7208048449404244,
+     "key": [
+      0,
+      5939
+     ],
+     "matched": true,
+     "score": 0.41138508915901184,
+     "success": false
+    }
+   },
+   {
+    "image_id": 329542,
+    "ann_id": 460009,
+    "outcome": "neither",
+    "bbox": [
+     71.19,
+     38.47,
+     308.05,
+     267.84000000000003
+    ],
+    "baseline": {
+     "iou": 0.76025261211987,
+     "key": [
+      2,
+      133
+     ],
+     "matched": true,
+     "score": 0.4810372591018677,
+     "success": false
+    }
+   },
+   {
+    "image_id": 477805,
+    "ann_id": 564585,
+    "outcome": "resize_only",
+    "bbox": [
+     383.78,
+     12.06,
+     584.97,
+     386.43
+    ],
+    "baseline": {
+     "iou": 0.6281232794506323,
+     "key": [
+      3,
+      90
+     ],
+     "matched": true,
+     "score": 0.3550560474395752,
+     "success": false
+    }
+   },
+   {
+    "image_id": 477805,
+    "ann_id": 2165810,
+    "outcome": "neither",
+    "bbox": [
+     163.04,
+     308.33,
+     225.14999999999998,
+     353.79999999999995
+    ],
+    "baseline": {
+     "iou": 0.800311724245955,
+     "key": [
+      1,
+      2911
+     ],
+     "matched": true,
+     "score": 0.3396966755390167,
+     "success": false
+    }
+   },
+   {
+    "image_id": 259640,
+    "ann_id": 1239296,
+    "outcome": "neither",
+    "bbox": [
+     551.68,
+     223.28,
+     584.1199999999999,
+     296.14
+    ],
+    "baseline": {
+     "iou": 0.6045771691566301,
+     "key": [
+      0,
+      9101
+     ],
+     "matched": true,
+     "score": 0.31919169425964355,
+     "success": false
+    }
+   },
+   {
+    "image_id": 259640,
+    "ann_id": 1305639,
+    "outcome": "resize_only",
+    "bbox": [
+     355.06,
+     212.51,
+     393.77,
+     349.56
+    ],
+    "baseline": {
+     "iou": 0.5592339737340661,
+     "key": [
+      1,
+      2400
+     ],
+     "matched": true,
+     "score": 0.35627344250679016,
+     "success": false
+    }
+   },
+   {
+    "image_id": 301135,
+    "ann_id": 1310866,
+    "outcome": "neither",
+    "bbox": [
+     125.27,
+     383.91,
+     182.01999999999998,
+     440.24
+    ],
+    "baseline": {
+     "iou": 0.6493694533641821,
+     "key": [
+      1,
+      2468
+     ],
+     "matched": true,
+     "score": 0.3645274341106415,
+     "success": false
+    }
+   },
+   {
+    "image_id": 150224,
+    "ann_id": 463052,
+    "outcome": "neither",
+    "bbox": [
+     205.34,
+     289.78,
+     290.74,
+     404.92999999999995
+    ],
+    "baseline": {
+     "iou": 0.9040834892902379,
+     "key": [
+      2,
+      775
+     ],
+     "matched": true,
+     "score": 0.4060586392879486,
+     "success": false
+    }
+   },
+   {
+    "image_id": 513283,
+    "ann_id": 1202971,
+    "outcome": "neither",
+    "bbox": [
+     0.0,
+     78.56,
+     222.21,
+     216.05
+    ],
+    "baseline": {
+     "iou": 0.7314076746598308,
+     "key": [
+      2,
+      191
+     ],
+     "matched": true,
+     "score": 0.4268040060997009,
+     "success": false
+    }
+   },
+   {
+    "image_id": 296231,
+    "ann_id": 1704672,
+    "outcome": "neither",
+    "bbox": [
+     42.66,
+     207.17,
+     79.62,
+     257.75
+    ],
+    "baseline": {
+     "iou": 0.7852158054018878,
+     "key": [
+      0,
+      6540
+     ],
+     "matched": true,
+     "score": 0.37989526987075806,
+     "success": false
+    }
+   },
+   {
+    "image_id": 400573,
+    "ann_id": 514945,
+    "outcome": "neither",
+    "bbox": [
+     317.84,
+     306.74,
+     329.0,
+     330.82
+    ],
+    "baseline": {
+     "iou": 0.7048783964001893,
+     "key": [
+      0,
+      6668
+     ],
+     "matched": true,
+     "score": 0.34276679158210754,
+     "success": false
+    }
+   },
+   {
+    "image_id": 396903,
+    "ann_id": 195781,
+    "outcome": "neither",
+    "bbox": [
+     212.63,
+     312.82,
+     223.19,
+     327.55
+    ],
+    "baseline": {
+     "iou": 0.7810663770928197,
+     "key": [
+      0,
+      11451
+     ],
+     "matched": true,
+     "score": 0.432422935962677,
+     "success": false
+    }
+   },
+   {
+    "image_id": 396903,
+    "ann_id": 209417,
+    "outcome": "resize_only",
+    "bbox": [
+     260.4,
+     316.7,
+     271.44,
+     331.12
+    ],
+    "baseline": {
+     "iou": 0.7352219942926128,
+     "key": [
+      0,
+      11614
+     ],
+     "matched": true,
+     "score": 0.41067570447921753,
+     "success": false
+    }
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 553211,
+    "outcome": "resize_only",
+    "bbox": [
+     501.92,
+     365.74,
+     518.64,
+     398.1
+    ],
+    "baseline": {
+     "iou": 0.8465304627781652,
+     "key": [
+      0,
+      10850
+     ],
+     "matched": true,
+     "score": 0.4698916971683502,
+     "success": false
+    }
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 1684780,
+    "outcome": "resize_only",
+    "bbox": [
+     262.97,
+     369.03,
+     279.47,
+     392.66999999999996
+    ],
+    "baseline": {
+     "iou": 0.885494685876163,
+     "key": [
+      0,
+      10800
+     ],
+     "matched": true,
+     "score": 0.45371517539024353,
+     "success": false
+    }
+   },
+   {
+    "image_id": 119641,
+    "ann_id": 1691100,
+    "outcome": "neither",
+    "bbox": [
+     375.06,
+     365.29,
+     393.36,
+     404.3
+    ],
+    "baseline": {
+     "iou": 0.5564935642517691,
+     "key": [
+      0,
+      11097
+     ],
+     "matched": true,
+     "score": 0.3680473864078522,
+     "success": false
+    }
+   },
+   {
+    "image_id": 99054,
+    "ann_id": 1209519,
+    "outcome": "resize_only",
+    "bbox": [
+     261.37,
+     468.8,
+     277.17,
+     495.24
+    ],
+    "baseline": {
+     "iou": 0.8507652660393205,
+     "key": [
+      0,
+      11263
+     ],
+     "matched": true,
+     "score": 0.4816904664039612,
+     "success": false
+    }
+   },
+   {
+    "image_id": 345027,
+    "ann_id": 1695697,
+    "outcome": "resize_only",
+    "bbox": [
+     458.59,
+     268.43,
+     461.56,
+     278.74
+    ],
+    "baseline": {
+     "iou": 0.5001636519255976,
+     "key": [
+      0,
+      10994
+     ],
+     "matched": true,
+     "score": 0.44222986698150635,
+     "success": false
+    }
+   },
+   {
+    "image_id": 345027,
+    "ann_id": 2006186,
+    "outcome": "resize_only",
+    "bbox": [
+     390.74,
+     271.16,
+     394.72,
+     278.07000000000005
+    ],
+    "baseline": {
+     "iou": 0.5639633118459284,
+     "key": [
+      0,
+      10977
+     ],
+     "matched": true,
+     "score": 0.46782636642456055,
+     "success": false
+    }
+   },
+   {
+    "image_id": 21839,
+    "ann_id": 2154524,
+    "outcome": "neither",
+    "bbox": [
+     450.73,
+     472.52,
+     461.13,
+     525.12
+    ],
+    "baseline": {
+     "iou": 0.5169952640000344,
+     "key": [
+      0,
+      10295
+     ],
+     "matched": true,
+     "score": 0.3487757444381714,
+     "success": false
+    }
+   },
+   {
+    "image_id": 275749,
+    "ann_id": 1213166,
+    "outcome": "neither",
+    "bbox": [
+     158.47,
+     72.94,
+     204.69,
+     123.55
+    ],
+    "baseline": {
+     "iou": 0.6282150270001875,
+     "key": [
+      0,
+      3855
+     ],
+     "matched": true,
+     "score": 0.31451770663261414,
+     "success": false
+    }
+   },
+   {
+    "image_id": 275749,
+    "ann_id": 1725937,
+    "outcome": "resize_only",
+    "bbox": [
+     166.85,
+     95.22,
+     227.53,
+     238.48
+    ],
+    "baseline": {
+     "iou": 0.6498377020241951,
+     "key": [
+      2,
+      490
+     ],
+     "matched": true,
+     "score": 0.45679786801338196,
+     "success": false
+    }
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1312007,
+    "outcome": "neither",
+    "bbox": [
+     518.34,
+     142.29,
+     607.5600000000001,
+     247.66
+    ],
+    "baseline": {
+     "iou": 0.6858448511887222,
+     "key": [
+      1,
+      1737
+     ],
+     "matched": true,
+     "score": 0.41780224442481995,
+     "success": false
+    }
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1332328,
+    "outcome": "resize_only",
+    "bbox": [
+     254.68,
+     120.3,
+     274.2,
+     149.99
+    ],
+    "baseline": {
+     "iou": 0.5275452012011961,
+     "key": [
+      0,
+      4775
+     ],
+     "matched": true,
+     "score": 0.46160513162612915,
+     "success": false
+    }
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 1332895,
+    "outcome": "resize_only",
+    "bbox": [
+     276.48,
+     118.21,
+     295.37,
+     151.28
+    ],
+    "baseline": {
+     "iou": 0.6741145266065863,
+     "key": [
+      0,
+      4779
+     ],
+     "matched": true,
+     "score": 0.4410550594329834,
+     "success": false
+    }
+   },
+   {
+    "image_id": 57597,
+    "ann_id": 2000188,
+    "outcome": "neither",
+    "bbox": [
+     268.87,
+     144.31,
+     281.4,
+     163.99
+    ],
+    "baseline": {
+     "iou": 0.6454448885366868,
+     "key": [
+      0,
+      5537
+     ],
+     "matched": true,
+     "score": 0.448268860578537,
+     "success": false
+    }
+   },
+   {
+    "image_id": 338219,
+    "ann_id": 1740655,
+    "outcome": "neither",
+    "bbox": [
+     167.98,
+     149.24,
+     178.76,
+     173.79000000000002
+    ],
+    "baseline": {
+     "iou": 0.7880375598358685,
+     "key": [
+      0,
+      3279
+     ],
+     "matched": true,
+     "score": 0.3119163513183594,
+     "success": false
+    }
+   },
+   {
+    "image_id": 530061,
+    "ann_id": 1222692,
+    "outcome": "neither",
+    "bbox": [
+     0.0,
+     134.8,
+     95.09,
+     265.67
+    ],
+    "baseline": {
+     "iou": 0.8582711248311052,
+     "key": [
+      2,
+      398
+     ],
+     "matched": true,
+     "score": 0.41027772426605225,
+     "success": false
+    }
+   },
+   {
+    "image_id": 302452,
+    "ann_id": 2026070,
+    "outcome": "neither",
+    "bbox": [
+     391.07,
+     186.79,
+     403.0,
+     229.56
+    ],
+    "baseline": {
+     "iou": 0.5852102256819702,
+     "key": [
+      1,
+      1399
+     ],
+     "matched": true,
+     "score": 0.3825083374977112,
+     "success": false
+    }
+   }
+  ],
+  "counts": {
+   "neither": 92,
+   "resize_only": 39
+  },
+  "images_with_cohort": 77
+ }
+}

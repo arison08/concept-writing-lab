@@ -1,0 +1,458 @@
+{
+ "checks": {
+  "native_pyramids": 50,
+  "sum_max": 5.960464477539063e-08,
+  "aligned_sum_max": 1.043081283569336e-07
+ },
+ "results": [
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "c3",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.18968766519494218,
+   "ci": [
+    0.025782223985557094,
+    0.4446519779961283
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "c4",
+   "changed": 1,
+   "n": 36,
+   "r2_vs_zero": 0.2655688612334334,
+   "ci": [
+    0.18135345034088443,
+    0.3430986502525286
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "c4_or_c5",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.7966936585601303,
+   "ci": [
+    0.5458535542062726,
+    0.9521248575049894
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "c5",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.6080657259855062,
+   "ci": [
+    0.3299819702528716,
+    0.7988939095216151
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "coarse_extra",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.03211457836253939,
+   "ci": [
+    0.002653961233535057,
+    0.08000399187442288
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "full",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "lateral",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.3047299545391534,
+   "ci": [
+    0.1142262087648188,
+    0.5428087861976334
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "orig",
+   "mode": "top_down",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.7027467692486404,
+   "ci": [
+    0.46534113109967473,
+    0.8799945708876754
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "c3",
+   "changed": 2,
+   "n": 36,
+   "r2_vs_zero": 0.06393442210874711,
+   "ci": [
+    -0.010259462230565496,
+    0.1902369012176015
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "c4",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.24739190600774585,
+   "ci": [
+    0.07479451669273096,
+    0.38396651979841107
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "c4_or_c5",
+   "changed": 2,
+   "n": 36,
+   "r2_vs_zero": 0.892604565005172,
+   "ci": [
+    0.7506662645330658,
+    0.9716264596225985
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "c5",
+   "changed": 3,
+   "n": 36,
+   "r2_vs_zero": 0.674881989865205,
+   "ci": [
+    0.4427247450013277,
+    0.8010861361313248
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "coarse_extra",
+   "changed": 0,
+   "n": 36,
+   "r2_vs_zero": 0.03760133166594348,
+   "ci": [
+    0.0048862752326896105,
+    0.0932093751209009
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "full",
+   "changed": 3,
+   "n": 36,
+   "r2_vs_zero": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "lateral",
+   "changed": 2,
+   "n": 36,
+   "r2_vs_zero": 0.23781424695456,
+   "ci": [
+    0.12075355215944941,
+    0.39484808172976266
+   ]
+  },
+  {
+   "outcome": "neither",
+   "side": "resize",
+   "mode": "top_down",
+   "changed": 2,
+   "n": 36,
+   "r2_vs_zero": 0.7038250973010168,
+   "ci": [
+    0.5076604590172858,
+    0.8397618719433573
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "c3",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": -0.19126763133014957,
+   "ci": [
+    -0.35130843691925384,
+    -0.054004543659153456
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "c4",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": 0.2709818531631858,
+   "ci": [
+    0.12360537425257513,
+    0.45841290667790824
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "c4_or_c5",
+   "changed": 9,
+   "n": 19,
+   "r2_vs_zero": 0.9096076663156263,
+   "ci": [
+    0.8047563305523983,
+    0.9617928143682634
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "c5",
+   "changed": 9,
+   "n": 19,
+   "r2_vs_zero": 0.7565850621860313,
+   "ci": [
+    0.6344724764206686,
+    0.8381493699350158
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "coarse_extra",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": 0.012346616206983185,
+   "ci": [
+    0.0,
+    0.04354965427754098
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "full",
+   "changed": 8,
+   "n": 19,
+   "r2_vs_zero": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "lateral",
+   "changed": 1,
+   "n": 19,
+   "r2_vs_zero": -0.11004959200641884,
+   "ci": [
+    -0.33059603458047643,
+    0.1678876342202694
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "orig",
+   "mode": "top_down",
+   "changed": 8,
+   "n": 19,
+   "r2_vs_zero": 0.7967026622114209,
+   "ci": [
+    0.5931688393969533,
+    0.9203920222309281
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "c3",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": 0.03631538264513967,
+   "ci": [
+    0.003724768964528852,
+    0.07081689708649397
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "c4",
+   "changed": 7,
+   "n": 19,
+   "r2_vs_zero": 0.4024236649783526,
+   "ci": [
+    0.27173025160462044,
+    0.499577448976442
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "c4_or_c5",
+   "changed": 10,
+   "n": 19,
+   "r2_vs_zero": 0.9650671066376145,
+   "ci": [
+    0.9424894470581002,
+    0.9769586936807466
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "c5",
+   "changed": 6,
+   "n": 19,
+   "r2_vs_zero": 0.7652809368287475,
+   "ci": [
+    0.6676563791150656,
+    0.855785223965421
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "coarse_extra",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": 0.008458238545060226,
+   "ci": [
+    0.0,
+    0.028469711949781668
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "full",
+   "changed": 10,
+   "n": 19,
+   "r2_vs_zero": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "lateral",
+   "changed": 0,
+   "n": 19,
+   "r2_vs_zero": 0.15348033691861118,
+   "ci": [
+    0.05829605620068259,
+    0.2705621405832843
+   ]
+  },
+  {
+   "outcome": "resize_only",
+   "side": "resize",
+   "mode": "top_down",
+   "changed": 9,
+   "n": 19,
+   "r2_vs_zero": 0.9105882526025424,
+   "ci": [
+    0.8093529528028647,
+    0.9627946093160114
+   ]
+  }
+ ],
+ "candidate_levels": {
+  "resize_only|orig|0": 286,
+  "resize_only|orig|1": 74,
+  "resize_only|resize|0": 384,
+  "resize_only|resize|1": 126,
+  "resize_only|resize|2": 61,
+  "neither|orig|0": 569,
+  "neither|orig|1": 251,
+  "neither|resize|0": 636,
+  "neither|resize|1": 315,
+  "neither|resize|2": 159,
+  "neither|orig|2": 143,
+  "resize_only|orig|2": 60,
+  "resize_only|orig|3": 31,
+  "resize_only|orig|4": 5,
+  "resize_only|resize|3": 39,
+  "resize_only|resize|4": 7,
+  "neither|orig|3": 74,
+  "neither|orig|4": 6,
+  "neither|resize|3": 71,
+  "neither|resize|4": 9
+ },
+ "paired_r2": [
+  {
+   "side": "orig",
+   "a": "lateral",
+   "b": "top_down",
+   "r2_difference": -0.9067522542178399,
+   "ci": [
+    -1.2348440402239018,
+    -0.43670506060787206
+   ]
+  },
+  {
+   "side": "orig",
+   "a": "c3",
+   "b": "c4_or_c5",
+   "r2_difference": -1.1008752976457759,
+   "ci": [
+    -1.2883800288247769,
+    -0.8972744529783868
+   ]
+  },
+  {
+   "side": "resize",
+   "a": "lateral",
+   "b": "top_down",
+   "r2_difference": -0.7571079156839312,
+   "ci": [
+    -0.8982222765963127,
+    -0.5548078144060473
+   ]
+  },
+  {
+   "side": "resize",
+   "a": "c3",
+   "b": "c4_or_c5",
+   "r2_difference": -0.9287517239924749,
+   "ci": [
+    -0.9624474680735011,
+    -0.8814646913703937
+   ]
+  }
+ ],
+ "manifest_sha256": "69cca03bf72aa4df56d5f7a2d40ebf83443a34235e9a25129be7536fd4ef587c"
+}

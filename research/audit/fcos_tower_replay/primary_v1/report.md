@@ -1,0 +1,101 @@
+# FCOS classification tower spatial replay
+
+Descriptive replay on 93 development images with primary alignment.
+B0 is tower input. B1–B4 are outputs after each Conv–GroupNorm–ReLU block. All recipient GroupNorm moments are fixed. The teacher is the full FPN feature patch.
+
+| Cohort | Recipient | Replay | Outcomes changed | Logit R² vs zero | 95% interval |
+| --- | --- | --- | ---: | ---: | ---: |
+| neither | orig | b0_centers_add | 0/36 | +0.551 | [+0.367, +0.719] |
+| neither | orig | b0_centers_remove | 0/36 | +0.567 | [+0.417, +0.714] |
+| neither | orig | b0_neighbors_add | 0/36 | +0.860 | [+0.772, +0.915] |
+| neither | orig | b0_neighbors_remove | 0/36 | +0.201 | [+0.089, +0.349] |
+| neither | orig | b1_centers_add | 0/36 | +0.686 | [+0.543, +0.805] |
+| neither | orig | b1_centers_remove | 0/36 | +0.426 | [+0.278, +0.582] |
+| neither | orig | b1_neighbors_add | 0/36 | +0.902 | [+0.839, +0.940] |
+| neither | orig | b1_neighbors_remove | 0/36 | +0.176 | [+0.084, +0.293] |
+| neither | orig | b2_centers_add | 0/36 | +0.741 | [+0.621, +0.845] |
+| neither | orig | b2_centers_remove | 0/36 | +0.383 | [+0.236, +0.545] |
+| neither | orig | b2_neighbors_add | 0/36 | +0.939 | [+0.904, +0.962] |
+| neither | orig | b2_neighbors_remove | 0/36 | +0.132 | [+0.066, +0.219] |
+| neither | orig | b3_centers_add | 0/36 | +0.767 | [+0.608, +0.891] |
+| neither | orig | b3_centers_remove | 0/36 | +0.397 | [+0.250, +0.555] |
+| neither | orig | b3_neighbors_add | 0/36 | +0.971 | [+0.955, +0.984] |
+| neither | orig | b3_neighbors_remove | 0/36 | +0.103 | [+0.057, +0.150] |
+| neither | orig | b4_centers_add | 0/36 | +0.807 | [+0.651, +0.910] |
+| neither | orig | b4_centers_remove | 0/36 | +0.430 | [+0.284, +0.616] |
+| neither | orig | b4_neighbors_add | 0/36 | +1.000 | [+1.000, +1.000] |
+| neither | orig | b4_neighbors_remove | 0/36 | +0.000 | [+0.000, +0.000] |
+| neither | orig | tap_center_add | 0/36 | +0.232 | [+0.204, +0.264] |
+| neither | orig | tap_ring_add | 0/36 | +0.977 | [+0.971, +0.981] |
+| neither | orig | teacher | 0/36 | +1.000 | [+1.000, +1.000] |
+| neither | resize | b0_centers_add | 4/36 | +0.639 | [+0.476, +0.737] |
+| neither | resize | b0_centers_remove | 4/36 | +0.596 | [+0.506, +0.705] |
+| neither | resize | b0_neighbors_add | 4/36 | +0.866 | [+0.824, +0.903] |
+| neither | resize | b0_neighbors_remove | 4/36 | +0.302 | [+0.231, +0.399] |
+| neither | resize | b1_centers_add | 4/36 | +0.719 | [+0.610, +0.796] |
+| neither | resize | b1_centers_remove | 4/36 | +0.524 | [+0.408, +0.665] |
+| neither | resize | b1_neighbors_add | 3/36 | +0.903 | [+0.860, +0.935] |
+| neither | resize | b1_neighbors_remove | 3/36 | +0.253 | [+0.168, +0.366] |
+| neither | resize | b2_centers_add | 3/36 | +0.805 | [+0.741, +0.847] |
+| neither | resize | b2_centers_remove | 3/36 | +0.489 | [+0.372, +0.633] |
+| neither | resize | b2_neighbors_add | 3/36 | +0.941 | [+0.908, +0.966] |
+| neither | resize | b2_neighbors_remove | 2/36 | +0.194 | [+0.132, +0.277] |
+| neither | resize | b3_centers_add | 3/36 | +0.861 | [+0.815, +0.888] |
+| neither | resize | b3_centers_remove | 2/36 | +0.436 | [+0.335, +0.562] |
+| neither | resize | b3_neighbors_add | 3/36 | +0.971 | [+0.958, +0.981] |
+| neither | resize | b3_neighbors_remove | 0/36 | +0.118 | [+0.085, +0.169] |
+| neither | resize | b4_centers_add | 3/36 | +0.868 | [+0.822, +0.893] |
+| neither | resize | b4_centers_remove | 0/36 | +0.382 | [+0.317, +0.473] |
+| neither | resize | b4_neighbors_add | 3/36 | +1.000 | [+1.000, +1.000] |
+| neither | resize | b4_neighbors_remove | 0/36 | +0.000 | [+0.000, +0.000] |
+| neither | resize | tap_center_add | 2/36 | +0.210 | [+0.181, +0.238] |
+| neither | resize | tap_ring_add | 3/36 | +0.977 | [+0.972, +0.981] |
+| neither | resize | teacher | 3/36 | +1.000 | [+1.000, +1.000] |
+| resize_only | orig | b0_centers_add | 4/19 | +0.746 | [+0.623, +0.852] |
+| resize_only | orig | b0_centers_remove | 1/19 | +0.511 | [+0.406, +0.609] |
+| resize_only | orig | b0_neighbors_add | 8/19 | +0.898 | [+0.829, +0.966] |
+| resize_only | orig | b0_neighbors_remove | 0/19 | +0.122 | [-0.007, +0.242] |
+| resize_only | orig | b1_centers_add | 5/19 | +0.774 | [+0.658, +0.886] |
+| resize_only | orig | b1_centers_remove | 1/19 | +0.453 | [+0.336, +0.569] |
+| resize_only | orig | b1_neighbors_add | 7/19 | +0.928 | [+0.865, +0.978] |
+| resize_only | orig | b1_neighbors_remove | 0/19 | +0.148 | [+0.057, +0.240] |
+| resize_only | orig | b2_centers_add | 6/19 | +0.829 | [+0.747, +0.907] |
+| resize_only | orig | b2_centers_remove | 0/19 | +0.458 | [+0.391, +0.518] |
+| resize_only | orig | b2_neighbors_add | 7/19 | +0.967 | [+0.941, +0.989] |
+| resize_only | orig | b2_neighbors_remove | 0/19 | +0.133 | [+0.059, +0.218] |
+| resize_only | orig | b3_centers_add | 6/19 | +0.889 | [+0.840, +0.934] |
+| resize_only | orig | b3_centers_remove | 0/19 | +0.381 | [+0.313, +0.437] |
+| resize_only | orig | b3_neighbors_add | 8/19 | +0.980 | [+0.966, +0.992] |
+| resize_only | orig | b3_neighbors_remove | 0/19 | +0.094 | [+0.043, +0.145] |
+| resize_only | orig | b4_centers_add | 8/19 | +0.892 | [+0.861, +0.920] |
+| resize_only | orig | b4_centers_remove | 0/19 | +0.336 | [+0.278, +0.405] |
+| resize_only | orig | b4_neighbors_add | 8/19 | +1.000 | [+1.000, +1.000] |
+| resize_only | orig | b4_neighbors_remove | 0/19 | +0.000 | [+0.000, +0.000] |
+| resize_only | orig | tap_center_add | 0/19 | +0.225 | [+0.210, +0.235] |
+| resize_only | orig | tap_ring_add | 6/19 | +0.979 | [+0.977, +0.981] |
+| resize_only | orig | teacher | 8/19 | +1.000 | [+1.000, +1.000] |
+| resize_only | resize | b0_centers_add | 6/19 | +0.868 | [+0.787, +0.923] |
+| resize_only | resize | b0_centers_remove | 0/19 | +0.271 | [+0.157, +0.439] |
+| resize_only | resize | b0_neighbors_add | 11/19 | +0.966 | [+0.941, +0.979] |
+| resize_only | resize | b0_neighbors_remove | 0/19 | +0.095 | [+0.034, +0.210] |
+| resize_only | resize | b1_centers_add | 8/19 | +0.905 | [+0.850, +0.942] |
+| resize_only | resize | b1_centers_remove | 0/19 | +0.234 | [+0.142, +0.372] |
+| resize_only | resize | b1_neighbors_add | 10/19 | +0.978 | [+0.959, +0.987] |
+| resize_only | resize | b1_neighbors_remove | 0/19 | +0.053 | [+0.021, +0.112] |
+| resize_only | resize | b2_centers_add | 10/19 | +0.904 | [+0.861, +0.931] |
+| resize_only | resize | b2_centers_remove | 1/19 | +0.241 | [+0.193, +0.323] |
+| resize_only | resize | b2_neighbors_add | 10/19 | +0.982 | [+0.970, +0.991] |
+| resize_only | resize | b2_neighbors_remove | 0/19 | +0.052 | [+0.037, +0.075] |
+| resize_only | resize | b3_centers_add | 10/19 | +0.925 | [+0.898, +0.946] |
+| resize_only | resize | b3_centers_remove | 1/19 | +0.208 | [+0.175, +0.248] |
+| resize_only | resize | b3_neighbors_add | 10/19 | +0.989 | [+0.985, +0.993] |
+| resize_only | resize | b3_neighbors_remove | 0/19 | +0.043 | [+0.028, +0.064] |
+| resize_only | resize | b4_centers_add | 10/19 | +0.931 | [+0.905, +0.947] |
+| resize_only | resize | b4_centers_remove | 1/19 | +0.214 | [+0.170, +0.255] |
+| resize_only | resize | b4_neighbors_add | 10/19 | +1.000 | [+1.000, +1.000] |
+| resize_only | resize | b4_neighbors_remove | 0/19 | +0.000 | [+0.000, +0.000] |
+| resize_only | resize | tap_center_add | 3/19 | +0.213 | [+0.183, +0.235] |
+| resize_only | resize | tap_ring_add | 9/19 | +0.981 | [+0.978, +0.983] |
+| resize_only | resize | teacher | 10/19 | +1.000 | [+1.000, +1.000] |
+
+Checks: `{"levels": 995, "full_support_max": 0.0, "outside_support_max": 0.0, "tap_sum_max": 1.2212453270876722e-15, "native_tap_difference_max": 0.0005057481192936031}`.

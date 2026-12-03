@@ -1,0 +1,71 @@
+{
+ "result": {
+  "arm": "scale:1.2",
+  "point": {
+   "recovered_fraction": 0.4520547945205479,
+   "lost_match_rate": 0.0821917808219178,
+   "retained_mean_delta_score": 0.12873020790406128,
+   "retained_mean_delta_iou": -0.05663810117807027,
+   "delta_fp_per_image": 0.17328519855595667,
+   "op_lost_per_image": 0.09747292418772563,
+   "op_gained_per_image": 0.21299638989169675,
+   "net_op_tp_per_image": 0.11552346570397112
+  },
+  "ci": {
+   "recovered_fraction": [
+    0.3333333333333333,
+    0.5675829238329236
+   ],
+   "lost_match_rate": [
+    0.025974025974025976,
+    0.1538690476190473
+   ],
+   "retained_mean_delta_score": [
+    0.06313263607226624,
+    0.19424790913827314
+   ],
+   "retained_mean_delta_iou": [
+    -0.08844743987242747,
+    -0.024631921528806198
+   ],
+   "delta_fp_per_image": [
+    0.10830324909747292,
+    0.24187725631768953
+   ],
+   "op_lost_per_image": [
+    0.061371841155234655,
+    0.13357400722021662
+   ],
+   "op_gained_per_image": [
+    0.148014440433213,
+    0.2888086642599278
+   ],
+   "net_op_tp_per_image": [
+    0.039711191335740074,
+    0.19855595667870035
+   ]
+  },
+  "counts": {
+   "cohort": 73,
+   "recovered": 33,
+   "lost": 6,
+   "retained": 67,
+   "fp_base": 27,
+   "fp_arm": 75,
+   "op_base": 339,
+   "op_arm": 371,
+   "op_lost": 27,
+   "op_gained": 59,
+   "below_band": 323,
+   "unmatched": 380,
+   "images_with_cohort": 52
+  },
+  "mean_clip_fraction": 0.0,
+  "images_hitting_detection_cap": 53
+ },
+ "baseline_miss_census": {
+  "no_localized_candidate": 319,
+  "candidate_removed_in_postprocess": 58,
+  "claimed_by_other_annotation": 3
+ }
+}

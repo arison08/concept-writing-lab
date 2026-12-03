@@ -1,0 +1,101 @@
+{
+ "created": "2026-12-02T16:29:28+05:30",
+ "tag": "retrospective_v1",
+ "model": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+ "sizes": {
+  "baseline": 320,
+  "scale:1.2": 384
+ },
+ "band_lo": 0.3,
+ "band_hi": 0.5,
+ "threshold": 0.5,
+ "floor": 0.05,
+ "match_iou": 0.5,
+ "primary_endpoint": "recovered_fraction",
+ "min_recovery": 0.2,
+ "fp_budget_per_image": 0.25,
+ "lost_budget_per_image": 0.2,
+ "min_cohort": 40,
+ "bootstrap": {
+  "n": 5000,
+  "level": 0.95,
+  "seed": 0
+ },
+ "decision_rule": "Evaluate SSDLite at 320 px (baseline) and 384 px on the registered images with score floor 0.05. Cohort: non-crowd person annotations whose 320 px greedy one-to-one match (IoU >= 0.5) scores in [0.3, 0.5). Primary endpoint: fraction of the entire cohort whose same-annotation 384 px match scores >= 0.5. Confirmed only if, with 95% paired image-bootstrap intervals (5000 resamples, seed 0): (1) the primary lower bound exceeds 0.2; (2) the upper bound of added false positives per image at >= 0.5 is at most 0.25; (3) the upper bound of 320 px confident matches lost per image is at most 0.2. Fewer than 40 cohort objects gives no verdict. Net confident true positives, lost-match rate and the miss census are reported, not tested.",
+ "tuning": {
+  "run": "research/audit/ssdlite_aug/tuning_v1",
+  "manifest_sha256": "fdb2917be998ab70d690daf6f277be724cbbcfa618165d3e39f5606f048ba05e",
+  "summary_sha256": "98d3a41656e958ec727cc2d7978e62749f3d123beba47c14a324971de6c49694",
+  "shards_digest_sha256": "c58455f07f749589531a45236206d016ce69d25e80e792524cfff911d37ac92f",
+  "n_images": 277,
+  "estimate": {
+   "arm": "scale:1.2",
+   "point": {
+    "recovered_fraction": 0.4520547945205479,
+    "lost_match_rate": 0.0821917808219178,
+    "retained_mean_delta_score": 0.12873020790406128,
+    "retained_mean_delta_iou": -0.05663810117807027,
+    "delta_fp_per_image": 0.17328519855595667,
+    "op_lost_per_image": 0.09747292418772563,
+    "op_gained_per_image": 0.21299638989169675,
+    "net_op_tp_per_image": 0.11552346570397112
+   },
+   "ci": {
+    "recovered_fraction": [
+     0.3333333333333333,
+     0.5675829238329236
+    ],
+    "lost_match_rate": [
+     0.025974025974025976,
+     0.1538690476190473
+    ],
+    "retained_mean_delta_score": [
+     0.06313263607226624,
+     0.19424790913827314
+    ],
+    "retained_mean_delta_iou": [
+     -0.08844743987242747,
+     -0.024631921528806198
+    ],
+    "delta_fp_per_image": [
+     0.10830324909747292,
+     0.24187725631768953
+    ],
+    "op_lost_per_image": [
+     0.061371841155234655,
+     0.13357400722021662
+    ],
+    "op_gained_per_image": [
+     0.148014440433213,
+     0.2888086642599278
+    ],
+    "net_op_tp_per_image": [
+     0.039711191335740074,
+     0.19855595667870035
+    ]
+   },
+   "counts": {
+    "cohort": 73,
+    "recovered": 33,
+    "lost": 6,
+    "retained": 67,
+    "fp_base": 27,
+    "fp_arm": 75,
+    "op_base": 339,
+    "op_arm": 371,
+    "op_lost": 27,
+    "op_gained": 59,
+    "below_band": 323,
+    "unmatched": 380,
+    "images_with_cohort": 52
+   },
+   "mean_clip_fraction": 0.0,
+   "images_hitting_detection_cap": 53
+  }
+ },
+ "note": "Reuse the FCOS pilot bounds for a tuning-disjoint SSDLite comparison with documented prior exposure",
+ "script_sha256": "e13273879737158a6c9e448b37817c57494db16d478077e2b6a9da6a7085433f",
+ "matcher_sha256": "46a181e74903ea978a9ada07faf158a1aa88f9b51cdf7b173d20c07fae871f6f",
+ "weights_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+ "device": "cuda"
+}

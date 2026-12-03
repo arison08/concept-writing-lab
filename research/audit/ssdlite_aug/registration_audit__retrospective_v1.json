@@ -1,0 +1,224 @@
+{
+ "created": "2026-12-02T16:32:01+05:30",
+ "tag": "retrospective_v1",
+ "shuffle_checks": {
+  "confirmation_slice_sha_matches": true,
+  "sealed_slice_sha_matches": true,
+  "n_val2017": 5000
+ },
+ "slices": [
+  {
+   "slice": [
+    0,
+    500
+   ],
+   "role": "tuning slice: the 384 px comparison and the lock were made on these images",
+   "status": "forbidden"
+  },
+  {
+   "slice": [
+    500,
+    1500
+   ],
+   "role": "original held-out detector test: pending SSDLite held-out scoring (input72 box-edit and small-object protocols); the FCOS confirmation also registered 300 of its person images",
+   "status": "forbidden"
+  },
+  {
+   "slice": [
+    1500,
+    2500
+   ],
+   "role": "independent detector audit reserve",
+   "status": "forbidden"
+  },
+  {
+   "slice": [
+    2500,
+    2600
+   ],
+   "role": "fixed-anchor group ablation (SSDLite channel ablations scored per image)",
+   "status": "used",
+   "person_images": 55,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 53,
+   "clean_person_images": 2,
+   "top_hit_files": [
+    "research/audit/anchor_language.json",
+    "research/audit/channel229_hinge_v1.json"
+   ]
+  },
+  {
+   "slice": [
+    2600,
+    2700
+   ],
+   "role": "occlusion and patching pilot",
+   "status": "used",
+   "person_images": 58,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 58,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "research/audit/anchor_occlusion_pilot.json",
+    "research/audit/anchor_occlusion_pilot_log.txt",
+    "research/audit/anchor_occlusion_pilot_smoke.json",
+    "research/audit/channel229_hinge_v1.json"
+   ]
+  },
+  {
+   "slice": [
+    2700,
+    2800
+   ],
+   "role": "height-donor pilot",
+   "status": "used",
+   "person_images": 51,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 51,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "research/audit/anchor_height_donor.json",
+    "research/audit/anchor_height_donor_log.txt",
+    "research/audit/anchor_height_donor_smoke.json",
+    "research/audit/rome_fresh_v1.json"
+   ]
+  },
+  {
+   "slice": [
+    2800,
+    2900
+   ],
+   "role": "foreground cue discovery and validation",
+   "status": "used",
+   "person_images": 54,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 54,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "research/audit/channel229_hinge_discovery_smoke.json",
+    "research/audit/channel229_hinge_v1.json",
+    "research/audit/fcos_mechanism/evaluation__v1/shards/image_143931.json.gz",
+    "research/audit/fcos_mechanism/trace__v1/shards/image_79969.json.gz",
+    "research/audit/fcos_mechanism/trace__v2/shards/image_79969.json.gz",
+    "research/audit/fcos_threshold_match/sweep__v1.csv",
+    "research/audit/gate_visual_rule_pilot.json",
+    "research/audit/gate_visual_rule_pilot_log.txt"
+   ]
+  },
+  {
+   "slice": [
+    2900,
+    3000
+   ],
+   "role": "boundary pilot; the far-background validation half is reserved and excluded explicitly",
+   "status": "used",
+   "person_images": 52,
+   "explicit_exclusions": 50,
+   "person_images_with_record_hits": 52,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "notes/REPRODUCIBILITY.md",
+    "notes/STATUS.md",
+    "notes/handbook/02-tracing-channel-229.html",
+    "research/audit/b9_flip_predictor/frozen__v1.json",
+    "research/audit/b9_flip_predictor/selftest__v1.json",
+    "research/audit/backbone_contributor_crops/pilot/counterexample_0_img3255.png",
+    "research/audit/backbone_contributor_crops/pilot/counterexample_1_img3255.png",
+    "research/audit/backbone_contributor_crops/pilot/counterexample_2_img3255.png"
+   ]
+  },
+  {
+   "slice": [
+    3000,
+    3200
+   ],
+   "role": "fresh shortlist test (SSDLite joint 53/72 swaps on every image); marked used",
+   "status": "used",
+   "person_images": 101,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 101,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "notes/handbook/03-testing-the-explanation.html",
+    "research/audit/anchor_occlusion_pilot.json",
+    "research/audit/channel229_hinge_manifest_v1.json",
+    "research/audit/channel229_hinge_v1.json",
+    "research/audit/channel229_hinge_v1_log.txt",
+    "research/audit/fcos_mechanism/evaluation__v1/shards/image_159791.json.gz",
+    "research/audit/fcos_mechanism/evaluation__v1/shards/image_229358.json.gz",
+    "research/audit/fcos_mechanism/evaluation__v1/shards/image_274272.json.gz"
+   ]
+  },
+  {
+   "slice": [
+    3200,
+    4000
+   ],
+   "role": "ROME confirmation: SSDLite person / L0 tall small-miss target and +1.5 oracle boost; marked used",
+   "status": "used",
+   "person_images": 446,
+   "explicit_exclusions": 0,
+   "person_images_with_record_hits": 446,
+   "clean_person_images": 0,
+   "top_hit_files": [
+    "/home/aryan/Projects/weight-space-programming/claude_runs/breakout/events.jsonl",
+    "notes/handbook/epub/A-exercises.html",
+    "research/audit/anchor_occlusion_pilot.json",
+    "research/audit/channel229_hinge_discovery_smoke.json",
+    "research/audit/channel229_hinge_v1.json",
+    "research/audit/fcos_aug/registration__v1.json",
+    "research/audit/fcos_mechanism/evaluation__v1/shards/image_373315.json.gz",
+    "research/audit/fcos_mechanism/smoke__smoke_v1/shards/image_479155.json.gz"
+   ]
+  },
+  {
+   "slice": [
+    4000,
+    5000
+   ],
+   "role": "sealed for the fitted rank-one edit evaluation",
+   "status": "forbidden"
+  }
+ ],
+ "scan": {
+  "roots": [
+   "/home/aryan/Repos/wsp-replication/research",
+   "/home/aryan/Repos/wsp-replication/detector",
+   "/home/aryan/Repos/wsp-replication/comparison",
+   "/home/aryan/Repos/wsp-replication/tracking",
+   "/home/aryan/Repos/wsp-replication/harness",
+   "/home/aryan/Repos/wsp-replication/notes",
+   "/home/aryan/Repos/wsp-replication/skills",
+   "/home/aryan/Repos/wsp-replication/breakout_replication",
+   "/home/aryan/Projects/weight-space-programming",
+   "/home/aryan/Repos/wsp-replication/lm_understand-logs",
+   "/home/aryan/Repos/wsp-replication/.agents",
+   "/home/aryan/Repos/wsp-replication/.claude",
+   "/home/aryan/Repos/wsp-replication/.codex"
+  ],
+  "text_files_scanned": 8514,
+  "binary_or_other_skipped": {
+   ".png": 942,
+   ".pt": 5,
+   ".npz": 872,
+   ".pdf": 129,
+   ".docx": 3,
+   ".epub": 3
+  },
+  "unreadable": [],
+  "valid_ids_seen_anywhere": 2648,
+  "supplement": {
+   "top_level_text": 4,
+   "npz": 872
+  },
+  "own_study_files_dropped": 15
+ },
+ "files_with_used_slice_hits": 5001,
+ "conflict": null,
+ "requested_slice": [
+  3200,
+  4000
+ ],
+ "accept_prior_use": "Retrospective resize comparison on a tuning-disjoint slice previously used for SSDLite person-miss oracle analysis; report prior exposure and retain all reserved slices",
+ "images_opened": 0
+}
