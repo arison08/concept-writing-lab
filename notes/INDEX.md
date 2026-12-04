@@ -1,6 +1,9 @@
 # Notes and reports
 
+- **[Research dashboard: start here](DASHBOARD.md)** · current thread, latest result, next decisions and paper status
+- [Research log](RESEARCH_LOG.md) · dated decisions with evidence links, the entry template and the handoff checklist
 - [Current status and next experiment](STATUS.md)
+- [Research paper queues and downloaded PDF inventory](../research/papers/READING_QUEUES.md)
 - [Environment, data, reproducibility, and provenance](REPRODUCIBILITY.md)
 - [SSDLite research handbook](handbook/00-start-here.html) ([PDF](handbook/00-start-here.pdf)) · start page plus four chapters on detection, channel 229, testing, and the oracle-to-repair track, with the split ledger
 - [How an Object Detector Computes a Box, updated edition](Understanding-Our-Detector-Study-Guide-Updated.pdf) · 17-page guide with the latest validation and worked examples
@@ -11,7 +14,7 @@
 - [Detector research background](research_track.md) and [paper notes](../research/paper_notes.md)
 - [Detector concepts](detector_notes.pdf), [tracking concepts](tracking_notes.pdf), and [older experiment explanations](experiments_explained.pdf)
 
-[PROGRESS.md](PROGRESS.md), [QUEUE.md](../research/QUEUE.md), the earlier run PDFs, and the [archived Claude skill](archive/claude-detector-wsp-2026-11-29.md) capture earlier stages. Use the current status page for run state and priorities.
+[PROGRESS.md](PROGRESS.md), [QUEUE.md](../research/QUEUE.md), the earlier run PDFs, and the [archived Claude skill](archive/claude-detector-wsp-2026-11-29.md) capture earlier stages. Use the [dashboard](DASHBOARD.md) for run state and priorities and the status page for full results.
 
 ## Individual concept PDFs
 
