@@ -1565,3 +1565,33 @@ The CUDA smoke (5 images; `smoke_v1`, `c4_smoke_v1`) passed every check: 122 equ
 .venv/bin/python research/fcos_tower_interaction.py trace --tag v1 --device cuda
 .venv/bin/python research/fcos_tower_interaction.py score --tag v1
 ```
+
+### SSDLite box ranking by image evidence (snake image-energy adaptation)
+
+[Protocol](../research/phase_protocols/phase_view_image_energy.md) · [Development results](../research/phase_protocols/phase_view_image_energy_development.md) · runner `research/phase_view_image_energy.py`, outputs `research/audit/phase_runs/phase_view_image_energy/`.
+
+- **What it is.** An offline adaptation of the image energy in Kass, Witkin and Terzopoulos (1988). It ranks fixed rectangles and does not fit a contour. The cues are an edge score (normal gradient on each side against parallel strips) and an inside–outside contrast score. Both are evaluated on the original photograph.
+- **Candidates and cohorts.** The candidates are phase_view_selector's: the native box plus the valid view boxes. There are no detector forwards and no reserved images. The cohorts are the 22 development images and the 103 exposed engineering images (exploratory).
+- **Freeze.** `frozen__dev_v2.json`. Development supported no useful rule, so `combined|margin=2.10537` is the single locked diagnostic. `smoke__v1`, `fit__dev_v1`, `frozen__dev_v1.json` and `*__dev_replay_v1` are superseded pre-release outputs. The engineering run's `decisions__v1` and `score__v1` are not among them.
+- **Checks.** `smoke__v2` passed: synthetic peaks, flip symmetry, coordinate mapping, flagging, rule units, prediction parity on both cohorts, pixel parity and a deterministic decision stage. The development replay (`score__dev_replay_v2`) reproduces the fit.
+- **Engineering run (completed as `v1`, 2026-12-04).** CPU only. `decide` takes about 1 minute for 103 images. [Score](../research/audit/phase_runs/phase_view_image_energy/score__v1/score.json)
+
+```fish
+.venv/bin/python research/phase_view_image_energy.py decide --frozen research/audit/phase_runs/phase_view_image_energy/frozen__dev_v2.json --cohort engineering --tag v1
+.venv/bin/python research/phase_view_image_energy.py score --decisions research/audit/phase_runs/phase_view_image_energy/decisions__v1 --tag v1
+```
+
+### Frozen pairwise rankers at matched switching budgets
+
+[Protocol](../research/phase_protocols/phase_view_rank_budget.md) · runner `research/phase_view_rank_budget.py`, outputs `research/audit/phase_runs/phase_view_rank_budget/`.
+
+- **What it reuses.** The base (confidence + agreement) and base+combined logistic rankers from `phase_view_image_energy/frozen__dev_v2.json`, applied exactly as saved. Also that study's saved candidates and cue scores (`decisions__v1`, `decisions__dev_replay_v2`) and the fixed assignments. There is no refitting, no forwards and no pixel measurement.
+- **Rule.** Each ranker nominates its top-logit view. Both use the same eligibility: at least one valid view and a saved combined cue.
+- **Budgets.** Global quotas switch the top {0, 5, 10, 20, 30}% of all level-0 type-5 detections by nominee logit. The primary is 20%, fixed up front. The endpoint is full − base IoU on the 140 scored engineering detections.
+- **Checks.** `smoke__v1` passed: unit cases, deterministic development decisions, shared eligibility, matched quotas, and development ranker parity reproducing the published concordances and intervals exactly. The development replay `score__dev_v1` is in-sample and is not interpreted.
+- **Engineering run (completed as `v1`, 2026-12-04).** CPU, under a minute. [Score](../research/audit/phase_runs/phase_view_rank_budget/score__v1/score.json) `score` refuses to report policies unless the published engineering concordances (0.5948, 0.6391, +0.04436) reproduce exactly.
+
+```fish
+.venv/bin/python research/phase_view_rank_budget.py decide --cohort engineering --tag v1
+.venv/bin/python research/phase_view_rank_budget.py score --decisions research/audit/phase_runs/phase_view_rank_budget/decisions__v1 --tag v1
+```
