@@ -1,0 +1,56 @@
+{
+ "round": "test1",
+ "written": "2026-12-08, after rounds 1-2 on the intact-person development cells and before any test-batch image is opened",
+ "question": "Held-out test: does native fine structure in a cell's 40-120 px ring predict and drive the input-72 route?",
+ "explanations": {
+  "frozen_explanation": "At open, input-72-dominant person-adjacent cells, input 72's contribution to channel 229 depends on fine structure (Gaussian sigma<=4 residual) in the cell's 40-120 px ring outside people. Cells with more of it lose more E72 when it is removed; the eight-input route does not track the cue; restoring input 72 reverses the gate change.",
+  "rival": "The ring low-pass acts through a route-nonspecific change (E72 and E8 alike) whose size does not depend on the native ring fine structure."
+ },
+ "cue": "native ring fine RMS: RMS of luminance minus its Gaussian (sigma 4 px) blur over pixels with ring weight 1 (40-120 px ring, person weight 1)",
+ "route": "input 72 (frozen split S_B); comparison route: the eight-input set S_A",
+ "arms": {
+  "ring_lowpass": {
+   "kind": "band",
+   "lo": 0,
+   "hi": 4
+  },
+  "ring_coarse": {
+   "kind": "coarse",
+   "hi": 4
+  }
+ },
+ "statistic": {
+  "quantity": "E72",
+  "a": "ring_lowpass",
+  "b": "ring_coarse"
+ },
+ "predicted_sign": -1,
+ "useful_effect": 0.02,
+ "restore": [
+  "ring_lowpass"
+ ],
+ "cells": {
+  "rule": "intact_primary",
+  "per_image": 2,
+  "seed": 3,
+  "n_images": 150,
+  "batch": "first 150 eligible intact-person pool images after excluding the 200 run__v1 images and every earlier exclusion; cells chosen from native registration only"
+ },
+ "checks": {
+  "target": "ring_lowpass",
+  "control": "ring_coarse",
+  "cue_threshold": 0.06444173037215191,
+  "cue_threshold_source": "median native ring fine RMS of the 310 round-2 development cells",
+  "useful_effect": 0.02,
+  "restoration_bar": 0.5,
+  "min_images": 60,
+  "check1": "gap72 = dE72(high cue) - dE72(low cue) under ring low-pass <= -0.02 with 95% whole-image interval below 0, AND gap72 - gap8 interval below 0 (the cue predicts the input-72 route, not the eight-input route)",
+  "check2": "D72 = dE72(ring low-pass) - dE72(ring coarse) <= -0.02 with interval below 0",
+  "check3": "restoring input 72 into channel 229 on the low-pass edit: F = mean U / mean dg with lower bound >= 0.5 when the dg interval excludes 0; if dg is too uncertain, report signed U and leave F unresolved",
+  "overall": "supported only if checks 1, 2 and 3 pass with >= 60 contributing images; partial if check 1 or 2 passes; too_sparse below 60 images"
+ },
+ "decision": "Scored once. A failure is retained; a revised hypothesis needs a new, separate batch.",
+ "spec_sha256": "50abcf57a22529b4c6074280ba958ab300ca5f0e3397e785b462e7096b1ddab7",
+ "copied_before_any_edited_forward": true,
+ "copied": "2026-12-08 04:47:44"
+}
