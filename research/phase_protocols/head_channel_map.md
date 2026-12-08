@@ -2,6 +2,8 @@
 
 Runner: `research/head_channel_map.py`. Outputs: `research/audit/phase_runs/head_channel_map/` only.
 
+**Milestone: M1** ([FOCUS.md](../../notes/FOCUS.md)).
+
 **Status: protocol fixed 2026-12-08, before any smoke or run.**
 
 **Label: exploratory engineering.** The tuning slice has been studied before. The map is descriptive. Any channel it nominates for a circuit claim still needs a registered test on unused images.

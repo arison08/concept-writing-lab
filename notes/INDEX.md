@@ -1,6 +1,7 @@
 # Notes and reports
 
 - **[Overview: start here](OVERVIEW.md)** · one page: established results, the open gap, repository rules
+- [Research focus](FOCUS.md) · the one question, milestones M1–M6, parked threads, rules against drift
 - [Research dashboard](DASHBOARD.md) · current thread, latest result, next decisions and paper status
 - [Research log](RESEARCH_LOG.md) · dated decisions with evidence links, the entry template and the handoff checklist
 - [Current status and next experiment](STATUS.md)

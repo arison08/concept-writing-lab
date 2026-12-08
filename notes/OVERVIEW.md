@@ -42,7 +42,7 @@ The project knows channel 229 in great detail. It doesn't yet know which channel
 
 The next circuit target should come from that map.
 
-**Proposed order.**
+**Proposed order.** The full plan, with gates and parked threads, is in [FOCUS.md](FOCUS.md).
 1. Run `head_channel_map` (smoke, then the run).
 2. Trace the top width channels upstream with patching.
 3. Confirm on a fresh registered cohort: COCO train2017 outside the dissection subset, or an unseen dataset such as Open Images.
@@ -59,6 +59,7 @@ These belong to a detector-editing write-up, not the mechanism paper.
 
 | Need | File |
 |---|---|
+| The research question, milestones and what is parked | [FOCUS.md](FOCUS.md) |
 | Current thread, latest result, next decisions | [DASHBOARD.md](DASHBOARD.md) |
 | Every result with full numbers (the evidence ledger) | [STATUS.md](STATUS.md) |
 | Why each decision was made; the handoff checklist | [RESEARCH_LOG.md](RESEARCH_LOG.md) |

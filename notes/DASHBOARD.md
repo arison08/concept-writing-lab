@@ -2,6 +2,8 @@
 
 Checked against the saved artifacts on 2026-12-04. The page has four parts: what we are working on, what we learned, what comes next, and which papers feed it. Full results are in [STATUS.md](STATUS.md). The reasons behind each decision are in the [research log](RESEARCH_LOG.md). Data rules are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md#reserved-coco-slices).
 
+**Focus.** From 2026-12-08, [FOCUS.md](FOCUS.md) sets the order: current milestone **M1** (global head channel map). IoU-Net (item 2) and the grating study (item 4) are parked there.
+
 **Roles.** Claude builds runners and runs smoke tests. Codex reviews designs, analyzes results and writes the next experiment prompt. Aryan launches full research runs. The research harness is not part of this workflow.
 
 **Stage labels used below**
