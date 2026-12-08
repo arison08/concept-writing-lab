@@ -1,0 +1,67 @@
+{
+ "round": 2,
+ "written": "2026-12-08, after round 1 and before any round-2 edited forward",
+ "question": "Is the input-72 drop driven by fine structure in the cell's 40-120 px ring or by fine structure beyond 120 px?",
+ "unresolved_from": "Round 1 (opposite): splitting the sigma<=4 band into energy-matched halves in the 40-120 ring gave tiny effects (dE72 fine -0.009, mid -0.004), far below the whole-region intact effect (-0.062). In the intact rows, cells with no edited pixels within 40 px still dropped (-0.069), and more ring coverage went with larger drops (rho -0.11). Counterexample: image 328238 cell (5,3), +1.43 under whole-region low-pass.",
+ "explanations": {
+  "H_ring": "The drop comes from removing sigma<=4 structure in the 40-120 px ring; far structure matters less at matched energy.",
+  "H_far": "The drop comes from removing sigma<=4 structure beyond 120 px (a global or far-field effect); the ring matters less."
+ },
+ "arms": {
+  "ring_lowpass": {
+   "kind": "band",
+   "lo": 0,
+   "hi": 4
+  },
+  "far_lowpass": {
+   "kind": "band",
+   "lo": 0,
+   "hi": 4,
+   "ring": [
+    120,
+    100000
+   ]
+  },
+  "ring_coarse": {
+   "kind": "coarse",
+   "hi": 4
+  }
+ },
+ "statistic": {
+  "quantity": "E72",
+  "a": "far_lowpass",
+  "b": "ring_lowpass"
+ },
+ "predicted_sign": 1,
+ "useful_effect": 0.02,
+ "versus_control": [
+  [
+   "ring_lowpass",
+   "ring_coarse"
+  ],
+  [
+   "far_lowpass",
+   "ring_coarse"
+  ]
+ ],
+ "restore": [
+  "ring_lowpass",
+  "far_lowpass"
+ ],
+ "cells": {
+  "rule": "intact_primary",
+  "per_image": 2,
+  "seed": 2
+ },
+ "counterexample": {
+  "image_id": 328238,
+  "cell": [
+   5,
+   3
+  ]
+ },
+ "decision": "H_ring supported if D = dE72(far) - dE72(ring) >= +0.02 with 95% whole-image interval above 0; H_far if the interval is below 0; otherwise unresolved.",
+ "spec_sha256": "5b17af2efb1cf70c02b16e3d28d78aeba7b1ac494537fd95562dad3f7bcc53dd",
+ "copied_before_any_edited_forward": true,
+ "copied": "2026-12-08 04:44:36"
+}

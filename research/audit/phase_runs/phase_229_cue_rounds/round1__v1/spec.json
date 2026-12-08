@@ -1,0 +1,63 @@
+{
+ "round": 1,
+ "written": "2026-12-08, after intact-person run__v1 and before any round-1 edited forward",
+ "question": "Which part of the sigma-4 band in a cell's surround ring drives input 72?",
+ "unresolved_from": "intact-person run__v1: removing sigma<=4 structure outside persons lowered E72 at protected-centre person-adjacent cells (D72 -0.037 [-0.056, -0.019]) but raised it at surround cells whose own centre was edited (closed +0.052). Counterexample: image 328238 cell (5,3), dE72 +1.43 under whole-region low-pass.",
+ "explanations": {
+  "H_mid": "Input 72 depends on mid-fine ring structure (Gaussian band sigma 2-4 px; periods about 8-25 px, where its earlier 16 px grating preference sits).",
+  "H_fine": "Input 72 depends on the finest ring structure (band below sigma 2 px; periods under about 8 px)."
+ },
+ "arms": {
+  "fine": {
+   "kind": "band",
+   "lo": 0,
+   "hi": 2
+  },
+  "mid": {
+   "kind": "band",
+   "lo": 2,
+   "hi": 4
+  },
+  "coarse": {
+   "kind": "coarse",
+   "hi": 4
+  }
+ },
+ "statistic": {
+  "quantity": "E72",
+  "a": "mid",
+  "b": "fine"
+ },
+ "predicted_sign": -1,
+ "useful_effect": 0.02,
+ "versus_control": [
+  [
+   "mid",
+   "coarse"
+  ],
+  [
+   "fine",
+   "coarse"
+  ]
+ ],
+ "restore": [
+  "mid",
+  "fine"
+ ],
+ "cells": {
+  "rule": "intact_primary",
+  "per_image": 2,
+  "seed": 1
+ },
+ "counterexample": {
+  "image_id": 328238,
+  "cell": [
+   5,
+   3
+  ]
+ },
+ "decision": "H_mid supported if D = dE72(mid) - dE72(fine) <= -0.02 with 95% whole-image interval below 0; H_fine if the interval is above 0; otherwise unresolved (band does not separate the explanations).",
+ "spec_sha256": "925c4acd5daebd04b2a7c466169481ff8518efa6869262974de1b7965695a2be",
+ "copied_before_any_edited_forward": true,
+ "copied": "2026-12-08 04:42:06"
+}
