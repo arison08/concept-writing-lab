@@ -2,7 +2,7 @@
 
 Mechanistic experiments on how vision models turn image changes into detection and localization decisions. The current work traces how a pretrained SSDLite detector computes a box. The project grew out of a Weight Space Programming replication in MinAtar.
 
-**Start with [Research status](notes/STATUS.md)** for the current claims, evidence, and next experiment. Read [Reproducibility](notes/REPRODUCIBILITY.md) for environments, data, commands, and exact image splits. The [study guide](notes/Understanding-Our-Detector-Study-Guide-Updated.pdf) teaches detector mechanics, channel 229, intervention design, and scientific interpretation. The [notes index](notes/INDEX.md#individual-concept-pdfs) links the individual topic PDFs.
+**Start with the [overview](notes/OVERVIEW.md)**: one page on what is established, what is open and where everything lives. [Research status](notes/STATUS.md) holds the full evidence. Read [Reproducibility](notes/REPRODUCIBILITY.md) for environments, data, commands, and exact image splits. The [study guide](notes/Understanding-Our-Detector-Study-Guide-Updated.pdf) teaches detector mechanics, channel 229, intervention design, and scientific interpretation. The [notes index](notes/INDEX.md#individual-concept-pdfs) links the individual topic PDFs.
 
 | Directory | Contents |
 |---|---|

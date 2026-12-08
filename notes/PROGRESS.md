@@ -1,5 +1,7 @@
 # Progress log: detector weight-space + tracking
 
+> **Historical (28–29 Nov 2026).** Superseded by the [overview](OVERVIEW.md) and the [status page](STATUS.md). Kept for the record.
+
 Last updated: 2026-11-28, about 13:45 IST. Project: `~/Repos/wsp-replication`.
 Resume with the skill `detector-wsp`, or read this file top to bottom.
 

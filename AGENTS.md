@@ -2,7 +2,7 @@
 
 Claude owns research implementation and smoke tests. Codex reviews experimental designs, analyzes results and saved evidence, and gives Aryan one self-contained Claude prompt for each requested follow-up test. Keep the research harness out of this workflow. Codex should leave implementation to Claude unless Aryan explicitly asks to change this division of work.
 
-Start from [notes/DASHBOARD.md](notes/DASHBOARD.md) for the current thread and next decisions, and read [notes/STATUS.md](notes/STATUS.md) before discussing or continuing results. Follow [notes/REPRODUCIBILITY.md](notes/REPRODUCIBILITY.md) for splits, datasets, and environment details.
+Start from [notes/OVERVIEW.md](notes/OVERVIEW.md) for the one-page picture, then [notes/DASHBOARD.md](notes/DASHBOARD.md) for the current thread and next decisions, and read [notes/STATUS.md](notes/STATUS.md) before discussing or continuing results. Follow [notes/REPRODUCIBILITY.md](notes/REPRODUCIBILITY.md) for splits, datasets, and environment details.
 
 - Detector, activation tracing, and tracking tasks use [skills/wsp-detector-research/SKILL.md](skills/wsp-detector-research/SKILL.md).
 - MinAtar replication tasks use [skills/wsp-research-breakout/SKILL.md](skills/wsp-research-breakout/SKILL.md).

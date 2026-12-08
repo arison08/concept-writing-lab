@@ -1,6 +1,7 @@
 # Notes and reports
 
-- **[Research dashboard: start here](DASHBOARD.md)** · current thread, latest result, next decisions and paper status
+- **[Overview: start here](OVERVIEW.md)** · one page: established results, the open gap, repository rules
+- [Research dashboard](DASHBOARD.md) · current thread, latest result, next decisions and paper status
 - [Research log](RESEARCH_LOG.md) · dated decisions with evidence links, the entry template and the handoff checklist
 - [Current status and next experiment](STATUS.md)
 - [Research paper queues and downloaded PDF inventory](../research/papers/READING_QUEUES.md)

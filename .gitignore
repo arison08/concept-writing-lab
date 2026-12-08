@@ -34,3 +34,12 @@ lm_understand-logs/
 
 # Run lock files
 .lock
+
+# Bulky per-row run artifacts stay local from 2026-12-08 on. Files already tracked stay tracked.
+# Commit scores, specs, frozen configs, manifests, summaries and reports; keep raw rows and arrays local.
+/research/audit/**/*.npz
+/research/audit/**/*.gz
+/research/audit/**/rows*.json
+/research/audit/**/records*.json
+/research/audit/**/registration.json
+/research/audit/**/detections_*.json
