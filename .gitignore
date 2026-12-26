@@ -1,5 +1,6 @@
 .venv/
 .venv-minatar/
+.venv-paper-search/
 __pycache__/
 *.pyc
 lm_understand-logs/
@@ -34,3 +35,28 @@ lm_understand-logs/
 
 # Run lock files
 .lock
+
+/.research-loop/
+
+# Single-writer lock files (research/run_lock.py); never delete while runs are active
+/.run_locks/
+
+# Secret keys of confirmation worlds: must not be shared before the judging
+*.confirm.key
+
+# Keep local sessions and checkpoint bundles out of new commits.
+/.claude/*
+!/.claude/settings.json
+/checkpoints/
+/.ruff_cache/
+/.pytest_cache/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sealed
+*_SEALED.*
+**/sealed/
+
+# New run outputs stay local until reviewed. Existing tracked evidence stays tracked.
+/research/audit/*
+!/research/audit/README.md

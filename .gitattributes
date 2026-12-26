@@ -1,0 +1,10 @@
+# Lightweight source archives. Git checkouts retain the complete evidence.
+research/audit/**/*.gz export-ignore
+research/audit/**/*.npz export-ignore
+research/audit/**/*.json export-ignore
+research/audit/**/spec.json -export-ignore
+research/audit/**/manifest.json -export-ignore
+research/audit/**/*.jsonl export-ignore
+research/audit/**/*.csv export-ignore
+research/audit/**/*.png export-ignore
+research/audit/**/*.jpg export-ignore

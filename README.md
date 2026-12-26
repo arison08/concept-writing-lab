@@ -2,29 +2,33 @@
 
 **Aryan Sinha** · Independent research in computer vision
 
-Can we add a class to an ordinary pretrained detector without optimizer steps while keeping every existing detection unchanged? The project began with a MinAtar weight-space programming replication, traced how SSDLite and FCOS compute detections, and now studies direct class addition in YOLO.
+Can a frozen detector learn a new class from a few examples while keeping every existing output unchanged? The goal is to compute the new parameters directly, with zero optimizer steps at enrollment. This remains an open research problem.
 
-## Discovery Engine
+## [Discovery Engine](showcase/discovery-engine/README.md)
 
-**[Discovery Engine](showcase/discovery-engine/README.md)** · Evolution beat random search on two synthetic tasks, yet 85 of 91 passing selections across the larger-budget runs showed signs of shortcuts. Explore the results by seed and see why V3 is on hold.
+The engine searches for short programs that turn examples into scoring rules. One formula scored **95.72%** on fresh synthetic examples, yet changing the coordinate origin exposed a shortcut. The [worked example](showcase/discovery-engine/README.md#a-high-scoring-shortcut) explains how a ranking can reverse even when the original network’s outputs stay fixed.
 
-[View the 640 checkpoint results](showcase/discovery-engine/v2-seeds.csv) · [Main study](showcase/discovery-engine/m1__report.json) · [Transfer study](showcase/discovery-engine/m1t__transfer_report.json)
+Across the two main synthetic tasks at 20,000 evaluations, 91 of 224 selections passed the performance criteria. Separate checks flagged 85 of those 91 as shortcuts. The [study report](showcase/discovery-engine/README.md) covers the experimental design, four tasks, numerical limitations and why V3 remains on hold.
 
-## Detector research
+[Seed-level data](showcase/discovery-engine/v2-seeds.csv) · [Main study](showcase/discovery-engine/m1__report.json) · [Transfer study](showcase/discovery-engine/m1t__transfer_report.json) · [Reproduce the tables](showcase/discovery-engine/README.md#evidence-and-reproducibility)
 
-**Start with [Research status](notes/STATUS.md)** for the current claims, evidence, and next experiment. Read [Reproducibility](notes/REPRODUCIBILITY.md) for environments, data, commands, and exact image splits. The [notes index](notes/INDEX.md#individual-concept-pdfs) links the individual topic PDFs.
+## Explore the project
 
-| Directory | Contents |
+| Question | Start here |
 |---|---|
-| [breakout_replication](breakout_replication/README.md) | Local MinAtar harness, replication runs, published reference and report |
-| [detector](detector/) | COCO evaluation, probes, channel ranking, dissection, and edit searches |
-| [research](research/) | Mechanistic experiments and their upstream trace |
-| [research/audit](research/audit/) | Fixed-anchor, gate, donor, and boundary results with per-example records and summaries |
-| [comparison](comparison/) | Fine-tuning comparison code |
-| [tracking](tracking/) | Exploratory SORT-style and ByteTrack-style trackers |
-| [notes](notes/INDEX.md) | Research handoff, methodology, reports, and learning materials |
-| [skills](skills/) | Versioned continuation workflows for detector and Breakout work |
+| How does the search distinguish a useful rule from a shortcut? | [Discovery Engine](showcase/discovery-engine/README.md) |
+| How does a detector turn a feature into a bounding box? | [SSDLite handbook](notes/handbook/00-start-here.html) and [detector code](detector/) |
+| What did the intervention studies measure? | [Experimental code](research/) and [evidence guide](research/audit/README.md) |
+| What decisions shaped the earlier detector studies? | [Dated research log](notes/RESEARCH_LOG.md), [detector status](notes/STATUS.md) and [notes index](notes/INDEX.md) |
+| How did this project begin? | [MinAtar Breakout replication](breakout_replication/README.md) |
+| Where are the supporting tools? | [Fine-tuning comparisons](comparison/), [tracking](tracking/) and [research workflows](skills/) |
 
-The detector work now has a tested local mechanism. Under fixed-anchor swaps, adding the effects of inputs 53 and 72 before ReLU6 predicts channel 229's contribution to the tall type-5 anchor's width. Other channels can outweigh that contribution and reverse the full head's response. The [research handbook](notes/handbook/00-start-here.html) walks through the mechanism, the evidence, and the open questions.
+## Earlier detector finding
 
-The project uses local data and pretrained checkpoints. The repository includes numerical evidence and compact MinAtar policy tensors. COCO images and derived crop grids, MOT17 data, environment directories, and trained detector or SAE checkpoints stay local. See [provenance](notes/REPRODUCIBILITY.md#provenance).
+In SSDLite, adding the effects of inputs 53 and 72 before ReLU6 predicted channel 229’s contribution to a particular anchor’s width under fixed-anchor swaps. Other channels could outweigh it and reverse the full head’s response. The [evaluation summary](research/audit/channel229_hinge_v1_summary.md) records the previously exposed image split and the limits of this claim.
+
+## Access and reproducibility
+
+To check the Discovery Engine tables, download the [CSV](showcase/discovery-engine/v2-seeds.csv) and use the standard-library Python example in the report. The engine implementation and private evaluation material are outside this release.
+
+The [evidence guide](research/audit/README.md) explains how to fetch just the engine study or obtain the full detector archive. Detector replay may require local datasets and pretrained checkpoints. See [environments, data splits and provenance](notes/REPRODUCIBILITY.md).
