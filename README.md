@@ -1,4 +1,4 @@
-# Tracing Vision Circuits
+# Concept Writing Lab
 
 **Aryan Sinha** · Independent research in computer vision
 

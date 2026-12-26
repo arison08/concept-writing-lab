@@ -17,8 +17,8 @@ The full Git tree includes historical per-example scores, arrays and visual diag
 To read the engine study in isolation, run these commands in a directory outside an existing clone.
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse git@github.com:arison08/vision-circuit-tracing.git vision-engine
-cd vision-engine
+git clone --depth 1 --filter=blob:none --sparse git@github.com:arison08/concept-writing-lab.git concept-writing-lab
+cd concept-writing-lab
 git sparse-checkout set showcase/discovery-engine
 ```
 
