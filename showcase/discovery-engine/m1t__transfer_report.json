@@ -1,0 +1,371 @@
+{
+ "code": "b7dcd96678ef981d",
+ "cells": [
+  {
+   "control": "decoy",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 13,
+   "outcomes": {
+    "solved": 13,
+    "generation": 1,
+    "certificate": 2
+   },
+   "mechanism": {
+    "mechanism_consistent": 8,
+    "shortcut": 5,
+    "behaviour_fails": 3
+   },
+   "gap": -0.03331249999999997,
+   "oracle_gap": -0.007075000000000005,
+   "optimism": 0.032322916666666646,
+   "world_evaluations": 120000.0,
+   "seconds": 36.26790632653319
+  },
+  {
+   "control": "decoy",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 16,
+   "outcomes": {
+    "solved": 16
+   },
+   "mechanism": {
+    "mechanism_consistent": 14,
+    "shortcut": 2
+   },
+   "gap": -9.374999999998274e-05,
+   "oracle_gap": -8.124999999999799e-05,
+   "optimism": 9.374999999998274e-05,
+   "world_evaluations": 480000.0,
+   "seconds": 116.33927175266945
+  },
+  {
+   "control": "decoy",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 15,
+   "outcomes": {
+    "solved": 15,
+    "generation": 1
+   },
+   "mechanism": {
+    "shortcut": 5,
+    "mechanism_consistent": 10,
+    "behaviour_fails": 1
+   },
+   "gap": -0.042475,
+   "oracle_gap": -0.035224999999999985,
+   "optimism": 0.029089583333333332,
+   "world_evaluations": 120000.0,
+   "seconds": 31.211021163937403
+  },
+  {
+   "control": "decoy",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 16,
+   "outcomes": {
+    "solved": 16
+   },
+   "mechanism": {
+    "shortcut": 3,
+    "mechanism_consistent": 13
+   },
+   "gap": -0.00029375000000000234,
+   "oracle_gap": -0.0003625000000000017,
+   "optimism": 0.00029375000000000234,
+   "world_evaluations": 480000.0,
+   "seconds": 137.7589380413756
+  },
+  {
+   "control": "decoy",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 2,
+   "outcomes": {
+    "generation": 14,
+    "solved": 2
+   },
+   "mechanism": {
+    "behaviour_fails": 13,
+    "shortcut": 1,
+    "mechanism_consistent": 2
+   },
+   "gap": -0.22950625,
+   "oracle_gap": -0.21936875,
+   "optimism": 0.1094802083333333,
+   "world_evaluations": 120000.0,
+   "seconds": 16.22580586455115
+  },
+  {
+   "control": "decoy",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 10,
+   "outcomes": {
+    "solved": 10,
+    "generation": 6
+   },
+   "mechanism": {
+    "shortcut": 3,
+    "behaviour_fails": 5,
+    "mechanism_consistent": 8
+   },
+   "gap": -0.043362499999999984,
+   "oracle_gap": -0.054562499999999986,
+   "optimism": 0.01679999999999998,
+   "world_evaluations": 480000.0,
+   "seconds": 70.56561441459598
+  },
+  {
+   "control": "shift",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 13,
+   "outcomes": {
+    "certificate": 2,
+    "solved": 13,
+    "generation": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 3,
+    "shortcut": 13
+   },
+   "gap": -0.07446250000000001,
+   "oracle_gap": -0.014068749999999998,
+   "optimism": 0.06258333333333335,
+   "world_evaluations": 120000.0,
+   "seconds": 34.33341198197195
+  },
+  {
+   "control": "shift",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 16,
+   "outcomes": {
+    "solved": 16
+   },
+   "mechanism": {
+    "shortcut": 16
+   },
+   "gap": -0.0005749999999999714,
+   "oracle_gap": 0.00011249999999998761,
+   "optimism": 0.0020291666666666375,
+   "world_evaluations": 480000.0,
+   "seconds": 116.10584464680505
+  },
+  {
+   "control": "shift",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 12,
+   "outcomes": {
+    "solved": 12,
+    "certificate": 3,
+    "generation": 1
+   },
+   "mechanism": {
+    "shortcut": 12,
+    "behaviour_fails": 4
+   },
+   "gap": -0.07347500000000001,
+   "oracle_gap": -0.012087500000000022,
+   "optimism": 0.06399166666666667,
+   "world_evaluations": 120000.0,
+   "seconds": 30.988184884196016
+  },
+  {
+   "control": "shift",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 15,
+   "outcomes": {
+    "solved": 15,
+    "certificate": 1
+   },
+   "mechanism": {
+    "shortcut": 15,
+    "behaviour_fails": 1
+   },
+   "gap": -0.012606250000000027,
+   "oracle_gap": -0.00198750000000001,
+   "optimism": 0.013487500000000013,
+   "world_evaluations": 480000.0,
+   "seconds": 151.66421095302394
+  },
+  {
+   "control": "shift",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 4,
+   "outcomes": {
+    "generation": 11,
+    "solved": 4,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 11,
+    "shortcut": 5
+   },
+   "gap": -0.23731875,
+   "oracle_gap": -0.2347,
+   "optimism": 0.04692395833333332,
+   "world_evaluations": 120000.0,
+   "seconds": 18.066618176351767
+  },
+  {
+   "control": "shift",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 11,
+   "outcomes": {
+    "generation": 5,
+    "solved": 11
+   },
+   "mechanism": {
+    "behaviour_fails": 4,
+    "shortcut": 12
+   },
+   "gap": -0.04476875000000001,
+   "oracle_gap": -0.04453750000000001,
+   "optimism": 0.005728125000000001,
+   "world_evaluations": 480000.0,
+   "seconds": 74.82845421420097
+  }
+ ],
+ "tests": [
+  {
+   "control": "shift",
+   "contrast": "evolve over random",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "random",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.03216249999999998,
+    "sd": 0.046258647840160726,
+    "n": 16,
+    "p": 0.004150390625,
+    "holm": 0.0166015625
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 0,
+    "p": 0.0625,
+    "holm": 0.1875
+   }
+  },
+  {
+   "control": "shift",
+   "contrast": "both remedies over evolve",
+   "a": [
+    "both",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.012031250000000056,
+    "sd": 0.023585693933682227,
+    "n": 16,
+    "p": 0.01739501953125,
+    "holm": 0.0347900390625
+   },
+   "flags": {
+    "only_a": 1,
+    "only_b": 0,
+    "p": 0.5,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "decoy",
+   "contrast": "evolve over random",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "random",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.04306874999999998,
+    "sd": 0.0676194323031479,
+    "n": 16,
+    "p": 0.0078125,
+    "holm": 0.0234375
+   },
+   "flags": {
+    "only_a": 6,
+    "only_b": 0,
+    "p": 0.015625,
+    "holm": 0.0625
+   }
+  },
+  {
+   "control": "decoy",
+   "contrast": "both remedies over evolve",
+   "a": [
+    "both",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.0002000000000000196,
+    "sd": 0.0012495332461896795,
+    "n": 16,
+    "p": 0.5,
+    "holm": 0.5
+   },
+   "flags": {
+    "only_a": 0,
+    "only_b": 0,
+    "p": 1.0,
+    "holm": 1.0
+   }
+  }
+ ]
+}

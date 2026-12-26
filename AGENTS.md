@@ -1,5 +1,7 @@
 # Research handoff
 
+Aryan Sinha leads and maintains this project. Leave AI tools out of author lists, contributor bylines, commit trailers and pull request footers. Preserve human credits, third-party citations and the research records of how work was done.
+
 Claude owns research implementation and smoke tests. Codex reviews experimental designs, analyzes results and saved evidence, and gives Aryan one self-contained Claude prompt for each requested follow-up test. Keep the research harness out of this workflow. Codex should leave implementation to Claude unless Aryan explicitly asks to change this division of work.
 
 Start from [notes/DASHBOARD.md](notes/DASHBOARD.md) for the current thread and next decisions, and read [notes/STATUS.md](notes/STATUS.md) before discussing or continuing results. Follow [notes/REPRODUCIBILITY.md](notes/REPRODUCIBILITY.md) for splits, datasets, and environment details.

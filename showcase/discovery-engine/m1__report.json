@@ -1,0 +1,1047 @@
+{
+ "code": "b7dcd96678ef981d",
+ "cells": [
+  {
+   "control": "scaled",
+   "arm": "blocks",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 4,
+   "outcomes": {
+    "finalists": 1,
+    "generation": 10,
+    "solved": 4,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 13,
+    "shortcut": 3
+   },
+   "gap": -0.07783124999999994,
+   "oracle_gap": -0.06790000000000002,
+   "optimism": 0.03475520833333327,
+   "world_evaluations": 120000.0,
+   "seconds": 16.631461456076067
+  },
+  {
+   "control": "scaled",
+   "arm": "blocks",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 10,
+   "outcomes": {
+    "finalists": 2,
+    "generation": 4,
+    "solved": 10
+   },
+   "mechanism": {
+    "behaviour_fails": 6,
+    "shortcut": 10
+   },
+   "gap": -0.03609375,
+   "oracle_gap": -0.021268750000000003,
+   "optimism": 0.04137708333333331,
+   "world_evaluations": 480000.0,
+   "seconds": 61.98367801648601
+  },
+  {
+   "control": "scaled",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 4,
+   "outcomes": {
+    "finalists": 1,
+    "generation": 10,
+    "solved": 4,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 13,
+    "shortcut": 3
+   },
+   "gap": -0.07783124999999994,
+   "oracle_gap": -0.06790000000000002,
+   "optimism": 0.03475520833333327,
+   "world_evaluations": 120000.0,
+   "seconds": 15.462269975854724
+  },
+  {
+   "control": "scaled",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 10,
+   "outcomes": {
+    "solved": 10,
+    "generation": 4,
+    "finalists": 2
+   },
+   "mechanism": {
+    "shortcut": 8,
+    "behaviour_fails": 7,
+    "mechanism_consistent": 1
+   },
+   "gap": -0.03284999999999998,
+   "oracle_gap": -0.029531249999999995,
+   "optimism": 0.024461458333333325,
+   "world_evaluations": 480000.0,
+   "seconds": 53.88952059656731
+  },
+  {
+   "control": "scaled",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 4,
+   "outcomes": {
+    "generation": 11,
+    "solved": 4,
+    "finalists": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 13,
+    "shortcut": 3
+   },
+   "gap": -0.10889999999999997,
+   "oracle_gap": -0.062218749999999975,
+   "optimism": 0.06913124999999995,
+   "world_evaluations": 120000.0,
+   "seconds": 15.241253994921863
+  },
+  {
+   "control": "scaled",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 5,
+   "outcomes": {
+    "generation": 7,
+    "solved": 5,
+    "finalists": 4
+   },
+   "mechanism": {
+    "behaviour_fails": 11,
+    "shortcut": 5
+   },
+   "gap": -0.06275,
+   "oracle_gap": -0.042537499999999936,
+   "optimism": 0.05186145833333332,
+   "world_evaluations": 480000.0,
+   "seconds": 73.30984956083103
+  },
+  {
+   "control": "scaled",
+   "arm": "evolve",
+   "worlds": 96,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 6,
+   "outcomes": {
+    "solved": 6,
+    "generation": 10
+   },
+   "mechanism": {
+    "behaviour_fails": 12,
+    "shortcut": 4
+   },
+   "gap": -0.17655,
+   "oracle_gap": -0.07699999999999999,
+   "optimism": 0.10690494791666669,
+   "world_evaluations": 480000.0,
+   "seconds": 28.19038463484958
+  },
+  {
+   "control": "scaled",
+   "arm": "evolve",
+   "worlds": 96,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 7,
+   "outcomes": {
+    "solved": 7,
+    "generation": 7,
+    "finalists": 1,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 10,
+    "shortcut": 6
+   },
+   "gap": -0.10545625000000002,
+   "oracle_gap": -0.06872500000000001,
+   "optimism": 0.05057682291666675,
+   "world_evaluations": 1920000.0,
+   "seconds": 118.05505019896555
+  },
+  {
+   "control": "scaled",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.38604375,
+   "oracle_gap": -0.3852375,
+   "optimism": 0.0565875,
+   "world_evaluations": 120000.0,
+   "seconds": 8.671411676201387
+  },
+  {
+   "control": "scaled",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.25931874999999993,
+   "oracle_gap": -0.2552499999999999,
+   "optimism": 0.042648958333333285,
+   "world_evaluations": 480000.0,
+   "seconds": 35.48423967587223
+  },
+  {
+   "control": "scaled",
+   "arm": "random",
+   "worlds": 96,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.38604375,
+   "oracle_gap": -0.3852375,
+   "optimism": 0.04925677083333334,
+   "world_evaluations": 480000.0,
+   "seconds": 15.644846226509799
+  },
+  {
+   "control": "scaled",
+   "arm": "random",
+   "worlds": 96,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.25931874999999993,
+   "oracle_gap": -0.2552499999999999,
+   "optimism": 0.030129427083333313,
+   "world_evaluations": 1920000.0,
+   "seconds": 67.22841050186616
+  },
+  {
+   "control": "scaled",
+   "arm": "restarts",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 4,
+   "outcomes": {
+    "generation": 11,
+    "solved": 4,
+    "finalists": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 13,
+    "shortcut": 3
+   },
+   "gap": -0.10889999999999997,
+   "oracle_gap": -0.062218749999999975,
+   "optimism": 0.06913124999999995,
+   "world_evaluations": 120000.0,
+   "seconds": 14.990698822259219
+  },
+  {
+   "control": "scaled",
+   "arm": "restarts",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 7,
+   "outcomes": {
+    "finalists": 3,
+    "certificate": 1,
+    "solved": 7,
+    "generation": 5
+   },
+   "mechanism": {
+    "behaviour_fails": 9,
+    "shortcut": 7
+   },
+   "gap": -0.048837499999999985,
+   "oracle_gap": -0.04317499999999996,
+   "optimism": 0.032896874999999985,
+   "world_evaluations": 480000.0,
+   "seconds": 58.45979026497571
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "blocks",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 8,
+   "outcomes": {
+    "solved": 8,
+    "finalists": 1,
+    "choice": 1,
+    "generation": 4,
+    "certificate": 2
+   },
+   "mechanism": {
+    "shortcut": 8,
+    "behaviour_fails": 8
+   },
+   "gap": -0.07436875000000001,
+   "oracle_gap": -0.06849374999999999,
+   "optimism": 0.03457708333333334,
+   "world_evaluations": 120000.0,
+   "seconds": 18.591592394232066
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "blocks",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 11,
+   "outcomes": {
+    "solved": 11,
+    "certificate": 2,
+    "generation": 2,
+    "finalists": 1
+   },
+   "mechanism": {
+    "shortcut": 11,
+    "behaviour_fails": 5
+   },
+   "gap": -0.021812500000000033,
+   "oracle_gap": -0.008293750000000003,
+   "optimism": 0.039937500000000015,
+   "world_evaluations": 480000.0,
+   "seconds": 74.22777734132433
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 8,
+   "outcomes": {
+    "solved": 8,
+    "finalists": 1,
+    "choice": 1,
+    "generation": 4,
+    "certificate": 2
+   },
+   "mechanism": {
+    "shortcut": 8,
+    "behaviour_fails": 8
+   },
+   "gap": -0.07436875000000001,
+   "oracle_gap": -0.06849374999999999,
+   "optimism": 0.03457708333333334,
+   "world_evaluations": 120000.0,
+   "seconds": 17.771476551638443
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "both",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 11,
+   "outcomes": {
+    "solved": 11,
+    "finalists": 3,
+    "certificate": 1,
+    "generation": 1
+   },
+   "mechanism": {
+    "shortcut": 11,
+    "behaviour_fails": 4,
+    "mechanism_consistent": 1
+   },
+   "gap": -0.02247499999999996,
+   "oracle_gap": -0.012874999999999956,
+   "optimism": 0.028698958333333295,
+   "world_evaluations": 480000.0,
+   "seconds": 57.740456668531806
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 5,
+   "outcomes": {
+    "finalists": 2,
+    "solved": 5,
+    "generation": 8,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 11,
+    "shortcut": 5
+   },
+   "gap": -0.12390000000000001,
+   "oracle_gap": -0.08520000000000004,
+   "optimism": 0.056087499999999985,
+   "world_evaluations": 120000.0,
+   "seconds": 14.019395982018068
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "evolve",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 9,
+   "outcomes": {
+    "solved": 9,
+    "finalists": 3,
+    "certificate": 2,
+    "generation": 2
+   },
+   "mechanism": {
+    "shortcut": 12,
+    "behaviour_fails": 4
+   },
+   "gap": -0.0497625,
+   "oracle_gap": -0.024856250000000038,
+   "optimism": 0.058434374999999976,
+   "world_evaluations": 480000.0,
+   "seconds": 72.43174676313265
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "evolve",
+   "worlds": 96,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 7,
+   "outcomes": {
+    "generation": 8,
+    "certificate": 1,
+    "solved": 7
+   },
+   "mechanism": {
+    "behaviour_fails": 8,
+    "shortcut": 7,
+    "mechanism_consistent": 1
+   },
+   "gap": -0.11744375000000006,
+   "oracle_gap": -0.09290625000000005,
+   "optimism": 0.037971093750000046,
+   "world_evaluations": 480000.0,
+   "seconds": 24.029319746423425
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "evolve",
+   "worlds": 96,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 10,
+   "outcomes": {
+    "certificate": 4,
+    "solved": 10,
+    "generation": 2
+   },
+   "mechanism": {
+    "behaviour_fails": 6,
+    "shortcut": 10
+   },
+   "gap": -0.10408750000000001,
+   "oracle_gap": -0.030343750000000044,
+   "optimism": 0.08250546875000002,
+   "world_evaluations": 1920000.0,
+   "seconds": 113.01254016092935
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.38759375,
+   "oracle_gap": -0.39050625,
+   "optimism": 0.03040625,
+   "world_evaluations": 120000.0,
+   "seconds": 8.149433733651676
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "random",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.26916875000000007,
+   "oracle_gap": -0.26601875,
+   "optimism": 0.02265833333333335,
+   "world_evaluations": 480000.0,
+   "seconds": 33.02578565228396
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "random",
+   "worlds": 96,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.38759375,
+   "oracle_gap": -0.39050625,
+   "optimism": 0.019058593750000012,
+   "world_evaluations": 480000.0,
+   "seconds": 15.717711630262784
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "random",
+   "worlds": 96,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 0,
+   "outcomes": {
+    "generation": 16
+   },
+   "mechanism": {
+    "behaviour_fails": 16
+   },
+   "gap": -0.26916875000000007,
+   "oracle_gap": -0.26601875,
+   "optimism": 0.015724739583333362,
+   "world_evaluations": 1920000.0,
+   "seconds": 65.28353679455358
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "restarts",
+   "worlds": 24,
+   "evals": 5000,
+   "runs": 16,
+   "solved": 5,
+   "outcomes": {
+    "finalists": 2,
+    "solved": 5,
+    "generation": 8,
+    "certificate": 1
+   },
+   "mechanism": {
+    "behaviour_fails": 11,
+    "shortcut": 5
+   },
+   "gap": -0.12390000000000001,
+   "oracle_gap": -0.08520000000000004,
+   "optimism": 0.056087499999999985,
+   "world_evaluations": 120000.0,
+   "seconds": 13.720161212224411
+  },
+  {
+   "control": "scaled_noisy",
+   "arm": "restarts",
+   "worlds": 24,
+   "evals": 20000,
+   "runs": 16,
+   "solved": 11,
+   "outcomes": {
+    "solved": 11,
+    "choice": 1,
+    "certificate": 2,
+    "finalists": 2
+   },
+   "mechanism": {
+    "shortcut": 12,
+    "behaviour_fails": 4
+   },
+   "gap": -0.032525000000000005,
+   "oracle_gap": -0.02437499999999998,
+   "optimism": 0.023280208333333295,
+   "world_evaluations": 480000.0,
+   "seconds": 55.839905115305555
+  }
+ ],
+ "tests": [
+  {
+   "control": "scaled",
+   "contrast": "more worlds, small budget",
+   "a": [
+    "evolve",
+    96,
+    5000
+   ],
+   "b": [
+    "evolve",
+    24,
+    5000
+   ],
+   "wins": {
+    "mean": -0.06765000000000004,
+    "sd": 0.1504434910522885,
+    "n": 16,
+    "p": 0.969207763671875,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 5,
+    "only_b": 3,
+    "p": 0.36328125,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "more worlds, large budget",
+   "a": [
+    "evolve",
+    96,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": -0.04270625000000003,
+    "sd": 0.1353993769988129,
+    "n": 16,
+    "p": 0.8790740966796875,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 2,
+    "p": 0.34375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "more budget, few worlds",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    5000
+   ],
+   "wins": {
+    "mean": 0.04614999999999997,
+    "sd": 0.11514349308580143,
+    "n": 16,
+    "p": 0.05377197265625,
+    "holm": 0.59149169921875
+   },
+   "flags": {
+    "only_a": 2,
+    "only_b": 1,
+    "p": 0.5,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "same compute: worlds over budget",
+   "a": [
+    "evolve",
+    96,
+    5000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": -0.11380000000000001,
+    "sd": 0.1953565833717069,
+    "n": 16,
+    "p": 0.9844512939453125,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 3,
+    "p": 0.5,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "evolve over random",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "random",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.19656874999999996,
+    "sd": 0.11265011743595003,
+    "n": 16,
+    "p": 4.57763671875e-05,
+    "holm": 0.000732421875
+   },
+   "flags": {
+    "only_a": 5,
+    "only_b": 0,
+    "p": 0.03125,
+    "holm": 0.46875
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "restarts over one long run",
+   "a": [
+    "restarts",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.013912500000000008,
+    "sd": 0.04816279165496949,
+    "n": 16,
+    "p": 0.1479949951171875,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 2,
+    "p": 0.34375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "blocks over none",
+   "a": [
+    "blocks",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.026656249999999992,
+    "sd": 0.04612234409697761,
+    "n": 16,
+    "p": 0.0169525146484375,
+    "holm": 0.2203826904296875
+   },
+   "flags": {
+    "only_a": 6,
+    "only_b": 1,
+    "p": 0.0625,
+    "holm": 0.875
+   }
+  },
+  {
+   "control": "scaled",
+   "contrast": "both remedies over evolve",
+   "a": [
+    "both",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.02990000000000001,
+    "sd": 0.0650557197075451,
+    "n": 16,
+    "p": 0.0379180908203125,
+    "holm": 0.45501708984375
+   },
+   "flags": {
+    "only_a": 7,
+    "only_b": 2,
+    "p": 0.08984375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "more worlds, small budget",
+   "a": [
+    "evolve",
+    96,
+    5000
+   ],
+   "b": [
+    "evolve",
+    24,
+    5000
+   ],
+   "wins": {
+    "mean": 0.006456249999999955,
+    "sd": 0.12001326020486236,
+    "n": 16,
+    "p": 0.419281005859375,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 2,
+    "p": 0.34375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "more worlds, large budget",
+   "a": [
+    "evolve",
+    96,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": -0.05432500000000001,
+    "sd": 0.11641349005448925,
+    "n": 16,
+    "p": 0.9615478515625,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 3,
+    "p": 0.5,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "more budget, few worlds",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    5000
+   ],
+   "wins": {
+    "mean": 0.07413750000000001,
+    "sd": 0.11274227172331298,
+    "n": 16,
+    "p": 0.001068115234375,
+    "holm": 0.01495361328125
+   },
+   "flags": {
+    "only_a": 5,
+    "only_b": 1,
+    "p": 0.109375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "same compute: worlds over budget",
+   "a": [
+    "evolve",
+    96,
+    5000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": -0.06768125000000005,
+    "sd": 0.11383411450439626,
+    "n": 16,
+    "p": 0.9862213134765625,
+    "holm": 1.0
+   },
+   "flags": {
+    "only_a": 2,
+    "only_b": 4,
+    "p": 0.890625,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "evolve over random",
+   "a": [
+    "evolve",
+    24,
+    20000
+   ],
+   "b": [
+    "random",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.21940625000000002,
+    "sd": 0.11206488875498277,
+    "n": 16,
+    "p": 4.57763671875e-05,
+    "holm": 0.000732421875
+   },
+   "flags": {
+    "only_a": 9,
+    "only_b": 0,
+    "p": 0.001953125,
+    "holm": 0.03125
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "restarts over one long run",
+   "a": [
+    "restarts",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.017237499999999996,
+    "sd": 0.055082348957417086,
+    "n": 16,
+    "p": 0.1218719482421875,
+    "holm": 0.9749755859375
+   },
+   "flags": {
+    "only_a": 4,
+    "only_b": 2,
+    "p": 0.34375,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "blocks over none",
+   "a": [
+    "blocks",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.027949999999999968,
+    "sd": 0.06911913386803005,
+    "n": 16,
+    "p": 0.063690185546875,
+    "holm": 0.63690185546875
+   },
+   "flags": {
+    "only_a": 5,
+    "only_b": 3,
+    "p": 0.36328125,
+    "holm": 1.0
+   }
+  },
+  {
+   "control": "scaled_noisy",
+   "contrast": "both remedies over evolve",
+   "a": [
+    "both",
+    24,
+    20000
+   ],
+   "b": [
+    "evolve",
+    24,
+    20000
+   ],
+   "wins": {
+    "mean": 0.02728750000000004,
+    "sd": 0.07923457052743244,
+    "n": 16,
+    "p": 0.0959014892578125,
+    "holm": 0.8631134033203125
+   },
+   "flags": {
+    "only_a": 5,
+    "only_b": 3,
+    "p": 0.36328125,
+    "holm": 1.0
+   }
+  }
+ ]
+}
