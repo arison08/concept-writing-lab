@@ -8,9 +8,17 @@ Can a frozen detector learn a new class from a few examples while keeping every 
 
 The engine searches for short programs that turn examples into scoring rules. One formula scored **95.72%** on fresh synthetic examples, yet changing the coordinate origin exposed a shortcut. The [worked example](showcase/discovery-engine/README.md#a-high-scoring-shortcut) explains how a ranking can reverse even when the original network’s outputs stay fixed.
 
-Across the two main synthetic tasks at 20,000 evaluations, 91 of 224 selections passed the performance criteria. Separate checks flagged 85 of those 91 as shortcuts. The [study report](showcase/discovery-engine/README.md) covers the experimental design, four tasks, numerical limitations and why V3 remains on hold.
+Across the two main synthetic tasks at 20,000 evaluations, 91 of 224 selections passed the performance criteria. Separate checks flagged 85 of those 91 as shortcuts. The [study report](showcase/discovery-engine/README.md) covers the experimental design, four tasks, numerical limitations and the limits of these diagnostics.
 
 [Seed-level data](showcase/discovery-engine/v2-seeds.csv) · [Main study](showcase/discovery-engine/m1__report.json) · [Transfer study](showcase/discovery-engine/m1t__transfer_report.json) · [Reproduce the tables](showcase/discovery-engine/README.md#evidence-and-reproducibility)
+
+**V3 update · 26 December 2026** — The [recognition study](showcase/discovery-engine/V3.md) has started. It tests whether the judge can tell a correct rule from a program that fails under rare conditions. Results are pending.
+
+## [Why a ten-point gain disappeared](showcase/README.md)
+
+On two frozen YOLO models, changing where a classifier looked improved a box-versus-photo ranking by **9.80 and 10.98 percentage points**. Shuffling donor labels reproduced most of the individual gains. Changing both location selection and scoring made the ranking worse. The [case study](showcase/README.md) explains why selecting a weaker distractor can look like better recognition.
+
+[64 fold results](showcase/folds.csv) · [Check the arithmetic](showcase/check_folds.py) · [Research decisions](showcase/DECISIONS.md)
 
 ## Explore the project
 

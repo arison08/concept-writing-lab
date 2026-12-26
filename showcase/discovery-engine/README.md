@@ -112,9 +112,9 @@ Division is elementwise, with a numerical floor of $10^{-9}$ on the variance. Th
 
 - **Finite probes can miss alternatives.** An audit program using background variance to the power $7/8$ also passed the mechanism diagnostic. Consistency only means that the tested probes failed to distinguish a program.
 - **The storage screen is limited.** Structured support data can sometimes be reconstructed from aggregate statistics. The current screen cannot certify deletion in general. Invalid evaluations can also produce a low swapped-support score, so that drop alone cannot prove support dependence.
-- **V3 remains on hold.** V3 searches for inputs on which competing formulas disagree. In development, all 85 flagged shortcuts came within five points of the reference under narrow conditions and only 35 did so over a broader range. Review found that a numerical denominator floor could reverse 14,850 pairwise rankings despite an exact-arithmetic equivalence argument. It also found reporting errors involving missing selections and interpretation of diagnostic improvements.
+- **What prompted the V3 review.** V3 searches for inputs on which competing formulas disagree. In development, all 85 flagged shortcuts came within five points of the reference under narrow conditions and only 35 did so over a broader range. Review found that a numerical denominator floor could reverse 14,850 pairwise rankings despite an exact-arithmetic equivalence argument. It also found reporting errors involving missing selections and interpretation of diagnostic improvements.
 
-The next question is whether deliberately chosen counterexamples improve mechanism recovery over random test worlds at equal cost. The planned V3 studies have no scored results. The numerical and reporting issues require correction and fresh review first.
+The revised engine now reports proof and execution separately and accounts for missing selections. The [V3 recognition study](V3.md) has started. A separate study will test whether deliberately choosing counterexamples improves search at equal cost. Neither study has a final result yet.
 
 ## Evidence and reproducibility
 

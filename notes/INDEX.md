@@ -2,6 +2,9 @@
 
 ## Current research
 
+- [Discovery Engine V3](../showcase/discovery-engine/V3.md) · recognition study underway, search study pending
+- [YOLO case study](../showcase/README.md) · separating location choice from scoring, with [fold data](../showcase/folds.csv) and a [reproduction script](../showcase/check_folds.py)
+
 - [Discovery Engine](../showcase/discovery-engine/README.md) · synthetic program search, worked examples, failure analysis and reproducible tables
 - [Results by seed](../showcase/discovery-engine/v2-seeds.csv) · 320 searches, each recorded at two budgets
 
