@@ -1,5 +1,7 @@
 # Research track: how does the detector represent the world?
 
+> **Historical (28–29 Nov 2026).** Superseded by the [overview](OVERVIEW.md) and the [status page](STATUS.md). Kept for the record.
+
 **Start with [the current lesson](#6-from-one-channel-to-a-tested-circuit)** for the validated channel-229 circuit and the next experiment. Sections 1–5 capture the earlier representation questions.
 
 Started 2026-11-28. Runs in parallel with the dissection, right-sizing and tracking tracks.

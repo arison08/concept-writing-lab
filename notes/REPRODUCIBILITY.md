@@ -1595,3 +1595,12 @@ The CUDA smoke (5 images; `smoke_v1`, `c4_smoke_v1`) passed every check: 122 equ
 .venv/bin/python research/phase_view_rank_budget.py decide --cohort engineering --tag v1
 .venv/bin/python research/phase_view_rank_budget.py score --decisions research/audit/phase_runs/phase_view_rank_budget/decisions__v1 --tag v1
 ```
+
+## Global head channel map
+
+Pending; runner built 2026-12-08, smoke not yet run. [Protocol](../research/phase_protocols/head_channel_map.md) · [runner](../research/head_channel_map.py). Tuning [0:500] only. Each channel's exact share of every head output's variance (6 levels × 6 anchors × dx, dy, dw, dh, person logit), with a frozen reading of channel 229's share of level-0 type-5 width.
+
+```fish
+.venv/bin/python research/run_lock.py --out research/audit/phase_runs/head_channel_map --log research/audit/phase_runs/head_channel_map/smoke__v1.log -- .venv/bin/python research/head_channel_map.py smoke --tag v1
+.venv/bin/python research/run_lock.py --out research/audit/phase_runs/head_channel_map --log research/audit/phase_runs/head_channel_map/run__v1.log -- .venv/bin/python research/head_channel_map.py run --smoke research/audit/phase_runs/head_channel_map/smoke__v1.json --tag v1
+```

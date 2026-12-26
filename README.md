@@ -18,6 +18,7 @@ Across the two main synthetic tasks at 20,000 evaluations, 91 of 224 selections 
 |---|---|
 | How does the search distinguish a useful rule from a shortcut? | [Discovery Engine](showcase/discovery-engine/README.md) |
 | How does a detector turn a feature into a bounding box? | [SSDLite handbook](notes/handbook/00-start-here.html) and [detector code](detector/) |
+| Which feature channels drive a detector output? | [Channel mapping protocol](research/phase_protocols/head_channel_map.md) and [detector microscope](research/microscope/README.md) |
 | What did the intervention studies measure? | [Experimental code](research/) and [evidence guide](research/audit/README.md) |
 | What decisions shaped the earlier detector studies? | [Dated research log](notes/RESEARCH_LOG.md), [detector status](notes/STATUS.md) and [notes index](notes/INDEX.md) |
 | How did this project begin? | [MinAtar Breakout replication](breakout_replication/README.md) |

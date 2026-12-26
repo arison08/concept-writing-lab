@@ -9,6 +9,8 @@
 
 The following records describe earlier experiments. Their dates identify which results were available at each decision. The handbook is available in HTML. PDF titles below refer to local reading materials and exports.
 
+- [Detector study overview](OVERVIEW.md) and [original milestone plan](FOCUS.md) · 8 December 2026
+- [Global channel map](../research/phase_protocols/head_channel_map.md) and [detector microscope](../research/microscope/README.md) · from aggregate channel contributions to one head cell
 - **[Detector dashboard](DASHBOARD.md)** · current thread, latest result, next decisions and paper status
 - [Research log](RESEARCH_LOG.md) · dated decisions with evidence links, the entry template and the handoff checklist
 - [Detector research status](STATUS.md)
