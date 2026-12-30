@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methods and evidence — Aryan Sinha</title>
+<meta name="description" content="What each study measured and which conclusions the data support. Detector studies, synthetic program search and split language model inference.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="wrap">
+ <a class="identity" href="./index.html"><img src="mark.svg" alt="" width="35" height="35"> Aryan Sinha</a>
+ <a class="external" href="./index.html">← Research home</a>
+</header>
+<main class="notes">
+ <div class="eyebrow">Study notes &nbsp; / &nbsp; December 2026</div>
+ <h1>Methods and evidence</h1>
+ <p class="lede">A test is useful when I can say what evidence would change my mind. These are the decisions behind the results on the project page.</p>
+ <div class="links">
+  <a href="#series">Concept Writing Lab · 64 detector experiments <span>↓</span></a>
+  <a href="#judge">Concept Writing Lab · Discovery Engine <span>↓</span></a>
+  <a href="#yolo">YOLO · Class addition <span>↓</span></a>
+  <a href="#continuum">Continuum · Recovery and trust <span>↓</span></a>
+ </div>
+ <section id="series">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Concept Writing Lab</div>
+  <h2>From a single feature to a whole image</h2>
+  <p>When I moved from a <a href="https://github.com/arison08/concept-writing-lab/tree/master/breakout_replication">game policy</a> to a trained detector, I had to learn what existing computations were worth protecting. <a href="https://github.com/arison08/concept-writing-lab/blob/master/research/audit/channel229_hinge_v1_summary.md">SSDLite</a> offered a way to isolate one channel. <a href="https://github.com/arison08/concept-writing-lab/blob/master/research/audit/fcos_aug/evaluation__v1/report.md">FCOS</a> showed how a simple resize could change which people a detector found.</p>
+  <p>Later, the challenge was to add a new class. These 64 numbered experiments share data and include controls, diagnostic checks and comparisons that use labels unavailable at deployment. They form a sequence of investigations.</p>
+  <h3>1–5 · Where does the evidence disappear?</h3>
+  <p>A location near the middle of the target box beat a random location in an image without the target 89.46% of the time. Against the strongest location in that same search, the rate fell to 23.91%. Choosing the largest region of high scores gave no consistent improvement.</p>
+  <h3>6–14 · Can the classifier fit the examples?</h3>
+  <p>On the fitted set, a linear classifier could separate all 257 reachable boxes from 785,820 candidate locations in absent images. Changing which location represented a box helped fit the data, but there was no consistent advantage on held-out photos. Experiments with the number and type of examples also left the best allocation unresolved.</p>
+  <h3>15–34 · How many distractors are there?</h3>
+  <p>In more than 71% of comparisons on each detector, at least 65 locations in an absent image beat the local target score. Swapping which class the classifier was fitted to showed that the correct class did contain useful information. Even so, under one full search within a feature scale, its absolute win rate stayed below 9%.</p>
+  <h3>35–64 · Can we calibrate across scales?</h3>
+  <p>With access to held-out labels, two score offsets improved the ranking by 10.82 and 12.96 percentage points. A deployable rule based on the median scores of absent training images changed it by −0.043 and −0.132 points. Both intervals included zero. I stopped pursuing that adjustment.</p>
+  <h3>The follow-up · A control that changed the decision</h3>
+  <p>Eight classes, four folds each and two detectors gave 64 fold summaries in the follow-up. Each target probe used 12 positive and 12 absent training photos. A target’s scoring rule already selected its best eligible location. Holding that rule fixed, a new win required a lower selected score on the absent side. The distractor could still be present elsewhere.</p>
+  <p>Across 32 label shuffles, the shuffled selector recovered 80.86% and 76.46% of the original selector’s newly gained credit on the same pairs. The aggregate table lets a reader check those fractions. Reconstructing the underlying pair matches requires the full archives.</p>
+  <p><a href="index.html#experiment">Try the two-detector chart</a> · <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/folds.csv">Fold table</a> · <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/check_folds.py">Arithmetic check</a></p>
+ </section>
+ <section id="judge">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Discovery Engine</div>
+  <h2>When can a high score fool us?</h2>
+  <p>The synthetic setting gave me something a real detector rarely offers. I knew the intended rule. I could change the inputs and check whether a successful program still followed it.</p>
+  <p>In the <a href="https://github.com/arison08/concept-writing-lab/tree/master/showcase/discovery-engine">V2 study</a>, select the two main tasks, <code>scaled</code> and <code>scaled_noisy</code>, at 20,000 evaluations in the <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/v2-seeds.csv">seed table</a>. Of 224 selections, 91 passed the performance screen. Of those, 85 triggered a shortcut diagnostic, four failed other behaviour checks and two were consistent with the intended mechanism.</p>
+  <h3>V3 recognition · Two of five comparisons passed</h3>
+  <p>The judge made 4 errors on 375 ordinary changes and correct rewrites, compared with 43 for V2. On 674 traps and correct rewrites it made 4 errors against 94. The sets share 279 correct rewrites. Adding the totals would double-count them.</p>
+  <p>The new judge accepted no rare faults. It also accepted none of 216 harmless programs that looked like faults. Rejecting everything would miss the point of a test for correctness. All three planned comparisons for rare conditions failed.</p>
+  <h3>V3 search · Neither primary comparison passed</h3>
+  <p>Across 24 new paired seeds the estimated reductions in regret were −1.15 points for widening the search conditions and +1.65 points for choosing extra conditions. Their 95% intervals were [−13.21, 10.91] and [−6.47, 9.85]. Both Holm-adjusted p-values were 0.6875.</p>
+  <p>One promising formula scored 52.777% across 1,000 fresh synthetic worlds. Substituting unrelated positive examples yielded 52.808%. Substituting unrelated backgrounds yielded 29.146% in an exploratory check. I retired that formula as evidence of learning from the positives.</p>
+  <p><a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/V3.md">Original V3 study plan ↗</a> &nbsp; The V3 figures here summarise later work. The public plan predates those results.</p>
+ </section>
+ <section id="yolo">
+  <div class="eyebrow">02 &nbsp; / &nbsp; YOLO class addition</div>
+  <h2>Keep the detector fixed. Fit the readout.</h2>
+  <p>My starting point was YOLOv8n trained on 80 COCO classes. A new classifier combined a linear score with a score based on similarity to labelled examples. The implementation used small fitted readouts and kept example features. These choices rule it out as a solution to the lab’s stricter zero-step question.</p>
+  <p>The method draws on weight imprinting and example caches such as Tip-Adapter. The question here is how well a fitted readout works inside a frozen one-stage detector. The old raw outputs stayed unchanged in the tests. Final lists can still change because all classes compete for at most 300 output slots.</p>
+  <h3>How to read the chart</h3>
+  <p>The evaluation used Open Images V7 validation and test photos, separate from training. The comparison covered 28 classes with up to 100 positive and 50 verified absent photos per class. The reference detector had full training on 600 Open Images classes. Both models were scored on the same photos.</p>
+  <p>The mean AP50 was 30.7 for the combined readout and 48.9 for the fully trained detector. Against the linear readout the mean difference was +2.45 points, with a paired image-bootstrap 95% interval of +1.04 to +3.83. The classes were held fixed. The interval measures image sampling uncertainty within this set.</p>
+  <p>The combined classifier reached 54.2 AP50 on camel against 61.2 for the trained reference. On guitar it reached just 5.8 against 66.6. That difference is why I wanted to understand what happens when a classifier has to search an entire image.</p>
+  <p><a href="ap50.csv" download>Download 28 class summaries</a> · Average each numeric column with equal weights to reproduce the means. The table cannot reconstruct the image bootstrap or individual detections.</p>
+ </section>
+ <section id="continuum">
+  <div class="eyebrow">03 &nbsp; / &nbsp; Continuum</div>
+  <h2>Which part of an answer can the phone trust?</h2>
+  <h3>Physical phone · One controlled interruption</h3>
+  <p>A phone ran the first six transformer blocks of SmolLM2-135M. The laptop computed the rest and deliberately closed the link after computing reply six. The phone loaded the full model, replayed the original prompt and the five committed token IDs, then produced eleven more tokens locally. The USB cable remained connected.</p>
+  <p>The last shared commit and first local commit were 660.336 ms apart on the phone’s clock. This single observation includes the interrupted request and recovery. It does not predict a typical pause after cable removal or wireless loss.</p>
+  <h3>Linux laptop · Two processes with separate weights</h3>
+  <p>A different experiment split a quantized model at block nine. One worker held 83 tensors, the other 189. Their combined 272 tensors matched the original. On the same prompt in two runs, all 16 rows of 49,152 output scores were byte-identical to the complete reference. That test measured numerical agreement on one host. It cannot establish a speedup.</p>
+  <h3>Synthetic control · A wrong but well-formed response</h3>
+  <p>In 108 ordinary host scenarios, the 409 retained rows across 59 journals matched the synthetic reference. Separately, a helper changed the sign of its third intermediate response. The live session finished successfully while tokens 3 through 16 differed. This control showed why authenticating the helper leaves the correctness of its computation unresolved.</p>
+  <p>These are summaries of distinct tests. Device logs, model files and private workspaces are excluded. A reviewer cannot independently replay the physical trial from this page.</p>
+ </section>
+ <section id="provenance">
+  <h2>How I work</h2>
+  <p>I set the research direction and decide which tradeoffs matter. I use coding assistants for implementation, experimental design and checks. The <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/DECISIONS.md">decision record</a> identifies my choices, and the <a href="https://github.com/arison08/concept-writing-lab/blob/master/notes/RESEARCH_LOG.md">research log</a> records the work behind the studies.</p>
+  <p>These are independent project reports. Public evidence includes the replication, detector case study and V2 search tables. The later numbered studies, V3, YOLO class addition and Continuum are presented here as selected findings with the limitations described above.</p>
+ </section>
+</main>
+<footer class="wrap"><a href="index.html">← Research home</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

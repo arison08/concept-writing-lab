@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Sinha — Concept Writing Lab, YOLO and Continuum</title>
+<meta name="description" content="Independent research by Aryan Sinha on interpretability, adding classes to frozen detectors and the integrity of distributed inference. Explore the experiments and their limits.">
+<meta name="theme-color" content="#f9faf6">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="study.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="wrap">
+  <a class="identity" href="#top"><img src="mark.svg" alt="" width="35" height="35"> Aryan Sinha</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#journey">Research journey</a><a href="#evidence">Evidence</a></nav>
+  <a class="external" href="https://github.com/arison08">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="hero-title">
+ <div>
+  <div class="eyebrow"><i></i> Independent ML research</div>
+  <h1 id="hero-title">What did the<br>model <em>learn?</em></h1>
+  <p>I’m Aryan Sinha. I build ML infrastructure and study how neural networks make decisions. My goal is to use that understanding to make AI systems more secure.</p>
+  <div class="actions"><a class="primary" href="#journey">Follow the research <span aria-hidden="true">↓</span></a><a class="textlink" href="#experiment">Explore the data <span aria-hidden="true">↘</span></a></div>
+ </div>
+ <figure class="landscape">
+  <img src="field.svg" width="640" height="463" alt="An illustration of a response surface. The largest peak is marked in orange among several other high points.">
+  <figcaption>Fig. 01 <b>/</b> Feature response <b>·</b> Illustration</figcaption>
+ </figure>
+</section>
+
+<section id="projects" class="wrap projects" aria-label="Three research projects">
+ <a href="#journey"><span class="tag">01 &nbsp; / &nbsp; Interpretability</span><h2>Concept Writing Lab <span>↘</span></h2><p>Can we add a concept without changing anything the model already knows?</p></a>
+ <a href="#yolo"><span class="tag">02 &nbsp; / &nbsp; Computer vision</span><h2>YOLO class addition <span>↘</span></h2><p>How far can we get by keeping the detector frozen and fitting only a new classifier?</p></a>
+ <a href="#continuum"><span class="tag">03 &nbsp; / &nbsp; AI systems</span><h2>Continuum <span>↘</span></h2><p>If a laptop helps a phone run a model, what happens when it leaves or returns a wrong answer?</p></a>
+</section>
+
+<section id="journey" class="wrap chapter">
+ <div class="intro">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Research journey</div>
+  <h2>Concept Writing Lab</h2>
+  <p class="lede">I started with a game. If a network could play using weights written directly, could a few examples tell us which weights to add to a detector?</p>
+  <p>My criterion is strict. A single network must recognise a new class without optimizer steps or stored examples, while preserving its old outputs exactly. <strong>That question remains open.</strong></p>
+  <a class="textlink" href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/DECISIONS.md">My research decisions ↗</a>
+ </div>
+ <div class="trail">
+  <details open><summary><small>01</small> Writing weights for a game</summary>
+   <p>I began by replicating the MinAtar Breakout experiment in <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a>. A language model supplied weights for a small, initially empty network without seeing any game scores.</p>
+   <p>One fresh policy averaged <strong>473.345 points over 1,000 episodes</strong>. A saved reference averaged 502.880 locally. This showed what was possible with a specified game and architecture. A working detector already has behaviour worth protecting.</p>
+   <a href="https://github.com/arison08/concept-writing-lab/tree/master/breakout_replication">Replication, attribution and evaluator ↗</a>
+  </details>
+  <details><summary><small>02</small> Tracing a single detector channel</summary>
+   <p>In SSDLite, I followed how one channel affected the width of a predicted box at a fixed location. Combining two inputs before the ReLU6 activation predicted channel 229’s contribution better than adding their separate effects.</p>
+   <p>Mean absolute error fell from 0.1254 to 0.0075 on 1,905 informative comparisons in 178 previously studied images. Other channels could still reverse the direction of the full output.</p>
+   <a href="https://github.com/arison08/concept-writing-lab/blob/master/research/audit/channel229_hinge_v1_summary.md">Channel intervention study ↗</a>
+  </details>
+  <details><summary><small>03</small> Counting what a better score hides</summary>
+   <p>With FCOS weights fixed, a 1.2× resize lifted 53 of 150 low-confidence person matches above the operating threshold. The recovery rate was 35.3% with a 95% image-bootstrap interval of 27.4–42.8%.</p>
+   <p>Across all 300 held-out images, 62 correct detections crossed the threshold in our favour and 32 were lost. I wanted to understand which parts of the detector caused an individual decision to change.</p>
+   <a href="https://github.com/arison08/concept-writing-lab/blob/master/research/audit/fcos_aug/evaluation__v1/report.md">Held-out evaluation ↗</a>
+  </details>
+  <details><summary><small>04</small> Separating location from recognition</summary>
+   <p>The <a href="#yolo">YOLO project</a> showed how to fit a new classifier. I then set a harder goal and studied why a detector could separate objects at known locations yet lose to a distractor in a whole image.</p>
+   <p>Experiments 1–64 examined spatial search, which examples to use and how to compare scores across scales. Several checks reused the same features and photos. They answer related questions and cannot count as independent replications. <a href="results.html#series">See the sequence of studies.</a></p>
+   <a href="#experiment">Try the location and scoring controls ↓</a>
+  </details>
+  <details id="discovery"><summary><small>05</small> Discovery Engine and the shortcut test</summary>
+   <p>Discovery Engine searches for short programs that turn examples into a scoring rule. On two synthetic tasks with 20,000 evaluations per search, 91 of 224 selections met the performance criteria. Separate checks flagged <strong>85 of the 91</strong> as shortcuts.</p>
+   <p>In a separate transfer task called <code>shift</code>, one candidate scored 95.72% on fresh synthetic examples. Moving the origin of the feature coordinates could reverse its ranking even when the original network’s outputs stayed fixed.</p>
+   <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/README.md#a-high-scoring-shortcut">See how a ranking flips ↗</a>
+  </details>
+  <details><summary><small>06</small> Asking whether the judge works</summary>
+   <p>In a later synthetic study the new judge made four errors against the previous judge’s 94 on a set of 674 traps and correct rewrites. Yet it accepted none of 216 harmless look-alikes. It rejected 29 outright and gave no verdict on 187.</p>
+   <p>Two of five planned recognition comparisons passed. Neither of two primary search comparisons passed across 24 fresh seeds. A useful judge must recognise correct alternatives as well as catch faults.</p>
+   <a href="results.html#judge">Study design, outcomes and limits →</a>
+  </details>
+ </div>
+</section>
+
+<section class="wash" id="experiment">
+ <div class="wrap chapter">
+  <div class="intro">
+   <div class="eyebrow">Interactive study &nbsp; / &nbsp; Open Images</div>
+   <h2>Where did the ten points come from?</h2>
+   <p>A classifier picks a location inside a labelled box and a competing location in an image without the object. The box wins if it scores higher.</p>
+   <p>On YOLOv8n, changing where the classifier looked gained <strong>9.80 percentage points</strong>. Shuffling the donor labels gave almost the same result. A new location could win by picking a weaker distractor.</p>
+   <p>When the adjustment handled both location and scoring, the overall win rate fell on both detectors. I retired the adjustment.</p>
+   <a class="textlink" href="https://github.com/arison08/concept-writing-lab/tree/master/showcase">Read the case study ↗</a>
+  </div>
+  <div class="plot">
+   <div class="plothead"><h3>Ranking win rate</h3><span class="tag" id="foldCount">32 folds</span></div>
+   <div class="tools" hidden id="tools">
+    <div role="group" aria-label="Detector"><button aria-pressed="true" type="button" data-net="YOLOv8n">YOLOv8n</button><button aria-pressed="false" type="button" data-net="YOLO11n">YOLO11n</button></div>
+    <select aria-label="Target class" id="target"><option value="">All 8 classes</option></select>
+   </div>
+   <noscript>YOLOv8n · All eight classes. Enable JavaScript to filter the measurements.</noscript>
+   <div id="bars" aria-live="polite">
+    <div>Original classifier <strong>34.59%</strong><div class="track"><i style="width:34.59%"></i></div></div>
+    <div>Change location only <strong>44.40%</strong><div class="track"><i style="width:44.40%"></i></div></div>
+    <div>Shuffle labels, change location <strong>44.32%</strong><div class="track"><i style="width:44.32%"></i></div></div>
+    <div>Change location and scoring <strong>30.01%</strong><div class="track"><i style="width:30.01%"></i></div></div>
+   </div>
+   <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+   <p id="delta" role="status">Changing both steps reduced the win rate by 4.58 percentage points.</p>
+   <p class="fine">Four folds per class. Ties earn half credit. This measures ranking with labelled boxes. Detection accuracy is a separate question. Differences use unrounded values.</p>
+   <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/folds.csv">Inspect all 64 rows ↗</a>
+  </div>
+ </div>
+</section>
+<section class="wrap chapter" id="yolo">
+ <div class="intro">
+  <div class="eyebrow">02 &nbsp; / &nbsp; Computer vision</div>
+  <h2>Adding classes to YOLO</h2>
+  <p class="lede">Could a detector trained on 80 classes recognise a bicycle helmet without retraining the network?</p>
+  <p>I kept YOLOv8n’s existing weights fixed and combined a linear classifier with a classifier built from examples. Fitting the new readout took optimization steps, which is why I kept investigating the stricter goal in Concept Writing Lab.</p>
+  <p>The raw boxes and scores for the original classes remained identical. After filtering, the 300-detection limit can still push an old detection out.</p>
+  <a class="textlink" href="results.html#yolo">Read the evaluation notes →</a>
+ </div>
+ <div class="plot ap">
+  <div class="plothead"><h3>Detection quality</h3><span class="tag">AP50</span></div>
+  <label for="object">Open Images validation and test</label>
+  <select id="object" hidden><option value="">Mean across 28 classes</option></select>
+  <div id="apbars" aria-live="polite">
+   <div>Relabel an existing class <strong>23.3</strong><div class="track"><i style="width:23.3%"></i></div></div>
+   <div>Linear classifier <strong>28.3</strong><div class="track"><i style="width:28.3%"></i></div></div>
+   <div>Combined classifier <strong>30.7</strong><div class="track"><i style="width:30.7%"></i></div></div>
+   <div>Fully trained YOLOv8n reference <strong>48.9</strong><div class="track"><i style="width:48.9%"></i></div></div>
+  </div>
+  <div class="axis"><span>0</span><span>50</span><span>100</span></div>
+  <p class="fine">Average precision on a 0–100 scale, with at least 50% overlap required between predicted and labelled boxes. Classes have equal weight in the mean.</p>
+  <a href="ap50.csv" download>Download class results ↓</a>
+ </div>
+</section>
+
+<section id="continuum" class="dark">
+ <div class="wrap chapter">
+  <div class="intro">
+   <div class="eyebrow">03 &nbsp; / &nbsp; Distributed inference</div>
+   <h2>Continuum</h2>
+   <p class="lede">I want a phone to keep answering when a laptop stops helping. That requires knowing which parts of the answer the phone can trust.</p>
+   <p>In a separate Linux test with real SmolLM2-135M weights, two processes each held a different set of tensors. On one prompt, both 16-step runs matched the complete model on all 786,432 logits per run.</p>
+   <p>That result establishes numerical agreement for one configuration. A deliberately dishonest helper exposed a different problem.</p>
+   <a class="textlink" href="results.html#continuum">Compare the three tests →</a>
+  </div>
+  <div class="plot receipts">
+   <div class="tag">Recorded outcomes &nbsp; / &nbsp; 16 tokens</div>
+   <h3>What happened after token five?</h3>
+   <div class="tokens loss" aria-hidden="true"></div>
+   <p><b>5 shared · 11 local</b><br>In one wired phone test the laptop withheld reply six. The phone resumed locally after a 660 ms gap between commits. The cable stayed connected.</p>
+   <hr>
+   <h3>What if the helper stays but lies?</h3>
+   <div class="tokens wrong" aria-hidden="true"></div>
+   <p><b>2 matched · 14 differed</b><br>In a synthetic host test the helper reversed the sign of one intermediate state. The live checks accepted the answer. Comparing it with a saved reference revealed the change.</p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap chapter end" id="evidence">
+ <div class="intro">
+  <div class="eyebrow">Research direction</div>
+  <h2>From model behaviour to AI security</h2>
+  <p>My next question is how to distinguish a harmless change inside a model from one that alters its decision. The detector studies taught me to challenge a gain. Continuum made me ask what a successful system check can miss.</p>
+ </div>
+ <div class="links">
+  <h3>Check the evidence</h3>
+  <a href="results.html">Methods and limitations <span>→</span></a>
+  <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/check_folds.py">Recompute the ranking results <span>↗</span></a>
+  <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/v2-seeds.csv">Discovery Engine study data <span>↗</span></a>
+  <a href="https://github.com/arison08/concept-writing-lab">Concept Writing Lab on GitHub <span>↗</span></a>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>Aryan Sinha &nbsp; / &nbsp; Bengaluru, India</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
