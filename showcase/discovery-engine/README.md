@@ -1,6 +1,8 @@
 # Discovery Engine
 
-**Aryan Sinha** · Research report · 26 December 2026
+**Aryan Sinha** · Research report · 30 December 2026
+
+[Technical manuscript (PDF)](../../docs/manuscript.pdf) · [Reproduce V2](REPRODUCE.md) · [Complete archive](../../docs/discovery-v2.zip) · [Portfolio](https://arison08.github.io/concept-writing-lab/#discovery)
 
 **Can program search recover a learning rule from examples when several formulas make nearly identical predictions?** The Discovery Engine searches over executable scoring programs. Its central experiment separates two questions. Does the selected program rank new examples correctly? Does it still behave like the intended rule when the data change in a controlled way?
 
@@ -108,13 +110,11 @@ $$
 
 Division is elementwise, with a numerical floor of $10^{-9}$ on the variance. This discounts channels with high background variance. The candidate matched the reference at 92.88% on confirmation and 96.91% on the second generator. Its score fell to 25.23% with unrelated positive examples. This is a recovery of a known control. The study has yet to establish a new learning rule.
 
-## Limits and the next experiment
+## Limits and follow-up
 
 - **Finite probes can miss alternatives.** An audit program using background variance to the power $7/8$ also passed the mechanism diagnostic. Consistency only means that the tested probes failed to distinguish a program.
 - **The storage screen is limited.** Structured support data can sometimes be reconstructed from aggregate statistics. The current screen cannot certify deletion in general. Invalid evaluations can also produce a low swapped-support score, so that drop alone cannot prove support dependence.
-- **What prompted the V3 review.** V3 searches for inputs on which competing formulas disagree. In development, all 85 flagged shortcuts came within five points of the reference under narrow conditions and only 35 did so over a broader range. Review found that a numerical denominator floor could reverse 14,850 pairwise rankings despite an exact-arithmetic equivalence argument. It also found reporting errors involving missing selections and interpretation of diagnostic improvements.
-
-The revised engine now reports proof and execution separately and accounts for missing selections. The [V3 recognition study](V3.md) has started. A separate study will test whether deliberately choosing counterexamples improves search at equal cost. Neither study has a final result yet.
+- **V3 follow-up.** The original [plan](V3.md) predates the scored study and amendments. The judge improved on V2 in two of five comparisons. It accepted none of 216 harmless look-alikes. Neither primary search contrast passed across 24 paired seeds. [Results and limitations](https://arison08.github.io/concept-writing-lab/results.html#judge). The archive covers V2 only.
 
 ## Evidence and reproducibility
 
@@ -143,4 +143,4 @@ for task in ("scaled", "scaled_noisy", "shift", "decoy"):
 
 The `both` arm combines restarts and precomputed expressions. The columns `ref_confirm` and `ref_second` store the corresponding reference scores. `swapped` uses unrelated positive support. `failed_probes` lists the union of failed cases across the three diagnostic repetitions, while `mechanism` records their voted verdict. Filter by `arm=evolve`, `control=shift` and seed 204 for the worked example.
 
-This release supports rechecking the V2 tables. Repeating the search, replaying individual probes and verifying the V3 development observations require additional code and evaluation materials outside this release.
+The [V2 archive](../../docs/discovery-v2.zip) includes the matched search and its probes. Follow the [replication guide](REPRODUCE.md) for the offline check and full regeneration. V3 requires separate code and evaluation materials.

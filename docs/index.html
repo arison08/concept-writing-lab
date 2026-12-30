@@ -24,7 +24,7 @@
   <div class="eyebrow"><i></i> Independent ML research</div>
   <h1 id="hero-title">What did the<br>model <em>learn?</em></h1>
   <p>I’m Aryan Sinha. I build ML infrastructure and study how neural networks make decisions. My goal is to use that understanding to make AI systems more secure.</p>
-  <div class="actions"><a class="primary" href="#journey">Follow the research <span aria-hidden="true">↓</span></a><a class="textlink" href="#experiment">Explore the data <span aria-hidden="true">↘</span></a></div>
+  <div class="actions"><a class="primary" href="#discovery">Discovery Engine <span aria-hidden="true">↓</span></a><a class="textlink" href="manuscript.pdf">Read the paper (PDF) <span aria-hidden="true">↘</span></a></div>
  </div>
  <figure class="landscape">
   <img src="field.svg" width="640" height="463" alt="An illustration of a response surface. The largest peak is marked in orange among several other high points.">
@@ -33,7 +33,7 @@
 </section>
 
 <section id="projects" class="wrap projects" aria-label="Three research projects">
- <a href="#journey"><span class="tag">01 &nbsp; / &nbsp; Interpretability</span><h2>Concept Writing Lab <span>↘</span></h2><p>Can we add a concept without changing anything the model already knows?</p></a>
+ <a href="#discovery"><span class="tag">01 &nbsp; / &nbsp; Featured study</span><h2>Discovery Engine <span>↘</span></h2><p>Can a search find a scoring rule that still works when the coordinates change?</p></a>
  <a href="#yolo"><span class="tag">02 &nbsp; / &nbsp; Computer vision</span><h2>YOLO class addition <span>↘</span></h2><p>How far can we get by keeping the detector frozen and fitting only a new classifier?</p></a>
  <a href="#continuum"><span class="tag">03 &nbsp; / &nbsp; AI systems</span><h2>Continuum <span>↘</span></h2><p>If a laptop helps a phone run a model, what happens when it leaves or returns a wrong answer?</p></a>
 </section>
@@ -68,6 +68,8 @@
    <a href="#experiment">Try the location and scoring controls ↓</a>
   </details>
   <details id="discovery"><summary><small>05</small> Discovery Engine and the shortcut test</summary>
+   <p><a href="manuscript.pdf">Read the five-page report (PDF)</a> · <a href="discovery-v2.zip" download>Reproduce V2 (ZIP)</a></p>
+   <p>Evolution beat random search by 19.66 and 21.94 percentage points on two synthetic tasks across 16 paired seeds. What had the winning programs learned?</p>
    <p>Discovery Engine searches for short programs that turn examples into a scoring rule. On two synthetic tasks with 20,000 evaluations per search, 91 of 224 selections met the performance criteria. Separate checks flagged <strong>85 of the 91</strong> as shortcuts.</p>
    <p>In a separate transfer task called <code>shift</code>, one candidate scored 95.72% on fresh synthetic examples. Moving the origin of the feature coordinates could reverse its ranking even when the original network’s outputs stayed fixed.</p>
    <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/README.md#a-high-scoring-shortcut">See how a ranking flips ↗</a>
@@ -143,7 +145,7 @@
    <p class="lede">I want a phone to keep answering when a laptop stops helping. That requires knowing which parts of the answer the phone can trust.</p>
    <p>In a separate Linux test with real SmolLM2-135M weights, two processes each held a different set of tensors. On one prompt, both 16-step runs matched the complete model on all 786,432 logits per run.</p>
    <p>That result establishes numerical agreement for one configuration. A deliberately dishonest helper exposed a different problem.</p>
-   <a class="textlink" href="results.html#continuum">Compare the three tests →</a>
+   <a class="textlink" href="results.html#continuum">Compare the experiments →</a><p><a href="https://github.com/arison08/continuum">Continuum on GitHub ↗</a></p>
   </div>
   <div class="plot receipts">
    <div class="tag">Recorded outcomes &nbsp; / &nbsp; 16 tokens</div>

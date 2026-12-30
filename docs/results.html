@@ -46,6 +46,7 @@
   <h2>When can a high score fool us?</h2>
   <p>The synthetic setting gave me something a real detector rarely offers. I knew the intended rule. I could change the inputs and check whether a successful program still followed it.</p>
   <p>In the <a href="https://github.com/arison08/concept-writing-lab/tree/master/showcase/discovery-engine">V2 study</a>, select the two main tasks, <code>scaled</code> and <code>scaled_noisy</code>, at 20,000 evaluations in the <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/discovery-engine/v2-seeds.csv">seed table</a>. Of 224 selections, 91 passed the performance screen. Of those, 85 triggered a shortcut diagnostic, four failed other behaviour checks and two were consistent with the intended mechanism.</p>
+  <p><a href="manuscript.pdf">Technical report (PDF)</a> · <a href="discovery-v2.zip">V2 source, saved runs and reproduction guide (ZIP)</a>. Start with README.md in the archive. The offline table check uses only Python.</p>
   <h3>V3 recognition · Two of five comparisons passed</h3>
   <p>The judge made 4 errors on 375 ordinary changes and correct rewrites, compared with 43 for V2. On 674 traps and correct rewrites it made 4 errors against 94. The sets share 279 correct rewrites. Adding the totals would double-count them.</p>
   <p>The new judge accepted no rare faults. It also accepted none of 216 harmless programs that looked like faults. Rejecting everything would miss the point of a test for correctness. All three planned comparisons for rare conditions failed.</p>
@@ -68,6 +69,10 @@
  <section id="continuum">
   <div class="eyebrow">03 &nbsp; / &nbsp; Continuum</div>
   <h2>Which part of an answer can the phone trust?</h2>
+  <p><a href="https://github.com/arison08/continuum">Continuum repository and evidence ↗</a></p>
+  <h3>V3 · Synthetic loopback on one laptop</h3>
+  <p>All 120 cases ran with a desktop Java process in the phone role. Across four prompts, local first-token medians were 108–256 ms versus 1,069–1,224 ms shared. Local decoding was also faster in all 12 matched trials. The median interruption gaps were 142, 191, 227 and 343 ms. The first prompt had two measurable gaps because one interruption preceded the first commit. The other prompts had three each.</p>
+  <p>The offline audit rejected 21 deliberately damaged copies. During a live synthetic session a dishonest helper still changed 14 token IDs without detection. Offline verification and live detection answer different questions. This study measured no Android performance, memory or battery use.</p>
   <h3>Physical phone · One controlled interruption</h3>
   <p>A phone ran the first six transformer blocks of SmolLM2-135M. The laptop computed the rest and deliberately closed the link after computing reply six. The phone loaded the full model, replayed the original prompt and the five committed token IDs, then produced eleven more tokens locally. The USB cable remained connected.</p>
   <p>The last shared commit and first local commit were 660.336 ms apart on the phone’s clock. This single observation includes the interrupted request and recovery. It does not predict a typical pause after cable removal or wireless loss.</p>
@@ -79,6 +84,8 @@
  </section>
  <section id="provenance">
   <h2>How I work</h2>
+  <p>In my work on warehouse automation, I built an offline replay tool to compare software revisions on identical inputs. First I checked that replay reproduced the production counts. Then I could change one component at a time and inspect which examples improved or regressed.</p>
+  <p>One change made a geometric estimate more accurate but made the final counts worse. Testing components together revealed that a later rule had been compensating for the earlier error. That experience shapes how I evaluate my independent projects. I check the final decision as well as the intermediate measurement.</p>
   <p>I set the research direction and decide which tradeoffs matter. I use coding assistants for implementation, experimental design and checks. The <a href="https://github.com/arison08/concept-writing-lab/blob/master/showcase/DECISIONS.md">decision record</a> identifies my choices, and the <a href="https://github.com/arison08/concept-writing-lab/blob/master/notes/RESEARCH_LOG.md">research log</a> records the work behind the studies.</p>
   <p>These are independent project reports. Public evidence includes the replication, detector case study and V2 search tables. The later numbered studies, V3, YOLO class addition and Continuum are presented here as selected findings with the limitations described above.</p>
  </section>
